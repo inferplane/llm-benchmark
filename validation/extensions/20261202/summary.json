@@ -1,0 +1,50 @@
+{
+  "tag": "20261202",
+  "models": {
+    "amazon-ergo-1.0": {
+      "ko": {
+        "segments": 3300,
+        "successful": 3300,
+        "judge_overall": 4.86,
+        "cost_total_usd": 12.3683,
+        "capped": 1
+      },
+      "en": {
+        "segments": 3080,
+        "successful": 3080,
+        "judge_overall": 4.902,
+        "cost_total_usd": 8.5663,
+        "capped": 1
+      },
+      "en2": {
+        "segments": 3080,
+        "successful": 3080,
+        "judge_overall": 4.913,
+        "cost_total_usd": 8.5663,
+        "capped": 1
+      },
+      "qa": {
+        "correct": 19,
+        "questions": 20,
+        "cost_usd": 0.0905
+      },
+      "tatqa": {
+        "exact_match": 0.795,
+        "f1": 0.8765000000000001,
+        "cost_usd": 0.5122
+      }
+    }
+  },
+  "judge_cost_usd": {
+    "ko": 69.2202,
+    "en": 52.7533,
+    "en2": 56.6666
+  },
+  "published": [
+    "docs/results/integrated-2026-12-02.json",
+    "docs/results/en-pivot-20261202.json",
+    "docs/results/en-pivot-20261202-judge2.json",
+    "docs/finqa-results/finqa-ext-20261202.json",
+    "docs/tatqa-results/tatqa-api-200-20261202.json"
+  ]
+}

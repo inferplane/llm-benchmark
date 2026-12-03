@@ -1,0 +1,33 @@
+{
+  "translations_sha256": "15157b8ec38c4bea6d322791cc3d785bd8ee6a0c26c68a54f9181b27fbca1608",
+  "contract_sha256": "02fd7de52dc288e4a6fdae705bea7e08e543aa737527b8d39680898fda62acfa",
+  "judges": [
+    {
+      "name": "astra",
+      "api": "bedrock_mantle",
+      "model_id": "openai.gpt-6-astra",
+      "mantle_region": "us-east-1",
+      "mantle_reasoning_effort": "low",
+      "price_in": 11.0,
+      "price_out": 55.0,
+      "skip_for_models": [
+        "gpt-6-astra"
+      ]
+    },
+    {
+      "name": "fable51",
+      "api": "bedrock",
+      "model_id": "us.anthropic.claude-fable-5-1",
+      "price_in": 11.0,
+      "price_out": 55.0,
+      "skip_for_models": [
+        "claude-fable-5.1"
+      ],
+      "fallback_name": "fable51-fallback",
+      "fallback_model_id": "us.anthropic.claude-opus-4-8",
+      "fallback_price_in": 5.0,
+      "fallback_price_out": 25.0
+    }
+  ],
+  "candidate_regenerated": false
+}

@@ -1,6 +1,10 @@
 {
-  "latest": "finqa-ext-20261118",
+  "latest": "finqa-ext-20261202",
   "runs": [
+    {
+      "id": "finqa-ext-20261202",
+      "label": "amazon-ergo-1.0 추가 · 감사된 금융 QA · 36개 모델"
+    },
     {
       "id": "finqa-ext-20261118",
       "label": "gpt-6.2-astra, gpt-6.2-sol 추가 · 감사된 금융 QA · 35개 모델"

@@ -1,0 +1,12 @@
+{
+  "checked_at": "2026-12-03T05:04:25.982377+00:00",
+  "results": {
+    "amazon-ergo-1.0": {
+      "ok": true,
+      "text": "Our consolidated operating profit for the third quarter of 2026 was KRW 1.2345 trillion, up 12.4% year-on-year.",
+      "tokens_in": 223,
+      "tokens_out": 591,
+      "finish_reason": "end_turn"
+    }
+  }
+}

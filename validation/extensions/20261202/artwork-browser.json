@@ -1,0 +1,266 @@
+{
+  "amazon-ergo-1.0/whoami": [
+    {
+      "viewport": [
+        1440,
+        1000
+      ],
+      "errors": [],
+      "blocked": [],
+      "actions": [
+        "3 visible controls activated",
+        "canvas drag"
+      ],
+      "title": "amazon-ergo-1.0 — 결을 잇는 기계",
+      "canvas": 1,
+      "svg": 0,
+      "overflow": false,
+      "buttons": [
+        "울림만들기",
+        "움직임멈춤",
+        "다시짜기"
+      ],
+      "hasModel": true,
+      "textLength": 372,
+      "changes_after_controls": true,
+      "changed_after_canvas_drag": true,
+      "keyboard_focus": "BUTTON:울림 만들기"
+    },
+    {
+      "viewport": [
+        390,
+        844
+      ],
+      "errors": [],
+      "blocked": [],
+      "actions": [],
+      "title": "amazon-ergo-1.0 — 결을 잇는 기계",
+      "canvas": 1,
+      "svg": 0,
+      "overflow": false,
+      "buttons": [
+        "울림만들기",
+        "움직임멈춤",
+        "다시짜기"
+      ],
+      "hasModel": true,
+      "textLength": 372,
+      "mobile_controls_outside": []
+    },
+    {
+      "viewport": [
+        3840,
+        2160
+      ],
+      "errors": [],
+      "blocked": [],
+      "actions": [],
+      "title": "amazon-ergo-1.0 — 결을 잇는 기계",
+      "canvas": 1,
+      "svg": 0,
+      "overflow": false,
+      "buttons": [
+        "울림만들기",
+        "움직임멈춤",
+        "다시짜기"
+      ],
+      "hasModel": true,
+      "textLength": 372
+    },
+    {
+      "static_source_checks": {
+        "bytes": 41797,
+        "prefers_reduced_motion": true,
+        "external_urls_in_code": [],
+        "uses_runtime": false
+      }
+    },
+    {
+      "interaction_proof": {
+        "method": "paused via the artwork's own motion control",
+        "pause_control": "움직임 멈춤",
+        "static_when_paused": true,
+        "changed_after_canvas_drag": true,
+        "changed_after_resonance_button": true,
+        "changed_after_reweave_button": true,
+        "errors": [],
+        "reduced_motion_static": true
+      }
+    }
+  ],
+  "amazon-ergo-1.0/lotte-tower": [
+    {
+      "viewport": [
+        1440,
+        1000
+      ],
+      "errors": [],
+      "blocked": [],
+      "actions": [
+        "20 visible controls activated",
+        "canvas drag"
+      ],
+      "title": "롯데월드타워 — 형태 생성 스터디",
+      "canvas": 1,
+      "svg": 1,
+      "overflow": false,
+      "buttons": [
+        "설계단계",
+        "완성모델",
+        "입체",
+        "정면",
+        "상부",
+        "▶과정재생",
+        "자동회전",
+        "시점초기화",
+        "01/05대지와수직축Site&datum",
+        "02/05균일한기준볼륨Baseextrusion",
+        "03/05외곽을좁히는테이퍼Lineartaper",
+        "04/05곡선과표피Curve&skin",
+        "05/05완성형상Integratedconcept",
+        "배치도SITE·S-01",
+        "기준층평면도PLAN·A-02",
+        "입면도ELEVATION·A-03",
+        "단면도SECTION·A-04",
+        "SVG소스보기",
+        "이도면의대응3D시점으로"
+      ],
+      "hasModel": true,
+      "textLength": 2907,
+      "changes_after_controls": true,
+      "changed_after_canvas_drag": true,
+      "keyboard_focus": "BUTTON:정면"
+    },
+    {
+      "viewport": [
+        390,
+        844
+      ],
+      "errors": [],
+      "blocked": [],
+      "actions": [],
+      "title": "롯데월드타워 — 형태 생성 스터디",
+      "canvas": 1,
+      "svg": 1,
+      "overflow": false,
+      "buttons": [
+        "설계단계",
+        "완성모델",
+        "입체",
+        "정면",
+        "상부",
+        "▶과정재생",
+        "자동회전",
+        "시점초기화",
+        "01/05대지와수직축Site&datum",
+        "02/05균일한기준볼륨Baseextrusion",
+        "03/05외곽을좁히는테이퍼Lineartaper",
+        "04/05곡선과표피Curve&skin",
+        "05/05완성형상Integratedconcept",
+        "배치도SITE·S-01",
+        "기준층평면도PLAN·A-02",
+        "입면도ELEVATION·A-03",
+        "단면도SECTION·A-04",
+        "SVG소스보기",
+        "이도면의대응3D시점으로"
+      ],
+      "hasModel": true,
+      "textLength": 2883,
+      "mobile_controls_outside": [
+        "03 / 05\n외곽을 좁히는 테이퍼\nLinear tap",
+        "04 / 05\n곡선과 표피\nCurve & skin",
+        "05 / 05\n완성 형상\nIntegrated conce",
+        "입면도\nELEVATION · A-03",
+        "단면도\nSECTION · A-04"
+      ]
+    },
+    {
+      "viewport": [
+        3840,
+        2160
+      ],
+      "errors": [],
+      "blocked": [],
+      "actions": [],
+      "title": "롯데월드타워 — 형태 생성 스터디",
+      "canvas": 1,
+      "svg": 1,
+      "overflow": false,
+      "buttons": [
+        "설계단계",
+        "완성모델",
+        "입체",
+        "정면",
+        "상부",
+        "▶과정재생",
+        "자동회전",
+        "시점초기화",
+        "01/05대지와수직축Site&datum",
+        "02/05균일한기준볼륨Baseextrusion",
+        "03/05외곽을좁히는테이퍼Lineartaper",
+        "04/05곡선과표피Curve&skin",
+        "05/05완성형상Integratedconcept",
+        "배치도SITE·S-01",
+        "기준층평면도PLAN·A-02",
+        "입면도ELEVATION·A-03",
+        "단면도SECTION·A-04",
+        "SVG소스보기",
+        "이도면의대응3D시점으로"
+      ],
+      "hasModel": true,
+      "textLength": 2907
+    },
+    {
+      "static_source_checks": {
+        "bytes": 105572,
+        "prefers_reduced_motion": true,
+        "external_urls_in_code": [
+          "href=\"https://www.kpf.com/project/lotte-world-tower",
+          "href=\"https://www.lera.com/lotte-world-tower"
+        ],
+        "uses_runtime": true
+      }
+    },
+    {
+      "interaction_proof": {
+        "method": "fresh load; auto-rotate and playback not activated",
+        "static_when_idle": true,
+        "camera_changed_after_drag": true,
+        "changed_after_reset": true,
+        "changed_after_wheel_zoom": true,
+        "changed_after_stage_select": true,
+        "drawing_switch_changed_view": true,
+        "drawing_title_after_switch": [
+          "A-02",
+          "A-03",
+          "A-04",
+          "A-04 · A–A 개념 절단·수평 바닥 띠·중심부"
+        ],
+        "errors": [],
+        "reduced_motion_static": true
+      }
+    }
+  ],
+  "_method": {
+    "harness": "offline Chromium; artwork in sandbox=\"allow-scripts\" iframe with strict CSP; only the artwork and the pinned ../runtime/three-runtime.js served; all other requests and WebSockets blocked and listed in 'blocked'",
+    "viewports": [
+      [
+        1440,
+        1000
+      ],
+      [
+        390,
+        844
+      ],
+      [
+        3840,
+        2160
+      ]
+    ],
+    "note": "changes_after_controls/changed_after_canvas_drag in the viewport rows compare frames of animating artworks and are not interaction proof; interaction_proof rows freeze motion first (artwork's own pause control or a fresh idle load) and confirm two idle frames are identical before each input.",
+    "artwork_sha256": {
+      "amazon-ergo-1.0/whoami": "aa6ff5db518a0a318e649e2d1e9635acd2eb41b8b1c7fb62cd284203efce0a22",
+      "amazon-ergo-1.0/lotte-tower": "7080bb92f85710c26493d3475e8df9cb242cc572418e79bf3f7a956a53cc96eb"
+    }
+  }
+}

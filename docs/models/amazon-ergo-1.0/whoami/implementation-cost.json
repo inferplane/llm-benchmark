@@ -1,0 +1,76 @@
+{
+  "kind": "api_tokens",
+  "generation": "free-expression-20261012",
+  "currency": "USD",
+  "price_source": "config.toml",
+  "price_snapshot": {
+    "price_in": 1.1,
+    "price_out": 3.3,
+    "price_cache_read": 0.033,
+    "price_cache_write": 1.375
+  },
+  "estimated_total_usd": 0.373701636,
+  "estimated_final_response_usd": 0.093277811,
+  "recorded_attempts": 4,
+  "successful_code_responses": 2,
+  "additional_attempts": 3,
+  "known_cost_attempts": 4,
+  "unknown_usage_attempts": 0,
+  "missing_duration_attempts": 0,
+  "total_request_seconds": null,
+  "tokens": {
+    "tokens_in": 528,
+    "tokens_out": 107193,
+    "cache_read_tokens": 13767,
+    "cache_write_tokens": 13767
+  },
+  "complete_request_estimate": true,
+  "excludes": [
+    "reviewer_and_coordinator_calls",
+    "historical_generations",
+    "taxes_and_discounts",
+    "requests_without_returned_usage"
+  ],
+  "attempts": [
+    {
+      "requested_at": "2026-12-03T05:42:50.314727+00:00",
+      "status": "failed",
+      "request_id": "ab2bda76-aac5-4856-931a-cd8f1b106542",
+      "usage_available": true,
+      "estimated_cost_usd": 0.0543532,
+      "request_seconds": null,
+      "record_sha256": "ccab37f8e84e7da49079a818394357a91f8471083c3c53cd86e99e770f0bd1cc",
+      "response_sha256": "1061b36120c5cb07eef3b63aa853a0809d13be3531be692399db590944aaa975"
+    },
+    {
+      "requested_at": "2026-12-03T05:44:04.256684+00:00",
+      "status": "generated",
+      "request_id": "b9c79536-86d5-40d6-8086-594df163e65e",
+      "usage_available": true,
+      "estimated_cost_usd": 0.0990022,
+      "request_seconds": null,
+      "record_sha256": "a73c7cb9fdc69f36890c4ad6f4172aa2b07cadf31298fbc16454b8a904094b99",
+      "response_sha256": "2c1d46d7087f889445ea0eb78945b5d34bc2bb38bc0b67b340a8c625d9775a02"
+    },
+    {
+      "requested_at": "2026-12-03T06:16:13.875143+00:00",
+      "status": "failed",
+      "request_id": "ce4f7568-3a91-49f1-8e9c-5490346aaff2",
+      "usage_available": true,
+      "estimated_cost_usd": 0.127068425,
+      "request_seconds": null,
+      "record_sha256": "2abfd0e24a57116965c01a1acdef92da6ef831922d6a7cca2d0feeb6debdcbf8",
+      "response_sha256": "ca9500ee6e1d57ebd679db1d3509e9c2613cfefe6d424002ca641862ccff9a32"
+    },
+    {
+      "requested_at": "2026-12-03T06:18:50.277042+00:00",
+      "status": "generated",
+      "request_id": "d765d704-94d8-4ae6-a9ea-7755f509251d",
+      "usage_available": true,
+      "estimated_cost_usd": 0.093277811,
+      "request_seconds": null,
+      "record_sha256": "c5c59dcb4d283f7b0c056af645a7f8bd9e5978668da4cfcdd9a2802daa50e35d",
+      "response_sha256": "c6182dafc888ac8135f027387c7aaa11eb9991dc0f3857e86a36c35c31caeeff"
+    }
+  ]
+}

@@ -1,0 +1,23 @@
+{
+  "model": "amazon-ergo-1.0",
+  "model_id": "us.amazon.ergo-1.0",
+  "api": "bedrock",
+  "generation": "free-expression-20261012",
+  "requested_at": "2026-12-03T05:44:04.256684+00:00",
+  "prompt_sha256": "1981e9ee247da0238a3bf243b34da48198fe85e25e80e7e1da1b293975c13eb1",
+  "max_output_tokens": 32768,
+  "temperature": null,
+  "temperature_sent": false,
+  "bedrock_reasoning_effort": "low",
+  "art_thinking_disabled_requested": false,
+  "stream_response": false,
+  "tokens_in": 260,
+  "tokens_out": 29914,
+  "cache_read_tokens": 0,
+  "cache_write_tokens": 0,
+  "finish_reason": "end_turn",
+  "request_id": "b9c79536-86d5-40d6-8086-594df163e65e",
+  "status": "generated",
+  "generated_at": "2026-12-03T05:45:14.066681+00:00",
+  "artwork_sha256": "b541dbb85f616b76ddacc7ca4e57a9230396c2ba9365c21d2ac7a789189d09e2"
+}

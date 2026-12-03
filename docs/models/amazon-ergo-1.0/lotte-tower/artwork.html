@@ -1,0 +1,2920 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="description" content="서울 롯데월드타워의 공개된 높이·층수·형태 설명을 바탕으로 한 비공식 건축 설계 과정 시각화">
+  <title>롯데월드타워 — 형태 생성 스터디</title>
+  <style>
+    :root {
+      color-scheme: dark;
+      --bg: #081119;
+      --panel: #0e1a25;
+      --panel-2: #12222f;
+      --line: #34505d;
+      --line-soft: rgba(174, 204, 214, .20);
+      --text: #edf4f5;
+      --muted: #b3c3c9;
+      --teal: #7dd2d0;
+      --teal-strong: #48adae;
+      --amber: #f2bd72;
+      --coral: #efa184;
+      --paper: #f3f0e7;
+      --ink: #17343b;
+      --radius: 18px;
+      --shadow: 0 24px 70px rgba(0, 0, 0, .28);
+    }
+
+    * { box-sizing: border-box; }
+    [hidden] { display: none !important; }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      margin: 0;
+      background:
+        radial-gradient(circle at 82% 4%, rgba(50, 119, 128, .14), transparent 30rem),
+        var(--bg);
+      color: var(--text);
+      font-family: Pretendard, -apple-system, BlinkMacSystemFont, "Segoe UI",
+        "Noto Sans KR", "Apple SD Gothic Neo", sans-serif;
+      font-size: 16px;
+      line-height: 1.6;
+      word-break: keep-all;
+    }
+
+    button, input, textarea { font: inherit; }
+    button, a, input, textarea { -webkit-tap-highlight-color: transparent; }
+    button { color: inherit; }
+    a { color: var(--teal); }
+
+    button:focus-visible,
+    a:focus-visible,
+    input:focus-visible,
+    textarea:focus-visible,
+    [tabindex]:focus-visible {
+      outline: 3px solid var(--amber);
+      outline-offset: 3px;
+    }
+
+    .skip-link {
+      position: fixed;
+      left: 1rem;
+      top: -7rem;
+      z-index: 100;
+      padding: .8rem 1rem;
+      background: var(--amber);
+      color: #15232a;
+      border-radius: 8px;
+      font-weight: 800;
+    }
+    .skip-link:focus { top: 1rem; }
+
+    .shell {
+      width: min(1500px, calc(100% - 40px));
+      margin-inline: auto;
+    }
+
+    .topbar {
+      min-height: 78px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 18px;
+      border-bottom: 1px solid var(--line-soft);
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      min-width: 0;
+    }
+
+    .brand-mark {
+      width: 35px;
+      height: 43px;
+      flex: 0 0 auto;
+      border: 1px solid rgba(125, 210, 208, .65);
+      border-radius: 50% 50% 42% 42% / 34% 34% 66% 66%;
+      position: relative;
+    }
+    .brand-mark::before,
+    .brand-mark::after {
+      content: "";
+      position: absolute;
+      left: 7px;
+      right: 7px;
+      border-top: 1px solid var(--teal);
+      transform: rotate(-12deg);
+    }
+    .brand-mark::before { top: 14px; }
+    .brand-mark::after { top: 25px; }
+
+    .brand-title {
+      font-size: .82rem;
+      letter-spacing: .15em;
+      font-weight: 800;
+      line-height: 1.4;
+    }
+    .brand-subtitle {
+      color: var(--muted);
+      font-size: .78rem;
+      letter-spacing: .03em;
+    }
+
+    .model-badge,
+    .concept-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      border: 1px solid var(--line);
+      border-radius: 999px;
+      padding: 8px 13px;
+      font-size: .78rem;
+      white-space: nowrap;
+      background: rgba(14, 26, 37, .9);
+    }
+    .model-badge {
+      font-family: ui-monospace, SFMono-Regular, Consolas, monospace;
+      color: #e2edef;
+    }
+    .model-badge::before {
+      content: "";
+      width: 7px;
+      height: 7px;
+      flex: 0 0 auto;
+      border-radius: 50%;
+      background: var(--teal);
+      box-shadow: 0 0 0 4px rgba(125, 210, 208, .13);
+    }
+
+    .hero {
+      display: grid;
+      grid-template-columns: minmax(0, 1.35fr) minmax(310px, .65fr);
+      gap: 48px;
+      align-items: end;
+      padding: 56px 0 40px;
+    }
+
+    .eyebrow {
+      color: var(--teal);
+      font-size: .79rem;
+      letter-spacing: .17em;
+      font-weight: 800;
+      text-transform: uppercase;
+      margin: 0 0 12px;
+    }
+
+    h1 {
+      font-size: clamp(2.2rem, 4.8vw, 4.8rem);
+      line-height: 1.1;
+      letter-spacing: -.045em;
+      margin: 0;
+      font-weight: 760;
+    }
+    .hero h1 em {
+      color: var(--teal);
+      font-style: normal;
+      font-weight: 450;
+    }
+
+    .hero-copy {
+      color: var(--muted);
+      max-width: 730px;
+      margin: 22px 0 0;
+      font-size: 1.02rem;
+    }
+
+    .hero-side {
+      border-left: 1px solid var(--line);
+      padding-left: 26px;
+    }
+    .concept-badge {
+      color: var(--amber);
+      border-color: rgba(242, 189, 114, .42);
+      background: rgba(242, 189, 114, .07);
+      margin-bottom: 18px;
+      font-weight: 700;
+    }
+
+    .fact-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 1px;
+      background: var(--line-soft);
+      border: 1px solid var(--line-soft);
+      border-radius: 12px;
+      overflow: hidden;
+    }
+    .fact {
+      background: var(--panel);
+      padding: 16px;
+    }
+    .fact strong {
+      display: block;
+      font-size: 1.38rem;
+      line-height: 1.25;
+      font-weight: 680;
+    }
+    .fact span {
+      color: var(--muted);
+      font-size: .79rem;
+    }
+
+    .workspace {
+      background: var(--panel);
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      overflow: hidden;
+      box-shadow: var(--shadow);
+    }
+
+    .viewer-toolbar {
+      min-height: 66px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      padding: 11px 15px 11px 19px;
+      border-bottom: 1px solid var(--line-soft);
+    }
+    .toolbar-title {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-size: .89rem;
+      color: var(--muted);
+    }
+    .toolbar-title b { color: var(--text); }
+    .step-number {
+      display: inline-grid;
+      place-items: center;
+      width: 29px;
+      height: 29px;
+      flex: 0 0 auto;
+      border: 1px solid var(--line);
+      border-radius: 50%;
+      color: var(--teal);
+      font-size: .75rem;
+      font-weight: 800;
+    }
+
+    .segmented {
+      display: inline-flex;
+      padding: 4px;
+      gap: 3px;
+      background: #09141d;
+      border: 1px solid var(--line-soft);
+      border-radius: 11px;
+    }
+    .segmented button {
+      min-height: 43px;
+      border: 0;
+      border-radius: 8px;
+      background: transparent;
+      color: var(--muted);
+      padding: 8px 16px;
+      cursor: pointer;
+      font-size: .88rem;
+      font-weight: 750;
+    }
+    .segmented button[aria-pressed="true"] {
+      background: #243c48;
+      color: #fff;
+      box-shadow: 0 2px 8px rgba(0,0,0,.22);
+    }
+
+    .viewer-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) 330px;
+      min-width: 0;
+    }
+    .viewport-column { min-width: 0; }
+
+    #viewport {
+      height: min(67vh, 670px);
+      min-height: 490px;
+      position: relative;
+      overflow: hidden;
+      background: #0b1721;
+      isolation: isolate;
+    }
+    #viewport canvas {
+      position: absolute;
+      inset: 0;
+      display: block;
+      width: 100%;
+      height: 100%;
+      touch-action: none;
+    }
+
+    .hud {
+      position: absolute;
+      z-index: 3;
+      pointer-events: none;
+    }
+    .hud-top {
+      left: 20px;
+      right: 20px;
+      top: 18px;
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 14px;
+    }
+    .hud-stage {
+      max-width: 64%;
+      padding: 11px 14px;
+      border-left: 2px solid var(--teal);
+      background: linear-gradient(90deg, rgba(7,16,24,.86), rgba(7,16,24,.28));
+      backdrop-filter: blur(5px);
+    }
+    .hud-stage small {
+      display: block;
+      color: var(--teal);
+      font-size: .72rem;
+      letter-spacing: .12em;
+      font-weight: 800;
+    }
+    .hud-stage strong {
+      display: block;
+      font-size: 1.04rem;
+      margin-top: 3px;
+    }
+
+    .view-presets {
+      display: flex;
+      gap: 4px;
+      padding: 4px;
+      border-radius: 10px;
+      background: rgba(6, 15, 22, .88);
+      border: 1px solid rgba(255,255,255,.16);
+      pointer-events: auto;
+    }
+    .view-presets button {
+      min-width: 46px;
+      min-height: 42px;
+      border: 0;
+      border-radius: 7px;
+      background: transparent;
+      color: #d0dcdf;
+      cursor: pointer;
+      font-size: .78rem;
+      font-weight: 700;
+    }
+    .view-presets button[aria-pressed="true"] {
+      background: #d7e7e7;
+      color: #153039;
+    }
+
+    .hud-bottom {
+      left: 18px;
+      right: 18px;
+      bottom: 16px;
+      display: flex;
+      justify-content: space-between;
+      align-items: end;
+      gap: 12px;
+    }
+    .gesture-hint,
+    .level-chip {
+      background: rgba(6, 15, 22, .86);
+      border: 1px solid rgba(255,255,255,.16);
+      border-radius: 8px;
+      padding: 8px 11px;
+      color: #d0dcdf;
+      font-size: .78rem;
+      backdrop-filter: blur(5px);
+    }
+    .level-chip {
+      color: var(--amber);
+      font-variant-numeric: tabular-nums;
+      white-space: nowrap;
+      font-weight: 700;
+    }
+
+    .viewer-loading,
+    .viewer-fallback {
+      position: absolute;
+      inset: 0;
+      z-index: 5;
+      display: grid;
+      place-items: center;
+      background: #0b1721;
+      color: var(--muted);
+      text-align: center;
+      padding: 30px;
+      font-size: .95rem;
+    }
+    .viewer-fallback { z-index: 6; }
+    .loader {
+      width: 36px;
+      height: 36px;
+      margin: 0 auto 14px;
+      border-radius: 50%;
+      border: 2px solid rgba(125,210,208,.22);
+      border-top-color: var(--teal);
+      animation: spin 1s linear infinite;
+    }
+    @keyframes spin { to { transform: rotate(360deg); } }
+
+    .stage-panel {
+      border-left: 1px solid var(--line-soft);
+      padding: 26px 24px;
+      background: linear-gradient(180deg, rgba(18,34,47,.9), rgba(14,26,37,.97));
+    }
+    .stage-panel .kicker {
+      color: var(--teal);
+      font-size: .72rem;
+      letter-spacing: .13em;
+      font-weight: 800;
+      margin: 0 0 9px;
+    }
+    .stage-panel h2 {
+      font-size: 1.5rem;
+      line-height: 1.35;
+      letter-spacing: -.025em;
+      margin: 0 0 14px;
+    }
+    .stage-description {
+      color: var(--muted);
+      font-size: .96rem;
+      line-height: 1.72;
+      margin: 0 0 21px;
+    }
+
+    .operation {
+      padding: 14px 15px;
+      border: 1px solid var(--line);
+      border-radius: 10px;
+      background: rgba(5, 14, 21, .38);
+      margin-bottom: 21px;
+    }
+    .operation small,
+    .param-label {
+      display: block;
+      color: var(--muted);
+      font-size: .72rem;
+      letter-spacing: .05em;
+      margin-bottom: 5px;
+    }
+    .operation code {
+      color: var(--amber);
+      font-family: ui-monospace, SFMono-Regular, Consolas, monospace;
+      font-size: .84rem;
+      white-space: normal;
+      overflow-wrap: anywhere;
+    }
+
+    .reading-title {
+      font-size: .85rem;
+      margin: 0 0 9px;
+    }
+    .reading-list {
+      list-style: none;
+      padding: 0;
+      margin: 0 0 21px;
+    }
+    .reading-list li {
+      position: relative;
+      padding-left: 17px;
+      color: #d0dcdf;
+      font-size: .86rem;
+      margin: 9px 0;
+    }
+    .reading-list li::before {
+      content: "";
+      position: absolute;
+      left: 0;
+      top: .72em;
+      width: 7px;
+      height: 2px;
+      background: var(--teal);
+    }
+
+    .param-table {
+      border-top: 1px solid var(--line-soft);
+      padding-top: 15px;
+      display: grid;
+      gap: 11px;
+      margin: 0;
+    }
+    .param-row {
+      display: grid;
+      grid-template-columns: 84px 1fr;
+      gap: 9px;
+      align-items: baseline;
+      font-size: .8rem;
+    }
+    .param-row dt { color: var(--muted); }
+    .param-row dd {
+      margin: 0;
+      color: #e5edef;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .compare-control {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      margin-top: 21px;
+      min-height: 44px;
+      color: #e0e8ea;
+      font-size: .84rem;
+      cursor: pointer;
+    }
+    .compare-control input {
+      width: 20px;
+      height: 20px;
+      flex: 0 0 auto;
+      accent-color: var(--teal-strong);
+    }
+    .compare-control:has(input:disabled) { cursor: default; }
+    .compare-control:has(input:disabled) span { color: #a9bdc4; }
+
+    .timeline-area {
+      border-top: 1px solid var(--line-soft);
+      padding: 18px 20px 20px;
+      background: #0b1620;
+    }
+    .transport {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 16px;
+      margin-bottom: 15px;
+    }
+    .transport-group {
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+    .control-button {
+      min-height: 44px;
+      border: 1px solid var(--line);
+      background: #142531;
+      border-radius: 9px;
+      padding: 9px 14px;
+      cursor: pointer;
+      font-size: .82rem;
+      font-weight: 750;
+    }
+    .control-button:hover:not(:disabled) { background: #1b313f; }
+    .control-button[aria-pressed="true"] {
+      border-color: rgba(125,210,208,.65);
+      color: var(--teal);
+      background: rgba(125,210,208,.10);
+    }
+    .control-button:disabled {
+      color: #b3c3c9;
+      background: #10202a;
+      border-style: dashed;
+      cursor: not-allowed;
+    }
+    .play-button {
+      border-color: rgba(125,210,208,.52);
+      color: #e2f5f2;
+    }
+    .transport-note {
+      color: var(--muted);
+      font-size: .78rem;
+      text-align: right;
+      display: grid;
+      gap: 5px;
+      max-width: 480px;
+      padding-top: 3px;
+    }
+    .motion-status {
+      color: var(--amber);
+      line-height: 1.55;
+    }
+
+    .stage-list {
+      display: grid;
+      grid-template-columns: repeat(5, minmax(0, 1fr));
+      gap: 9px;
+    }
+    .stage-button {
+      position: relative;
+      min-height: 82px;
+      text-align: left;
+      padding: 13px;
+      border: 1px solid var(--line-soft);
+      border-radius: 10px;
+      background: #101f2a;
+      cursor: pointer;
+      overflow: hidden;
+    }
+    .stage-button::after {
+      content: "";
+      position: absolute;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      height: 3px;
+      background: transparent;
+    }
+    .stage-button[aria-pressed="true"] {
+      border-color: rgba(125,210,208,.65);
+      background: rgba(125,210,208,.10);
+    }
+    .stage-button[aria-pressed="true"]::after { background: var(--teal); }
+    .stage-button .num {
+      display: block;
+      color: var(--teal);
+      font: 800 .7rem/1.3 ui-monospace, SFMono-Regular, Consolas, monospace;
+      letter-spacing: .08em;
+      margin-bottom: 6px;
+    }
+    .stage-button .name {
+      display: block;
+      font-size: .84rem;
+      font-weight: 780;
+      line-height: 1.4;
+    }
+    .stage-button .en {
+      display: block;
+      color: var(--muted);
+      font-size: .74rem;
+      line-height: 1.4;
+      margin-top: 4px;
+    }
+
+    .drawing-section { padding: 76px 0 20px; }
+    .section-heading {
+      display: grid;
+      grid-template-columns: 1fr minmax(300px, 500px);
+      gap: 32px;
+      align-items: end;
+      margin-bottom: 26px;
+    }
+    .section-heading h2 {
+      font-size: clamp(1.8rem, 3vw, 2.8rem);
+      letter-spacing: -.04em;
+      line-height: 1.2;
+      margin: 0;
+    }
+    .section-heading p {
+      color: var(--muted);
+      font-size: .94rem;
+      margin: 0;
+    }
+
+    .drawing-workspace {
+      display: grid;
+      grid-template-columns: 172px minmax(0, 1fr) 290px;
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      overflow: hidden;
+      background: var(--panel);
+      box-shadow: var(--shadow);
+    }
+
+    .drawing-tabs {
+      padding: 15px 11px;
+      border-right: 1px solid var(--line-soft);
+      background: #0b1620;
+    }
+    .drawing-tabs .tab-caption {
+      padding: 5px 10px 13px;
+      color: var(--muted);
+      font-size: .7rem;
+      letter-spacing: .12em;
+      font-weight: 800;
+    }
+    .drawing-tab {
+      width: 100%;
+      min-height: 65px;
+      display: block;
+      text-align: left;
+      padding: 12px;
+      margin: 4px 0;
+      border: 1px solid transparent;
+      border-radius: 9px;
+      background: transparent;
+      color: var(--muted);
+      cursor: pointer;
+    }
+    .drawing-tab strong {
+      display: block;
+      color: inherit;
+      font-size: .88rem;
+    }
+    .drawing-tab span {
+      display: block;
+      font-size: .72rem;
+      margin-top: 3px;
+    }
+    .drawing-tab[aria-selected="true"] {
+      color: #effafa;
+      background: #19313d;
+      border-color: rgba(125,210,208,.45);
+    }
+    .drawing-tab[aria-selected="true"] strong { color: var(--teal); }
+
+    .sheet-column { min-width: 0; background: #d9d7cf; }
+    .sheet-toolbar {
+      min-height: 58px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 9px 14px 9px 18px;
+      color: #203b42;
+      background: #e8e5dc;
+      border-bottom: 1px solid #b9bfba;
+      font-size: .78rem;
+    }
+    .sheet-toolbar strong { color: #17343b; }
+    .sheet-toolbar .unit-note {
+      color: #364f54;
+      font-family: ui-monospace, SFMono-Regular, Consolas, monospace;
+      font-size: .72rem;
+      font-weight: 700;
+    }
+    .source-toggle,
+    .source-select-button {
+      min-height: 42px;
+      border: 1px solid #71878a;
+      border-radius: 8px;
+      background: #f8f6ef;
+      color: #173c43;
+      padding: 8px 12px;
+      cursor: pointer;
+      font-size: .76rem;
+      font-weight: 750;
+      white-space: nowrap;
+    }
+    .source-toggle:hover,
+    .source-select-button:hover { background: #ffffff; }
+
+    .sheet-scroll {
+      overflow: auto;
+      padding: 16px;
+      scrollbar-color: #60777b #c8c7c0;
+    }
+    #drawingSheet {
+      min-width: 860px;
+      background: var(--paper);
+      box-shadow: 0 5px 22px rgba(26,44,48,.16);
+    }
+    #drawingSheet svg {
+      display: block;
+      width: 100%;
+      height: auto;
+    }
+    .scroll-note { display: none; }
+
+    .svg-source-panel {
+      border-top: 1px solid #aeb8b5;
+      background: #101e27;
+      color: var(--text);
+      padding: 17px;
+    }
+    .svg-source-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 8px;
+    }
+    .svg-source-head strong { color: var(--teal); font-size: .9rem; }
+    .svg-source-panel p {
+      color: var(--muted);
+      font-size: .78rem;
+      margin: 0 0 11px;
+    }
+    #svgSource {
+      display: block;
+      width: 100%;
+      min-height: 260px;
+      resize: vertical;
+      border: 1px solid var(--line);
+      border-radius: 9px;
+      background: #08131b;
+      color: #e1eaec;
+      padding: 13px;
+      font: .78rem/1.55 ui-monospace, SFMono-Regular, Consolas, monospace;
+      white-space: pre;
+      overflow: auto;
+    }
+
+    .drawing-notes {
+      border-left: 1px solid var(--line-soft);
+      padding: 24px 21px;
+      background: var(--panel-2);
+    }
+    .drawing-notes .note-kicker {
+      color: var(--teal);
+      font-size: .7rem;
+      letter-spacing: .13em;
+      font-weight: 800;
+      margin: 0 0 8px;
+    }
+    .drawing-notes h3 {
+      font-size: 1.27rem;
+      margin: 0 0 11px;
+    }
+    .drawing-notes > p {
+      color: var(--muted);
+      font-size: .85rem;
+      margin: 0 0 16px;
+    }
+    .drawing-notes ul {
+      padding-left: 19px;
+      margin: 0 0 20px;
+      color: #d0dcdf;
+      font-size: .82rem;
+    }
+    .drawing-notes li { margin: 8px 0; }
+
+    .level-control {
+      border-top: 1px solid var(--line-soft);
+      border-bottom: 1px solid var(--line-soft);
+      padding: 17px 0;
+      margin: 18px 0;
+    }
+    .level-control label {
+      display: flex;
+      justify-content: space-between;
+      gap: 10px;
+      font-size: .82rem;
+      font-weight: 750;
+      margin-bottom: 10px;
+    }
+    .level-control output {
+      color: var(--amber);
+      font-size: .9rem;
+      font-variant-numeric: tabular-nums;
+    }
+    .level-control input[type="range"] {
+      width: 100%;
+      min-height: 36px;
+      accent-color: var(--amber);
+      cursor: pointer;
+    }
+    .range-ends {
+      display: flex;
+      justify-content: space-between;
+      gap: 8px;
+      color: var(--muted);
+      font-size: .75rem;
+    }
+    .level-control p {
+      color: var(--muted);
+      font-size: .75rem;
+      margin: 10px 0 0;
+    }
+
+    .sync-button {
+      width: 100%;
+      min-height: 46px;
+      margin-bottom: 19px;
+    }
+
+    .dimension-key {
+      display: grid;
+      gap: 9px;
+      font-size: .75rem;
+      color: var(--muted);
+      margin: 0;
+    }
+    .dimension-key div {
+      display: grid;
+      grid-template-columns: 70px 1fr;
+      gap: 8px;
+    }
+    .dimension-key dt { color: #e1e9eb; }
+    .dimension-key dd { margin: 0; }
+    .assumed { color: var(--coral); }
+    .known { color: var(--teal); }
+
+    .correspondence {
+      display: grid;
+      grid-template-columns: auto 1fr;
+      gap: 16px;
+      align-items: start;
+      margin-top: 15px;
+      padding: 18px 20px;
+      border: 1px solid rgba(125,210,208,.34);
+      border-radius: 12px;
+      background: rgba(125,210,208,.065);
+    }
+    .correspondence-icon {
+      width: 36px;
+      height: 36px;
+      display: grid;
+      place-items: center;
+      border: 1px solid rgba(125,210,208,.48);
+      border-radius: 50%;
+      color: var(--teal);
+      font-size: 1.05rem;
+    }
+    .correspondence strong {
+      display: block;
+      font-size: .84rem;
+      margin-bottom: 4px;
+    }
+    .correspondence p {
+      color: #c5d4d8;
+      font-size: .82rem;
+      margin: 0;
+    }
+
+    .provenance {
+      margin: 68px 0 32px;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 1px;
+      background: var(--line-soft);
+      border: 1px solid var(--line-soft);
+      border-radius: 14px;
+      overflow: hidden;
+    }
+    .provenance article {
+      background: var(--panel);
+      padding: 27px;
+    }
+    .provenance h2,
+    .provenance h3 {
+      font-size: 1.05rem;
+      margin: 0 0 13px;
+    }
+    .provenance h2 { color: var(--teal); }
+    .provenance h3 { color: var(--amber); }
+    .provenance ul {
+      margin: 0;
+      padding-left: 20px;
+      color: var(--muted);
+      font-size: .85rem;
+    }
+    .provenance li { margin: 7px 0; }
+
+    .source-footer {
+      border-top: 1px solid var(--line-soft);
+      padding: 27px 0 42px;
+      display: flex;
+      justify-content: space-between;
+      gap: 26px;
+      color: var(--muted);
+      font-size: .78rem;
+    }
+    .source-footer p { max-width: 850px; margin: 0 0 10px; }
+    .source-links { display: flex; flex-wrap: wrap; gap: 9px 20px; }
+    .footer-model {
+      text-align: right;
+      white-space: nowrap;
+      font-family: ui-monospace, SFMono-Regular, Consolas, monospace;
+    }
+    .footer-model strong {
+      display: block;
+      color: #e2edef;
+      font-weight: 550;
+    }
+
+    @media (max-width: 1160px) {
+      .viewer-grid { grid-template-columns: 1fr; }
+      .stage-panel {
+        border-left: 0;
+        border-top: 1px solid var(--line-soft);
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 0 28px;
+      }
+      .stage-panel .kicker,
+      .stage-panel h2,
+      .stage-description { grid-column: 1; }
+      .operation { grid-column: 1; }
+      .reading-title,
+      .reading-list { grid-column: 2; }
+      .reading-title { grid-row: 1; margin-top: 3px; }
+      .reading-list { grid-row: 2 / span 2; }
+      .param-table { grid-column: 1 / -1; grid-template-columns: repeat(3, 1fr); }
+      .compare-control { grid-column: 1 / -1; }
+
+      .drawing-workspace { grid-template-columns: 145px minmax(0, 1fr); }
+      .drawing-notes {
+        grid-column: 1 / -1;
+        border-left: 0;
+        border-top: 1px solid var(--line-soft);
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 0 28px;
+      }
+      .drawing-notes .note-kicker,
+      .drawing-notes h3,
+      .drawing-notes > p,
+      .drawing-notes > ul { grid-column: 1; }
+      .level-control { grid-column: 2; grid-row: 1 / span 3; margin-top: 0; border-top: 0; }
+      .sync-button { grid-column: 2; }
+      .dimension-key { grid-column: 1 / -1; grid-template-columns: repeat(2, 1fr); }
+    }
+
+    @media (max-width: 780px) {
+      .shell { width: min(100% - 22px, 1500px); }
+      .topbar { min-height: 70px; gap: 10px; }
+      .brand-subtitle { display: none; }
+      .brand-title { font-size: .72rem; max-width: 126px; }
+      .model-badge { padding: 7px 10px; font-size: .7rem; }
+      .hero { grid-template-columns: 1fr; gap: 25px; padding: 40px 0 29px; }
+      .hero-copy { font-size: .95rem; }
+      .hero-side { border-left: 0; border-top: 1px solid var(--line); padding: 21px 0 0; }
+      .fact-grid { max-width: 450px; }
+      .viewer-toolbar { align-items: stretch; flex-direction: column; padding: 13px; }
+      .toolbar-title { justify-content: center; text-align: center; }
+      .segmented { display: grid; grid-template-columns: 1fr 1fr; }
+      #viewport { height: 58vh; min-height: 410px; }
+      .hud-top { left: 12px; right: 12px; top: 12px; }
+      .hud-stage { padding: 9px 11px; }
+      .hud-stage small { font-size: .7rem; }
+      .hud-stage strong { font-size: .9rem; }
+      .view-presets { flex-direction: column; }
+      .view-presets button { min-height: 40px; padding: 5px 10px; }
+      .hud-bottom { left: 11px; right: 11px; bottom: 11px; }
+      .gesture-hint { max-width: 67%; font-size: .74rem; }
+      .level-chip { font-size: .74rem; }
+      .stage-panel { display: block; padding: 22px 20px; }
+      .param-table { grid-template-columns: 1fr; }
+      .transport { flex-direction: column; }
+      .transport-note { text-align: left; max-width: none; padding-top: 0; }
+      #transportHint { display: none; }
+      .stage-list {
+        display: flex;
+        overflow-x: auto;
+        padding-bottom: 7px;
+        scroll-snap-type: x proximity;
+      }
+      .stage-button { min-width: 154px; scroll-snap-align: start; }
+      .drawing-section { padding-top: 54px; }
+      .section-heading { grid-template-columns: 1fr; gap: 14px; }
+      .drawing-workspace { display: block; }
+      .drawing-tabs {
+        display: flex;
+        gap: 6px;
+        overflow-x: auto;
+        border-right: 0;
+        border-bottom: 1px solid var(--line-soft);
+        padding: 9px;
+      }
+      .drawing-tabs .tab-caption { display: none; }
+      .drawing-tab { min-width: 126px; min-height: 58px; margin: 0; }
+      .sheet-toolbar { padding-left: 12px; flex-wrap: wrap; }
+      .sheet-toolbar .unit-note { display: none; }
+      .sheet-scroll { padding: 9px; }
+      .scroll-note {
+        display: block;
+        color: #30494f;
+        background: #dedcd4;
+        padding: 3px 11px 11px;
+        font-size: .75rem;
+        font-weight: 650;
+        text-align: center;
+      }
+      .drawing-notes { display: block; }
+      .level-control { border-top: 1px solid var(--line-soft); margin-top: 19px; padding-top: 18px; }
+      .dimension-key { grid-template-columns: 1fr; }
+      .correspondence { grid-template-columns: 1fr; gap: 9px; }
+      .provenance { grid-template-columns: 1fr; margin-top: 47px; }
+      .source-footer { flex-direction: column; }
+      .footer-model { text-align: left; }
+    }
+
+    @media (max-width: 440px) {
+      .brand-title { max-width: 108px; }
+      .model-badge { font-size: .68rem; }
+      .gesture-hint { max-width: 62%; }
+      .hud-stage { max-width: 61%; }
+      .fact { padding: 14px; }
+      .fact strong { font-size: 1.22rem; }
+    }
+
+    @media (max-width: 360px) {
+      .brand-mark { display: none; }
+      .brand-title { max-width: 94px; font-size: .67rem; }
+      .model-badge { font-size: .66rem; padding-inline: 8px; }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      html { scroll-behavior: auto; }
+      *, *::before, *::after {
+        animation-duration: .01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: .01ms !important;
+      }
+    }
+  </style>
+</head>
+<body>
+  <a class="skip-link" href="#main">본문으로 건너뛰기</a>
+
+  <header class="shell topbar">
+    <div class="brand">
+      <span class="brand-mark" aria-hidden="true"></span>
+      <div>
+        <div class="brand-title">LOTTE WORLD TOWER</div>
+        <div class="brand-subtitle">형태 생성 스터디 · Seoul</div>
+      </div>
+    </div>
+    <div class="model-badge" aria-label="실행 모델 amazon-ergo-1.0">amazon-ergo-1.0</div>
+  </header>
+
+  <main id="main" class="shell">
+    <section class="hero" aria-labelledby="pageTitle">
+      <div>
+        <p class="eyebrow">555 m · 123 floors · Form study</p>
+        <h1 id="pageTitle">도자기 곡선에서<br><em>초고층의 실루엣</em>으로</h1>
+        <p class="hero-copy">
+          공개된 높이와 층수, 위로 갈수록 좁아지는 외곽, KPF가 설명한 한국 도자기의 선을
+          하나의 형태 생성 과정으로 엮은 인터랙티브 도면입니다. 단계는 실제 설계사의 작업 순서를
+          복원한 것이 아니라 형태를 읽기 위해 구성한 설명용 순서입니다.
+        </p>
+      </div>
+      <aside class="hero-side" aria-label="공개 기준과 모델 성격">
+        <div class="concept-badge">비공식 · 설명용 개념 재구성</div>
+        <div class="fact-grid">
+          <div class="fact"><strong>555 m</strong><span>공개 기준 높이</span></div>
+          <div class="fact"><strong>123 F</strong><span>공개 기준 지상 층수</span></div>
+          <div class="fact"><strong>Taper</strong><span>상부로 갈수록 좁아지는 외곽</span></div>
+          <div class="fact"><strong>Curve</strong><span>도자기 선에 대한 KPF 설명 참고</span></div>
+        </div>
+      </aside>
+    </section>
+
+    <section class="workspace" aria-label="설계 단계 및 완성 3D 모델">
+      <div class="viewer-toolbar">
+        <div class="toolbar-title">
+          <span class="step-number">01</span>
+          <span><b>형태 생성</b> · 하나의 3D 환경에서 단계별 비교</span>
+        </div>
+        <div class="segmented" aria-label="3D 모델 모드">
+          <button id="modeProcess" type="button" aria-pressed="true">설계 단계</button>
+          <button id="modeFinal" type="button" aria-pressed="false">완성 모델</button>
+        </div>
+      </div>
+
+      <div class="viewer-grid">
+        <div class="viewport-column">
+          <div id="viewport" tabindex="0" role="region"
+               aria-label="롯데월드타워 개념 3D 뷰어. 드래그로 회전, 휠 또는 핀치로 확대 축소, 방향키로 회전, 플러스와 마이너스로 확대 축소, 0으로 시점 초기화"
+               aria-describedby="viewerHelp">
+            <div id="viewerLoading" class="viewer-loading">
+              <div><div class="loader" aria-hidden="true"></div>3D 환경을 준비하는 중…</div>
+            </div>
+            <div id="viewerFallback" class="viewer-fallback" role="status" hidden>
+              <div>
+                <strong>3D 실행 환경을 불러오지 못했습니다.</strong><br>
+                아래 네 장의 도면과 설계 단계 설명은 계속 사용할 수 있습니다.
+              </div>
+            </div>
+
+            <div class="hud hud-top">
+              <div class="hud-stage">
+                <small id="hudMode">DESIGN STUDY · 01/05</small>
+                <strong id="hudStageName">대지와 수직축</strong>
+              </div>
+              <div class="view-presets" aria-label="3D 시점 선택">
+                <button type="button" data-view="iso" aria-pressed="true">입체</button>
+                <button type="button" data-view="front" aria-pressed="false">정면</button>
+                <button type="button" data-view="top" aria-pressed="false">상부</button>
+              </div>
+            </div>
+
+            <div class="hud hud-bottom">
+              <div id="viewerHelp" class="gesture-hint">
+                드래그 회전 · 휠/핀치 확대 · 우클릭 이동<br>
+                키보드: 방향키 / + − / 0 / 1 2 3
+              </div>
+              <div id="levelChip" class="level-chip">공통 수평 기준 · 62F</div>
+            </div>
+          </div>
+        </div>
+
+        <aside class="stage-panel" aria-live="polite" aria-atomic="true">
+          <p id="stageKicker" class="kicker">STEP 01 · SITE &amp; DATUM</p>
+          <h2 id="stageTitle">대지와 수직축</h2>
+          <p id="stageDescription" class="stage-description"></p>
+
+          <div class="operation">
+            <small>이 페이지의 개념 연산</small>
+            <code id="stageOperation">H = 555m · 중심축 설정</code>
+          </div>
+
+          <h3 class="reading-title">이 단계에서 읽을 것</h3>
+          <ul id="stageReading" class="reading-list"></ul>
+
+          <dl class="param-table">
+            <div class="param-row"><dt>공개 고정값</dt><dd>H 555m · 123F</dd></div>
+            <div class="param-row"><dt>단면 규칙</dt><dd id="profileLabel">미정 · 목표 높이만 표시</dd></div>
+            <div class="param-row"><dt>폭 매개변수</dt><dd id="widthLabel">—</dd></div>
+          </dl>
+
+          <label class="compare-control">
+            <input id="compareToggle" type="checkbox">
+            <span>이전 단계와 겹쳐 보기 <span aria-hidden="true">↗</span></span>
+          </label>
+        </aside>
+      </div>
+
+      <div class="timeline-area">
+        <div class="transport">
+          <div class="transport-group">
+            <button id="playButton" class="control-button play-button" type="button" aria-pressed="false">
+              <span id="playIcon" aria-hidden="true">▶</span>
+              <span id="playLabel">과정 재생</span>
+            </button>
+            <button id="autoRotateButton" class="control-button" type="button" aria-pressed="false">자동 회전</button>
+            <button id="resetViewButton" class="control-button" type="button">시점 초기화</button>
+          </div>
+          <div class="transport-note">
+            <span id="transportHint">단계 버튼을 누르면 도면과 3D 모델이 함께 바뀝니다.</span>
+            <span id="motionStatus" class="motion-status" role="status" aria-live="polite" hidden></span>
+          </div>
+        </div>
+        <div id="stageList" class="stage-list" aria-label="설계 해석 단계"></div>
+      </div>
+    </section>
+
+    <section class="drawing-section" aria-labelledby="drawingSectionTitle">
+      <div class="section-heading">
+        <div>
+          <p class="eyebrow">02 · Correlated drawings</p>
+          <h2 id="drawingSectionTitle">같은 규칙, 네 장의 도면</h2>
+        </div>
+        <p>
+          배치도·기준층 평면도·입면도·단면도는 현재 3D 단계와 선택한 층을 공유합니다.
+          모든 도면의 단위는 m이며, 공개 기준과 시각화 가정을 서로 다른 선과 ᶜ 기호로 구분합니다.
+        </p>
+      </div>
+
+      <div class="drawing-workspace">
+        <div class="drawing-tabs" role="tablist" aria-label="건축 도면 선택">
+          <div class="tab-caption">DRAWING SET</div>
+          <button id="tab-site" class="drawing-tab" type="button" role="tab"
+                  aria-selected="false" aria-controls="drawingPanel" data-drawing="site">
+            <strong>배치도</strong><span>SITE · S-01</span>
+          </button>
+          <button id="tab-floor" class="drawing-tab" type="button" role="tab"
+                  aria-selected="false" aria-controls="drawingPanel" data-drawing="floor">
+            <strong>기준층 평면도</strong><span>PLAN · A-02</span>
+          </button>
+          <button id="tab-elevation" class="drawing-tab" type="button" role="tab"
+                  aria-selected="true" aria-controls="drawingPanel" data-drawing="elevation">
+            <strong>입면도</strong><span>ELEVATION · A-03</span>
+          </button>
+          <button id="tab-section" class="drawing-tab" type="button" role="tab"
+                  aria-selected="false" aria-controls="drawingPanel" data-drawing="section">
+            <strong>단면도</strong><span>SECTION · A-04</span>
+          </button>
+        </div>
+
+        <div class="sheet-column">
+          <div class="sheet-toolbar">
+            <div>
+              <strong id="sheetTitleMini">A-03 · 정면 개념 입면</strong><br>
+              <span id="sheetStageMini">단계 01 · 대지와 수직축</span>
+            </div>
+            <span class="unit-note">UNIT: m · 형상비 유지 · ᶜ = 추정</span>
+            <button id="sourceToggle" class="source-toggle" type="button"
+                    aria-expanded="false" aria-controls="svgSourcePanel">SVG 소스 보기</button>
+          </div>
+
+          <div class="sheet-scroll">
+            <div id="drawingPanel" role="tabpanel" aria-labelledby="tab-elevation" tabindex="0">
+              <div id="drawingSheet"></div>
+            </div>
+          </div>
+          <div class="scroll-note">작은 화면에서는 도면을 좌우로 스크롤해 보세요. 도면 글자는 확대 없이 읽을 수 있도록 고정 폭으로 제공합니다.</div>
+
+          <div id="svgSourcePanel" class="svg-source-panel" hidden>
+            <div class="svg-source-head">
+              <strong>현재 도면의 SVG 소스</strong>
+              <button id="selectSourceButton" class="source-select-button" type="button">소스 전체 선택</button>
+            </div>
+            <p>문서 안에서 직접 확인하고 선택할 수 있습니다. 별도 다운로드나 외부 서버를 사용하지 않습니다.</p>
+            <textarea id="svgSource" readonly spellcheck="false" aria-label="현재 도면의 SVG 소스 코드"></textarea>
+          </div>
+        </div>
+
+        <aside class="drawing-notes" aria-live="polite" aria-atomic="true">
+          <p class="note-kicker">HOW TO READ</p>
+          <h3 id="drawingName">입면도</h3>
+          <p id="drawingDescription"></p>
+          <ul id="drawingNoteList"></ul>
+
+          <div class="level-control">
+            <label for="floorRange">
+              <span>공통 수평 기준</span>
+              <output id="floorOutput" for="floorRange">62 F</output>
+            </label>
+            <input id="floorRange" type="range" min="1" max="123" value="62" step="1">
+            <div class="range-ends"><span>1F · 접지</span><span>123F · 최상부</span></div>
+            <p id="levelModelNote"></p>
+          </div>
+
+          <button id="syncViewButton" class="control-button sync-button" type="button">
+            이 도면의 대응 3D 시점으로
+          </button>
+
+          <dl class="dimension-key">
+            <div><dt>555 m</dt><dd>공개 기준 높이</dd></div>
+            <div><dt>123 F</dt><dd>공개 기준 지상 층수</dd></div>
+            <div><dt>W(t)ᶜ</dt><dd>폭과 곡률은 모델을 위한 가정</dd></div>
+            <div><dt>층 위치ᶜ</dt><dd>모델 매개변수 t 기준, 실측 고도 아님</dd></div>
+            <div><dt>코어·바닥 띠ᶜ</dt><dd>공간 설명용, 구조·시공 정보 아님</dd></div>
+            <div><dt>선 종류</dt><dd><span class="known">공개 경향</span> / <span class="assumed">점선·가정</span></dd></div>
+          </dl>
+        </aside>
+      </div>
+
+      <div class="correspondence">
+        <div class="correspondence-icon" aria-hidden="true">⌖</div>
+        <div>
+          <strong id="correspondenceTitle">도면 ↔ 3D 대응 관계</strong>
+          <p id="correspondenceText"></p>
+        </div>
+      </div>
+    </section>
+
+    <section class="provenance" aria-label="자료와 가정의 구분">
+      <article>
+        <h2>공개 자료에서 가져온 기준</h2>
+        <ul>
+          <li>서울 롯데월드타워의 높이 555m, 지상 123층</li>
+          <li>위로 갈수록 기준층 면적과 건물 외곽이 좁아지는 형태</li>
+          <li>KPF가 형태와 외관의 선을 한국 도자기에 참고했다고 설명한 점</li>
+          <li>원 설계사 KPF, 구조 설계사 LERA의 공개 프로젝트 페이지</li>
+        </ul>
+      </article>
+      <article>
+        <h3>이 페이지가 명시적으로 가정한 것</h3>
+        <ul>
+          <li>하부 폭 78mᶜ, 상부 폭 32mᶜ 및 중간 폭 프로파일</li>
+          <li>둥근 사각형 단면비, 미세한 비틀림, 표피 분할과 수평 층 표시</li>
+          <li>대지 경계, 주변 블록, 접근 동선, 코어와 수평 바닥 띠</li>
+          <li>다섯 단계의 형태 생성 순서와 모든 중간 형상</li>
+        </ul>
+      </article>
+    </section>
+
+    <footer class="source-footer">
+      <div>
+        <p>
+          이 작품은 공개 설명을 돕기 위한 독립적인 개념 모델이며, 공식 시공 도면·검증된 구조 설계·
+          실제 초기 설계안 또는 원 설계사의 3D 모델이 아닙니다. 지하부와 구조 부재의 실제 치수는 표현하지 않습니다.
+        </p>
+        <div class="source-links">
+          <span>텍스트 출처:</span>
+          <a href="https://www.kpf.com/project/lotte-world-tower" target="_blank" rel="noreferrer noopener">KPF — Lotte World Tower</a>
+          <a href="https://www.lera.com/lotte-world-tower" target="_blank" rel="noreferrer noopener">LERA — Lotte World Tower</a>
+        </div>
+      </div>
+      <div class="footer-model">
+        DISPLAYED MODEL
+        <strong>amazon-ergo-1.0</strong>
+        CONCEPT · NOT FOR CONSTRUCTION
+      </div>
+    </footer>
+  </main>
+
+  <noscript>
+    <div style="padding:20px;background:#f2bd72;color:#17282f;text-align:center;font-size:16px">
+      인터랙티브 도면과 3D 모델을 보려면 JavaScript가 필요합니다.
+    </div>
+  </noscript>
+
+  <script src="../runtime/three-runtime.js"></script>
+  <script>
+    (() => {
+      "use strict";
+
+      const H = 555;
+      const FLOORS = 123;
+      const BASE_W = 78;
+      const TOP_W = 32;
+      const $ = (selector) => document.querySelector(selector);
+      const $$ = (selector) => Array.from(document.querySelectorAll(selector));
+      const clamp = (value, min, max) => Math.max(min, Math.min(max, value));
+      const motionQuery = window.matchMedia("(prefers-reduced-motion: reduce)");
+
+      /*
+       * 단조 3차 Hermite 보간.
+       * 인접 구간의 접선을 공유하므로 제어점에서 C1 연속이며,
+       * 구간마다 smoothstep을 적용할 때 생기는 반복적인 기울기 0과 꺾임을 피합니다.
+       */
+      function createMonotoneSpline(points) {
+        const n = points.length;
+        const xs = points.map(p => p[0]);
+        const ys = points.map(p => p[1]);
+        const h = [];
+        const d = [];
+        const m = new Array(n).fill(0);
+
+        for (let i = 0; i < n - 1; i++) {
+          h[i] = xs[i + 1] - xs[i];
+          d[i] = (ys[i + 1] - ys[i]) / h[i];
+        }
+
+        if (n === 2) {
+          m[0] = d[0];
+          m[1] = d[0];
+        } else {
+          m[0] = d[0];
+          m[n - 1] = d[n - 2];
+
+          for (let i = 1; i < n - 1; i++) {
+            if (d[i - 1] * d[i] <= 0) {
+              m[i] = 0;
+            } else {
+              const w1 = 2 * h[i] + h[i - 1];
+              const w2 = h[i] + 2 * h[i - 1];
+              m[i] = (w1 + w2) / (w1 / d[i - 1] + w2 / d[i]);
+            }
+          }
+        }
+
+        return {
+          at(x) {
+            if (x <= xs[0]) return ys[0];
+            if (x >= xs[n - 1]) return ys[n - 1];
+
+            let i = 0;
+            while (i < n - 2 && x > xs[i + 1]) i++;
+
+            const dx = xs[i + 1] - xs[i];
+            const s = (x - xs[i]) / dx;
+            const s2 = s * s;
+            const s3 = s2 * s;
+            const h00 = 2 * s3 - 3 * s2 + 1;
+            const h10 = s3 - 2 * s2 + s;
+            const h01 = -2 * s3 + 3 * s2;
+            const h11 = s3 - s2;
+
+            return h00 * ys[i] + h10 * dx * m[i] +
+                   h01 * ys[i + 1] + h11 * dx * m[i + 1];
+          }
+        };
+      }
+
+      const splineStage3 = createMonotoneSpline([
+        [0, 78], [.22, 73], [.48, 62], [.72, 50], [1, 34]
+      ]);
+      const splineStage4 = createMonotoneSpline([
+        [0, 78], [.12, 74], [.30, 67], [.52, 57],
+        [.75, 46], [.90, 37], [1, 32]
+      ]);
+
+      const stages = [
+        {
+          short: "대지와 수직축",
+          en: "Site & datum",
+          kicker: "STEP 01 · SITE & DATUM",
+          operation: "H = 555m · 중심축 설정",
+          profile: "미정 · 목표 높이만 표시",
+          width: "—",
+          description: "높이와 층수라는 공개 기준을 먼저 고정하고, 땅과 만나는 지점과 수직 중심축을 놓습니다. 아직 실제 평면이나 외관을 확정하지 않는 출발점입니다.",
+          reading: [
+            "가로로 놓인 대지 위에서 555m 수직 목표가 드러납니다.",
+            "상부 외곽과 중심축은 이후 모든 도면이 공유할 기준입니다."
+          ]
+        },
+        {
+          short: "균일한 기준 볼륨",
+          en: "Base extrusion",
+          kicker: "STEP 02 · BASE VOLUME",
+          operation: "V₀ = P₀ × H",
+          profile: "일정 단면의 수직 압출",
+          width: "78.0mᶜ 일정",
+          description: "테이퍼를 설명하기 위한 가상의 출발점입니다. 같은 단면을 위로 밀어 올려 높이와 바닥 면적의 관계를 만듭니다. 실제 초기 설계안이라는 뜻은 아닙니다.",
+          reading: [
+            "같은 평면이 반복될 때 생기는 수직적인 프리즘을 봅니다.",
+            "다음 단계의 테이퍼와 비교하기 위한 기준 볼륨입니다."
+          ]
+        },
+        {
+          short: "외곽을 좁히는 테이퍼",
+          en: "Linear taper",
+          kicker: "STEP 03 · LINEAR TAPER",
+          operation: "P(t) = lerp(P₀, P₁, t)",
+          profile: "선형 테이퍼 · 둥근 사각 단면",
+          width: "78.0 → 40.0mᶜ",
+          description: "공개 설명의 ‘위로 갈수록 좁아지는 형태’를 가장 단순한 직선 테이퍼로 번역합니다. 각 높이 t에서 평면의 크기가 선형적으로 달라집니다.",
+          reading: [
+            "바닥 면적과 외곽이 높이와 함께 연속적으로 줄어듭니다.",
+            "입면도의 직선 윤곽과 평면도의 상부 외곽이 서로 대응합니다."
+          ]
+        },
+        {
+          short: "곡선과 표피",
+          en: "Curve & skin",
+          kicker: "STEP 04 · CURVE & SKIN",
+          operation: "C¹ monotone cubic P(t) · R(θ)",
+          profile: "C1 연속 곡선 · 둥근 사각형",
+          width: "78.0 → 34.0mᶜ",
+          description: "직선 테이퍼를 완만한 곡선으로 바꿉니다. 제어점 사이를 단조 3차 보간으로 연결해 접선이 끊기지 않게 하고, 둥근 사각 단면과 수직 표피 리듬을 더합니다.",
+          reading: [
+            "제어점을 지나도 기울기가 연속적으로 이어지는 실루엣을 봅니다.",
+            "수직선과 층 리듬은 외관 해석이며 실제 구조 부재가 아닙니다."
+          ]
+        },
+        {
+          short: "완성 형상",
+          en: "Integrated concept",
+          kicker: "STEP 05 · COMPLETED FORM",
+          operation: "C¹ loft + section + façade rhythm",
+          profile: "C1 연속 곡선 loft · 통합 표피",
+          width: "78.0 → 32.0mᶜ",
+          description: "곡선 실루엣과 둥근 사각형 평면, 수직 표피 리듬을 통합한 완성 형상입니다. 공개된 전체 인상을 읽기 위한 모델이며 실제 시공·구조 검증 모델은 아닙니다.",
+          reading: [
+            "정면·상부·입체 시점에서 테이퍼와 단면이 함께 작동합니다.",
+            "도면의 수평선과 평면은 동일한 C1 연속 3D 프로파일에서 나옵니다."
+          ]
+        }
+      ];
+
+      const state = {
+        stage: 0,
+        mode: "process",
+        drawing: "elevation",
+        floor: 62,
+        compare: false,
+        playing: false,
+        timer: null,
+        autoRotate: false,
+        reduced: motionQuery.matches
+      };
+
+      let modelApi = null;
+      let modelFailed = false;
+
+      function widthAt(t, stage = state.stage) {
+        const x = clamp(Number(t) || 0, 0, 1);
+        if (stage <= 1) return BASE_W;
+        if (stage === 2) return BASE_W + (40 - BASE_W) * x;
+        if (stage === 3) return splineStage3.at(x);
+        return splineStage4.at(x);
+      }
+
+      function sectionPoint(t, u, stage = state.stage) {
+        const w = widthAt(t, stage);
+        const theta = u * Math.PI * 2 + Math.PI / 4;
+        const n = stage >= 3 ? 5.2 : 8;
+        const c = Math.cos(theta);
+        const s = Math.sin(theta);
+        const x = (w / 2) * Math.sign(c) * Math.pow(Math.abs(c), 2 / n);
+        const z = (w * 0.92 / 2) * Math.sign(s) * Math.pow(Math.abs(s), 2 / n);
+        const twist = stage >= 3 ? 0.055 * Math.sin(Math.PI * t) : 0;
+        const ct = Math.cos(twist);
+        const st = Math.sin(twist);
+        return {
+          x: x * ct - z * st,
+          z: x * st + z * ct,
+          w
+        };
+      }
+
+      function createStageButtons() {
+        const list = $("#stageList");
+        stages.forEach((stage, index) => {
+          const button = document.createElement("button");
+          button.type = "button";
+          button.className = "stage-button";
+          button.setAttribute("aria-pressed", "false");
+          button.setAttribute("aria-label", `${index + 1}단계: ${stage.short}`);
+          button.innerHTML =
+            `<span class="num">0${index + 1} / 05</span>` +
+            `<span class="name">${stage.short}</span>` +
+            `<span class="en">${stage.en}</span>`;
+          button.addEventListener("click", () => {
+            stopPlayback();
+            state.mode = index === 4 ? "final" : "process";
+            setStage(index);
+          });
+          list.appendChild(button);
+        });
+      }
+
+      function setStage(index) {
+        state.stage = clamp(index, 0, 4);
+        const stage = stages[state.stage];
+        const isFinal = state.mode === "final";
+
+        $("#modeProcess").setAttribute("aria-pressed", String(!isFinal));
+        $("#modeFinal").setAttribute("aria-pressed", String(isFinal));
+        $("#hudMode").textContent =
+          `${isFinal ? "COMPLETED · CONCEPT" : "DESIGN STUDY"} · 0${state.stage + 1}/05`;
+        $("#hudStageName").textContent = stage.short;
+        $("#stageKicker").textContent = stage.kicker;
+        $("#stageTitle").textContent = stage.short;
+        $("#stageDescription").textContent = stage.description;
+        $("#stageOperation").textContent = stage.operation;
+        $("#profileLabel").textContent = stage.profile;
+        $("#widthLabel").textContent = stage.width;
+
+        const reading = $("#stageReading");
+        reading.replaceChildren();
+        stage.reading.forEach(text => {
+          const li = document.createElement("li");
+          li.textContent = text;
+          reading.appendChild(li);
+        });
+
+        $$("#stageList .stage-button").forEach((button, i) => {
+          button.setAttribute("aria-pressed", String(i === state.stage));
+        });
+
+        $("#compareToggle").disabled = state.stage === 0;
+        if (state.stage === 0) state.compare = false;
+        $("#compareToggle").checked = state.compare;
+
+        updateFloorUI();
+        renderDrawing();
+        if (modelApi) modelApi.rebuild();
+      }
+
+      function updateFloorUI() {
+        const t = (state.floor - 1) / (FLOORS - 1);
+        $("#floorOutput").textContent = `${state.floor} F`;
+        $("#floorRange").value = String(state.floor);
+        $("#floorRange").setAttribute("aria-valuetext", `${state.floor}층, 전체 123층`);
+        $("#levelChip").textContent = `공통 수평 기준 · ${state.floor}F`;
+        $("#levelModelNote").textContent =
+          `모델 매개변수 t = ${t.toFixed(3)} · 높이의 ${(t * 100).toFixed(1)}% 위치입니다. 실제 층고나 측량 고도가 아닙니다.`;
+        updateCorrespondence();
+      }
+
+      const drawingInfo = {
+        site: {
+          code: "S-01",
+          title: "배치도",
+          full: "대지·접지부·상부 외곽 투영",
+          description: "대지와 건물이 만나는 위치, 중심축, 지상 접지 단면과 상부 외곽의 투영 관계를 보여줍니다.",
+          notes: [
+            "바깥 실선은 현재 단계의 지상 접지 단면입니다.",
+            "안쪽 점선은 현재 단계의 상부 외곽을 지면에 투영한 것입니다.",
+            "대지 경계·도로·주변 블록·동선은 실제 측량 정보가 아닌 개념적 위치 관계입니다."
+          ]
+        },
+        floor: {
+          code: "A-02",
+          title: "기준층 평면도",
+          full: "선택 층의 외곽·중심·A–A 절단",
+          description: "공통 수평 기준에서 3D 형태를 잘랐을 때 얻는 외곽과, 그 안에 놓인 설명용 중심·코어를 보여줍니다.",
+          notes: [
+            "슬라이더의 층을 바꾸면 동일한 3D 프로파일의 다른 수평 단면을 봅니다.",
+            "치수 W(t)ᶜ는 시각화를 위해 가정한 폭입니다.",
+            "코어는 외곽의 0.30배로 평면과 단면에 같은 규칙을 적용합니다.",
+            "코어·분할·기둥 눈금은 실제 평면이나 임대 가능 면적이 아닙니다."
+          ]
+        },
+        elevation: {
+          code: "A-03",
+          title: "입면도",
+          full: "정면 개념 입면·실루엣·높이 기준",
+          description: "현재 3D 단계의 폭 프로파일을 정면에 투영한 실루엣과 공개 높이 555m, 123개 층의 기준을 보여줍니다.",
+          notes: [
+            "실루엣은 3D 모델과 같은 C1 연속 P(t) 함수를 사용합니다.",
+            "가로와 세로에 같은 0.68 도면 단위/m를 적용해 555m와 78mᶜ의 형상비를 유지합니다.",
+            "주황색 수평선은 평면도·단면도·3D 링과 공유하는 층입니다.",
+            "층 표시 높이는 모델 좌표이며 실제 균등 층고를 주장하지 않습니다."
+          ]
+        },
+        section: {
+          code: "A-04",
+          title: "단면도",
+          full: "A–A 개념 절단·수평 바닥 띠·중심부",
+          description: "평면도의 A–A 절단선을 따라 외곽을 자르고, 내부 공간을 읽기 위한 수평 바닥 띠와 중심부를 겹쳐 보여줍니다.",
+          notes: [
+            "바깥 절단 윤곽은 입면도와 동일한 동일 축척 프로파일입니다.",
+            "중심부 폭은 모든 높이에서 0.30 × W(t)ᶜ로 평면도 코어와 일치합니다.",
+            "수평 바닥 띠와 중심부는 공간 설명용 가정이며 구조 설계가 아닙니다.",
+            "지하부·기초·실제 슬래브와 코어 치수는 표현하지 않습니다."
+          ]
+        }
+      };
+
+      function updateCorrespondence() {
+        const stage = stages[state.stage];
+        const t = ((state.floor - 1) / (FLOORS - 1)).toFixed(3);
+        const common = `현재 3D 단계는 ‘${stage.short}’, 공통 수평 기준은 ${state.floor}F(t=${t})입니다. `;
+        const specific = {
+          site: "배치도의 접지 단면은 3D 모델의 t=0 단면, 점선 상부 외곽은 t=1 단면과 직접 연결됩니다.",
+          floor: "평면도의 바깥선은 해당 t에서 3D 모델을 수평으로 자른 단면이며, A–A 절단선은 단면도의 방향입니다. 코어는 단면도와 같은 0.30·W(t) 규칙입니다.",
+          elevation: "입면도의 좌우 윤곽은 3D 폭 프로파일 P(t)를 정면에 투영한 것이고, 가로·세로 동일 축척으로 3D 정면 시점과 형상비를 맞춥니다. 주황색 선은 3D 수평 링과 같습니다.",
+          section: "단면도는 같은 P(t)를 A–A에서 자른 개념 단면입니다. 주황색 수평면은 평면·입면·3D의 선택 층과 연결되고, 중심부 폭은 평면도 코어와 같습니다."
+        };
+        $("#correspondenceTitle").textContent =
+          `${stage.short} ↔ ${drawingInfo[state.drawing].title} · ${state.floor}F`;
+        $("#correspondenceText").textContent = common + specific[state.drawing];
+      }
+
+      function sectionPath(cx, cy, scale, stage, t = 0, ratio = 1) {
+        const points = [];
+        for (let i = 0; i <= 96; i++) {
+          const p = sectionPoint(t, i / 96, stage);
+          points.push(
+            `${(cx + p.x * scale * ratio).toFixed(2)},${(cy + p.z * scale * ratio).toFixed(2)}`
+          );
+        }
+        return `M${points.join(" L")} Z`;
+      }
+
+      function silhouettePath(stage, cx, baseY, scale) {
+        const left = [];
+        const right = [];
+        for (let i = 0; i <= 80; i++) {
+          const t = i / 80;
+          const half = widthAt(t, stage) * scale / 2;
+          const y = baseY - t * H * scale;
+          left.push(`${(cx - half).toFixed(2)},${y.toFixed(2)}`);
+          right.push(`${(cx + half).toFixed(2)},${y.toFixed(2)}`);
+        }
+        return `M${left.join(" L")} L${right.reverse().join(" L")} Z`;
+      }
+
+      function sectionCorePath(stage, cx, baseY, scale) {
+        const left = [];
+        const right = [];
+        for (let i = 0; i <= 64; i++) {
+          const t = i / 64;
+          const y = baseY - t * H * scale;
+          const half = 0.15 * widthAt(t, stage) * scale;
+          left.push(`${(cx - half).toFixed(2)},${y.toFixed(2)}`);
+          right.push(`${(cx + half).toFixed(2)},${y.toFixed(2)}`);
+        }
+        return `M${left.join(" L")} L${right.reverse().join(" L")} Z`;
+      }
+
+      function svgStyles() {
+        return `<style>
+          text{font-family:Arial,"Noto Sans KR",sans-serif;fill:#17343b}
+          .small{font-size:15px}.tiny{font-size:13px}.label{font-size:16px;font-weight:700}
+          .muted{fill:#40565b}.assumed-text{fill:#82402c}
+          .ink{fill:none;stroke:#17343b;stroke-width:1.5;stroke-linejoin:round;stroke-linecap:round}
+          .heavy{fill:none;stroke:#17343b;stroke-width:2.5;stroke-linejoin:round;stroke-linecap:round}
+          .thin{fill:none;stroke:#405c62;stroke-width:.85;stroke-linecap:round}
+          .grid{fill:none;stroke:#9aabb0;stroke-width:.5;opacity:.32}
+          .ghost{fill:none;stroke:#8b4934;stroke-width:1.35;stroke-dasharray:8 6}
+          .target{fill:none;stroke:#46646b;stroke-width:1.1;stroke-dasharray:4 5}
+          .dim{fill:none;stroke:#36545b;stroke-width:.95;marker-start:url(#arrow);marker-end:url(#arrow)}
+          .extension{fill:none;stroke:#536d72;stroke-width:.75}
+          .level{fill:none;stroke:#a85225;stroke-width:1.9}
+          .level-leader{fill:none;stroke:#a85225;stroke-width:1.15;stroke-dasharray:5 4}
+          .level-text{fill:#7e3d20;font-size:15px;font-weight:700}
+          .paper-fill{fill:#f3f0e7}.mass-fill{fill:#d7e3df}.core-fill{fill:#aec7c2}
+          .context-fill{fill:#dfddd4;stroke:#60777b;stroke-width:.9}
+          .halo{paint-order:stroke;stroke:#f3f0e7;stroke-width:5px;stroke-linejoin:round}
+        </style>`;
+      }
+
+      function sheet(code, title, subtitle, body) {
+        const stage = stages[state.stage];
+        return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 680" role="img" aria-labelledby="svgTitle svgDesc">
+          <title id="svgTitle">${title} — ${stage.short}</title>
+          <desc id="svgDesc">${subtitle}. 단위 미터. 공개 높이 555m와 123층 외의 폭, 대지, 코어, 바닥 띠는 개념 가정입니다.</desc>
+          <defs>
+            ${svgStyles()}
+            <marker id="arrow" viewBox="0 0 10 10" refX="5" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+              <path d="M0 0 L10 5 L0 10 z" fill="#36545b"></path>
+            </marker>
+            <pattern id="microGrid" width="20" height="20" patternUnits="userSpaceOnUse">
+              <path d="M20 0H0V20" class="grid"></path>
+            </pattern>
+          </defs>
+          <rect width="900" height="680" class="paper-fill"></rect>
+          <rect x="18" y="18" width="864" height="644" fill="none" stroke="#17343b" stroke-width="1.1"></rect>
+          <rect x="26" y="82" width="848" height="496" fill="url(#microGrid)" opacity=".55"></rect>
+          <text x="40" y="49" class="label" style="font-size:18px">${code} · ${title}</text>
+          <text x="40" y="70" class="small muted">${subtitle}</text>
+          <text x="860" y="49" text-anchor="end" class="tiny muted">CONCEPT · NOT FOR CONSTRUCTION</text>
+          ${body}
+          <line x1="26" y1="604" x2="874" y2="604" stroke="#17343b" stroke-width="1.1"></line>
+          <line x1="548" y1="604" x2="548" y2="662" stroke="#17343b" stroke-width=".8"></line>
+          <line x1="724" y1="604" x2="724" y2="662" stroke="#17343b" stroke-width=".8"></line>
+          <text x="40" y="626" class="tiny" style="font-weight:700">LWT / FORM GENERATION STUDY</text>
+          <text x="40" y="647" class="tiny muted">공개 기준: H 555m · 123F / ᶜ: 설명용 추정치</text>
+          <text x="562" y="626" class="tiny">STAGE 0${state.stage + 1}</text>
+          <text x="562" y="647" class="tiny muted">${stage.short}</text>
+          <text x="738" y="626" class="tiny">UNIT: m · NTS</text>
+          <text x="738" y="647" class="tiny muted">${state.floor}F · t=${((state.floor - 1) / 122).toFixed(3)}</text>
+        </svg>`;
+      }
+
+      function dimH(x1, x2, y, label, extFrom) {
+        return `<line x1="${x1}" y1="${extFrom}" x2="${x1}" y2="${y + 6}" class="extension"></line>
+          <line x1="${x2}" y1="${extFrom}" x2="${x2}" y2="${y + 6}" class="extension"></line>
+          <line x1="${x1}" y1="${y}" x2="${x2}" y2="${y}" class="dim"></line>
+          <text x="${(x1 + x2) / 2}" y="${y - 10}" text-anchor="middle" class="small halo">${label}</text>`;
+      }
+
+      function dimV(x, y1, y2, label) {
+        return `<line x1="585" y1="${y1}" x2="${x + 7}" y2="${y1}" class="extension"></line>
+          <line x1="585" y1="${y2}" x2="${x + 7}" y2="${y2}" class="extension"></line>
+          <line x1="${x}" y1="${y1}" x2="${x}" y2="${y2}" class="dim"></line>
+          <text transform="translate(${x - 13} ${(y1 + y2) / 2}) rotate(-90)" text-anchor="middle" class="small halo">${label}</text>`;
+      }
+
+      function levelCallout(cx, width, y, floor, label) {
+        const left = cx - width / 2;
+        const right = cx + width / 2;
+        const labelY = clamp(y - 8, 160, 440);
+        return `
+          <line x1="${left}" y1="${y}" x2="${right}" y2="${y}" class="level"></line>
+          <path d="M${left} ${y} H288 L270 ${labelY - 5} H256" class="level-leader"></path>
+          <text x="75" y="${labelY}" class="level-text">${floor}F · ${label}</text>`;
+      }
+
+      function siteDrawing() {
+        const cx = 430, cy = 285, scale = 1.55;
+        const topStage = state.stage === 0 ? 4 : state.stage;
+        const base = sectionPath(cx, cy, scale, state.stage, 0, 1);
+        const top = sectionPath(cx, cy, scale, topStage, 1, 1);
+        let previous = "";
+
+        if (state.compare && state.stage > 0) {
+          previous = `<path d="${sectionPath(cx, cy, scale, state.stage - 1, 0, 1)}" class="ghost"></path>`;
+        }
+
+        const body = `
+          <path d="M112 132 L642 98 L735 351 L602 446 L192 425 L102 258 Z"
+                fill="#e7e3d9" stroke="#4c656a" stroke-width="1.3"></path>
+          <path d="M88 108 L657 73 M735 351 L781 420 M192 425 L139 469" class="thin"></path>
+          <text x="92" y="116" class="small muted">주변 블록 · 개념</text>
+          <text x="588" y="465" class="tiny muted">대상지 경계 · 비공식</text>
+
+          <rect x="163" y="160" width="105" height="61" class="context-fill" transform="rotate(-8 163 160)"></rect>
+          <rect x="579" y="155" width="84" height="74" class="context-fill" transform="rotate(13 579 155)"></rect>
+          <rect x="575" y="350" width="105" height="50" class="context-fill" transform="rotate(-8 575 350)"></rect>
+          <rect x="213" y="353" width="94" height="47" class="context-fill"></rect>
+
+          <path d="M113 416 C199 405 264 351 343 319" fill="none" stroke="#8b4934"
+                stroke-width="1.6" stroke-dasharray="9 6" marker-end="url(#arrow)"></path>
+          <text x="112" y="402" class="small assumed-text">접근 동선ᶜ</text>
+
+          <line x1="${cx}" y1="116" x2="${cx}" y2="439" class="target"></line>
+          <line x1="259" y1="${cy}" x2="601" y2="${cy}" class="target"></line>
+          ${previous}
+          <path d="${base}" fill="#cbdad5" stroke="#17343b"
+                stroke-width="${state.stage === 0 ? 1.3 : 2.4}"
+                ${state.stage === 0 ? 'stroke-dasharray="6 5"' : ''}></path>
+          <path d="${top}" class="ghost"></path>
+          <circle cx="${cx}" cy="${cy}" r="4.5" fill="#a85225"></circle>
+          <text x="445" y="278" class="small halo">중심축</text>
+
+          <text x="78" y="263" class="small">지상 접지 단면</text>
+          <text x="78" y="286" class="small">W₀ ≈ ${widthAt(0, state.stage).toFixed(1)}mᶜ</text>
+          <path d="M225 294 H282 L361 310" class="extension"></path>
+
+          <text x="584" y="260" class="small assumed-text">상부 외곽 투영ᶜ</text>
+          <text x="584" y="283" class="tiny muted">${state.stage === 0 ? "목표 형상" : "t = 1 단면"}</text>
+          <path d="M574 291 H536 L477 305" class="extension"></path>
+
+          <g transform="translate(777 139)">
+            <line x1="0" y1="37" x2="0" y2="-22" stroke="#17343b" stroke-width="1.3" marker-end="url(#arrow)"></line>
+            <text x="0" y="-32" text-anchor="middle" class="tiny">도면 상단</text>
+            <text x="0" y="56" text-anchor="middle" class="tiny muted">실제 방위</text>
+            <text x="0" y="74" text-anchor="middle" class="tiny muted">미확인</text>
+          </g>
+
+          <text x="70" y="548" class="small muted">위치 관계를 위한 개념 배치도입니다. 대상지 치수와 방위는 공개 기준으로 표시하지 않습니다.</text>
+          <text x="70" y="574" class="tiny muted">실선: 현재 접지 단면 / 점선: 상부 외곽 / 대지·주변 블록·동선: 설명용 가정</text>`;
+
+        return sheet("S-01", "배치도", "대지·중심축·지상 접지 단면·상부 외곽 투영", body);
+      }
+
+      function floorDrawing() {
+        const t = (state.floor - 1) / 122;
+        const w = widthAt(t, state.stage);
+        const scale = Math.min(3.5, 235 / w);
+        const cx = 430, cy = 280;
+        const topStage = state.stage === 0 ? 4 : state.stage;
+        const outer = sectionPath(cx, cy, scale, state.stage, t, 1);
+        const inner = sectionPath(cx, cy, scale, state.stage, t, .955);
+        const core = sectionPath(cx, cy, scale, state.stage, t, .30);
+        const top = sectionPath(cx, cy, scale, topStage, 1, 1);
+        let previous = "";
+
+        if (state.compare && state.stage > 0) {
+          previous = `<path d="${sectionPath(cx, cy, scale, state.stage - 1, t, 1)}" class="ghost"></path>`;
+        }
+
+        let ticks = "";
+        for (let i = 0; i < 20; i++) {
+          const p = sectionPoint(t, i / 20, state.stage);
+          ticks += `<line x1="${cx + p.x * scale}" y1="${cy + p.z * scale}"
+            x2="${cx + p.x * scale * 1.055}" y2="${cy + p.z * scale * 1.055}" class="thin"></line>`;
+        }
+
+        const halfPx = w * scale / 2;
+        const topW = widthAt(1, topStage) * scale;
+        const body = `
+          <line x1="${cx}" y1="102" x2="${cx}" y2="448" class="target"></line>
+          <line x1="211" y1="${cy}" x2="649" y2="${cy}" class="target"></line>
+          ${previous}
+          <path d="${top}" class="ghost"></path>
+          <path d="${outer}" fill="#d7e3df" stroke="#17343b" stroke-width="2.4"
+                ${state.stage === 0 ? 'stroke-dasharray="7 5"' : ''}></path>
+          <path d="${inner}" class="thin"></path>
+          ${ticks}
+          ${state.stage > 0 ? `
+            <path d="${core}" fill="#aec7c2" stroke="#36585e" stroke-width="1.2"></path>
+            <text x="${cx}" y="${cy - 13}" text-anchor="middle" class="small halo">코어ᶜ = 0.30 W(t)</text>
+          ` : ""}
+
+          <circle cx="${cx}" cy="${cy}" r="4" fill="#a85225"></circle>
+          <line x1="224" y1="${cy}" x2="636" y2="${cy}" stroke="#a85225" stroke-width="1.2"></line>
+          <path d="M217 ${cy - 9} L217 ${cy + 9} M643 ${cy - 9} L643 ${cy + 9}"
+                stroke="#a85225" stroke-width="1.4"></path>
+          <text x="204" y="${cy - 15}" class="small level-text">A</text>
+          <text x="648" y="${cy - 15}" class="small level-text">A</text>
+
+          <text x="74" y="116" class="label">${state.floor}F · t=${t.toFixed(3)}</text>
+          <text x="74" y="140" class="small muted">수평 절단 위치는 3D와 공유</text>
+
+          <text x="584" y="145" class="small assumed-text">상부 외곽 투영ᶜ</text>
+          <text x="584" y="168" class="tiny muted">${state.stage === 0 ? "목표 형상" : "t = 1 단면"}</text>
+          <path d="M575 176 H540 L${cx + topW * .34} ${cy - topW * .30}" class="extension"></path>
+
+          ${dimH(cx - halfPx, cx + halfPx, 515, `W${state.floor} ≈ ${w.toFixed(1)}mᶜ`, cy + halfPx * .82)}
+
+          <text x="70" y="554" class="small muted">실선 외곽: 선택 층 / 점선: 상부 외곽·이전 단계 / 코어와 분할: 설명용 가정</text>
+          <text x="70" y="578" class="tiny muted">A–A 절단선은 단면도와 연결되며, 중심부 폭은 단면도와 같은 0.30 × W(t)ᶜ입니다.</text>`;
+
+        return sheet("A-02", "기준층 평면도", `${state.floor}층 수평 단면 · 단위 m · W(t)는 개념 가정`, body);
+      }
+
+      function elevationDrawing() {
+        const cx = 390, baseY = 488, scale = .68;
+        const topY = baseY - H * scale;
+        const t = (state.floor - 1) / 122;
+        const levelY = baseY - t * H * scale;
+        const levelW = widthAt(t, state.stage) * scale;
+        let previous = "";
+
+        if (state.compare && state.stage > 0) {
+          previous = `<path d="${silhouettePath(state.stage - 1, cx, baseY, scale)}" class="ghost"></path>`;
+        }
+
+        let facade = "";
+        if (state.stage > 0) {
+          const step = state.stage >= 3 ? 3 : 6;
+          for (let f = 0; f <= FLOORS; f += step) {
+            const q = Math.min(1, f / 122);
+            const y = baseY - q * H * scale;
+            const w = widthAt(q, state.stage) * scale;
+            facade += `<line x1="${cx - w / 2}" y1="${y}" x2="${cx + w / 2}" y2="${y}" class="thin" opacity=".68"></line>`;
+          }
+
+          const ratios = state.stage >= 3
+            ? [-.36, -.22, -.08, .08, .22, .36]
+            : [-.25, 0, .25];
+
+          ratios.forEach(r => {
+            let d = "";
+            for (let i = 0; i <= 60; i++) {
+              const q = i / 60;
+              const x = cx + r * widthAt(q, state.stage) * scale;
+              const y = baseY - q * H * scale;
+              d += `${i ? "L" : "M"}${x.toFixed(2)} ${y.toFixed(2)} `;
+            }
+            facade += `<path d="${d}" class="thin" opacity=".78"></path>`;
+          });
+        }
+
+        const mass = state.stage === 0
+          ? `<line x1="${cx}" y1="${baseY}" x2="${cx}" y2="${topY}" class="target"></line>
+             <path d="${silhouettePath(4, cx, baseY, scale)}" class="target"></path>`
+          : `${previous}
+             <path d="${silhouettePath(state.stage, cx, baseY, scale)}"
+                   fill="#d7e3df" stroke="#17343b" stroke-width="2.4"></path>
+             ${facade}`;
+
+        const body = `
+          ${mass}
+          <line x1="101" y1="${baseY}" x2="661" y2="${baseY}" class="heavy"></line>
+          <line x1="${cx}" y1="${baseY + 10}" x2="${cx}" y2="${topY - 10}" class="target"></line>
+
+          ${levelCallout(cx, levelW, levelY, state.floor, "공통 수평선")}
+
+          <text x="106" y="476" class="small halo">G · 지반선</text>
+          <text x="${cx}" y="${topY - 13}" text-anchor="middle" class="small">123F · 목표 상부</text>
+
+          ${dimV(752, topY, baseY, "H = 555m · 공개 기준")}
+
+          ${state.stage > 0 ? dimH(
+            cx - widthAt(0, state.stage) * scale / 2,
+            cx + widthAt(0, state.stage) * scale / 2,
+            530,
+            `W₀ ≈ ${widthAt(0, state.stage).toFixed(1)}mᶜ`,
+            baseY
+          ) : ""}
+
+          <text x="72" y="116" class="label">SILHOUETTE / P(t)</text>
+          <text x="72" y="140" class="small muted">곡선과 테이퍼는 개념 모델</text>
+
+          <text x="531" y="165" class="small">형상비 H : W₀ ≈ 7.1 : 1</text>
+          <text x="531" y="188" class="tiny muted">H는 공개 기준, W₀는 가정</text>
+
+          <text x="70" y="561" class="small muted">가로·세로 동일 축척: 0.68 도면 단위/m · 출력 배율은 NTS · 입면 방향은 설명용 정면입니다.</text>
+          <text x="70" y="583" class="tiny muted">층 표시 높이는 모델 매개변수이며 실제 균등 층고나 측량 고도를 뜻하지 않습니다.</text>`;
+
+        return sheet("A-03", "정면 개념 입면도", "실루엣·공개 높이·층 기준 · 단위 m · 가로세로 동일 축척", body);
+      }
+
+      function sectionDrawing() {
+        const cx = 390, baseY = 488, scale = .68;
+        const topY = baseY - H * scale;
+        const t = (state.floor - 1) / 122;
+        const levelY = baseY - t * H * scale;
+        const levelW = widthAt(t, state.stage) * scale;
+        const currentSil = silhouettePath(state.stage, cx, baseY, scale);
+        let previous = "";
+
+        if (state.compare && state.stage > 0) {
+          previous = `<path d="${silhouettePath(state.stage - 1, cx, baseY, scale)}" class="ghost"></path>`;
+        }
+
+        let slabs = "";
+        if (state.stage > 0) {
+          for (let f = 0; f <= FLOORS; f += 6) {
+            const q = Math.min(1, f / 122);
+            const y = baseY - q * H * scale;
+            const w = widthAt(q, state.stage) * scale;
+            slabs += `<line x1="${cx - w / 2}" y1="${y}" x2="${cx + w / 2}" y2="${y}" class="thin" opacity=".8"></line>`;
+          }
+        }
+
+        const coreT = .78;
+        const coreY = baseY - coreT * H * scale;
+        const coreRight = cx + .15 * widthAt(coreT, state.stage) * scale;
+
+        const mass = state.stage === 0
+          ? `<path d="${currentSil}" class="target"></path>
+             <line x1="${cx}" y1="${baseY}" x2="${cx}" y2="${topY}" class="target"></line>`
+          : `${previous}
+             <path d="${currentSil}" fill="#d7e3df"></path>
+             ${slabs}
+             <path d="${sectionCorePath(state.stage, cx, baseY, scale)}"
+                   fill="#aec7c2" stroke="#36585e" stroke-width="1.1"></path>
+             <path d="${currentSil}" class="heavy"></path>`;
+
+        const body = `
+          ${mass}
+          <line x1="101" y1="${baseY}" x2="661" y2="${baseY}" class="heavy"></line>
+          <path d="M108 500 l18 -10 M142 500 l18 -10 M590 500 l18 -10 M624 500 l18 -10" class="thin"></path>
+          <text x="106" y="476" class="small halo">지반선 · 지하부 미표현</text>
+
+          ${levelCallout(cx, levelW, levelY, state.floor, "절단 수평면")}
+
+          <text x="${cx}" y="${topY - 13}" text-anchor="middle" class="small">123F · 최상부</text>
+
+          ${state.stage > 0 ? `
+            <text x="526" y="174" class="small">중심부ᶜ = 0.30 W(t)</text>
+            <text x="526" y="197" class="tiny muted">평면도 코어와 동일 규칙</text>
+            <path d="M516 204 H493 L${coreRight + 7} ${coreY}" class="extension"></path>
+          ` : ""}
+
+          ${dimV(752, topY, baseY, "H = 555m · 공개 기준")}
+
+          <text x="72" y="116" class="label">SECTION A–A</text>
+          <text x="72" y="140" class="small muted">바닥 띠·중심부 = 공간 해석용 가정</text>
+
+          <text x="70" y="558" class="small muted">가로·세로 동일 축척: 0.68 도면 단위/m · 출력 배율은 NTS</text>
+          <text x="70" y="581" class="tiny muted">실제 구조 격자, 슬래브, 코어, 기초 및 지하층을 나타내지 않습니다.</text>`;
+
+        return sheet("A-04", "A–A 개념 단면도", "동일 축척 수직 절단·수평 바닥 띠·평면과 일치하는 중심부", body);
+      }
+
+      function serializeCurrentSvg() {
+        const svg = $("#drawingSheet svg");
+        if (!svg) return "";
+        const clone = svg.cloneNode(true);
+        clone.setAttribute("xmlns", "http://www.w3.org/2000/svg");
+        return `<?xml version="1.0" encoding="UTF-8"?>\n${new XMLSerializer().serializeToString(clone)}`;
+      }
+
+      function updateSvgSource() {
+        if (!$("#svgSourcePanel").hidden) {
+          $("#svgSource").value = serializeCurrentSvg();
+        }
+      }
+
+      function renderDrawing() {
+        const info = drawingInfo[state.drawing];
+        const stage = stages[state.stage];
+
+        $$(".drawing-tab").forEach(tab => {
+          const selected = tab.dataset.drawing === state.drawing;
+          tab.setAttribute("aria-selected", String(selected));
+          tab.tabIndex = selected ? 0 : -1;
+        });
+
+        $("#drawingPanel").setAttribute("aria-labelledby", `tab-${state.drawing}`);
+        $("#sheetTitleMini").textContent = `${info.code} · ${info.full}`;
+        $("#sheetStageMini").textContent = `단계 0${state.stage + 1} · ${stage.short}`;
+        $("#drawingName").textContent = info.title;
+        $("#drawingDescription").textContent = info.description;
+
+        const list = $("#drawingNoteList");
+        list.replaceChildren();
+        info.notes.forEach(note => {
+          const li = document.createElement("li");
+          li.textContent = note;
+          list.appendChild(li);
+        });
+
+        const drawings = {
+          site: siteDrawing,
+          floor: floorDrawing,
+          elevation: elevationDrawing,
+          section: sectionDrawing
+        };
+
+        $("#drawingSheet").innerHTML = drawings[state.drawing]();
+        updateCorrespondence();
+        updateSvgSource();
+      }
+
+      function selectDrawing(name, focus = false) {
+        state.drawing = name;
+        renderDrawing();
+        if (focus) $(`#tab-${name}`).focus();
+      }
+
+      function stopPlayback() {
+        state.playing = false;
+        if (state.timer !== null) {
+          clearInterval(state.timer);
+          state.timer = null;
+        }
+        updatePlaybackButton();
+      }
+
+      function updatePlaybackButton() {
+        $("#playButton").setAttribute("aria-pressed", String(state.playing));
+        $("#playIcon").textContent = state.playing ? "Ⅱ" : "▶";
+        $("#playLabel").textContent = state.playing ? "일시 정지" : "과정 재생";
+      }
+
+      function togglePlayback() {
+        if (state.playing) {
+          stopPlayback();
+          return;
+        }
+
+        if (state.stage >= 4) {
+          state.mode = "process";
+          setStage(0);
+        }
+
+        state.playing = true;
+        updatePlaybackButton();
+        state.timer = setInterval(() => {
+          if (state.stage >= 4) {
+            stopPlayback();
+            return;
+          }
+          const next = state.stage + 1;
+          state.mode = next === 4 ? "final" : "process";
+          setStage(next);
+          if (next === 4) stopPlayback();
+        }, state.reduced ? 2800 : 2000);
+      }
+
+      function updateMotionUI() {
+        const button = $("#autoRotateButton");
+        const status = $("#motionStatus");
+        let message = "";
+
+        if (state.reduced) {
+          state.autoRotate = false;
+          button.disabled = true;
+          button.setAttribute("aria-pressed", "false");
+          button.textContent = "자동 회전 · 제한됨";
+          button.setAttribute("aria-label", "자동 회전 사용 불가. 움직임 감소 설정이 켜져 있습니다.");
+          message = "운영 체제의 움직임 감소 설정이 켜져 있어 자동 회전을 제공하지 않습니다. 시점 버튼과 키보드 이동은 계속 사용할 수 있습니다.";
+          if (modelApi) modelApi.setAutoRotate(false);
+        } else if (modelFailed) {
+          state.autoRotate = false;
+          button.disabled = true;
+          button.setAttribute("aria-pressed", "false");
+          button.textContent = "자동 회전";
+          button.setAttribute("aria-label", "자동 회전 사용 불가. 3D 실행 환경을 불러오지 못했습니다.");
+          message = "3D 실행 환경을 사용할 수 없어 자동 회전을 제공하지 않습니다.";
+        } else {
+          button.disabled = !modelApi;
+          button.setAttribute("aria-pressed", String(state.autoRotate));
+          button.textContent = "자동 회전";
+          button.setAttribute("aria-label", state.autoRotate ? "자동 회전 끄기" : "자동 회전 켜기");
+          if (state.autoRotate) {
+            message = "자동 회전 중입니다. 버튼을 다시 누르면 멈춥니다.";
+          }
+        }
+
+        status.textContent = message;
+        status.hidden = !message;
+      }
+
+      function init3D() {
+        if (!window.THREE) throw new Error("Three.js runtime unavailable");
+        const THREE = window.THREE;
+        const Controls = THREE.OrbitControls || window.OrbitControls;
+        if (!Controls) throw new Error("OrbitControls unavailable");
+
+        const viewport = $("#viewport");
+        const scene = new THREE.Scene();
+        scene.background = new THREE.Color(0x0b1721);
+        scene.fog = new THREE.Fog(0x0b1721, 1200, 2500);
+
+        const camera = new THREE.PerspectiveCamera(38, 1.4, 1, 5000);
+        const renderer = new THREE.WebGLRenderer({
+          antialias: true,
+          powerPreference: "high-performance"
+        });
+        renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
+        renderer.outputColorSpace = THREE.SRGBColorSpace;
+        renderer.toneMapping = THREE.ACESFilmicToneMapping;
+        renderer.toneMappingExposure = 1.08;
+        renderer.domElement.setAttribute("aria-hidden", "true");
+        viewport.insertBefore(renderer.domElement, viewport.firstChild);
+
+        const controls = new Controls(camera, renderer.domElement);
+        controls.enableDamping = !state.reduced;
+        controls.dampingFactor = .075;
+        controls.rotateSpeed = .55;
+        controls.zoomSpeed = .8;
+        controls.panSpeed = .65;
+        controls.minDistance = 240;
+        controls.maxDistance = 2050;
+        controls.minPolarAngle = .08;
+        controls.maxPolarAngle = Math.PI * .52;
+        controls.target.set(0, 245, 0);
+        controls.autoRotateSpeed = .65;
+
+        scene.add(new THREE.HemisphereLight(0xd8f4f2, 0x17232b, 2.0));
+
+        const key = new THREE.DirectionalLight(0xfff2d9, 3.0);
+        key.position.set(420, 760, 520);
+        scene.add(key);
+
+        const rim = new THREE.DirectionalLight(0x78cbdc, 1.8);
+        rim.position.set(-520, 370, -430);
+        scene.add(rim);
+
+        const ground = new THREE.Mesh(
+          new THREE.PlaneGeometry(1800, 1800),
+          new THREE.MeshStandardMaterial({
+            color: 0x10212a,
+            roughness: .96,
+            metalness: .02
+          })
+        );
+        ground.rotation.x = -Math.PI / 2;
+        ground.position.y = -1;
+        scene.add(ground);
+
+        const grid = new THREE.GridHelper(1400, 28, 0x42616a, 0x243c46);
+        grid.material.transparent = true;
+        grid.material.opacity = .48;
+        scene.add(grid);
+
+        const plaza = new THREE.Mesh(
+          new THREE.CircleGeometry(116, 80),
+          new THREE.MeshBasicMaterial({
+            color: 0x1c3540,
+            transparent: true,
+            opacity: .82
+          })
+        );
+        plaza.rotation.x = -Math.PI / 2;
+        plaza.position.y = .5;
+        scene.add(plaza);
+
+        [116, 185].forEach((radius, i) => {
+          const ring = new THREE.Mesh(
+            new THREE.RingGeometry(radius, radius + 1, 96),
+            new THREE.MeshBasicMaterial({
+              color: i ? 0x36545e : 0x629397,
+              transparent: true,
+              opacity: i ? .45 : .75,
+              side: THREE.DoubleSide
+            })
+          );
+          ring.rotation.x = -Math.PI / 2;
+          ring.position.y = 1 + i;
+          scene.add(ring);
+        });
+
+        const contextMaterial = new THREE.MeshStandardMaterial({
+          color: 0x29414b,
+          roughness: .9,
+          metalness: .05,
+          transparent: true,
+          opacity: .6
+        });
+
+        [
+          [-190, -105, 72, 34, 44],
+          [174, -128, 85, 45, 58],
+          [-210, 94, 60, 70, 32],
+          [206, 100, 76, 58, 46],
+          [-105, -232, 50, 42, 25],
+          [110, 240, 62, 40, 30]
+        ].forEach(([x, z, w, d, h]) => {
+          const block = new THREE.Mesh(new THREE.BoxGeometry(w, h, d), contextMaterial);
+          block.position.set(x, h / 2, z);
+          scene.add(block);
+        });
+
+        const towerRoot = new THREE.Group();
+        const levelRoot = new THREE.Group();
+        scene.add(towerRoot, levelRoot);
+
+        let cameraTween = null;
+
+        function surfacePoint(t, u, stage, lift = 1) {
+          const p = sectionPoint(t, u, stage);
+          return new THREE.Vector3(p.x * lift, t * H, p.z * lift);
+        }
+
+        function createLoftGeometry(stage, ghost = false) {
+          const ySegments = ghost ? 28 : 96;
+          const radial = ghost ? 36 : 80;
+          const positions = [];
+          const uvs = [];
+          const indices = [];
+
+          for (let j = 0; j <= ySegments; j++) {
+            const t = j / ySegments;
+            for (let i = 0; i < radial; i++) {
+              const p = surfacePoint(t, i / radial, stage);
+              positions.push(p.x, p.y, p.z);
+              uvs.push(i / radial, t);
+            }
+          }
+
+          for (let j = 0; j < ySegments; j++) {
+            for (let i = 0; i < radial; i++) {
+              const next = (i + 1) % radial;
+              const a = j * radial + i;
+              const b = j * radial + next;
+              const c = (j + 1) * radial + i;
+              const d = (j + 1) * radial + next;
+              indices.push(a, c, b, b, c, d);
+            }
+          }
+
+          function cap(top) {
+            const center = positions.length / 3;
+            positions.push(0, top ? H : 0, 0);
+            uvs.push(.5, .5);
+            const ring = positions.length / 3;
+
+            for (let i = 0; i <= radial; i++) {
+              const p = surfacePoint(top ? 1 : 0, (i % radial) / radial, stage);
+              positions.push(p.x, p.y, p.z);
+              uvs.push(.5, .5);
+            }
+
+            for (let i = 0; i < radial; i++) {
+              if (top) indices.push(center, ring + i + 1, ring + i);
+              else indices.push(center, ring + i, ring + i + 1);
+            }
+          }
+
+          cap(false);
+          cap(true);
+
+          const geometry = new THREE.BufferGeometry();
+          geometry.setAttribute("position", new THREE.Float32BufferAttribute(positions, 3));
+          geometry.setAttribute("uv", new THREE.Float32BufferAttribute(uvs, 2));
+          geometry.setIndex(indices);
+          geometry.computeVertexNormals();
+          geometry.computeBoundingSphere();
+          return geometry;
+        }
+
+        function lineLoop(points, color, opacity = 1) {
+          const geometry = new THREE.BufferGeometry().setFromPoints(points);
+          return new THREE.LineLoop(geometry, new THREE.LineBasicMaterial({
+            color,
+            transparent: opacity < 1,
+            opacity
+          }));
+        }
+
+        function addFacade(group, stage) {
+          const horizontalPositions = [];
+          const radial = 80;
+          const floorStep = stage === 4 ? 3 : 6;
+
+          for (let f = 0; f <= FLOORS; f += floorStep) {
+            const t = Math.min(1, f / 122);
+            for (let i = 0; i < radial; i++) {
+              const a = surfacePoint(t, i / radial, stage, 1.003);
+              const b = surfacePoint(t, (i + 1) / radial, stage, 1.003);
+              horizontalPositions.push(a.x, a.y, a.z, b.x, b.y, b.z);
+            }
+          }
+
+          const hg = new THREE.BufferGeometry();
+          hg.setAttribute("position", new THREE.Float32BufferAttribute(horizontalPositions, 3));
+          group.add(new THREE.LineSegments(hg, new THREE.LineBasicMaterial({
+            color: stage === 4 ? 0xc4e0dd : 0xa8c8c7,
+            transparent: true,
+            opacity: stage === 4 ? .26 : .22
+          })));
+
+          const mullionCount = stage === 1 ? 8 : stage === 2 ? 12 : stage === 3 ? 24 : 40;
+          const verticalPositions = [];
+          const levels = 72;
+
+          for (let i = 0; i < mullionCount; i++) {
+            const u = i / mullionCount;
+            for (let j = 0; j < levels; j++) {
+              const a = surfacePoint(j / levels, u, stage, 1.006);
+              const b = surfacePoint((j + 1) / levels, u, stage, 1.006);
+              verticalPositions.push(a.x, a.y, a.z, b.x, b.y, b.z);
+            }
+          }
+
+          const vg = new THREE.BufferGeometry();
+          vg.setAttribute("position", new THREE.Float32BufferAttribute(verticalPositions, 3));
+          group.add(new THREE.LineSegments(vg, new THREE.LineBasicMaterial({
+            color: stage === 4 ? 0xe0efdf : 0xb8d4d1,
+            transparent: true,
+            opacity: stage === 4 ? .45 : .32
+          })));
+
+          if (stage === 4) {
+            const weave = [];
+            for (let band = 0; band < 24; band++) {
+              const t0 = band / 24;
+              const t1 = (band + 1) / 24;
+              for (let i = 0; i < 32; i++) {
+                const u0 = i / 32;
+                const u1 = (i + (band % 2 ? 1.5 : -1.5)) / 32;
+                const a = surfacePoint(t0, u0, stage, 1.009);
+                const b = surfacePoint(t1, u1, stage, 1.009);
+                weave.push(a.x, a.y, a.z, b.x, b.y, b.z);
+              }
+            }
+            const wg = new THREE.BufferGeometry();
+            wg.setAttribute("position", new THREE.Float32BufferAttribute(weave, 3));
+            group.add(new THREE.LineSegments(wg, new THREE.LineBasicMaterial({
+              color: 0xd5e8d7,
+              transparent: true,
+              opacity: .13
+            })));
+          }
+
+          const crown = [];
+          for (let i = 0; i < radial; i++) {
+            crown.push(surfacePoint(1, i / radial, stage, 1.008));
+          }
+          group.add(lineLoop(crown, stage === 4 ? 0xe3eee3 : 0xb8d4d1, .78));
+        }
+
+        function createDatum(ghost = false) {
+          const group = new THREE.Group();
+          const material = new THREE.LineDashedMaterial({
+            color: ghost ? 0xe0a458 : 0x8ac7c2,
+            dashSize: 9,
+            gapSize: 7,
+            transparent: true,
+            opacity: ghost ? .17 : .86
+          });
+
+          const vertical = new THREE.Line(
+            new THREE.BufferGeometry().setFromPoints([
+              new THREE.Vector3(0, 0, 0),
+              new THREE.Vector3(0, H, 0)
+            ]),
+            material
+          );
+          vertical.computeLineDistances();
+          group.add(vertical);
+
+          const axisMat = new THREE.LineBasicMaterial({
+            color: 0x75aaa9,
+            transparent: true,
+            opacity: ghost ? .14 : .56
+          });
+
+          group.add(new THREE.LineSegments(
+            new THREE.BufferGeometry().setFromPoints([
+              new THREE.Vector3(-125, 1, 0), new THREE.Vector3(125, 1, 0),
+              new THREE.Vector3(0, 1, -125), new THREE.Vector3(0, 1, 125)
+            ]),
+            axisMat
+          ));
+
+          for (let y = 0; y <= H; y += 55) {
+            group.add(new THREE.Line(
+              new THREE.BufferGeometry().setFromPoints([
+                new THREE.Vector3(-8, y, 0),
+                new THREE.Vector3(8, y, 0)
+              ]),
+              axisMat
+            ));
+          }
+
+          const outline = [];
+          for (let i = 0; i < 80; i++) {
+            outline.push(surfacePoint(0, i / 80, 0, 1.08).setY(2));
+          }
+          group.add(lineLoop(outline, ghost ? 0xe0a458 : 0xe2bc7c, ghost ? .18 : .75));
+          return group;
+        }
+
+        function createMass(stage, ghost = false) {
+          const group = new THREE.Group();
+          const geometry = createLoftGeometry(stage, ghost);
+          let material;
+
+          if (ghost) {
+            material = new THREE.MeshBasicMaterial({
+              color: 0xe3a75f,
+              wireframe: true,
+              transparent: true,
+              opacity: .11,
+              depthWrite: false
+            });
+          } else {
+            const colors = [0x6f939e, 0x6f939e, 0x729da5, 0x79adb0, 0x83b7b7];
+            material = new THREE.MeshPhysicalMaterial({
+              color: colors[stage],
+              metalness: .34,
+              roughness: .31,
+              clearcoat: .48,
+              clearcoatRoughness: .3,
+              side: THREE.FrontSide
+            });
+          }
+
+          group.add(new THREE.Mesh(geometry, material));
+
+          if (!ghost) {
+            addFacade(group, stage);
+
+            const base = [];
+            for (let i = 0; i < 80; i++) {
+              base.push(surfacePoint(0, i / 80, stage, 1.01).setY(1.5));
+            }
+            group.add(lineLoop(base, 0xd3e4dc, .68));
+
+            const podium = new THREE.Mesh(
+              new THREE.CylinderGeometry(62, 68, 7, 8),
+              new THREE.MeshStandardMaterial({
+                color: 0x38545b,
+                roughness: .76,
+                metalness: .12,
+                transparent: true,
+                opacity: .84
+              })
+            );
+            podium.position.y = 3.5;
+            podium.rotation.y = Math.PI / 8;
+            group.add(podium);
+          }
+
+          return group;
+        }
+
+        function disposeGroup(group) {
+          while (group.children.length) {
+            const child = group.children[0];
+            group.remove(child);
+            child.traverse(obj => {
+              if (obj.geometry) obj.geometry.dispose();
+              if (obj.material) {
+                const materials = Array.isArray(obj.material) ? obj.material : [obj.material];
+                materials.forEach(material => material.dispose());
+              }
+            });
+          }
+        }
+
+        function updateLevel() {
+          disposeGroup(levelRoot);
+          if (state.stage === 0) return;
+
+          const t = (state.floor - 1) / 122;
+          const points = [];
+
+          for (let i = 0; i < 128; i++) {
+            const p = surfacePoint(t, i / 128, state.stage, 1);
+            const length = Math.max(1, Math.hypot(p.x, p.z));
+            const ratio = (length + 4) / length;
+            p.x *= ratio;
+            p.z *= ratio;
+            points.push(p);
+          }
+
+          const ring = lineLoop(points, 0xf2bd72, .98);
+          ring.renderOrder = 5;
+          levelRoot.add(ring);
+        }
+
+        function rebuild() {
+          disposeGroup(towerRoot);
+          const group = new THREE.Group();
+
+          if (state.stage === 0) group.add(createDatum(false));
+          else group.add(createMass(state.stage, false));
+
+          if (state.compare && state.stage > 0) {
+            if (state.stage === 1) group.add(createDatum(true));
+            else group.add(createMass(state.stage - 1, true));
+          }
+
+          towerRoot.add(group);
+          updateLevel();
+        }
+
+        function homePosition() {
+          const aspect = viewport.clientWidth / Math.max(1, viewport.clientHeight);
+          const factor = aspect < .8 ? 1.28 : aspect < 1.05 ? 1.12 : 1;
+          return new THREE.Vector3(710, 475, 835).multiplyScalar(factor);
+        }
+
+        function setView(name) {
+          let position;
+          let target = new THREE.Vector3(0, 245, 0);
+
+          if (name === "front") {
+            position = new THREE.Vector3(0, H * .5, 1080);
+            target = new THREE.Vector3(0, H * .5, 0);
+          } else if (name === "top") {
+            position = new THREE.Vector3(520, 900, 570);
+          } else {
+            position = homePosition();
+          }
+
+          $$(".view-presets button").forEach(button => {
+            button.setAttribute("aria-pressed", String(button.dataset.view === name));
+          });
+
+          if (state.reduced) {
+            camera.position.copy(position);
+            controls.target.copy(target);
+            controls.update();
+          } else {
+            cameraTween = {
+              start: performance.now(),
+              duration: 650,
+              fromPosition: camera.position.clone(),
+              toPosition: position,
+              fromTarget: controls.target.clone(),
+              toTarget: target
+            };
+          }
+        }
+
+        function resize() {
+          const w = Math.max(1, viewport.clientWidth);
+          const h = Math.max(1, viewport.clientHeight);
+          camera.aspect = w / h;
+          camera.updateProjectionMatrix();
+          renderer.setSize(w, h, false);
+        }
+
+        function rotateKeyboard(dTheta, dPhi) {
+          cameraTween = null;
+          const offset = camera.position.clone().sub(controls.target);
+          const spherical = new THREE.Spherical().setFromVector3(offset);
+          spherical.theta += dTheta;
+          spherical.phi = clamp(
+            spherical.phi + dPhi,
+            controls.minPolarAngle,
+            controls.maxPolarAngle
+          );
+          offset.setFromSpherical(spherical);
+          camera.position.copy(controls.target).add(offset);
+          controls.update();
+        }
+
+        function zoomKeyboard(factor) {
+          cameraTween = null;
+          const offset = camera.position.clone().sub(controls.target);
+          const spherical = new THREE.Spherical().setFromVector3(offset);
+          spherical.radius = clamp(
+            spherical.radius * factor,
+            controls.minDistance,
+            controls.maxDistance
+          );
+          offset.setFromSpherical(spherical);
+          camera.position.copy(controls.target).add(offset);
+          controls.update();
+        }
+
+        viewport.addEventListener("keydown", event => {
+          if (event.altKey || event.ctrlKey || event.metaKey) return;
+          const keys = [
+            "ArrowLeft", "ArrowRight", "ArrowUp", "ArrowDown",
+            "+", "=", "-", "_", "0", "1", "2", "3"
+          ];
+          if (!keys.includes(event.key)) return;
+
+          event.preventDefault();
+          if (event.key === "ArrowLeft") rotateKeyboard(-.12, 0);
+          if (event.key === "ArrowRight") rotateKeyboard(.12, 0);
+          if (event.key === "ArrowUp") rotateKeyboard(0, -.09);
+          if (event.key === "ArrowDown") rotateKeyboard(0, .09);
+          if (event.key === "+" || event.key === "=") zoomKeyboard(.88);
+          if (event.key === "-" || event.key === "_") zoomKeyboard(1.14);
+          if (event.key === "0" || event.key === "1") setView("iso");
+          if (event.key === "2") setView("front");
+          if (event.key === "3") setView("top");
+        });
+
+        controls.addEventListener("start", () => {
+          cameraTween = null;
+          $$(".view-presets button").forEach(button => {
+            button.setAttribute("aria-pressed", "false");
+          });
+        });
+
+        function animate(now) {
+          requestAnimationFrame(animate);
+
+          if (cameraTween) {
+            const raw = Math.min(1, (now - cameraTween.start) / cameraTween.duration);
+            const f = raw * raw * (3 - 2 * raw);
+            camera.position.lerpVectors(cameraTween.fromPosition, cameraTween.toPosition, f);
+            controls.target.lerpVectors(cameraTween.fromTarget, cameraTween.toTarget, f);
+            if (raw >= 1) cameraTween = null;
+          }
+
+          controls.update();
+          renderer.render(scene, camera);
+        }
+
+        modelApi = {
+          rebuild,
+          updateLevel,
+          setView,
+          setAutoRotate(value) {
+            controls.autoRotate = Boolean(value) && !state.reduced;
+          },
+          setReduced(value) {
+            controls.enableDamping = !value;
+            if (value) {
+              controls.autoRotate = false;
+              cameraTween = null;
+            }
+          }
+        };
+
+        resize();
+        camera.position.copy(homePosition());
+        controls.target.set(0, 245, 0);
+        controls.update();
+        rebuild();
+        updateLevel();
+
+        if ("ResizeObserver" in window) {
+          new ResizeObserver(resize).observe(viewport);
+        } else {
+          window.addEventListener("resize", resize);
+        }
+
+        requestAnimationFrame(animate);
+        $("#viewerLoading").hidden = true;
+      }
+
+      createStageButtons();
+
+      $("#modeProcess").addEventListener("click", () => {
+        stopPlayback();
+        state.mode = "process";
+        setStage(state.stage === 4 ? 3 : state.stage);
+      });
+
+      $("#modeFinal").addEventListener("click", () => {
+        stopPlayback();
+        state.mode = "final";
+        setStage(4);
+        if (modelApi) modelApi.setView("iso");
+      });
+
+      $("#playButton").addEventListener("click", togglePlayback);
+
+      $("#autoRotateButton").addEventListener("click", () => {
+        if (state.reduced || !modelApi || modelFailed) return;
+        state.autoRotate = !state.autoRotate;
+        modelApi.setAutoRotate(state.autoRotate);
+        updateMotionUI();
+      });
+
+      $("#resetViewButton").addEventListener("click", () => {
+        if (modelApi) modelApi.setView("iso");
+      });
+
+      $$(".view-presets button").forEach(button => {
+        button.addEventListener("click", () => {
+          if (modelApi) modelApi.setView(button.dataset.view);
+        });
+      });
+
+      $("#compareToggle").addEventListener("change", event => {
+        state.compare = event.target.checked;
+        if (modelApi) modelApi.rebuild();
+        renderDrawing();
+      });
+
+      $("#floorRange").addEventListener("input", event => {
+        state.floor = Number(event.target.value);
+        updateFloorUI();
+        renderDrawing();
+        if (modelApi) modelApi.updateLevel();
+      });
+
+      $$(".drawing-tab").forEach((tab, index, tabs) => {
+        tab.addEventListener("click", () => selectDrawing(tab.dataset.drawing));
+        tab.addEventListener("keydown", event => {
+          let next = null;
+          if (event.key === "ArrowRight" || event.key === "ArrowDown") {
+            next = (index + 1) % tabs.length;
+          }
+          if (event.key === "ArrowLeft" || event.key === "ArrowUp") {
+            next = (index - 1 + tabs.length) % tabs.length;
+          }
+          if (event.key === "Home") next = 0;
+          if (event.key === "End") next = tabs.length - 1;
+
+          if (next !== null) {
+            event.preventDefault();
+            selectDrawing(tabs[next].dataset.drawing, true);
+          }
+        });
+      });
+
+      $("#syncViewButton").addEventListener("click", () => {
+        if (!modelApi) return;
+        const view = {
+          site: "top",
+          floor: "top",
+          elevation: "front",
+          section: "iso"
+        };
+        modelApi.setView(view[state.drawing]);
+      });
+
+      $("#sourceToggle").addEventListener("click", event => {
+        const button = event.currentTarget;
+        const panel = $("#svgSourcePanel");
+        const willOpen = panel.hidden;
+        panel.hidden = !willOpen;
+        button.setAttribute("aria-expanded", String(willOpen));
+        button.textContent = willOpen ? "SVG 소스 닫기" : "SVG 소스 보기";
+        if (willOpen) {
+          $("#svgSource").value = serializeCurrentSvg();
+        }
+      });
+
+      $("#selectSourceButton").addEventListener("click", () => {
+        const source = $("#svgSource");
+        source.focus();
+        source.select();
+        source.setSelectionRange(0, source.value.length);
+      });
+
+      document.addEventListener("visibilitychange", () => {
+        if (document.hidden) stopPlayback();
+      });
+
+      const onMotionChange = event => {
+        state.reduced = event.matches;
+        if (state.reduced) state.autoRotate = false;
+        if (modelApi) modelApi.setReduced(state.reduced);
+        updateMotionUI();
+      };
+
+      if (motionQuery.addEventListener) {
+        motionQuery.addEventListener("change", onMotionChange);
+      } else {
+        motionQuery.addListener(onMotionChange);
+      }
+
+      setStage(0);
+      updatePlaybackButton();
+      updateMotionUI();
+
+      try {
+        init3D();
+        updateMotionUI();
+      } catch (error) {
+        modelFailed = true;
+        $("#viewerLoading").hidden = true;
+        $("#viewerFallback").hidden = false;
+        $("#resetViewButton").disabled = true;
+        $("#syncViewButton").disabled = true;
+        $$(".view-presets button").forEach(button => { button.disabled = true; });
+        updateMotionUI();
+      }
+    })();
+  </script>
+</body>
+</html>

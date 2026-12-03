@@ -430,7 +430,7 @@ def compose_report(directory):
                 "temperature": "omitted/provider default" if model["model_id"] in contract["temperature_omitted_model_ids"] else 0,
                 "reasoning_effort": model.get("mantle_reasoning_effort", model.get("bedrock_reasoning_effort", "omitted/provider default; effective value unknown")),
                 "chat_template_kwargs": model.get("chat_template_kwargs"),
-                "max_output_tokens": contract["max_output_tokens"],
+                "max_output_tokens": runner.max_output_tokens_of(model),
                 "concurrency": model.get("concurrency", contract["concurrency_default"]),
                 "request_max_attempts": model.get("request_max_attempts", 1),
             },

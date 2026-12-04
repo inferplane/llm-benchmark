@@ -199,8 +199,8 @@ empty, as in the EN judge2 precedent). Judge-free fields (segments, failures,
 chrF) and all cost/throughput fields must equal the base report — publish
 asserts it. Models the base never paired with the baseline keep
 `paired_segments` 0. claude-fable-5.2 (Converse, no JSON mode) sometimes
-writes reasoning before the score object, deterministically for a given input
-(retries don't converge); `rejudge.parse_judge_text` parses strictly first and
+writes reasoning before the score object, often enough on some inputs that
+retries may not converge; `rejudge.parse_judge_text` parses strictly first and
 only then reads the single trailing JSON object through the same
 `judge.parse_scores` validation, flagging `<judge>_json_extracted` and counting
 it in the report's `regrading` block. `docs/app.js` prefers reports whose `judge_set.name` is

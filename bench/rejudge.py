@@ -211,6 +211,27 @@ def null_scores(judges):
     return out
 
 
+def parse_judge_text(text):
+    """(scores, extracted). Strict bench.judge.parse_scores first, so every reply
+    that is pure JSON parses exactly as before. claude-fable-5.2 (Converse, no
+    JSON mode) occasionally writes its reasoning first and ends with the score
+    object; only then take the one JSON object that closes the reply (nothing
+    but whitespace after it) and validate it with the same parse_scores."""
+    try:
+        return judge.parse_scores(text), False
+    except json.JSONDecodeError:
+        decoder = json.JSONDecoder()
+        for start in (i for i in range(len(text) - 1, -1, -1) if text[i] == "{"):
+            try:
+                obj, end = decoder.raw_decode(text, start)
+            except json.JSONDecodeError:
+                continue
+            if isinstance(obj, dict) and not text[end:].strip():
+                return judge.parse_scores(json.dumps(obj)), True
+            break
+        raise
+
+
 async def judge_one(clients, judges, seg, candidate):
     """bench.judge.judge_one's row shape, plus per-judge cache tokens."""
     prompt = judge.build_rubric_prompt(seg, candidate)
@@ -220,11 +241,13 @@ async def judge_one(clients, judges, seg, candidate):
         if isinstance(outcome, BaseException):
             raise outcome
         name, result = outcome
-        scores = judge.parse_scores(result["text"])
+        scores, extracted = parse_judge_text(result["text"])
         scores["overall"] = round(sum(scores.values()) / len(scores), 3)
         per_judge[name] = {**scores, "tokens_in": result["tokens_in"], "tokens_out": result["tokens_out"],
                            "cache_read_tokens": result.get("cache_read_tokens", 0),
                            "cache_write_tokens": result.get("cache_write_tokens", 0)}
+        if extracted:
+            per_judge[name]["json_extracted"] = True
     names = list(per_judge)
     averaged = {a: round(sum(per_judge[n][a] for n in names) / len(names), 3) for a in judge.AXES}
     averaged["overall"] = round(sum(averaged.values()) / len(averaged), 3)
@@ -454,7 +477,12 @@ def interpretation(surface, out, base, judges):
                  "통과·위험 의심·불일치 지표는 이 모델들에 없고, 종합 점수도 단일 평가자 기준이라 다른 모델과 직접 비교할 때 주의하세요. ")
     failed = out["regrading"]["failed_judgment_attempts"]
     if failed:
-        text += f"평가 요청 실패 {failed}건은 같은 설정으로 재시도했고, 비용은 최종 성공 채점 기준 추정치입니다."
+        text += f"평가 요청 실패 {failed}건은 같은 설정으로 재시도했고, 비용은 최종 성공 채점 기준 추정치입니다. "
+    extracted = {n: c for n, c in out["regrading"].get("json_extracted_judgments", {}).items() if c}
+    if extracted:
+        text += ("근거 문장 뒤에 점수 JSON을 붙여 답한 채점 "
+                 + ", ".join(f"{n} {c}건" for n, c in extracted.items())
+                 + "은 응답 끝의 JSON 객체만 같은 축·범위 검증으로 읽었습니다.")
     return text.strip()
 
 
@@ -488,6 +516,10 @@ def publish(surface, allow_pending=False):
         "judge_free_fields_verified": list(JUDGE_FREE),
         "recorded_judgment_rows": len(rows_of(RESULTS / spec["run_id"] / "judgments.jsonl")),
         "failed_judgment_attempts": sum(bool(r.get("error")) for r in rows_of(RESULTS / spec["run_id"] / "judgments.jsonl")),
+        # Final judgments whose score object was taken from the end of a reply
+        # that also carried prose (parse_judge_text); per judge.
+        "json_extracted_judgments": {j["name"]: sum(bool(r.get(f"{j['name']}_json_extracted")) for r in judgments)
+                                     for j in judges},
         # Code at publish time (aggregation); judge calls are recorded per row.
         "publish_code_sha256": {"bench/rejudge.py": sha(__file__), "bench/report.py": sha(report.__file__)},
     }
@@ -525,13 +557,33 @@ def selfcheck():
     cost = judge_cost([row, fallback], judges)
     assert [c["cost_usd"] for c in cost["judges"]] == [0.0134, 0.0209, 0.0075] and cost["cost_usd_total"] == 0.0418, cost
 
+    # parse_judge_text: strict JSON unchanged; prose + one closing object extracted
+    # and validated the same way; anything else still fails.
+    good = {"adequacy": 3, "terminology": 4, "numbers_entities_dates": 2, "fluency": 5, "format": 5}
+    pure = json.dumps(good)
+    assert parse_judge_text(pure) == (judge.parse_scores(pure), False)
+    tail = f'Source "{{x}}" means {{y}}. Adequacy: 3.\n\n{pure}\n'
+    assert parse_judge_text(tail) == (judge.parse_scores(pure), True), parse_judge_text(tail)
+    for bad, error in ((f"{pure} trailing prose", json.JSONDecodeError), ("no object at all", json.JSONDecodeError),
+                       ('note {"a": 1}' + " " + json.dumps({"x": good}), json.JSONDecodeError),
+                       ("why\n" + json.dumps({k: v for k, v in good.items() if k != "format"}), ValueError),
+                       ("why\n" + json.dumps(good | {"fluency": 6}), ValueError)):
+        try:
+            parse_judge_text(bad)
+        except error:
+            pass
+        else:
+            raise AssertionError(f"parsed {bad!r}")
+
     # judge_one: averaged + per-judge fields, using stubbed judge replies.
     replies = {"astra62": dict.fromkeys(judge.AXES, 4), "fable52": dict.fromkeys(judge.AXES, 5)}
     replies["fable52"]["format"] = 3
 
     async def stub(clients, judge_cfg, prompt):
-        return judge_cfg["name"], {"text": json.dumps(replies[judge_cfg["name"]]), "tokens_in": 10, "tokens_out": 2,
-                                   "cache_read_tokens": 7}
+        text = json.dumps(replies[judge_cfg["name"]])
+        if prompt.endswith("PROSE") and judge_cfg["name"] == "fable52":
+            text = "Reasoning first.\n\n" + text
+        return judge_cfg["name"], {"text": text, "tokens_in": 10, "tokens_out": 2, "cache_read_tokens": 7}
     global call_with_fallback
     real, call_with_fallback = call_with_fallback, stub
     try:
@@ -539,12 +591,19 @@ def selfcheck():
                "ref_text": "a", "ref_source": "human"}
         out = asyncio.run(judge_one({}, judges, seg, "a"))
         single = asyncio.run(judge_one({}, judges[1:], {**seg, "ref_source": "llm"}, "a"))
+        real_prompt, judge.build_rubric_prompt = judge.build_rubric_prompt, lambda s, c: "rubric PROSE"
+        try:
+            prose = asyncio.run(judge_one({}, judges, seg, "a"))
+        finally:
+            judge.build_rubric_prompt = real_prompt
     finally:
         call_with_fallback = real
     assert out["format"] == 3.5 and out["adequacy"] == 4.5 and out["overall"] == 4.3, out
     assert out["judges_used"] == ["astra62", "fable52"] and out["astra62_cache_read_tokens"] == 7
     assert out["fable52_overall"] == 4.6 and out["chrf"] == 100.0, out
     assert single["judges_used"] == ["fable52"] and single["overall"] == 4.6 and single["chrf"] is None, single
+    assert "fable52_json_extracted" not in out and "astra62_json_extracted" not in prose, (out, prose)
+    assert prose["fable52_json_extracted"] is True and {k: prose[k] for k in out} == out, prose
 
     # regraded_entry: judge-free fields must match the base report exactly.
     def make(i, score, judged=True):

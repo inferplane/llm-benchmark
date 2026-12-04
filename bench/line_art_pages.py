@@ -10,6 +10,7 @@ Reads only the recorded files under `results/line-art/<generation>/`:
     uv run python3 -m bench.line_art_pages selfcheck   # published gallery vs. records
 """
 import html
+import re
 import json
 import shutil
 import sys
@@ -53,6 +54,7 @@ def has_final(word):
 
 
 def ro(word):
+    word = re.sub(r"\s*\([^()]*\)\s*$", "", word)  # the particle follows the word before a parenthetical
     return "으로" if has_final(word) else "로"
 
 
@@ -250,6 +252,8 @@ def piece_card(piece, subject, judge_names, labels):
     model, key = piece["model"], piece["subject"]
     base = f'pieces/{esc(model)}/{esc(key)}'
     raw = (f' · <a href="{base}.txt">원본 응답</a>' if piece["status"] == "generated" else "")
+    usage = (f'${fixed(piece["cost_usd"], 4)} · 출력 {piece["tokens_out"]:,} 토큰' if piece["tokens_out"]
+             else "응답 없음 · 비용 —")
     if piece["passed"]:
         title = piece["metrics"].get("title") or ""
         visual = (f'<img src="{base}.svg" width="800" height="800" loading="lazy" '
@@ -267,10 +271,12 @@ def piece_card(piece, subject, judge_names, labels):
         fence = ('<p><small>코드 펜스로 감싼 응답(프롬프트 위반, 검사기는 펜스를 벗겨 검사)</small></p>'
                  if piece["metrics"].get("fence_stripped") else "")
         detail = (f'<p class="la-title">“{esc(title)}”</p>{fence}<ul class="la-judges">{"".join(lines)}</ul>'
-                  f'<p><small>선 길이 {piece["metrics"].get("length", 0):,.0f} · 세그먼트 {piece["metrics"].get("segments")}'
-                  f' · 잉크 {piece["metrics"].get("ink", 0) * 100:.1f}%</small></p>')
+                  f'<p><small>선 길이 {int(fixed(piece["metrics"].get("length", 0), 0)):,} · 세그먼트 {piece["metrics"].get("segments")}'
+                  f' · 잉크 {fixed(piece["metrics"].get("ink", 0) * 100, 1)}%</small></p>')
     else:
         reasons = "".join(f"<li>{esc(violation_label(v))}</li>" for v in piece["violations"])
+        if piece["metrics"].get("fence_stripped"):
+            reasons += "<li>코드 펜스로 감싼 응답(프롬프트 위반, 검사기는 펜스를 벗겨 검사)</li>"
         if piece.get("error_code"):
             reasons += f"<li><code>{esc(piece['error_code'])}</code></li>"
         heading = "규칙 위반" if piece["status"] == "generated" and not piece["truncated"] else "생성 실패"
@@ -278,7 +284,7 @@ def piece_card(piece, subject, judge_names, labels):
         detail = ""
     return (f'<article class="la-card{" la-failed" if not piece["passed"] else ""}" data-model="{esc(model)}">'
             f'<div class="la-art">{visual}</div><div class="caption"><h3>{esc(model)}</h3>{detail}'
-            f'<p><small>${piece["cost_usd"]:.4f} · 출력 {piece["tokens_out"] or 0:,} 토큰{raw}</small></p></div></article>')
+            f'<p><small>{usage}{raw}</small></p></div></article>')
 
 
 def judge_failure_text(totals):
@@ -294,8 +300,8 @@ def agreement_item(data, labels):
         return ""
     a, b = agr["judges"]
     gaps = " · ".join(f'{esc(k)} {"+" if v["mean_gap"] >= 0 else "−"}{fixed(abs(v["mean_gap"]))}(n={v["pieces"]})' for k, v in agr["gap_by_family"].items())
-    return (f'<li><strong>판정 모델 간 일치.</strong> 두 모델이 모두 판정한 {agr["pieces"]}점에서 주제 인식 결과가 '
-            f'{agr["recognition_agree"]}점 일치했고, 루브릭 평균은 {esc(labels[a])} {fixed(agr["rubric_mean"][0])} · '
+    return (f'<li><strong>판정 모델 간 일치.</strong> 두 모델이 모두 판정한 작품 {agr["pieces"]}개 중 '
+            f'{agr["recognition_agree"]}개에서 주제 인식 결과가 일치했고, 루브릭 평균은 {esc(labels[a])} {fixed(agr["rubric_mean"][0])} · '
             f'{esc(labels[b])} {fixed(agr["rubric_mean"][1])}, 피어슨 상관 {fixed(agr["rubric_pearson"], 3)}입니다. '
             f'계열별 점수 차({esc(labels[a])} − {esc(labels[b])}): {gaps}. 판정 모델과 같은 계열 후보에 유리한 편향은 '
             '보정하지 않았으니 근소한 순위 차는 해석에 주의하세요.</li>')

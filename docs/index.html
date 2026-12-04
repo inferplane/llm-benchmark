@@ -698,7 +698,7 @@
       <dt>데이터셋</dt>
       <dd id="meta-dataset">—</dd>
       <dt>평가 방식</dt>
-      <dd>LLM-as-judge, 서로 다른 두 모델 계열(gpt-5.6-sol · claude-fable-5)이 독립적으로 채점한 뒤 축별로 평균 — 단일 judge의 자체 스타일/제공사 편향을 완화하기 위함입니다. adequacy / terminology / numbers·entities·dates / fluency / format, 각 1–5점. FLORES(인간 참조)만 judge에 참조를 보여주고 chrF를 계산합니다 — 합성 금융문서의 참조는 벤치마크 후보 모델(claude-sonnet-4.5)이 직접 생성했기 때문에 judge/chrF에 노출하면 같은 계열 모델에 유리하게 편향됩니다. 두 트랙(FLORES/synthetic)의 점수는 항상 분리 집계되며 서로 평균 내지 않습니다 — 위 차트의 트랙 선택기로 직접 전환해 확인할 수 있습니다("전체"는 두 트랙을 합친 참고용 숫자이며 금융 도메인 단독 점수가 아닙니다). 판단이 근소한 차이(신뢰구간이 겹치는 경우)는 순위로 단정하지 않는 것을 권장합니다.</dd>
+      <dd>LLM-as-judge, 서로 다른 두 모델 계열이 독립적으로 채점한 뒤 축별로 평균 — 단일 judge의 자체 스타일/제공사 편향을 완화하기 위함입니다. 기본 보기는 gpt-6.2-astra · claude-fable-5.2(둘 다 reasoning effort low)가 같은 번역 응답을 다시 채점한 결과입니다(2026-12-04). 평가자 자신이 후보인 경우(gpt-6.2-astra, claude-fable-5.2)는 그 평가자를 빼고 나머지 한 judge만 채점하므로 두 judge 원점수 기반 지표(통과·위험 의심·불일치)는 비어 있습니다. 이전 기준(gpt-5.6-sol · claude-fable-5, 영어 중심은 astra · claude-fable-5.1) 결과도 위 결과 기준 선택에서 그대로 볼 수 있습니다. adequacy / terminology / numbers·entities·dates / fluency / format, 각 1–5점. FLORES(인간 참조)만 judge에 참조를 보여주고 chrF를 계산합니다 — 합성 금융문서의 참조는 벤치마크 후보 모델(claude-sonnet-4.5)이 직접 생성했기 때문에 judge/chrF에 노출하면 같은 계열 모델에 유리하게 편향됩니다. 두 트랙(FLORES/synthetic)의 점수는 항상 분리 집계되며 서로 평균 내지 않습니다 — 위 차트의 트랙 선택기로 직접 전환해 확인할 수 있습니다("전체"는 두 트랙을 합친 참고용 숫자이며 금융 도메인 단독 점수가 아닙니다). 판단이 근소한 차이(신뢰구간이 겹치는 경우)는 순위로 단정하지 않는 것을 권장합니다.</dd>
       <dt>생성 조건</dt>
       <dd>temperature는 지원 모델에 0을 요청하며, 파라미터 미지원·reasoning 설정 등 모델별 예외가 있습니다. 출력 토큰 상한은 4096입니다. 실제 생성 조건은 모델 상세와 각 실행 기록(manifest)을 기준으로 확인하세요. Bedrock/OpenAI/vLLM 동시성도 다르므로 provider 간 지연시간(latency) 직접 비교는 참고용입니다.</dd>
       <dt>비용 산정</dt>
@@ -712,6 +712,6 @@
 
 </main>
 
-<script src="app.js?v=20261204"></script>
+<script src="app.js?v=20261204c"></script>
 </body>
 </html>

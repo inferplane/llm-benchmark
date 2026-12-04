@@ -1,0 +1,136 @@
+{
+  "run_id": "rejudge-ko-astra62-fable52",
+  "judge_set": "astra62-fable52",
+  "prepared_at": "2026-12-04T01:34:11.734208+00:00",
+  "judge_models": [
+    "openai.gpt-6.2-astra",
+    "us.anthropic.claude-fable-5-2"
+  ],
+  "judges": [
+    {
+      "name": "astra62",
+      "api": "bedrock_mantle",
+      "model_id": "openai.gpt-6.2-astra",
+      "mantle_region": "us-east-1",
+      "mantle_reasoning_effort": "low",
+      "price_in": 8.8,
+      "price_out": 44.0,
+      "price_cache_read": 0.44,
+      "price_cache_write": 11.0,
+      "skip_for_models": [
+        "gpt-6.2-astra"
+      ]
+    },
+    {
+      "name": "fable52",
+      "api": "bedrock",
+      "model_id": "us.anthropic.claude-fable-5-2",
+      "bedrock_reasoning_effort": "low",
+      "price_in": 8.8,
+      "price_out": 44.0,
+      "price_cache_read": 0.22,
+      "price_cache_write": 11.0,
+      "skip_for_models": [
+        "claude-fable-5.2"
+      ],
+      "fallback_name": "fable52-fallback",
+      "fallback_model_id": "us.anthropic.claude-opus-4-8",
+      "fallback_price_in": 5.0,
+      "fallback_price_out": 25.0
+    }
+  ],
+  "base_report": {
+    "path": "docs/results/integrated-2026-12-02.json",
+    "sha256": "4c46ecc343b4b86c2c5916092fee46d688f380a994f1e150d37197d3db9b225a",
+    "run_id": "integrated-2026-12-02"
+  },
+  "dataset_sha256": "fdcd71a74faded38f4060b0521d8918b896bca0dedb60cae4bc44ced66d09583",
+  "dataset_segments": 3300,
+  "source_runs": {
+    "bedrock-claude-haiku-5.5-20261012": {
+      "translations_sha256": "8b3e1557fa35b4bf4bda4cd9e56cc343dce1453687021989342736ad3b699a60",
+      "models": [
+        "claude-haiku-5.5"
+      ]
+    },
+    "bedrock-ext-20261110": {
+      "translations_sha256": "2f31a3f66a8a60980e6e7f7a4dac605c043e033f2b64a736e2f303149f3d2f3c",
+      "models": [
+        "claude-fable-5.2"
+      ]
+    },
+    "bedrock-ext-20261118": {
+      "translations_sha256": "70580f2ca9784c55eefb5d2f80b8b796c3f6d1887d19715cec1d076ebfd84e6f",
+      "models": [
+        "gpt-6.2-astra",
+        "gpt-6.2-sol"
+      ]
+    },
+    "bedrock-ext-20261202": {
+      "translations_sha256": "edb206f38f187d5ed81aee04f05931be547775147293cc182cc7ff334480c1af",
+      "models": [
+        "amazon-ergo-1.0"
+      ]
+    },
+    "bedrock-gpt-6-luna-20260925": {
+      "translations_sha256": "ce3f2472d49f32b5d754b5b8cd1acc28b80f296c341fa9dfb1ea17ec9d4df58f",
+      "models": [
+        "gpt-6-luna"
+      ]
+    },
+    "bedrock-gpt-6.1-terra-20261027": {
+      "translations_sha256": "ad1d179f163c6adc7d255dcde7753a6a9ac18e1de40ea65051a6f2ba91a9d8f3",
+      "models": [
+        "gpt-6.1-terra"
+      ]
+    },
+    "bedrock-kimi-k3-20260920": {
+      "translations_sha256": "5eda0b9f1aba12238d79e5eeba2baf45e5ac2fef1429bcaee0e2b0957e54e180",
+      "models": [
+        "kimi-k3"
+      ]
+    },
+    "full-2026-07-18": {
+      "translations_sha256": "42967dc77d2c364deba12461a2a1edaea1aaa09394e5877c6d92d4bd4e4469ef",
+      "models": [
+        "amazon-translate",
+        "claude-haiku-4.5",
+        "claude-sonnet-4.5",
+        "claude-sonnet-5",
+        "exaone-3.5-32b",
+        "gemma-4-31b-bedrock",
+        "glm-4.7-flash",
+        "gpt-5.4",
+        "gpt-5.5",
+        "gpt-5.6-luna",
+        "gpt-5.6-terra",
+        "gpt-oss-120b",
+        "gpt-oss-20b",
+        "llama-3.1-8b",
+        "llama-3.3-70b",
+        "llama-3.3-70b-bedrock",
+        "llama4-maverick",
+        "llama4-scout",
+        "ministral-14b",
+        "nemotron-nano-3-30b",
+        "nemotron-super-3-120b",
+        "nova-lite",
+        "nova-micro",
+        "nova-pro",
+        "qwen3-235b-a22b",
+        "qwen3-32b",
+        "qwen3.6-27b"
+      ]
+    },
+    "grok-explicit-2026-09-16": {
+      "translations_sha256": "76114455ae0981b66254b02d36e9dc59940d7689dc10535469529eef8477deac",
+      "models": [
+        "grok-4.3",
+        "grok-4.6"
+      ]
+    }
+  },
+  "candidate_regenerated": false,
+  "rows": 122100,
+  "returned": 122086
+}

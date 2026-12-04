@@ -14,6 +14,8 @@ VPC policy; this repo only adds a dedicated GPU NodePool to it, see below). Resu
 JSON and are visualized by a static dashboard on GitHub Pages.
 A second scenario, FinQA-style financial numerical QA, uses a fixed English
 dev subset and deterministic program execution, with separate static reports.
+A third, TAT-QA (200-question official-rule test subset, pinned upstream
+evaluator, no LLM judge), publishes to `docs/tatqa-results/`.
 
 ## Commands
 
@@ -48,6 +50,11 @@ uv run python3 -m bench.finqa_compare --run-id finqa-all-20260918
 uv run python3 -m bench.finqa_compare --selfcheck
 uv run python3 -m bench.finqa_audited selfcheck
 uv run python3 -m bench.finqa_audited report --run-id finqa-audited-20260919
+# TAT-QA (scenarios/tatqa/README.md): freeze the full API roster, then run/resume
+uv run python3 -m bench.tatqa --selfcheck
+uv run python3 -m bench.tatqa run --run-id tatqa-20261027 --freeze-only
+uv run python3 -m bench.tatqa run --run-id tatqa-20261027 --models a,b --parallel-models 4
+uv run python3 -m bench.tatqa report --run-id tatqa-20261027
 # Kimi addition: separate contract, old snapshots/QA grader remain immutable
 uv run python3 -m bench.kimi_benchmark selfcheck
 uv run python3 -m bench.kimi_benchmark verify-parent
@@ -65,6 +72,10 @@ uv run python3 validation/kimi-k3/final_check.py
 # New models (2026-11-10 on): one generic extension pipeline for every surface
 uv run python3 -m bench.model_extension estimate --models claude-fable-5.2 --tag 20261110
 uv run python3 -m bench.model_extension all --models claude-fable-5.2 --tag 20261110 --max-usd 400
+# Primary judge set (astra-6.2 + fable-5.2, dashboard default): regrade published translations
+uv run python3 -m bench.rejudge prepare --surface ko && uv run python3 -m bench.rejudge judge --surface ko --max-usd 2400
+uv run python3 -m bench.rejudge report --surface ko     # same for --surface en
+uv run python3 -m bench.rejudge selfcheck
 uv run python3 tools/bedrock_model_watch.py --dry-run   # What's New triage (Haiku 5.5), no edits
 
 # preview the dashboard locally
@@ -77,10 +88,18 @@ deploy/serve.sh llama-3.1-8b 1        # short name from the case statement, or a
 kubectl --context arn:aws:eks:ap-northeast-2:180294183052:cluster/fsi-demo-cluster -n llm-bench delete deployment vllm   # done with this model
 ```
 
-There is no test suite. Correctness on the money/aggregation path is covered by
-`bench/report.py --selfcheck` (hand-computed assertions); `bench/judge.py`'s
-parsing logic (`parse_scores`, `build_rubric_prompt`) is pure and can be
-exercised directly in a `python3 -c` one-liner without hitting any API.
+There is no test suite. Each pipeline has an offline selfcheck (no API calls)
+— run the ones for the code you touched: `bench.report --selfcheck` (cost math,
+aggregation), `bench.finqa selfcheck`, `bench.finqa_audited selfcheck`,
+`bench.finqa_compare --selfcheck`, `bench.tatqa --selfcheck`,
+`bench.rejudge selfcheck`, `bench.site_frame selfcheck`, `bench.kimi_benchmark selfcheck`, plus
+`bench.model_extension verify --models <m> --tag <tag>` for a frozen contract.
+`bench/judge.py`'s parsing logic (`parse_scores`, `build_rubric_prompt`) is
+pure and can be exercised directly in a `python3 -c` one-liner.
+
+`results/**/*.jsonl` is Git LFS (`.gitattributes`); run `git lfs pull` before
+reading older runs. `docs/**/*.json` is deliberately not LFS — GitHub Pages
+serves it directly.
 
 ## Architecture
 
@@ -134,8 +153,18 @@ unchanged paired judgment, and quality coverage/caps are explicit. Its separate
 reporting policy is recorded after collection and before judging. Do not
 regenerate model answers or alter the 4,096-token cap to make this report pass.
 
+**TAT-QA (`bench/tatqa.py`) has no LLM judge**: exact match / F1 come from
+the vendored upstream evaluator (`bench/vendor/tatqa/`, only its import
+changed); invalid, missing, failed and truncated answers score zero in the full
+200-question denominator. A run freezes every enabled API model before any
+call; `--models` executes a subset of that frozen roster and never edits it;
+a local lock rejects overlapping model execution. Use a new run ID whenever
+frozen code, data, prompt or settings change.
+
 **New models go through `bench/model_extension.py`, not a new one-off
-`*_benchmark.py`.** One extension tag (`YYYYMMDD[letter]`) freezes
+`*_benchmark.py`.** (`haiku_/luna_/terra_/kimi_benchmark.py` and
+`integrated_report.py` are the frozen historical extensions whose recorded
+outputs later reports build on — keep them for replay; don't extend them.) One extension tag (`YYYYMMDD[letter]`) freezes
 `validation/extensions/<tag>/contract.json` (models, bases, datasets, prompts,
 judges, collection-code hashes, cost estimate) before any paid call, then
 composes onto the latest published KO integrated, EN-pivot (both judge sets),
@@ -153,6 +182,37 @@ results publish only when a human merges it. Unverifiable drafts land with
 `omit_temperature = true` in config.toml (`run.register_temperature_omissions`)
 instead of editing the hardcoded sets. Artwork tasks (WHOAMI/Lotte Tower,
 `tools/model_pages.py`) are not part of the automated extension.
+**Don't regenerate the published `docs/models/` pages wholesale with
+`tools/model_pages.py`**: rebuilding no longer reproduces them (a full rebuild
+rewrites most pages; a per-model rebuild drops the Lotte native-retry and
+review history). Make page-wide changes (family labels, navigation) as
+scripted edits that mirror the tool's template output, and update the tool
+in the same change.
+
+**The dashboard's default translation basis is the `astra62-fable52` judge
+set (gpt-6.2-astra + claude-fable-5.2, both effort `low`), graded by
+`bench/rejudge.py`, not `bench/judge.py`.** It re-grades the *recorded*
+translations behind the newest `integrated-*` and `en-pivot-<tag>-judge2`
+reports into `results/rejudge-{ko,en}-astra62-fable52/` and publishes
+`ko-astra62-fable52-<date>` / `en-astra62-fable52-<tag>`; older judge sets and
+reports stay untouched. A separate module because `bench/judge.py` is hashed
+into every frozen extension contract (must stay byte-identical), passes no
+effort to Converse judges and drops cache tokens. `prepare` is append-only:
+a newer base only adds its new models' rows, and earlier rows/source runs
+must be unchanged. Each judge skips its own model (`skip_for_models`), so
+gpt-6.2-astra/claude-fable-5.2 are single-judged (two-judge pass/risk metrics
+empty, as in the EN judge2 precedent). Judge-free fields (segments, failures,
+chrF) and all cost/throughput fields must equal the base report — publish
+asserts it. Models the base never paired with the baseline keep
+`paired_segments` 0. claude-fable-5.2 (Converse, no JSON mode) sometimes
+writes reasoning before the score object, often enough on some inputs that
+retries may not converge; `rejudge.parse_judge_text` parses strictly first and
+only then reads the single trailing JSON object through the same
+`judge.parse_scores` validation, flagging `<judge>_json_extracted` and counting
+it in the report's `regrading` block. `docs/app.js` prefers reports whose `judge_set.name` is
+`PRIMARY_JUDGE_SET`; `model_extension regrade-primary` (last stage of `all`
+and of `model-benchmark.yml`) keeps them current for new models.
+`uv run python3 -m bench.rejudge selfcheck` checks cost math and invariants.
 
 **`config.toml` is the single source of truth for models.** Every model is one
 `[[models]]` table with a `name`, an `api` (`"bedrock"` | `"openai"` |
@@ -554,7 +614,8 @@ than post-processing `<think>` tags out of `output_text`.
   `numbers_entities_dates` axis is still purely LLM-based, not cross-checked
   against a regex-extracted ground truth. Worth adding; not implemented.
 - **Single judge, no pairwise/blind comparison, no human spot-check** — the
-  judge model (`gpt-5.6-sol`) is never shown candidate model names, but
+  judges (default view: `gpt-6.2-astra` + `claude-fable-5.2`; historically
+  `gpt-5.6-sol` + `claude-fable-5`) are never shown candidate model names, but
   same-provider-family bias (judging gpt-5.4/5.5/5.6-terra candidates) isn't
   otherwise mitigated. A second judge on a sample, or blind pairwise A/B for
   close scores, is the documented upgrade path — not built.

@@ -42,6 +42,9 @@
     --site-ink: var(--ink); --site-muted: var(--ink-2); --site-line: var(--gridline);
     --site-accent: var(--gold-emphasis); --site-accent-soft: var(--gold-soft);
   }
+  /* Light theme: the shared navigation uses site.css's own line and tab
+     colours, so the bar looks the same as on the other tabs. */
+  :root[data-theme="light"] { --site-line: #d9d1bf; --site-accent-soft: #eee3cc; }
   /* Dark theme: a lighter focus ring keeps 3:1 against the dark nav. */
   html:root:not([data-theme="light"]) { --site-focus: #6AA7FF; }
   :root[data-theme="light"] {

@@ -44,6 +44,7 @@ from pathlib import Path
 from types import SimpleNamespace
 
 from bench import finqa, finqa_audited as qa, finqa_compare, judge, report, run, tatqa
+from bench import site_frame
 
 ROOT = finqa.ROOT
 VALIDATION = ROOT / "validation/extensions"
@@ -701,6 +702,7 @@ def publish_qa(result, names):
     page += "<details><summary>평가 규약</summary><pre>" + esc(result["policy"]) + "</pre></details></html>"
     finqa.write_json(finqa.REPORTS / f"{result['run_id']}.json", result)
     (finqa.REPORTS / f"{result['run_id']}.html").write_text(page)
+    site_frame.apply(finqa.REPORTS / f"{result['run_id']}.html")  # shared site navigation/style
     index_path = finqa.REPORTS / "index.json"
     index = read(index_path)
     label = f"{', '.join(names)} 추가 · {title}"

@@ -121,6 +121,43 @@ fallback_model_id = "us.anthropic.claude-opus-4-8"
 fallback_price_in = 5.00
 fallback_price_out = 25.00
 
+# Third judge set, the dashboard default from 2026-12-04 (KO and EN). Graded by
+# bench/rejudge.py, not bench.judge, so bench/judge.py (a hash-bound collection
+# file of every frozen extension contract) stays unchanged. Both judges run at
+# effort "low": mantle `reasoning.effort` for astra (same as the astra
+# candidate), Converse `output_config.effort` for fable-5.2, whose adaptive
+# thinking cannot be disabled. 2026-12-04 pilot (100 KO/EN prompts, flores and
+# synthetic): fable-5.2 at provider-default effort wrote 118-707 output tokens
+# per judgment vs 48 at low, mean |overall| shift 0.068. Prices are the
+# candidate entries' (US CRIS, verified at their addition). Each judge skips its
+# own candidate, so those two models get single-judge rows (`judges_used`).
+[[scenario.translation.judge_sets.astra62-fable52]]
+name = "astra62"
+api = "bedrock_mantle"
+model_id = "openai.gpt-6.2-astra"
+mantle_region = "us-east-1"
+mantle_reasoning_effort = "low"
+price_in = 8.80
+price_out = 44.00
+price_cache_read = 0.44
+price_cache_write = 11.00
+skip_for_models = ["gpt-6.2-astra"]
+
+[[scenario.translation.judge_sets.astra62-fable52]]
+name = "fable52"
+api = "bedrock"
+model_id = "us.anthropic.claude-fable-5-2"
+bedrock_reasoning_effort = "low"
+price_in = 8.80
+price_out = 44.00
+price_cache_read = 0.22
+price_cache_write = 11.00
+skip_for_models = ["claude-fable-5.2"]
+fallback_name = "fable52-fallback"
+fallback_model_id = "us.anthropic.claude-opus-4-8"
+fallback_price_in = 5.00
+fallback_price_out = 25.00
+
 # FLORES-200(flores_plus) language codes, indexed by the ISO code above
 [scenario.translation.flores_codes]
 ko = "kor_Hang"

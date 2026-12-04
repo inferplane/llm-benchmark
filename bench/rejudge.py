@@ -406,6 +406,58 @@ def regraded_entry(base_entry, rows, baseline_rows, check=JUDGE_FREE):
     return entry
 
 
+def spearman(xs, ys):
+    def ranks(v):
+        order = sorted(range(len(v)), key=lambda i: v[i])
+        out = [0.0] * len(v)
+        i = 0
+        while i < len(order):
+            j = i
+            while j + 1 < len(order) and v[order[j + 1]] == v[order[i]]:
+                j += 1
+            for k in range(i, j + 1):
+                out[order[k]] = (i + j) / 2 + 1
+            i = j + 1
+        return out
+    rx, ry = ranks(xs), ranks(ys)
+    mx, my = sum(rx) / len(rx), sum(ry) / len(ry)
+    cov = sum((a - mx) * (b - my) for a, b in zip(rx, ry))
+    var = (sum((a - mx) ** 2 for a in rx) * sum((b - my) ** 2 for b in ry)) ** 0.5
+    return cov / var if var else None
+
+
+def interpretation(surface, out, base, judges):
+    """Data-backed reading of the regrade against the base report's judges."""
+    old = {m["name"]: m["aggregate"].get("judge_overall") for m in base["models"]}
+    new = {m["name"]: m["aggregate"].get("judge_overall") for m in out["models"]}
+    names = [n for n in new if new[n] is not None and old.get(n) is not None]
+    shift = sum(new[n] - old[n] for n in names) / len(names)
+    rho = spearman([old[n] for n in names], [new[n] for n in names])
+    rank = lambda d: {n: i + 1 for i, n in enumerate(sorted(names, key=lambda n: (-d[n], n)))}
+    ro, rn = rank(old), rank(new)
+    movers = [n for n in sorted(names, key=lambda n: (-abs(ro[n] - rn[n]), n)) if ro[n] != rn[n]][:3]
+    single = sorted({m for j in judges for m in j.get("skip_for_models", ())} & set(new))
+    # The base reports' judge sets: KO integrated = scenario default judges,
+    # EN judge2 = astra-fable51 (bench.model_extension.ALT_JUDGE_SET).
+    scenario = run.load_config()["scenario"]["translation"]
+    base_set = scenario["judges"] if surface == "ko" else scenario["judge_sets"]["astra-fable51"]
+    old_judges = " · ".join(j["model_id"] for j in base_set)
+    language = "한국어↔15개 언어 · 3300개 입력" if surface == "ko" else "영어↔14개 언어 · 3080개 입력"
+    text = (f"{language} · {len(out['models'])}개 모델의 기록된 번역을 gpt-6.2-astra · claude-fable-5.2"
+            f"(둘 다 reasoning effort low)로 다시 채점했습니다. 번역은 다시 생성하지 않았고, 번역 실패·chrF·비용·처리량은 "
+            f"기준 리포트({base['run_id']}, 평가자 {old_judges})와 같습니다. "
+            f"종합 점수는 모델 평균 {shift:+.3f}점 달라졌고, 이전 평가자 기준 순위와의 Spearman 상관은 {rho:.3f}입니다. "
+            + ("순위 변화가 큰 모델: " + ", ".join(f"{n} {ro[n]}→{rn[n]}위" for n in movers) + ". " if movers
+               else "모델 순위는 그대로입니다. "))
+    if single:
+        text += (f"평가자와 같은 모델({', '.join(single)})은 나머지 한 평가자만 채점했습니다. 두 평가자 원점수가 필요한 "
+                 "통과·위험 의심·불일치 지표는 이 모델들에 없고, 종합 점수도 단일 평가자 기준이라 다른 모델과 직접 비교할 때 주의하세요. ")
+    failed = out["regrading"]["failed_judgment_attempts"]
+    if failed:
+        text += f"평가 요청 실패 {failed}건은 같은 설정으로 재시도했고, 비용은 최종 성공 채점 기준 추정치입니다."
+    return text.strip()
+
+
 def publish(surface, allow_pending=False):
     spec = SURFACES[surface]
     cfg = run.load_config()
@@ -444,9 +496,7 @@ def publish(surface, allow_pending=False):
     out["title"] = titles[surface]
     if surface == "en":
         out["default"] = True
-    note = SURFACES[surface].get("interpretation_path")
-    if note and Path(note).exists():
-        out["interpretation"] = Path(note).read_text(encoding="utf-8").strip()
+    out["interpretation"] = interpretation(surface, out, base, judges)
     if allow_pending:
         return out
     path = DOCS / f"{publish_name}.json"

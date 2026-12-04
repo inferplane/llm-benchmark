@@ -14,11 +14,12 @@ const B = window.BenchmarkView;
 // (language-pair heatmap, translation samples) are specific enough to
 // translation that a structurally different scenario needs its own page
 // rather than being squeezed into this one's conditional rendering.
+// Same labels and order as the static <nav class="site-nav"> on every tab.
 const SCENARIOS = [
-  { id: "translation", name: "언어별 번역 품질", href: "index.html" },
+  { id: "translation", name: "번역 품질", href: "index.html" },
   { id: "finqa", name: "FinQA · 감사 20문항", href: "finqa.html" },
   { id: "tatqa", name: "TAT-QA · 200문항", href: "tatqa.html" },
-  { id: "models", name: "모델이 만든 미디어아트 ↗", href: "models/" },
+  { id: "models", name: "모델이 만든 미디어아트", href: "models/" },
 ];
 
 function renderScenarioNav() {
@@ -26,7 +27,7 @@ function renderScenarioNav() {
   if (!el) return;
   el.innerHTML = SCENARIOS.map((s) => {
     const active = location.pathname.endsWith(`/${s.href}`) || (s.href === "index.html" && /\/(index\.html)?$/.test(location.pathname));
-    return `<a href="${s.href}"${active ? ' class="active"' : ""}>${escapeHtml(s.name)}</a>`;
+    return `<a href="${s.href}"${active ? ' aria-current="page"' : ""}>${escapeHtml(s.name)}</a>`;
   }).join("");
 }
 
@@ -1069,10 +1070,19 @@ function renderAll() {
 // latest integrated report, then the latest report flagged `default` — so every
 // direction shows what has been measured. A (model, pair) key is never overwritten,
 // and a model with no measurement in a direction simply gets an empty cell.
+// Reports graded by the primary judge set (config.toml judge_sets, regraded by
+// bench/rejudge.py) win over older judge sets; index.json order decides only
+// among reports of the same judge set.
+const PRIMARY_JUDGE_SET = "astra62-fable52";
+function latestReport(pred) {
+  return state.reports.findLast((r) => pred(r) && r.judge_set?.name === PRIMARY_JUDGE_SET) ||
+    state.reports.findLast(pred);
+}
+
 function mergedPairsByModel(report) {
   const sources = [report];
-  const extra = [state.reports.findLast((r) => r.report_kind === "integrated"),
-                 state.reports.findLast((r) => r.default === true)];
+  const extra = [latestReport((r) => r.report_kind === "integrated"),
+                 latestReport((r) => r.default === true)];
   for (const r of extra) if (r && !sources.some((x) => x.run_id === r.run_id)) sources.push(r);
   const byName = new Map();
   const used = new Set();
@@ -1178,8 +1188,8 @@ async function init() {
 
   const select = document.getElementById("run-select");
   select.innerHTML = state.reports.map((r, i) => `<option value="${i}">${escapeHtml(r.title || r.run_id)}</option>`).join("");
-  const flaggedIndex = state.reports.findLastIndex((r) => r.default === true);
-  const integratedIndex = state.reports.findLastIndex((r) => r.report_kind === "integrated");
+  const flaggedIndex = state.reports.indexOf(latestReport((r) => r.default === true));
+  const integratedIndex = state.reports.indexOf(latestReport((r) => r.report_kind === "integrated"));
   select.selectedIndex = flaggedIndex >= 0 ? flaggedIndex : integratedIndex >= 0 ? integratedIndex : state.reports.length - 1;
   state.current = state.reports[select.selectedIndex];
   pickHeatmapDirection(state.current); // open on a direction this report actually measured

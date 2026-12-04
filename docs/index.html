@@ -7,7 +7,7 @@
 <link rel="icon" type="image/svg+xml" href="favicon.svg">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,600;9..144,700&family=Inter:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet">
 <link href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.css" rel="stylesheet">
 <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.4/dist/chart.umd.min.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/chartjs-plugin-zoom@2.0.1/dist/chartjs-plugin-zoom.min.js"></script>
@@ -21,7 +21,7 @@
     --surface-2:   #182238;
     --ink:         #F5F3EC;
     --ink-2:       #AEB6C9;
-    --ink-muted:   #6E7690;
+    --ink-muted:   #8F97B0;
     --gridline:    #263047;
     --border:      rgba(245,243,236,0.10);
     --gold:        #C79A46;
@@ -35,6 +35,18 @@
     --translate:      #17a589;
     --good-bg:     rgba(46,158,140,0.14);
   }
+  /* Shared site tokens follow this page's light/dark theme. html:root outranks
+     site.css's :root defaults, which load after this block. */
+  html:root {
+    --site-page: var(--page); --site-surface: var(--surface); --site-soft: var(--surface-2);
+    --site-ink: var(--ink); --site-muted: var(--ink-2); --site-line: var(--gridline);
+    --site-accent: var(--gold-emphasis); --site-accent-soft: var(--gold-soft);
+  }
+  /* Light theme: the shared navigation uses site.css's own line and tab
+     colours, so the bar looks the same as on the other tabs. */
+  :root[data-theme="light"] { --site-line: #d9d1bf; --site-accent-soft: #eee3cc; }
+  /* Dark theme: a lighter focus ring keeps 3:1 against the dark nav. */
+  html:root:not([data-theme="light"]) { --site-focus: #6AA7FF; }
   :root[data-theme="light"] {
     color-scheme: light;
     --page:        #F6F3EA;
@@ -42,7 +54,7 @@
     --surface-2:   #FBF9F2;
     --ink:         #17140C;
     --ink-2:       #4B4638;
-    --ink-muted:   #86806E;
+    --ink-muted:   #6A6453;
     --gridline:    #E5DFCC;
     --border:      rgba(23,20,12,0.10);
     --gold:        #A87A2E;
@@ -65,35 +77,13 @@
     -webkit-font-smoothing: antialiased;
   }
   .mono { font-family: "IBM Plex Mono", "Pretendard Variable", ui-monospace, monospace; font-variant-numeric: tabular-nums; }
-  a { color: var(--gold); }
+  a { color: var(--gold-emphasis); }
 
-  /* Scenario nav — each benchmark has its own page. This repo's
-     bench pipeline is designed to grow a second, structurally different
-     scenario (e.g. document parsing) later (see CLAUDE.md). Mirrors
-     ../aws-ec2-benchmark/site's navbar-over-a-TABS-array pattern: adding a
-     scenario is one entry in SCENARIOS (docs/app.js) + that scenario's own
-     page, not a shared conditional-rendering mega-app. */
-  .scenario-nav { background: var(--surface-2); border-bottom: 1px solid var(--border); }
-  .scenario-nav-inner {
-    max-width: 1180px; margin: 0 auto; padding: 0 clamp(16px, 4vw, 48px);
-    display: flex; align-items: center; gap: 12px; min-height: 44px; flex-wrap: wrap; padding-block: 8px;
-  }
-  .scenario-nav-brand {
-    font-family: "IBM Plex Mono", "Pretendard Variable", monospace;
-    font-size: 11.5px; letter-spacing: 0.08em; text-transform: uppercase; color: var(--ink-muted);
-  }
-  .scenario-nav-links { display: flex; gap: 4px; flex-wrap: wrap; }
-  .scenario-nav-links a {
-    font-family: "IBM Plex Mono", "Pretendard Variable", monospace;
-    font-size: 12.5px; color: var(--ink-2); text-decoration: none;
-    padding: 5px 10px; border-radius: 4px;
-  }
-  .scenario-nav-links a:hover { background: var(--surface); color: var(--ink); }
-  .scenario-nav-links a.active { background: var(--gold-soft); color: var(--gold); }
+  /* Navigation and page header come from site.css (shared by every tab). */
 
   .masthead {
     border-bottom: 1px solid var(--border);
-    padding: 28px clamp(16px, 4vw, 48px) 22px;
+    padding: 44px max(var(--site-gutter), calc((100% - var(--site-max)) / 2 + var(--site-gutter))) 28px;
     display: flex;
     flex-wrap: wrap;
     align-items: flex-end;
@@ -101,34 +91,12 @@
     gap: 16px;
   }
   .masthead > div { min-width: 0; max-width: 100%; }
-  .masthead .ticker-rule {
-    font-family: "IBM Plex Mono", "Pretendard Variable", monospace;
-    font-size: 11px;
-    letter-spacing: 0.12em;
-    color: var(--gold);
-    text-transform: uppercase;
-    margin: 0 0 6px;
-  }
-  .masthead h1 {
-    font-family: "Fraunces", "Pretendard Variable", serif;
-    font-weight: 600;
-    font-size: clamp(24px, 3.4vw, 34px);
-    margin: 0;
-    letter-spacing: -0.01em;
-  }
-  .masthead .sub {
-    color: var(--ink-2);
-    font-size: 14px;
-    margin: 6px 0 0;
-    max-width: 62ch;
-    overflow-wrap: anywhere;
-  }
+  .masthead .site-lede { margin: 0; overflow-wrap: anywhere; }
   .masthead-controls {
     display: flex;
     align-items: center;
     gap: 10px;
-    font-family: "IBM Plex Mono", "Pretendard Variable", monospace;
-    font-size: 12.5px;
+    font-size: 19px;
   }
   .masthead-controls select { min-width: 0; flex: 1; }
   .masthead-controls button { flex-shrink: 0; }
@@ -136,56 +104,60 @@
     background: var(--surface);
     color: var(--ink);
     border: 1px solid var(--border);
-    border-radius: 4px;
-    padding: 7px 10px;
+    border-radius: 6px;
+    padding: 8px 12px;
+    min-height: 44px;
     font: inherit;
-    font-family: "IBM Plex Mono", "Pretendard Variable", monospace;
     cursor: pointer;
   }
   button.theme-toggle { padding: 7px 11px; }
 
-  main { padding: 8px clamp(16px, 4vw, 48px) 60px; max-width: 1180px; margin: 0 auto; }
+  main { padding: 8px var(--site-gutter) 60px; max-width: var(--site-max); margin: 0 auto; }
 
   section.panel {
-    margin-top: 34px;
+    margin-top: 26px;
     background: var(--surface);
     border: 1px solid var(--border);
-    border-radius: 8px;
-    padding: 22px clamp(16px, 3vw, 28px) 26px;
+    border-radius: var(--site-radius);
+    padding: 26px clamp(16px, 3vw, 28px) 28px;
   }
   .panel-head { display: flex; justify-content: space-between; align-items: baseline; flex-wrap: wrap; gap: 10px; margin-bottom: 4px; }
+  /* Panel headings use the shared type (site.css): same scale as FinQA/TAT-QA. */
   .panel-head h2 {
-    font-family: "Fraunces", "Pretendard Variable", serif;
-    font-weight: 600;
-    font-size: 19px;
+    font-family: var(--site-font);
+    font-weight: 700;
+    font-size: clamp(21px, 2.5vw, 24px);
+    letter-spacing: -.015em;
     margin: 0;
   }
   .panel-head .eyebrow {
-    font-family: "IBM Plex Mono", "Pretendard Variable", monospace;
-    font-size: 10.5px;
-    letter-spacing: 0.1em;
+    font-family: var(--site-font);
+    font-size: 19px;
+    font-weight: 650;
+    letter-spacing: 0.08em;
     text-transform: uppercase;
-    color: var(--gold);
+    color: var(--gold-emphasis);
   }
   .subpanel-head {
     display: flex; justify-content: space-between; align-items: baseline; flex-wrap: wrap; gap: 10px;
     margin: 30px 0 4px; padding-top: 18px; border-top: 1px solid var(--border);
   }
   .subpanel-head h3 {
-    font-family: "Fraunces", "Pretendard Variable", serif;
+    font-family: var(--site-font);
     font-weight: 600;
     font-size: 15px;
     margin: 0;
     color: var(--ink-2);
   }
   .subpanel-head .eyebrow {
-    font-family: "IBM Plex Mono", "Pretendard Variable", monospace;
-    font-size: 10px;
-    letter-spacing: 0.1em;
+    font-family: var(--site-font);
+    font-size: 19px;
+    font-weight: 650;
+    letter-spacing: 0.08em;
     text-transform: uppercase;
-    color: var(--ink-muted);
+    color: var(--gold-emphasis);
   }
-  .panel-note { color: var(--ink-muted); font-size: 13px; margin: 2px 0 18px; }
+  .panel-note { color: var(--ink-2); font-size: 19px; line-height: 1.65; margin: 6px 0 18px; }
 
   .chart-wrap { position: relative; height: 420px; }
   .chart-wrap.short { height: 300px; }
@@ -216,7 +188,7 @@
     font-size: 12px;
     cursor: pointer;
   }
-  .toggle-group button.active { background: var(--gold-soft); color: var(--gold); }
+  .toggle-group button.active { background: var(--gold-soft); color: var(--gold-emphasis); }
   .toggle-group button + button { border-left: 1px solid var(--border); }
 
   table.heatmap { border-collapse: collapse; width: 100%; font-size: 12.5px; }
@@ -284,9 +256,9 @@
   .md-content > *:first-child { margin-top: 0; }
   .md-content > *:last-child { margin-bottom: 0; }
   .md-content p { margin: 0 0 10px; }
-  .md-content strong { color: var(--gold); font-weight: 600; }
+  .md-content strong { color: var(--gold-emphasis); font-weight: 600; }
   .md-content h1, .md-content h2, .md-content h3, .md-content h4 {
-    font-family: "Fraunces", "Pretendard Variable", serif;
+    font-family: var(--site-font);
     font-weight: 600; line-height: 1.3; color: var(--ink); margin: 14px 0 8px;
   }
   .md-content h1 { font-size: 16px; }
@@ -298,7 +270,7 @@
   .md-content pre { background: var(--surface-2); border-radius: 6px; padding: 10px 12px; overflow-x: auto; }
   .md-content pre code { background: none; padding: 0; }
   .md-content blockquote { margin: 0 0 10px; padding-left: 12px; border-left: 2px solid var(--border); color: var(--ink-2); }
-  .md-content a { color: var(--gold); }
+  .md-content a { color: var(--gold-emphasis); }
   .md-content hr { border: none; border-top: 1px solid var(--border); margin: 12px 0; }
   .md-content table { border-collapse: collapse; width: 100%; margin: 4px 0 10px; font-size: 12.5px; }
   .md-content th, .md-content td { padding: 6px 8px; text-align: left; border: 1px solid var(--gridline); }
@@ -376,8 +348,7 @@
     position: sticky; left: 0; z-index: 1;
     background: var(--surface); box-shadow: 1px 0 0 var(--gridline);
   }
-  #quality-panel .panel-head h2,
-  #interpretation-panel .panel-head h2 { font-size: 1.5rem; }
+
   .run-provenance {
     margin: 22px 0 0; padding: 12px 16px;
     border-left: 3px solid var(--gold); border-radius: 4px;
@@ -405,6 +376,8 @@
   footer.methodology dt { color: var(--ink-2); font-family: "IBM Plex Mono", "Pretendard Variable", monospace; font-size: 11px; margin-top: 10px; }
   footer.methodology dd { margin: 2px 0 0; }
 
+  /* Same header top spacing as FinQA/TAT-QA/models on phones. */
+  @media (max-width: 600px) { .masthead { padding-top: 28px; } }
   @media (max-width: 560px) {
     .masthead { flex-direction: column; align-items: flex-start; }
     .masthead-controls { width: 100%; }
@@ -421,32 +394,38 @@
       position: absolute; top: 1em; left: 10px; margin: 0;
     }
   }
+  /* Readability floor shared with the other tabs (site.css): informative text
+     and controls outside the dense data tables and chart canvases stay >= 19px. */
+  main :is(p, label, summary, h3, dt, dd, button, select, span):not(table *, .chart-wrap *) { font-size: max(19px, 1em); }
+  main .eyebrow { font-size: 19px; }
+  /* Dense comparison tables keep their compact type (customer.css sizes apply to the cards). */
+  main table .customer-cost-note { font-size: 11px; }
+  main table .model-family { font-size: 12px; }
 </style>
-<link rel="stylesheet" href="customer.css?v=customer-20260925">
+<link rel="stylesheet" href="site.css?v=20261204">
+<link rel="stylesheet" href="customer.css?v=20261204">
 <script src="customer.js?v=customer-20260925"></script>
 </head>
 <body>
 
-<nav class="scenario-nav">
-  <div class="scenario-nav-inner">
-    <span class="scenario-nav-brand">LLM 벤치마크</span>
-    <div class="scenario-nav-links" id="scenario-nav-links">
-      <a href="index.html" class="active">번역: KO ↔ 15언어</a>
-      <a href="finqa.html">FinQA · 감사 20문항</a>
-      <a href="tatqa.html">TAT-QA · 200문항</a>
-      <a href="models/">모델별 구현 · 미디어아트 / 3D ↗</a>
-    </div>
+<nav class="site-nav" aria-label="벤치마크"><div class="site-nav-inner">
+  <a class="site-nav-brand" href="index.html">LLM 벤치마크</a>
+  <div class="site-nav-links" id="scenario-nav-links">
+    <a href="index.html" aria-current="page">번역 품질</a>
+    <a href="finqa.html">FinQA · 감사 20문항</a>
+    <a href="tatqa.html">TAT-QA · 200문항</a>
+    <a href="models/">모델이 만든 미디어아트</a>
   </div>
-</nav>
+</div></nav>
 
 <header class="masthead">
   <div>
-    <p class="ticker-rule">LLM ADOPTION GUIDE · TRANSLATION</p>
-    <h1>우리 업무에 맞는 번역 모델 찾기</h1>
-    <p class="sub" id="run-summary">불러오는 중…</p>
+    <p class="site-eyebrow">LLM ADOPTION GUIDE · TRANSLATION</p>
+    <h1 class="site-title">우리 업무에 맞는 번역 모델 찾기</h1>
+    <p class="site-lede" id="run-summary">불러오는 중…</p>
   </div>
   <div class="masthead-controls">
-    <label for="run-select" style="color:var(--ink-muted)">결과 기준</label>
+    <label for="run-select" style="color:var(--ink-2)">결과 기준</label>
     <select id="run-select"></select>
     <button class="theme-toggle" id="theme-toggle" title="라이트/다크 전환" aria-label="테마 전환">◐</button>
   </div>
@@ -719,7 +698,7 @@
       <dt>데이터셋</dt>
       <dd id="meta-dataset">—</dd>
       <dt>평가 방식</dt>
-      <dd>LLM-as-judge, 서로 다른 두 모델 계열(gpt-5.6-sol · claude-fable-5)이 독립적으로 채점한 뒤 축별로 평균 — 단일 judge의 자체 스타일/제공사 편향을 완화하기 위함입니다. adequacy / terminology / numbers·entities·dates / fluency / format, 각 1–5점. FLORES(인간 참조)만 judge에 참조를 보여주고 chrF를 계산합니다 — 합성 금융문서의 참조는 벤치마크 후보 모델(claude-sonnet-4.5)이 직접 생성했기 때문에 judge/chrF에 노출하면 같은 계열 모델에 유리하게 편향됩니다. 두 트랙(FLORES/synthetic)의 점수는 항상 분리 집계되며 서로 평균 내지 않습니다 — 위 차트의 트랙 선택기로 직접 전환해 확인할 수 있습니다("전체"는 두 트랙을 합친 참고용 숫자이며 금융 도메인 단독 점수가 아닙니다). 판단이 근소한 차이(신뢰구간이 겹치는 경우)는 순위로 단정하지 않는 것을 권장합니다.</dd>
+      <dd>LLM-as-judge, 서로 다른 두 모델 계열이 독립적으로 채점한 뒤 축별로 평균 — 단일 judge의 자체 스타일/제공사 편향을 완화하기 위함입니다. 기본 보기는 gpt-6.2-astra · claude-fable-5.2(둘 다 reasoning effort low)가 같은 번역 응답을 다시 채점한 결과입니다(2026-12-04). 평가자 자신이 후보인 경우(gpt-6.2-astra, claude-fable-5.2)는 그 평가자를 빼고 나머지 한 judge만 채점하므로 두 judge 원점수 기반 지표(통과·위험 의심·불일치)는 비어 있습니다. 이전 기준(gpt-5.6-sol · claude-fable-5, 영어 중심은 astra · claude-fable-5.1) 결과도 위 결과 기준 선택에서 그대로 볼 수 있습니다. adequacy / terminology / numbers·entities·dates / fluency / format, 각 1–5점. FLORES(인간 참조)만 judge에 참조를 보여주고 chrF를 계산합니다 — 합성 금융문서의 참조는 벤치마크 후보 모델(claude-sonnet-4.5)이 직접 생성했기 때문에 judge/chrF에 노출하면 같은 계열 모델에 유리하게 편향됩니다. 두 트랙(FLORES/synthetic)의 점수는 항상 분리 집계되며 서로 평균 내지 않습니다 — 위 차트의 트랙 선택기로 직접 전환해 확인할 수 있습니다("전체"는 두 트랙을 합친 참고용 숫자이며 금융 도메인 단독 점수가 아닙니다). 판단이 근소한 차이(신뢰구간이 겹치는 경우)는 순위로 단정하지 않는 것을 권장합니다.</dd>
       <dt>생성 조건</dt>
       <dd>temperature는 지원 모델에 0을 요청하며, 파라미터 미지원·reasoning 설정 등 모델별 예외가 있습니다. 출력 토큰 상한은 4096입니다. 실제 생성 조건은 모델 상세와 각 실행 기록(manifest)을 기준으로 확인하세요. Bedrock/OpenAI/vLLM 동시성도 다르므로 provider 간 지연시간(latency) 직접 비교는 참고용입니다.</dd>
       <dt>비용 산정</dt>
@@ -733,6 +712,6 @@
 
 </main>
 
-<script src="app.js?v=tatqa-20261027"></script>
+<script src="app.js?v=20261204c"></script>
 </body>
 </html>

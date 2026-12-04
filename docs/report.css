@@ -1,0 +1,49 @@
+/* Generated FinQA detail reports (docs/finqa-results/*.html) in the shared
+   site frame. bench/site_frame.py adds this stylesheet and the navigation
+   after each report's own inline <style>, so these rules override it; the
+   report body itself stays as its generator wrote it. */
+@import url("https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.css");
+@import url("site.css?v=20261204");
+
+:root { color-scheme: light; }
+* { box-sizing: border-box; }
+body {
+  margin: 0; background: var(--site-page); color: var(--site-ink);
+  font: 19px/1.7 var(--site-font); overflow-wrap: anywhere;
+}
+a { color: var(--site-accent); text-decoration: underline; text-underline-offset: 4px; }
+a:focus-visible, summary:focus-visible { outline: 3px solid var(--site-focus); outline-offset: 3px; }
+
+.report { max-width: var(--site-max); margin: 0 auto; padding: 0 var(--site-gutter) 80px; }
+.report-crumb { margin: 0; padding: 18px 0 0; color: var(--site-muted); }
+.report h1 {
+  font-family: var(--site-font); font-size: clamp(30px, 4.2vw, 46px); line-height: 1.28;
+  letter-spacing: -.025em; font-weight: 700; color: var(--site-ink); margin: 36px 0 18px;
+  word-break: keep-all;
+}
+.report h2 { font-size: 26px; font-weight: 700; margin: 36px 0 12px; }
+.report h3 { font-size: 21px; font-weight: 700; margin: 28px 0 10px; }
+.report p { color: var(--site-muted); max-width: 900px; margin: 0 0 12px; }
+.report strong { color: var(--site-ink); }
+
+/* Tables: the reports' own scroll wrappers stay; bare tables scroll too. */
+.report .scroll, .report > table { overflow: auto; margin: 20px 0 28px; }
+.report > table { display: block; }
+.report table {
+  border-collapse: collapse; background: var(--site-surface);
+  border: 1px solid var(--site-line); border-radius: var(--site-radius);
+}
+.report th, .report td { padding: 10px 14px; border: 1px solid var(--site-line); font-variant-numeric: tabular-nums; }
+.report th { background: var(--site-soft); color: var(--site-ink); font-weight: 650; }
+
+/* Per-model evidence: raw responses, grading and settings. */
+.report details {
+  background: var(--site-surface); border: 1px solid var(--site-line);
+  border-radius: var(--site-radius); margin: 10px 0; padding: 0 18px;
+}
+.report summary { cursor: pointer; padding: 12px 0; font-weight: 600; min-height: 44px; }
+.report details[open] summary { border-bottom: 1px solid var(--site-line); margin-bottom: 12px; }
+.report pre {
+  font: 19px/1.55 var(--site-mono); white-space: pre-wrap; color: var(--site-ink);
+  background: var(--site-soft); border-radius: 8px; padding: 12px 14px; margin: 0 0 12px;
+}

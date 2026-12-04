@@ -6,6 +6,7 @@
   "bedrock-gpt-6-luna-20260925.json",
   "bedrock-gpt-6.1-terra-20261027.json",
   "bedrock-kimi-k3-20260920.json",
+  "en-astra62-fable52-20261202.json",
   "en-pivot-20261019-judge2.json",
   "en-pivot-20261019.json",
   "en-pivot-20261027-judge2.json",
@@ -35,5 +36,6 @@
   "integrated-2026-10-27.json",
   "integrated-2026-11-10.json",
   "integrated-2026-11-18.json",
-  "integrated-2026-12-02.json"
+  "integrated-2026-12-02.json",
+  "ko-astra62-fable52-2026-12-02.json"
 ]

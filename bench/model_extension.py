@@ -11,8 +11,14 @@ models, samples or evaluations:
 * Korean translation, explicit cohort: 3,300 segments, sol + fable-5 judges
   -> ``docs/results/integrated-YYYY-MM-DD.json``
 * English pivot: 3,080 segments, graded once per judge set
-  (sol + fable-5, and astra + fable-5.1 which stays the dashboard default)
+  (sol + fable-5, and astra + fable-5.1)
   -> ``docs/results/en-pivot-<tag>.json`` and ``-judge2``
+* Primary judge set (astra-6.2 + fable-5.2, the dashboard default since
+  2026-12-04): after the reports above are published, ``regrade-primary``
+  grades the same KO and EN translations through ``bench.rejudge`` and
+  republishes ``ko-astra62-fable52-<date>`` / ``en-astra62-fable52-<tag>``.
+  bench.rejudge is not a collection file: the judge set's config entry is
+  recorded in the contract like the others, but its grading code is not.
 * Audited financial QA (20 questions) -> ``docs/finqa-results/finqa-ext-<tag>``
 * TAT-QA 200 -> ``docs/tatqa-results/tatqa-api-200-<tag>.json``
 
@@ -43,7 +49,8 @@ from datetime import datetime, timezone
 from pathlib import Path
 from types import SimpleNamespace
 
-from bench import finqa, finqa_audited as qa, finqa_compare, judge, report, run, tatqa
+from bench import finqa, finqa_audited as qa, finqa_compare, judge, rejudge, report, run, tatqa
+from bench import site_frame
 
 ROOT = finqa.ROOT
 VALIDATION = ROOT / "validation/extensions"
@@ -55,6 +62,7 @@ KO_SEGMENTS, EN_SEGMENTS, QA_QUESTIONS, TATQA_QUESTIONS = 3300, 3080, 20, 200
 ALT_JUDGE_SET = "astra-fable51"
 TAG = re.compile(r"\d{8}[a-z]?")
 STAGES = ("ko", "en", "qa", "tatqa")
+PRIMARY_SEGMENTS = {"ko": KO_SEGMENTS, "en": EN_SEGMENTS}  # surfaces graded by bench.rejudge
 POLICY = (
     "One candidate attempt per scheduled input with configured transport retries; an interrupted "
     "collection resumes only inputs without any recorded attempt. No candidate regeneration, "
@@ -227,7 +235,13 @@ def verify(ext, base_paths=None):
     current = identity(ext, base_paths=base_paths or bases(ext))
     for key in current:
         if key != "bases":
-            assert current[key] == saved["identity"][key], f"contract field changed since freeze: {key}"
+            value = current[key]
+            if key == "translation_scenario":
+                # A judge set added after the freeze grades nothing of this
+                # tag; every set the contract recorded must stay unchanged.
+                frozen_sets = saved["identity"][key].get("judge_sets", {})
+                value = {**value, "judge_sets": {k: v for k, v in value.get("judge_sets", {}).items() if k in frozen_sets}}
+            assert value == saved["identity"][key], f"contract field changed since freeze: {key}"
     return saved
 
 
@@ -249,7 +263,8 @@ def estimate_cost(ext):
     Candidate usage is the GPT-6.1 Terra extension's measured cost (reasoning
     low, same inputs) scaled by price and a 2x reasoning/verbosity margin;
     judge cost per graded segment is taken directly from that extension's
-    three judge cohorts. TAT-QA/QA use the reference's measured cost."""
+    three judge cohorts, plus the primary judge set at its measured (or
+    pilot) cost per judgment. TAT-QA/QA use the reference's measured cost."""
     cfg = run.load_config()
     terra = next(m for m in cfg["models"] if m["name"] == "gpt-6.1-terra")
     ko = read(report.DOCS_RESULTS_DIR / "bedrock-gpt-6.1-terra-20261027.json")
@@ -260,12 +275,15 @@ def estimate_cost(ext):
     tq_ref = next(m for m in tq["models"] if m["name"] == "gpt-6.1-terra")
     qa_ref = next(m for m in finqa_ref["models"] if m["name"] == "gpt-6.1-terra")
     judges_per_model = ko["judge_cost"]["cost_usd_total"] + en["judge_cost"]["cost_usd_total"] + en2["judge_cost"]["cost_usd_total"]
+    primary_per_model = sum(PRIMARY_SEGMENTS.values()) * rejudge.usd_per_judgment()
     rows, margin = [], 2.0
     for model in ext.models(cfg):
         s = _scale(model, terra) * margin
         candidate = s * (ko["models"][0]["aggregate"]["cost_total_usd"] + en["models"][0]["aggregate"]["cost_total_usd"]
                          + tq_ref["metrics"]["estimated_cost_usd"] + qa_ref["aggregate"]["estimated_cost_usd"])
-        rows.append({"model": model["name"], "candidate_usd": round(candidate, 2), "judges_usd": round(judges_per_model, 2)})
+        rows.append({"model": model["name"], "candidate_usd": round(candidate, 2),
+                     "judges_usd": round(judges_per_model + primary_per_model, 2),
+                     "primary_judge_set_usd": round(primary_per_model, 2)})
     total = sum(r["candidate_usd"] + r["judges_usd"] for r in rows)
     return {"reference": "gpt-6.1-terra extension 2026-10-27 (measured)", "margin": margin,
             "models": rows, "total_usd": round(total, 2)}
@@ -298,6 +316,17 @@ def spent(ext):
         returned = sum(1 for r in run.dedupe_latest(finqa.read_rows(path), lambda r: (r["model"], r["id"]))
                        if not r.get("error")) if path.exists() else 0
         judges += per_segment * returned
+    # Primary judge set (bench.rejudge): measured rows for these models, plus
+    # the per-judgment rate for each returned translation not yet graded.
+    rate, judges_cfg = rejudge.usd_per_judgment(), rejudge.judges_of()
+    for surface, folder in (("ko", ext.ko_dir), ("en", ext.en_dir)):
+        path = folder / "translations.jsonl"
+        returned = {(r["model"], r["id"]) for r in run.dedupe_latest(finqa.read_rows(path), lambda r: (r["model"], r["id"]))
+                    if not r.get("error")} if path.exists() else set()
+        graded = rejudge.RESULTS / rejudge.SURFACES[surface]["run_id"] / "judgments.jsonl"
+        rows = [r for r in finqa.read_rows(graded) if r["model"] in ext.names] if graded.exists() else []
+        judges += sum(rejudge.row_cost(r, judges_cfg) for r in rows)
+        judges += rate * len(returned - {(r["model"], r["id"]) for r in rows if not r.get("error")})
     return {"candidate_usd": round(candidate, 2), "judges_usd_estimate": round(judges, 2),
             "total_usd": round(candidate + judges, 2)}
 
@@ -701,6 +730,7 @@ def publish_qa(result, names):
     page += "<details><summary>평가 규약</summary><pre>" + esc(result["policy"]) + "</pre></details></html>"
     finqa.write_json(finqa.REPORTS / f"{result['run_id']}.json", result)
     (finqa.REPORTS / f"{result['run_id']}.html").write_text(page)
+    site_frame.apply(finqa.REPORTS / f"{result['run_id']}.html")  # shared site navigation/style
     index_path = finqa.REPORTS / "index.json"
     index = read(index_path)
     label = f"{', '.join(names)} 추가 · {title}"
@@ -749,6 +779,41 @@ def report_all(ext):
     print(json.dumps(summary, ensure_ascii=False, indent=2))
 
 
+async def regrade_primary(ext, concurrency=32):
+    """Grade the new models with the primary judge set and republish its KO
+    and EN reports. Runs after `report`: bench.rejudge composes onto the
+    newest published base, which must already contain these models."""
+    verify(ext)
+    remaining = 0
+    for surface, segments in PRIMARY_SEGMENTS.items():
+        manifest = rejudge.prepare(surface)
+        prepared = {n for src in manifest["source_runs"].values() for n in src["models"]}
+        missing = sorted(set(ext.names) - prepared)
+        assert not missing, f"{surface}: {missing} not in the newest base report; run `report` first"
+        # Cap: what is already recorded plus twice this tag's expected cost.
+        cap = rejudge.spent_usd(surface) + 2 * segments * len(ext.names) * rejudge.usd_per_judgment()
+        remaining += await rejudge.judge_surface(surface, concurrency, cap)
+    if remaining:
+        print(f"{remaining} primary-judge-set gradings still missing; rerun regrade-primary")
+        return 1
+    for surface in PRIMARY_SEGMENTS:
+        rejudge.publish(surface)
+    summary = summarize(ext)
+    finqa.write_json(ext.folder / "summary.json", summary)
+    (ext.folder / "README.md").write_text(summary_markdown(ext, summary))
+    return 0
+
+
+def primary_reports():
+    """{surface: newest published primary-judge-set report path} (may be empty)."""
+    out = {}
+    for surface in PRIMARY_SEGMENTS:
+        path = report.DOCS_RESULTS_DIR / f"{rejudge.latest_base(surface)[1]}.json"
+        if path.exists():
+            out[surface] = path
+    return out
+
+
 def summarize(ext):
     """Headline numbers for the PR body and validation README."""
     out = {"tag": ext.tag, "models": {}}
@@ -772,17 +837,32 @@ def summarize(ext):
     out["published"] = [f"docs/results/{ext.ko_comparison}.json", f"docs/results/{ext.en_comparison}.json",
                         f"docs/results/{ext.en_comparison2}.json", f"docs/finqa-results/{ext.qa_run}.json",
                         f"docs/tatqa-results/{ext.tatqa_comparison}.json"]
+    for surface, path in primary_reports().items():
+        data = read(path)
+        entries = {m["name"]: m for m in data["models"]}
+        if not set(ext.names) <= set(entries):
+            continue  # regrade-primary has not run for this tag yet
+        graded = rejudge.RESULTS / rejudge.SURFACES[surface]["run_id"] / "judgments.jsonl"
+        judges_cfg = rejudge.judges_of()
+        out["judge_cost_usd"][f"{surface}_primary"] = round(sum(
+            rejudge.row_cost(r, judges_cfg) for r in finqa.read_rows(graded) if r["model"] in ext.names), 4)
+        for name in ext.names:
+            out["models"][name][f"{surface}_primary"] = {"judge_overall": entries[name]["aggregate"].get("judge_overall")}
+        out["published"].append(f"docs/results/{path.name}")
     return out
 
 
 def summary_markdown(ext, s):
     lines = [f"# Model extension {ext.tag}: {', '.join(ext.names)}", "",
              "Generated by `bench.model_extension report`; see `contract.json` for the frozen inputs.", "",
-             "| Model | KO judge (sol+fable-5) | EN judge (sol+fable-5) | EN judge (astra+fable-5.1) | FinQA 20 | TAT-QA EM / F1 | Candidate cost (KO+EN) |",
-             "| --- | ---: | ---: | ---: | ---: | ---: | ---: |"]
+             "| Model | KO judge (astra-6.2+fable-5.2) | EN judge (astra-6.2+fable-5.2) | KO judge (sol+fable-5) | "
+             "EN judge (sol+fable-5) | EN judge (astra+fable-5.1) | FinQA 20 | TAT-QA EM / F1 | Candidate cost (KO+EN) |",
+             "| --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |"]
     fmt = lambda v: "—" if v is None else f"{v:.3f}"
+    primary = lambda m, k: fmt(m.get(k, {}).get("judge_overall")) if k in m else "pending"
     for name, m in s["models"].items():
-        lines.append(f"| {name} | {fmt(m['ko']['judge_overall'])} | {fmt(m['en']['judge_overall'])} | {fmt(m['en2']['judge_overall'])} | "
+        lines.append(f"| {name} | {primary(m, 'ko_primary')} | {primary(m, 'en_primary')} | "
+                     f"{fmt(m['ko']['judge_overall'])} | {fmt(m['en']['judge_overall'])} | {fmt(m['en2']['judge_overall'])} | "
                      f"{m['qa']['correct']}/{m['qa']['questions']} | {m['tatqa']['exact_match']:.3f} / {m['tatqa']['f1']:.3f} | "
                      f"${m['ko']['cost_total_usd'] + m['en']['cost_total_usd']:.2f} |")
     lines += ["", f"Judge cost estimates (USD): {json.dumps(s['judge_cost_usd'])}", "",
@@ -807,13 +887,15 @@ async def run_all(ext, max_usd):
     if any(results):
         raise SystemExit("some judge calls failed; rerun `judge-*` (cached grades are kept), then `report`")
     report_all(ext)
+    if await regrade_primary(ext):
+        raise SystemExit("some primary-judge-set gradings failed; rerun `regrade-primary` (cached grades are kept)")
     return status
 
 
 def main(argv=None):
     p = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     p.add_argument("command", choices=["estimate", "budget", "preflight", "freeze", "verify", "run-ko", "run-en", "run-qa",
-                                       "run-tatqa", "judge-ko", "judge-en", "judge-en2", "report", "all"])
+                                       "run-tatqa", "judge-ko", "judge-en", "judge-en2", "report", "regrade-primary", "all"])
     p.add_argument("--models", required=True, help="comma-separated config.toml names")
     p.add_argument("--tag", required=True, help="YYYYMMDD[letter]")
     p.add_argument("--max-usd", type=float, help="abort before freezing when the estimate exceeds this")
@@ -844,6 +926,8 @@ def main(argv=None):
         return asyncio.run(grade(ext, c[6:]))
     elif c == "report":
         report_all(ext)
+    elif c == "regrade-primary":
+        return asyncio.run(regrade_primary(ext))
     else:
         return 3 if asyncio.run(run_all(ext, args.max_usd)) else 0
     return 0

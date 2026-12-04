@@ -2,7 +2,7 @@
   "model": "amazon-translate",
   "requested_model_id": "aws.translate.text",
   "provider": "translate",
-  "family": "Amazon Translate",
+  "family": "AWS",
   "status": "not_generative",
   "generation_status": "not_generative",
   "generation": "free-expression-20261012",

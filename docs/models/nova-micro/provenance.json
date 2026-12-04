@@ -2,7 +2,7 @@
   "model": "nova-micro",
   "requested_model_id": "us.amazon.nova-micro-v1:0",
   "provider": "bedrock",
-  "family": "Amazon Nova",
+  "family": "AWS",
   "generated_at": "2026-10-12T08:10:37.548487+00:00",
   "request_id": "a2e24b5e-3a9f-4f66-8585-0db57a923c33",
   "artwork_sha256": "8cb2b999e14e4ecb80926bf9e6bd4f475ee210875ba1b7747028a5de26547997",

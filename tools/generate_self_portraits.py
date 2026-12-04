@@ -53,14 +53,14 @@ def escape(value: object) -> str:
 def family(model: dict) -> str:
     identifier = model["model_id"].lower()
     for needle, label in (
-        ("anthropic", "Claude"), ("openai", "OpenAI"), ("amazon.nova", "Amazon Nova"), ("amazon.ergo", "Amazon Ergo"),
+        ("anthropic", "Claude"), ("openai", "OpenAI"), ("amazon.nova", "AWS"), ("amazon.ergo", "AWS"),
         ("xai", "xAI"), ("meta", "Meta"), ("qwen", "Qwen"), ("google", "Google"),
         ("nvidia", "NVIDIA"), ("mistral", "Mistral"), ("moonshot", "Moonshot AI"),
         ("zai", "Z.AI"), ("exaone", "LG AI Research"),
     ):
         if needle in identifier:
             return label
-    return "Amazon Translate" if model["api"] == "translate" else "Other"
+    return "AWS" if model["api"] == "translate" else "Other"
 
 
 def extract_html(text: str) -> str:

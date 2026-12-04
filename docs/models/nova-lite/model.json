@@ -1,14 +1,14 @@
 {
   "model": "nova-lite",
   "requested_model_id": "us.amazon.nova-lite-v1:0",
-  "family": "Amazon Nova",
+  "family": "AWS",
   "tasks": {
     "whoami": {
       "model": "nova-lite",
       "task": "whoami",
       "requested_model_id": "us.amazon.nova-lite-v1:0",
       "provider": "bedrock",
-      "family": "Amazon Nova",
+      "family": "AWS",
       "generation": "free-expression-20261012",
       "source_records": "results/model-self-portraits/generations/free-expression-20261012/nova-lite",
       "status": "generated",
@@ -134,7 +134,7 @@
       "task": "lotte-tower",
       "requested_model_id": "us.amazon.nova-lite-v1:0",
       "provider": "bedrock",
-      "family": "Amazon Nova",
+      "family": "AWS",
       "generation": "lotte-tower-models-20261013",
       "source_records": "results/model-lotte-towers/lotte-tower-models-20261013/nova-lite",
       "status": "review_failed",

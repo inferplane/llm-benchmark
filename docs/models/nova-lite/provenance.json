@@ -2,7 +2,7 @@
   "model": "nova-lite",
   "requested_model_id": "us.amazon.nova-lite-v1:0",
   "provider": "bedrock",
-  "family": "Amazon Nova",
+  "family": "AWS",
   "generated_at": "2026-10-12T08:08:33.805754+00:00",
   "request_id": "86b4aed6-b48a-4b62-827b-7ce8c6bc363c",
   "artwork_sha256": "41a47b47a8640723a9651730651be61ec7afcd2595278d43f887725e1979b528",

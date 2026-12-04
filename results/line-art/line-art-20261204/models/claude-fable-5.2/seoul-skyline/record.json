@@ -1,0 +1,28 @@
+{
+  "model": "claude-fable-5.2",
+  "model_id": "us.anthropic.claude-fable-5-2",
+  "subject": "seoul-skyline",
+  "generation": "line-art-20261204",
+  "requested_at": "2026-12-04T07:15:14.317037+00:00",
+  "prompt_sha256": "745a16b24f3e03a988d80d4fa8d77788de2eb71773ebeb0845ece80067fc4014",
+  "api": "bedrock",
+  "reasoning_effort": "low",
+  "temperature": null,
+  "max_output_tokens": 8192,
+  "prices": {
+    "price_in": 8.8,
+    "price_out": 44.0,
+    "price_cache_read": 0.22,
+    "price_cache_write": 11.0
+  },
+  "attempts": 1,
+  "tokens_in": 734,
+  "tokens_out": 613,
+  "cache_read_tokens": 0,
+  "cache_write_tokens": 0,
+  "finish_reason": "end_turn",
+  "request_id": "a7ea236c-253d-4b52-b7f6-9fe792bba936",
+  "status": "generated",
+  "generated_at": "2026-12-04T07:15:21.680279+00:00",
+  "truncated": false
+}

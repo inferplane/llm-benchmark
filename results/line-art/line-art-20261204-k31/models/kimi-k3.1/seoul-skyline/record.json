@@ -1,0 +1,28 @@
+{
+  "model": "kimi-k3.1",
+  "model_id": "us.moonshotai.kimi-k3.1",
+  "subject": "seoul-skyline",
+  "generation": "line-art-20261204-k31",
+  "requested_at": "2026-12-04T07:27:58.557176+00:00",
+  "prompt_sha256": "e0d1afbc59f7fadb1eeaa7ddbd19df224a0f2eb6871e9ae56d2290445cc1e192",
+  "api": "bedrock",
+  "reasoning_effort": "low",
+  "temperature": null,
+  "max_output_tokens": 8192,
+  "prices": {
+    "price_in": 4.4,
+    "price_out": 22.0,
+    "price_cache_read": 0.22,
+    "price_cache_write": 5.5
+  },
+  "attempts": 1,
+  "tokens_in": 7,
+  "tokens_out": 3842,
+  "cache_read_tokens": 0,
+  "cache_write_tokens": 609,
+  "finish_reason": "end_turn",
+  "request_id": "ba693f73-0807-47d5-93d1-536c98bc60c1",
+  "status": "generated",
+  "generated_at": "2026-12-04T07:28:15.333493+00:00",
+  "truncated": false
+}

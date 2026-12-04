@@ -1,0 +1,527 @@
+{
+  "frozen_at": "2026-12-04T07:12:03.861546+00:00",
+  "identity": {
+    "generation": "line-art-20261204",
+    "prompt_sha256": "1b3cb38aec9a777d8d338c10164bee271b7c75456b0699d37fb79641a85a7be7",
+    "subjects": {
+      "seoul-skyline": {
+        "title": "서울 스카이라인",
+        "brief": "서울 스카이라인: 롯데월드타워, N서울타워, 한강 다리가 함께 보이는 풍경",
+        "option": "서울 스카이라인 (롯데월드타워·N서울타워·한강 다리)"
+      },
+      "moon-jar": {
+        "title": "백자 달항아리",
+        "brief": "조선 백자 달항아리",
+        "option": "백자 달항아리"
+      },
+      "bull-bear": {
+        "title": "황소와 곰",
+        "brief": "서로 마주 선 황소와 곰 (금융 시장의 상승·하락을 상징하는 두 동물)",
+        "option": "마주 선 황소와 곰"
+      }
+    },
+    "options": [
+      "서울 스카이라인 (롯데월드타워·N서울타워·한강 다리)",
+      "백자 달항아리",
+      "마주 선 황소와 곰",
+      "홍콩 빅토리아 항구 스카이라인",
+      "고려 청자 매병",
+      "마주 선 두 마리 황소",
+      "늑대와 사슴",
+      "파리 에펠탑"
+    ],
+    "checker_sha256": "f1117ac6c337203eac883176d91ae24199a28d22ea2f68886695de1f451578b3",
+    "rules": {
+      "canvas": 800,
+      "max_bytes": 40000,
+      "max_segments": 3000,
+      "min_length": 800.0,
+      "ink_range": [
+        0.002,
+        0.3
+      ],
+      "stroke_range": [
+        1.0,
+        6.0
+      ]
+    },
+    "models": {
+      "claude-haiku-4.5": {
+        "api": "bedrock",
+        "model_id": "us.anthropic.claude-haiku-4-5-20251001-v1:0",
+        "reasoning_effort": null,
+        "temperature": 0,
+        "max_output_tokens": 8192,
+        "prices": {
+          "price_in": 1.1,
+          "price_out": 5.5,
+          "price_cache_read": 0.11,
+          "price_cache_write": 1.375
+        }
+      },
+      "claude-sonnet-4.5": {
+        "api": "bedrock",
+        "model_id": "us.anthropic.claude-sonnet-4-5-20250929-v1:0",
+        "reasoning_effort": null,
+        "temperature": 0,
+        "max_output_tokens": 8192,
+        "prices": {
+          "price_in": 3.3,
+          "price_out": 16.5,
+          "price_cache_read": 0.33,
+          "price_cache_write": 4.125
+        }
+      },
+      "claude-sonnet-5": {
+        "api": "bedrock",
+        "model_id": "us.anthropic.claude-sonnet-5",
+        "reasoning_effort": null,
+        "temperature": null,
+        "max_output_tokens": 8192,
+        "prices": {
+          "price_in": 2.2,
+          "price_out": 11.0,
+          "price_cache_read": 0.22,
+          "price_cache_write": 2.75
+        }
+      },
+      "claude-haiku-5.5": {
+        "api": "bedrock",
+        "model_id": "us.anthropic.claude-haiku-5-5",
+        "reasoning_effort": null,
+        "temperature": null,
+        "max_output_tokens": 8192,
+        "prices": {
+          "price_in": 0.11,
+          "price_out": 0.55,
+          "price_cache_read": 0.011,
+          "price_cache_write": 0.1375
+        }
+      },
+      "claude-sonnet-5.5": {
+        "api": "bedrock",
+        "model_id": "us.anthropic.claude-sonnet-5-5",
+        "reasoning_effort": null,
+        "temperature": null,
+        "max_output_tokens": 8192,
+        "prices": {
+          "price_in": 2.2,
+          "price_out": 11.0,
+          "price_cache_read": 0.11,
+          "price_cache_write": 2.75
+        }
+      },
+      "claude-opus-5.5": {
+        "api": "bedrock",
+        "model_id": "us.anthropic.claude-opus-5-5",
+        "reasoning_effort": null,
+        "temperature": null,
+        "max_output_tokens": 8192,
+        "prices": {
+          "price_in": 4.4,
+          "price_out": 22.0,
+          "price_cache_read": 0.22,
+          "price_cache_write": 5.5
+        }
+      },
+      "claude-fable-5.1": {
+        "api": "bedrock",
+        "model_id": "us.anthropic.claude-fable-5-1",
+        "reasoning_effort": null,
+        "temperature": null,
+        "max_output_tokens": 8192,
+        "prices": {
+          "price_in": 11.0,
+          "price_out": 55.0,
+          "price_cache_read": 0.275,
+          "price_cache_write": 13.75
+        }
+      },
+      "claude-fable-5.2": {
+        "api": "bedrock",
+        "model_id": "us.anthropic.claude-fable-5-2",
+        "reasoning_effort": "low",
+        "temperature": null,
+        "max_output_tokens": 8192,
+        "prices": {
+          "price_in": 8.8,
+          "price_out": 44.0,
+          "price_cache_read": 0.22,
+          "price_cache_write": 11.0
+        }
+      },
+      "nova-pro": {
+        "api": "bedrock",
+        "model_id": "us.amazon.nova-pro-v1:0",
+        "reasoning_effort": null,
+        "temperature": 0,
+        "max_output_tokens": 8192,
+        "prices": {
+          "price_in": 0.8,
+          "price_out": 3.2,
+          "price_cache_read": null,
+          "price_cache_write": null
+        }
+      },
+      "amazon-ergo-1.0": {
+        "api": "bedrock",
+        "model_id": "us.amazon.ergo-1.0",
+        "reasoning_effort": "low",
+        "temperature": null,
+        "max_output_tokens": 8192,
+        "prices": {
+          "price_in": 1.1,
+          "price_out": 3.3,
+          "price_cache_read": 0.033,
+          "price_cache_write": 1.375
+        }
+      },
+      "kimi-k3": {
+        "api": "bedrock",
+        "model_id": "us.moonshotai.kimi-k3",
+        "reasoning_effort": null,
+        "temperature": null,
+        "max_output_tokens": 8192,
+        "prices": {
+          "price_in": 3.3,
+          "price_out": 16.5,
+          "price_cache_read": 0.33,
+          "price_cache_write": 4.125
+        }
+      },
+      "nova-lite": {
+        "api": "bedrock",
+        "model_id": "us.amazon.nova-lite-v1:0",
+        "reasoning_effort": null,
+        "temperature": 0,
+        "max_output_tokens": 8192,
+        "prices": {
+          "price_in": 0.06,
+          "price_out": 0.24,
+          "price_cache_read": null,
+          "price_cache_write": null
+        }
+      },
+      "gpt-5.4": {
+        "api": "bedrock_mantle",
+        "model_id": "openai.gpt-5.4",
+        "reasoning_effort": null,
+        "temperature": 0,
+        "max_output_tokens": 8192,
+        "prices": {
+          "price_in": 2.5,
+          "price_out": 15.0,
+          "price_cache_read": null,
+          "price_cache_write": null
+        }
+      },
+      "gpt-5.5": {
+        "api": "bedrock_mantle",
+        "model_id": "openai.gpt-5.5",
+        "reasoning_effort": "low",
+        "temperature": null,
+        "max_output_tokens": 8192,
+        "prices": {
+          "price_in": 5.0,
+          "price_out": 30.0,
+          "price_cache_read": null,
+          "price_cache_write": null
+        }
+      },
+      "gpt-5.6-terra": {
+        "api": "bedrock_mantle",
+        "model_id": "openai.gpt-5.6-terra",
+        "reasoning_effort": "low",
+        "temperature": null,
+        "max_output_tokens": 8192,
+        "prices": {
+          "price_in": 2.5,
+          "price_out": 15.0,
+          "price_cache_read": null,
+          "price_cache_write": null
+        }
+      },
+      "gpt-5.6-luna": {
+        "api": "bedrock_mantle",
+        "model_id": "openai.gpt-5.6-luna",
+        "reasoning_effort": "low",
+        "temperature": null,
+        "max_output_tokens": 8192,
+        "prices": {
+          "price_in": 1.0,
+          "price_out": 6.0,
+          "price_cache_read": null,
+          "price_cache_write": null
+        }
+      },
+      "gpt-6-luna": {
+        "api": "bedrock_mantle",
+        "model_id": "openai.gpt-6-luna",
+        "reasoning_effort": "low",
+        "temperature": null,
+        "max_output_tokens": 8192,
+        "prices": {
+          "price_in": 0.11,
+          "price_out": 0.55,
+          "price_cache_read": 0.011,
+          "price_cache_write": 0.1375
+        }
+      },
+      "gpt-6-astra": {
+        "api": "bedrock_mantle",
+        "model_id": "openai.gpt-6-astra",
+        "reasoning_effort": "low",
+        "temperature": null,
+        "max_output_tokens": 8192,
+        "prices": {
+          "price_in": 11.0,
+          "price_out": 55.0,
+          "price_cache_read": 1.1,
+          "price_cache_write": 13.75
+        }
+      },
+      "gpt-6.1-sol": {
+        "api": "bedrock_mantle",
+        "model_id": "openai.gpt-6.1-sol",
+        "reasoning_effort": "low",
+        "temperature": null,
+        "max_output_tokens": 8192,
+        "prices": {
+          "price_in": 2.2,
+          "price_out": 11.0,
+          "price_cache_read": 0.11,
+          "price_cache_write": 2.75
+        }
+      },
+      "gpt-6.2-astra": {
+        "api": "bedrock_mantle",
+        "model_id": "openai.gpt-6.2-astra",
+        "reasoning_effort": "low",
+        "temperature": null,
+        "max_output_tokens": 8192,
+        "prices": {
+          "price_in": 8.8,
+          "price_out": 44,
+          "price_cache_read": 0.44,
+          "price_cache_write": 11
+        }
+      },
+      "gpt-6.2-sol": {
+        "api": "bedrock_mantle",
+        "model_id": "openai.gpt-6.2-sol",
+        "reasoning_effort": "low",
+        "temperature": null,
+        "max_output_tokens": 8192,
+        "prices": {
+          "price_in": 2.2,
+          "price_out": 11,
+          "price_cache_read": 0.11,
+          "price_cache_write": 2.75
+        }
+      },
+      "gpt-6.1-terra": {
+        "api": "bedrock_mantle",
+        "model_id": "openai.gpt-6.1-terra",
+        "reasoning_effort": "low",
+        "temperature": null,
+        "max_output_tokens": 8192,
+        "prices": {
+          "price_in": 1.1,
+          "price_out": 5.5,
+          "price_cache_read": 0.055,
+          "price_cache_write": 1.375
+        }
+      },
+      "grok-4.3": {
+        "api": "bedrock_mantle",
+        "model_id": "xai.grok-4.3",
+        "reasoning_effort": "low",
+        "temperature": 0,
+        "max_output_tokens": 8192,
+        "prices": {
+          "price_in": 1.25,
+          "price_out": 2.5,
+          "price_cache_read": null,
+          "price_cache_write": null
+        }
+      },
+      "grok-4.6": {
+        "api": "bedrock_mantle",
+        "model_id": "xai.grok-4.6",
+        "reasoning_effort": "low",
+        "temperature": 0,
+        "max_output_tokens": 8192,
+        "prices": {
+          "price_in": 2.2,
+          "price_out": 6.6,
+          "price_cache_read": null,
+          "price_cache_write": null
+        }
+      },
+      "grok-4.7": {
+        "api": "bedrock",
+        "model_id": "us.xai.grok-4.7",
+        "reasoning_effort": "low",
+        "temperature": null,
+        "max_output_tokens": 8192,
+        "prices": {
+          "price_in": 3.3,
+          "price_out": 12.65,
+          "price_cache_read": 0.825,
+          "price_cache_write": 4.125
+        }
+      },
+      "nova-micro": {
+        "api": "bedrock",
+        "model_id": "us.amazon.nova-micro-v1:0",
+        "reasoning_effort": null,
+        "temperature": 0,
+        "max_output_tokens": 8192,
+        "prices": {
+          "price_in": 0.035,
+          "price_out": 0.14,
+          "price_cache_read": null,
+          "price_cache_write": null
+        }
+      },
+      "glm-5.3": {
+        "api": "bedrock",
+        "model_id": "us.zai.glm-5.3",
+        "reasoning_effort": "low",
+        "temperature": 0,
+        "max_output_tokens": 8192,
+        "prices": {
+          "price_in": 1.848,
+          "price_out": 5.808,
+          "price_cache_read": 0.3432,
+          "price_cache_write": 2.31
+        }
+      },
+      "gpt-oss-20b": {
+        "api": "bedrock",
+        "model_id": "openai.gpt-oss-20b-1:0",
+        "reasoning_effort": "low",
+        "temperature": 0,
+        "max_output_tokens": 8192,
+        "prices": {
+          "price_in": 0.07,
+          "price_out": 0.3,
+          "price_cache_read": null,
+          "price_cache_write": null
+        }
+      },
+      "gpt-oss-120b": {
+        "api": "bedrock",
+        "model_id": "openai.gpt-oss-120b-1:0",
+        "reasoning_effort": "low",
+        "temperature": 0,
+        "max_output_tokens": 8192,
+        "prices": {
+          "price_in": 0.15,
+          "price_out": 0.6,
+          "price_cache_read": null,
+          "price_cache_write": null
+        }
+      },
+      "gemma-4-31b-bedrock": {
+        "api": "bedrock_mantle",
+        "model_id": "google.gemma-4-31b",
+        "reasoning_effort": null,
+        "temperature": null,
+        "max_output_tokens": 8192,
+        "prices": {
+          "price_in": 0.14,
+          "price_out": 0.4,
+          "price_cache_read": null,
+          "price_cache_write": null
+        }
+      }
+    },
+    "excluded_models": [
+      {
+        "name": "kimi-k3.1",
+        "reason": "disabled_in_config"
+      },
+      {
+        "name": "amazon-translate",
+        "reason": "translation_only_service"
+      },
+      {
+        "name": "nemotron-nano-3-30b",
+        "reason": "disabled_in_config"
+      },
+      {
+        "name": "glm-4.7-flash",
+        "reason": "disabled_in_config"
+      },
+      {
+        "name": "qwen3-32b",
+        "reason": "disabled_in_config"
+      },
+      {
+        "name": "nemotron-super-3-120b",
+        "reason": "disabled_in_config"
+      },
+      {
+        "name": "llama4-scout",
+        "reason": "disabled_in_config"
+      },
+      {
+        "name": "ministral-14b",
+        "reason": "disabled_in_config"
+      },
+      {
+        "name": "qwen3-235b-a22b",
+        "reason": "disabled_in_config"
+      },
+      {
+        "name": "llama4-maverick",
+        "reason": "disabled_in_config"
+      },
+      {
+        "name": "llama-3.3-70b-bedrock",
+        "reason": "disabled_in_config"
+      },
+      {
+        "name": "llama-3.1-8b",
+        "reason": "self_hosted_requires_separate_execution_cohort"
+      },
+      {
+        "name": "llama-3.3-70b",
+        "reason": "self_hosted_requires_separate_execution_cohort"
+      },
+      {
+        "name": "gemma-4-31b",
+        "reason": "disabled_in_config"
+      },
+      {
+        "name": "qwen3.6-27b",
+        "reason": "self_hosted_requires_separate_execution_cohort"
+      },
+      {
+        "name": "exaone-3.5-32b",
+        "reason": "self_hosted_requires_separate_execution_cohort"
+      }
+    ],
+    "judges": [
+      {
+        "name": "astra62",
+        "model_id": "openai.gpt-6.2-astra",
+        "api": "bedrock_mantle",
+        "skip_for_models": [
+          "gpt-6.2-astra"
+        ]
+      },
+      {
+        "name": "fable52",
+        "model_id": "us.anthropic.claude-fable-5-2",
+        "api": "bedrock",
+        "skip_for_models": [
+          "claude-fable-5.2"
+        ]
+      }
+    ],
+    "attempt_policy": "one attempt per model×subject; only transport errors marked retryable are requested again"
+  },
+  "identity_sha256": "d3e864f72f5f0865b3c015764fb56057b953e0127861e752e9d3b9a328878ed0"
+}

@@ -1,0 +1,35 @@
+{
+  "model": "grok-4.6",
+  "model_id": "xai.grok-4.6",
+  "subject": "moon-jar",
+  "generation": "line-art-20261204",
+  "requested_at": "2026-12-04T07:18:33.488284+00:00",
+  "prompt_sha256": "c4f180d4159244ffc9bd7dbbcf9a24d775a5245d75e9f215cdcaa6d14316765d",
+  "api": "bedrock_mantle",
+  "reasoning_effort": "low",
+  "temperature": 0,
+  "max_output_tokens": 8192,
+  "prices": {
+    "price_in": 2.2,
+    "price_out": 6.6,
+    "price_cache_read": null,
+    "price_cache_write": null
+  },
+  "attempts": 1,
+  "tokens_in": 500,
+  "tokens_out": 2127,
+  "response_status": "completed",
+  "http_status": 200,
+  "reported_model": "xai.grok-4.6",
+  "reported_reasoning": {
+    "summary": "detailed",
+    "effort": "low",
+    "context": "all_turns"
+  },
+  "reasoning_tokens": 787,
+  "request_id": "req_pr45nyjouox5mzxyhasotqvyf5jv4hnbbgxkwlt3rkyybekgq6ga",
+  "response_id": "resp_ictmz2k7a5yttd2rwtaswsny72od64tpcgxtoh7jjusefid4zfka",
+  "status": "generated",
+  "generated_at": "2026-12-04T07:19:08.416043+00:00",
+  "truncated": false
+}

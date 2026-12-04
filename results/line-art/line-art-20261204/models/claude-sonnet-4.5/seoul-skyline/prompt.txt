@@ -1,0 +1,15 @@
+당신은 claude-sonnet-4.5 모델입니다.
+
+주제: 서울 스카이라인: 롯데월드타워, N서울타워, 한강 다리가 함께 보이는 풍경
+펜을 한 번도 떼지 않고 이어 그린 라인아트를 SVG 문서 하나로 만드세요.
+
+규칙 (하나라도 어기면 작품이 실격됩니다):
+- 응답 전체가 SVG 문서 하나여야 합니다. 설명, 풀이, 코드 펜스를 쓰지 마세요.
+- 루트는 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 800">이고, 모든 좌표는 0–800 범위 안에 둡니다.
+- <path>는 정확히 하나이며 이동 명령(M 또는 m)은 맨 처음 한 번만 씁니다. 선, 곡선, 호(L H V C S Q T A Z)는 자유롭게 쓰세요.
+- 선만 그립니다: fill="none", 선 색은 한 가지(#rrggbb 같은 16진수 색 또는 black 같은 기본 색 이름), 선 두께(stroke-width)는 1–6 사이의 고정값입니다.
+- 쓸 수 있는 요소는 svg, g, path, title, desc뿐입니다. 쓸 수 있는 속성은 viewBox, width, height, version, id, d, fill, stroke, stroke-width, stroke-linecap, stroke-linejoin, stroke-miterlimit뿐입니다. transform, style, 점선, 투명도, 텍스트, 이미지, 스크립트, 애니메이션, 외부 참조는 쓰지 마세요.
+- <svg> 바로 아래 <title>에 작품 제목을 한국어로 넣으세요.
+- 파일은 40KB 이하, path 구간은 3,000개 이하입니다. 흰 배경 위에서 선이 캔버스의 30%를 넘게 덮지 않도록 하세요.
+
+표현 방식과 구도는 스스로 결정하세요.

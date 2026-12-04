@@ -1,0 +1,34 @@
+{
+  "model": "grok-4.3",
+  "model_id": "xai.grok-4.3",
+  "subject": "bull-bear",
+  "generation": "line-art-20261204",
+  "requested_at": "2026-12-04T07:18:28.386954+00:00",
+  "prompt_sha256": "c888eb860d7c40914681c83e3d5c5bfb5312f237b4a97098cc251dae2a5455a2",
+  "api": "bedrock_mantle",
+  "reasoning_effort": "low",
+  "temperature": 0,
+  "max_output_tokens": 8192,
+  "prices": {
+    "price_in": 1.25,
+    "price_out": 2.5,
+    "price_cache_read": null,
+    "price_cache_write": null
+  },
+  "attempts": 1,
+  "tokens_in": 456,
+  "tokens_out": 1421,
+  "response_status": "completed",
+  "http_status": 200,
+  "reported_model": "xai.grok-4.3",
+  "reported_reasoning": {
+    "summary": null,
+    "effort": "low"
+  },
+  "reasoning_tokens": 1237,
+  "request_id": "req_3o5l56hpuo3tjyjv6gbpak6ea24d3fyk67xjupk3hubadbscphkq",
+  "response_id": "resp_qxwb6q5ouhpchkay7g2aeodxv7i7se4h7odw5efgm6rgq4xyvbiq",
+  "status": "generated",
+  "generated_at": "2026-12-04T07:18:33.930949+00:00",
+  "truncated": false
+}

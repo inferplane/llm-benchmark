@@ -1,0 +1,28 @@
+{
+  "model": "nova-micro",
+  "model_id": "us.amazon.nova-micro-v1:0",
+  "subject": "moon-jar",
+  "generation": "line-art-20261204",
+  "requested_at": "2026-12-04T07:19:21.255467+00:00",
+  "prompt_sha256": "1faa6b1c58aacfc3ef38e29d4d53660387f97d1d625efd38d64c55f8ceabd6fd",
+  "api": "bedrock",
+  "reasoning_effort": null,
+  "temperature": 0,
+  "max_output_tokens": 8192,
+  "prices": {
+    "price_in": 0.035,
+    "price_out": 0.14,
+    "price_cache_read": null,
+    "price_cache_write": null
+  },
+  "attempts": 1,
+  "tokens_in": 704,
+  "tokens_out": 415,
+  "cache_read_tokens": 0,
+  "cache_write_tokens": 0,
+  "finish_reason": "end_turn",
+  "request_id": "4493dd4c-c738-4703-8fa5-e9d4bed2e7d3",
+  "status": "generated",
+  "generated_at": "2026-12-04T07:19:22.330112+00:00",
+  "truncated": false
+}

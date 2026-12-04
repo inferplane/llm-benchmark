@@ -1,0 +1,28 @@
+{
+  "model": "nova-lite",
+  "model_id": "us.amazon.nova-lite-v1:0",
+  "subject": "seoul-skyline",
+  "generation": "line-art-20261204",
+  "requested_at": "2026-12-04T07:15:53.620145+00:00",
+  "prompt_sha256": "ea2267d830009f97885c91b47c33f847443be6549965c87d99cb702383403ff7",
+  "api": "bedrock",
+  "reasoning_effort": null,
+  "temperature": 0,
+  "max_output_tokens": 8192,
+  "prices": {
+    "price_in": 0.06,
+    "price_out": 0.24,
+    "price_cache_read": null,
+    "price_cache_write": null
+  },
+  "attempts": 1,
+  "tokens_in": 742,
+  "tokens_out": 1020,
+  "cache_read_tokens": 0,
+  "cache_write_tokens": 0,
+  "finish_reason": "end_turn",
+  "request_id": "be74f69e-9d6d-454a-82d5-305de1097c19",
+  "status": "generated",
+  "generated_at": "2026-12-04T07:15:56.727532+00:00",
+  "truncated": false
+}

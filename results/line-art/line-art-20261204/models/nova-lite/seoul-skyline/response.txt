@@ -1,0 +1,19 @@
+```xml
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 800">
+  <title>서울 스카이라인: 롯데월드타워, N서울타워, 한강 다리</title>
+  <path d="M100 700 L100 100 L700 100 L700 700 L100 700 Z" fill="none" stroke="black" stroke-width="2"/>
+  <path d="M200 600 Q300 500 400 600 Q500 700 600 600 Q700 500 800 600" fill="none" stroke="black" stroke-width="2"/>
+  <path d="M200 500 Q300 400 400 500 Q500 600 600 500 Q700 400 800 500" fill="none" stroke="black" stroke-width="2"/>
+  <path d="M200 400 Q300 300 400 400 Q500 500 600 400 Q700 300 800 400" fill="none" stroke="black" stroke-width="2"/>
+  <path d="M200 300 Q300 200 400 300 Q500 400 600 300 Q700 200 800 300" fill="none" stroke="black" stroke-width="2"/>
+  <path d="M200 200 Q300 100 400 200 Q500 300 600 200 Q700 100 800 200" fill="none" stroke="black" stroke-width="2"/>
+  <path d="M200 100 Q300 0 400 100 Q500 200 600 100 Q700 0 800 100" fill="none" stroke="black" stroke-width="2"/>
+  <path d="M400 700 Q500 600 600 700 Q700 800 800 700" fill="none" stroke="black" stroke-width="2"/>
+  <path d="M400 600 Q500 500 600 600 Q700 700 800 600" fill="none" stroke="black" stroke-width="2"/>
+  <path d="M400 500 Q500 400 600 500 Q700 600 800 500" fill="none" stroke="black" stroke-width="2"/>
+  <path d="M400 400 Q500 300 600 400 Q700 500 800 400" fill="none" stroke="black" stroke-width="2"/>
+  <path d="M400 300 Q500 200 600 300 Q700 400 800 300" fill="none" stroke="black" stroke-width="2"/>
+  <path d="M400 200 Q500 100 600 200 Q700 300 800 200" fill="none" stroke="black" stroke-width="2"/>
+  <path d="M400 100 Q500 0 600 100 Q700 200 800 100" fill="none" stroke="black" stroke-width="2"/>
+</svg>
+```

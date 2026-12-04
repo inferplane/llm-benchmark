@@ -1,0 +1,35 @@
+{
+  "model": "gpt-5.4",
+  "model_id": "openai.gpt-5.4",
+  "subject": "moon-jar",
+  "generation": "line-art-20261204",
+  "requested_at": "2026-12-04T07:16:24.654535+00:00",
+  "prompt_sha256": "29ff5a7dbebe63d078869c9d1d72f7a9c5105ab353f784bf6cad7da16bbe0c08",
+  "api": "bedrock_mantle",
+  "reasoning_effort": null,
+  "temperature": 0,
+  "max_output_tokens": 8192,
+  "prices": {
+    "price_in": 2.5,
+    "price_out": 15.0,
+    "price_cache_read": null,
+    "price_cache_write": null
+  },
+  "attempts": 1,
+  "tokens_in": 421,
+  "tokens_out": 8192,
+  "truncated": true,
+  "status": "failed",
+  "failed_at": "2026-12-04T07:16:58.969306+00:00",
+  "error": {
+    "type": "InvalidResponseError",
+    "message": "Provider response was not completed, nonempty text with valid usage",
+    "retryable": false,
+    "phase": "response_validation",
+    "request_id": "req_yw7wjgreq56omlfbqpevu34jqxiiyth72xibos6rzp4fazx535na",
+    "http_status": 200,
+    "response_status": "incomplete",
+    "incomplete_reason": "max_output_tokens"
+  },
+  "retryable": false
+}

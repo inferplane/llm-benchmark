@@ -1,0 +1,146 @@
+{
+  "frozen_at": "2026-12-04T07:27:57.397012+00:00",
+  "identity": {
+    "generation": "line-art-20261204-k31",
+    "prompt_sha256": "1b3cb38aec9a777d8d338c10164bee271b7c75456b0699d37fb79641a85a7be7",
+    "subjects": {
+      "seoul-skyline": {
+        "title": "서울 스카이라인",
+        "brief": "서울 스카이라인: 롯데월드타워, N서울타워, 한강 다리가 함께 보이는 풍경",
+        "option": "서울 스카이라인 (롯데월드타워·N서울타워·한강 다리)"
+      },
+      "moon-jar": {
+        "title": "백자 달항아리",
+        "brief": "조선 백자 달항아리",
+        "option": "백자 달항아리"
+      },
+      "bull-bear": {
+        "title": "황소와 곰",
+        "brief": "서로 마주 선 황소와 곰 (금융 시장의 상승·하락을 상징하는 두 동물)",
+        "option": "마주 선 황소와 곰"
+      }
+    },
+    "options": [
+      "서울 스카이라인 (롯데월드타워·N서울타워·한강 다리)",
+      "백자 달항아리",
+      "마주 선 황소와 곰",
+      "홍콩 빅토리아 항구 스카이라인",
+      "고려 청자 매병",
+      "마주 선 두 마리 황소",
+      "늑대와 사슴",
+      "파리 에펠탑"
+    ],
+    "checker_sha256": "f1117ac6c337203eac883176d91ae24199a28d22ea2f68886695de1f451578b3",
+    "rules": {
+      "canvas": 800,
+      "max_bytes": 40000,
+      "max_segments": 3000,
+      "min_length": 800.0,
+      "ink_range": [
+        0.002,
+        0.3
+      ],
+      "stroke_range": [
+        1.0,
+        6.0
+      ]
+    },
+    "models": {
+      "kimi-k3.1": {
+        "api": "bedrock",
+        "model_id": "us.moonshotai.kimi-k3.1",
+        "reasoning_effort": "low",
+        "temperature": null,
+        "max_output_tokens": 8192,
+        "prices": {
+          "price_in": 4.4,
+          "price_out": 22.0,
+          "price_cache_read": 0.22,
+          "price_cache_write": 5.5
+        }
+      }
+    },
+    "excluded_models": [
+      {
+        "name": "amazon-translate",
+        "reason": "translation_only_service"
+      },
+      {
+        "name": "nemotron-nano-3-30b",
+        "reason": "disabled_in_config"
+      },
+      {
+        "name": "glm-4.7-flash",
+        "reason": "disabled_in_config"
+      },
+      {
+        "name": "qwen3-32b",
+        "reason": "disabled_in_config"
+      },
+      {
+        "name": "nemotron-super-3-120b",
+        "reason": "disabled_in_config"
+      },
+      {
+        "name": "llama4-scout",
+        "reason": "disabled_in_config"
+      },
+      {
+        "name": "ministral-14b",
+        "reason": "disabled_in_config"
+      },
+      {
+        "name": "qwen3-235b-a22b",
+        "reason": "disabled_in_config"
+      },
+      {
+        "name": "llama4-maverick",
+        "reason": "disabled_in_config"
+      },
+      {
+        "name": "llama-3.3-70b-bedrock",
+        "reason": "disabled_in_config"
+      },
+      {
+        "name": "llama-3.1-8b",
+        "reason": "self_hosted_requires_separate_execution_cohort"
+      },
+      {
+        "name": "llama-3.3-70b",
+        "reason": "self_hosted_requires_separate_execution_cohort"
+      },
+      {
+        "name": "gemma-4-31b",
+        "reason": "disabled_in_config"
+      },
+      {
+        "name": "qwen3.6-27b",
+        "reason": "self_hosted_requires_separate_execution_cohort"
+      },
+      {
+        "name": "exaone-3.5-32b",
+        "reason": "self_hosted_requires_separate_execution_cohort"
+      }
+    ],
+    "judges": [
+      {
+        "name": "astra62",
+        "model_id": "openai.gpt-6.2-astra",
+        "api": "bedrock_mantle",
+        "skip_for_models": [
+          "gpt-6.2-astra"
+        ]
+      },
+      {
+        "name": "fable52",
+        "model_id": "us.anthropic.claude-fable-5-2",
+        "api": "bedrock",
+        "skip_for_models": [
+          "claude-fable-5.2"
+        ]
+      }
+    ],
+    "attempt_policy": "one attempt per model×subject; only transport errors marked retryable are requested again"
+  },
+  "identity_sha256": "11c63bda81c69b4252e9f3dfb20271672b3bb05f94355ded8cac07d85370342d"
+}

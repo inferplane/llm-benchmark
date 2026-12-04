@@ -1,0 +1,28 @@
+{
+  "model": "claude-fable-5.1",
+  "model_id": "us.anthropic.claude-fable-5-1",
+  "subject": "moon-jar",
+  "generation": "line-art-20261204",
+  "requested_at": "2026-12-04T07:14:49.710572+00:00",
+  "prompt_sha256": "9dc7d6b686660324046b97b7bbd8c1b8a4367d9a8af189fb6ec595a91269c3e9",
+  "api": "bedrock",
+  "reasoning_effort": null,
+  "temperature": null,
+  "max_output_tokens": 8192,
+  "prices": {
+    "price_in": 11.0,
+    "price_out": 55.0,
+    "price_cache_read": 0.275,
+    "price_cache_write": 13.75
+  },
+  "attempts": 1,
+  "tokens_in": 702,
+  "tokens_out": 6380,
+  "cache_read_tokens": 0,
+  "cache_write_tokens": 0,
+  "finish_reason": "end_turn",
+  "request_id": "49bc7954-c727-456f-9526-43a717091c34",
+  "status": "generated",
+  "generated_at": "2026-12-04T07:16:24.654160+00:00",
+  "truncated": false
+}

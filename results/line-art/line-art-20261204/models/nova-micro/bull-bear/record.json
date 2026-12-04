@@ -1,0 +1,28 @@
+{
+  "model": "nova-micro",
+  "model_id": "us.amazon.nova-micro-v1:0",
+  "subject": "bull-bear",
+  "generation": "line-art-20261204",
+  "requested_at": "2026-12-04T07:19:22.330477+00:00",
+  "prompt_sha256": "4e4ee9aafbf40fe624f9a26162f67604c0f34f37f9005801ae3ba4a42025feb5",
+  "api": "bedrock",
+  "reasoning_effort": null,
+  "temperature": 0,
+  "max_output_tokens": 8192,
+  "prices": {
+    "price_in": 0.035,
+    "price_out": 0.14,
+    "price_cache_read": null,
+    "price_cache_write": null
+  },
+  "attempts": 1,
+  "tokens_in": 737,
+  "tokens_out": 384,
+  "cache_read_tokens": 0,
+  "cache_write_tokens": 0,
+  "finish_reason": "end_turn",
+  "request_id": "46c2068a-49b3-4041-b8a9-e448ffc373b5",
+  "status": "generated",
+  "generated_at": "2026-12-04T07:19:23.557690+00:00",
+  "truncated": false
+}

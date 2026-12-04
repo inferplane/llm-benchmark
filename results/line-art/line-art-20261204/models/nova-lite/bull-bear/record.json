@@ -1,0 +1,28 @@
+{
+  "model": "nova-lite",
+  "model_id": "us.amazon.nova-lite-v1:0",
+  "subject": "bull-bear",
+  "generation": "line-art-20261204",
+  "requested_at": "2026-12-04T07:15:58.692845+00:00",
+  "prompt_sha256": "7535afde8f9004f16d2ce650c97dc112f8a623314ae5ee566c97c392800fc356",
+  "api": "bedrock",
+  "reasoning_effort": null,
+  "temperature": 0,
+  "max_output_tokens": 8192,
+  "prices": {
+    "price_in": 0.06,
+    "price_out": 0.24,
+    "price_cache_read": null,
+    "price_cache_write": null
+  },
+  "attempts": 1,
+  "tokens_in": 737,
+  "tokens_out": 289,
+  "cache_read_tokens": 0,
+  "cache_write_tokens": 0,
+  "finish_reason": "end_turn",
+  "request_id": "31cda6fb-e25e-4f01-9ff4-54b4efcebe9c",
+  "status": "generated",
+  "generated_at": "2026-12-04T07:16:00.108262+00:00",
+  "truncated": false
+}

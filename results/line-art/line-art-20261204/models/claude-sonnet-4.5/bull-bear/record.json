@@ -1,0 +1,30 @@
+{
+  "model": "claude-sonnet-4.5",
+  "model_id": "us.anthropic.claude-sonnet-4-5-20250929-v1:0",
+  "subject": "bull-bear",
+  "generation": "line-art-20261204",
+  "requested_at": "2026-12-04T07:13:30.770134+00:00",
+  "prompt_sha256": "7b44069f70d226813453773896ded0805c90bddb1abe2d9632955c24d71aa0d5",
+  "api": "bedrock",
+  "reasoning_effort": null,
+  "temperature": 0,
+  "max_output_tokens": 8192,
+  "prices": {
+    "price_in": 3.3,
+    "price_out": 16.5,
+    "price_cache_read": 0.33,
+    "price_cache_write": 4.125
+  },
+  "attempts": 1,
+  "status": "failed",
+  "failed_at": "2026-12-04T07:13:31.010450+00:00",
+  "error": {
+    "type": "ResourceNotFoundException",
+    "message": "ResourceNotFoundException: provider returned ResourceNotFoundException",
+    "retryable": false,
+    "http_status": 404,
+    "code": "ResourceNotFoundException",
+    "request_id": "52500333-b3db-4eda-8679-12d5200d21f3"
+  },
+  "retryable": false
+}

@@ -1,0 +1,34 @@
+{
+  "model": "gemma-4-31b-bedrock",
+  "model_id": "google.gemma-4-31b",
+  "subject": "bull-bear",
+  "generation": "line-art-20261204",
+  "requested_at": "2026-12-04T07:20:15.722834+00:00",
+  "prompt_sha256": "b9498a1d605bb5354f12865e58822295c41ab593d3188b0d527a19f959041150",
+  "api": "bedrock_mantle",
+  "reasoning_effort": null,
+  "temperature": null,
+  "max_output_tokens": 8192,
+  "prices": {
+    "price_in": 0.14,
+    "price_out": 0.4,
+    "price_cache_read": null,
+    "price_cache_write": null
+  },
+  "attempts": 1,
+  "tokens_in": 474,
+  "tokens_out": 1683,
+  "response_status": "completed",
+  "http_status": 200,
+  "reported_model": "google.gemma-4-31b",
+  "reported_reasoning": {
+    "summary": null,
+    "effort": "medium"
+  },
+  "reasoning_tokens": 0,
+  "request_id": "req_3kzqfgirgxlot2thgbzb4k4g6w2rx33n4dvbn3b3vwe6cawfm4va",
+  "response_id": "resp_c747dtauhnxobwktb6uczj7c2axnl7whyegxpgmqumstqpqiz5fa",
+  "status": "generated",
+  "generated_at": "2026-12-04T07:20:25.500942+00:00",
+  "truncated": false
+}

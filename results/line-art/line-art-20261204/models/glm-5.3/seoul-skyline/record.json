@@ -1,0 +1,30 @@
+{
+  "model": "glm-5.3",
+  "model_id": "us.zai.glm-5.3",
+  "subject": "seoul-skyline",
+  "generation": "line-art-20261204",
+  "requested_at": "2026-12-04T07:21:32.406103+00:00",
+  "prompt_sha256": "306983b4e98087f36364691771d50950639ac0334c8be959ebd3c8eb285a882e",
+  "api": "bedrock",
+  "reasoning_effort": "low",
+  "temperature": 0,
+  "max_output_tokens": 8192,
+  "prices": {
+    "price_in": 1.848,
+    "price_out": 5.808,
+    "price_cache_read": 0.3432,
+    "price_cache_write": 2.31
+  },
+  "attempts": 2,
+  "status": "failed",
+  "failed_at": "2026-12-04T07:21:32.645210+00:00",
+  "error": {
+    "type": "ThrottlingException",
+    "message": "ThrottlingException: provider returned ThrottlingException",
+    "retryable": true,
+    "http_status": 429,
+    "code": "ThrottlingException",
+    "request_id": "48ddc0f8-8782-4eb8-b310-3e488bdf8768"
+  },
+  "retryable": true
+}

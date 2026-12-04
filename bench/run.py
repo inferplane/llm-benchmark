@@ -70,6 +70,13 @@ BEDROCK_NO_TEMPERATURE = {
 # disabled}) restores end_turn + a normal text block on the identical prompt.
 BEDROCK_DISABLE_THINKING = {"us.anthropic.claude-sonnet-5"}
 
+# Converse models whose effort is the native `reasoning: {effort}` object. A
+# flat `reasoning_effort` is accepted but ignored by both: Grok 4.7 stays at
+# its high default (live-verified 2026-10-12); Amazon Ergo-1.0 accepts
+# `reasoning_effort: "none"`/"bogus" without error, while the object form
+# rejects both with a 400 (live-verified 2026-12-02), i.e. only it is parsed.
+BEDROCK_REASONING_OBJECT = {"us.xai.grok-4.7", "us.amazon.ergo-1.0", "global.amazon.ergo-1.0"}
+
 LANG_NAMES = {
     "ko": "Korean", "en": "English", "ja": "Japanese", "zh": "Chinese", "es": "Spanish",
     "fr": "French", "de": "German", "pt": "Portuguese", "ru": "Russian", "it": "Italian",
@@ -91,6 +98,24 @@ def register_temperature_omissions(cfg: dict) -> None:
             if model["api"] not in targets:
                 raise ValueError(f"{model['name']}: omit_temperature unsupported for api={model['api']}")
             targets[model["api"]].add(model["model_id"])
+
+
+def max_output_tokens_of(model_cfg: dict) -> int:
+    """Output cap for one model: the shared MAX_OUTPUT_TOKENS unless config.toml
+    declares a per-model `max_output_tokens`.
+
+    The override exists for always-reasoning models whose provider documents
+    a higher minimum (Amazon Ergo-1.0: "at least 8,192"), where hidden
+    reasoning alone exhausts the shared cap before any text on long financial
+    documents. It may only raise the cap, only on plain Bedrock Converse, and
+    is echoed in manifests, contracts and report request settings, so the
+    non-uniform condition is always visible."""
+    value = model_cfg.get("max_output_tokens", MAX_OUTPUT_TOKENS)
+    if type(value) is not int or value < MAX_OUTPUT_TOKENS:
+        raise ValueError(f"{model_cfg.get('name')}: max_output_tokens must be an int >= {MAX_OUTPUT_TOKENS}")
+    if value != MAX_OUTPUT_TOKENS and model_cfg.get("api") != "bedrock":
+        raise ValueError(f"{model_cfg.get('name')}: max_output_tokens override is only supported for api=bedrock")
+    return value
 
 
 def load_config() -> dict:
@@ -352,13 +377,14 @@ def _validate_result(result: dict):
             raise InvalidResponseError("invalid cache usage")
 
 
-async def call_bedrock(client, model_id: str, prompt: str, reasoning_effort: str | None = None, *, additional_fields_override: dict | None = None) -> dict:
+async def call_bedrock(client, model_id: str, prompt: str, reasoning_effort: str | None = None, *,
+                       additional_fields_override: dict | None = None, max_tokens: int | None = None) -> dict:
     # temperature=0 + a shared max-token cap so Bedrock isn't compared against
     # OpenAI/vLLM under different decoding conditions (Bedrock defaults to each
     # model's own sampling temperature — e.g. Nova defaults to ~0.7 — when
     # inferenceConfig is omitted, which was silently making every Bedrock model
     # non-deterministic and non-comparable).
-    inference_config = {"maxTokens": MAX_OUTPUT_TOKENS}
+    inference_config = {"maxTokens": max_tokens or MAX_OUTPUT_TOKENS}
     if model_id not in BEDROCK_NO_TEMPERATURE:
         inference_config["temperature"] = 0
 
@@ -372,10 +398,8 @@ async def call_bedrock(client, model_id: str, prompt: str, reasoning_effort: str
         if model_id.startswith(("us.anthropic.", "anthropic.", "global.anthropic.")):
             # Anthropic Converse effort uses its native output_config object.
             additional_fields["output_config"] = {"effort": reasoning_effort}
-        elif model_id == "us.xai.grok-4.7":
-            # Grok 4.7 uses the native reasoning object on Converse too.
-            # A flat reasoning_effort is ignored and leaves the high default
-            # active (live-verified 2026-10-12).
+        elif model_id in BEDROCK_REASONING_OBJECT:
+            # Native reasoning object (Grok 4.7, Amazon Ergo-1.0); see the set.
             additional_fields["reasoning"] = {"effort": reasoning_effort}
         else:
             additional_fields["reasoning_effort"] = reasoning_effort
@@ -662,6 +686,7 @@ async def run_model(model_cfg: dict, segments: list[dict], cache: ResultCache, a
     try:
         max_attempts = model_cfg.get("request_max_attempts", 1)
         concurrency = model_cfg.get("concurrency", default_concurrency)
+        max_tokens = max_output_tokens_of(model_cfg)
         if type(max_attempts) is not int or max_attempts < 1:
             raise ValueError("request_max_attempts must be a positive integer")
         if type(concurrency) is not int or concurrency < 1:
@@ -690,6 +715,9 @@ async def run_model(model_cfg: dict, segments: list[dict], cache: ResultCache, a
                         result = await call_bedrock(
                             client, model_cfg["model_id"], prompt,
                             reasoning_effort=model_cfg.get("bedrock_reasoning_effort"),
+                            # Only an override is passed, so the default-cap call
+                            # stays byte-identical to the historical runner.
+                            **({"max_tokens": max_tokens} if max_tokens != MAX_OUTPUT_TOKENS else {}),
                         )
                     elif model_cfg["api"] == "bedrock_mantle":
                         result = await call_mantle(
@@ -857,6 +885,7 @@ def write_manifest(run_id, cfg, scenario, models, segments, started_at, finished
                 "mantle_background": m.get("mantle_background", False),
                 "request_max_attempts": m.get("request_max_attempts", 1),
                 "bedrock_reasoning_effort": m.get("bedrock_reasoning_effort"),
+                "max_output_tokens": max_output_tokens_of(m),
                 "translate_region": m.get("translate_region"),
                 "price_per_char": m.get("price_per_char"),
                 "price_in": m.get("price_in"),
@@ -1305,10 +1334,51 @@ def _selfcheck_kimi():
     asyncio.run(check())
 
 
+def _selfcheck_output_cap():
+    """A per-model cap may only raise the shared cap on Converse and must reach the request."""
+    import tempfile
+    from types import SimpleNamespace
+    from unittest.mock import patch
+    base = {"name": "m", "api": "bedrock", "model_id": "us.amazon.ergo-1.0"}
+    assert max_output_tokens_of(base) == MAX_OUTPUT_TOKENS
+    assert max_output_tokens_of({**base, "max_output_tokens": 16384}) == 16384
+    for bad in ({**base, "max_output_tokens": 2048}, {**base, "max_output_tokens": 8192.0},
+                {**base, "api": "bedrock_mantle", "max_output_tokens": 8192}):
+        try:
+            max_output_tokens_of(bad)
+        except ValueError:
+            continue
+        raise AssertionError(f"accepted invalid cap {bad}")
+    assert max_output_tokens_of({**base, "api": "bedrock_mantle"}) == MAX_OUTPUT_TOKENS
+    seen = []
+
+    def converse(**kwargs):
+        seen.append(kwargs)
+        return {"output": {"message": {"content": [{"reasoningContent": {"redactedContent": b"x"}}, {"text": "OK"}]}},
+                "usage": {"inputTokens": 4, "outputTokens": 9, "cacheReadInputTokens": 700, "cacheWriteInputTokens": 0},
+                "stopReason": "end_turn"}
+    model = {**base, "bedrock_reasoning_effort": "low", "max_output_tokens": 16384}
+    segment = {"id": "one", "src_lang": "ko", "tgt_lang": "en", "src_text": "x", "doc_type": "flores"}
+
+    async def check(directory):
+        with patch(__name__ + ".make_client", return_value=SimpleNamespace(converse=converse)):
+            summary = await run_model(model, [segment], ResultCache(Path(directory) / "t.jsonl"), "us-west-2", 1)
+        assert summary["successful"] == 1, summary
+    with tempfile.TemporaryDirectory() as directory:
+        asyncio.run(check(directory))
+    assert seen[0]["inferenceConfig"]["maxTokens"] == 16384
+    assert seen[0]["additionalModelRequestFields"] == {"reasoning": {"effort": "low"}}
+    seen.clear()
+    asyncio.run(call_bedrock(SimpleNamespace(converse=converse), "global.amazon.ergo-1.0", "x", "low"))
+    assert seen[0]["inferenceConfig"]["maxTokens"] == MAX_OUTPUT_TOKENS
+    assert seen[0]["additionalModelRequestFields"] == {"reasoning": {"effort": "low"}}
+
+
 def _selfcheck():
     for check in (
         _selfcheck_diagnostics, _selfcheck_cache, _selfcheck_mantle,
         _selfcheck_runner, _selfcheck_client_attempts, _selfcheck_manifest, _selfcheck_cli, _selfcheck_kimi,
+        _selfcheck_output_cap,
     ):
         check()
         print(f"PASS {check.__name__}")

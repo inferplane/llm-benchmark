@@ -1,0 +1,86 @@
+{
+  "kind": "api_tokens",
+  "generation": "lotte-tower-models-20261013",
+  "currency": "USD",
+  "price_source": "config.toml",
+  "price_snapshot": {
+    "price_in": 1.1,
+    "price_out": 3.3,
+    "price_cache_read": 0.033,
+    "price_cache_write": 1.375
+  },
+  "estimated_total_usd": 0.811840975,
+  "estimated_final_response_usd": 0.244763475,
+  "recorded_attempts": 5,
+  "successful_code_responses": 2,
+  "additional_attempts": 4,
+  "known_cost_attempts": 5,
+  "unknown_usage_attempts": 0,
+  "missing_duration_attempts": 0,
+  "total_request_seconds": null,
+  "tokens": {
+    "tokens_in": 2784,
+    "tokens_out": 231344,
+    "cache_read_tokens": 0,
+    "cache_write_tokens": 32977
+  },
+  "complete_request_estimate": true,
+  "excludes": [
+    "reviewer_and_coordinator_calls",
+    "historical_generations",
+    "taxes_and_discounts",
+    "requests_without_returned_usage"
+  ],
+  "attempts": [
+    {
+      "requested_at": "2026-12-03T05:41:06.670250+00:00",
+      "status": "failed",
+      "request_id": "0247a244-0e00-4fc7-aa42-c4286acf01f3",
+      "usage_available": true,
+      "estimated_cost_usd": 0.0548317,
+      "request_seconds": null,
+      "record_sha256": "5d475281eae964adf0d9274144fc3d9f9921a13928c117dcfcbd1ac28f982732",
+      "response_sha256": "54ad9ce3175aa13a5a4a7f9410decf41df342e96f02173ce05e750bc7a436e6a"
+    },
+    {
+      "requested_at": "2026-12-03T05:44:04.264570+00:00",
+      "status": "failed",
+      "request_id": "af36e926-5e36-4d96-b2a6-66f6904fd93e",
+      "usage_available": true,
+      "estimated_cost_usd": 0.1088989,
+      "request_seconds": null,
+      "record_sha256": "27bbf9ba31a8c418628a82eb09e24b3c5e1224b0fcf1651dc90492b3658d7942",
+      "response_sha256": "f926b3b926423a89cb100cd65c4ada4411773eb93be42d18ba8029a6ad31aa28"
+    },
+    {
+      "requested_at": "2026-12-03T05:45:46.513762+00:00",
+      "status": "failed",
+      "request_id": "329abc51-b81c-4d06-9f22-5df919add18f",
+      "usage_available": true,
+      "estimated_cost_usd": 0.2170333,
+      "request_seconds": null,
+      "record_sha256": "accdf4f83c851c3a4fc3b1f618496ee65c86ebc5da1643238430e857d6fd38c8",
+      "response_sha256": "a3a3472ec8f141cfcdfc854800392aae49dc03004cdc2424d34ff2d85a1f9652"
+    },
+    {
+      "requested_at": "2026-12-03T05:48:51.566010+00:00",
+      "status": "generated",
+      "request_id": "b7b8d285-55a2-4244-859c-15b33f9f78e9",
+      "usage_available": true,
+      "estimated_cost_usd": 0.1863136,
+      "request_seconds": null,
+      "record_sha256": "92304276f6394766321b343451ecdef9c42b064b5328c0c5ba04a8f1f3f0ad39",
+      "response_sha256": "be4a093c79933447d68e723a65c95ebc483c34abd8bc61264217c6d45a367992"
+    },
+    {
+      "requested_at": "2026-12-03T06:16:13.867571+00:00",
+      "status": "generated",
+      "request_id": "fd5a5710-1d91-478e-b907-11f667629a3e",
+      "usage_available": true,
+      "estimated_cost_usd": 0.244763475,
+      "request_seconds": null,
+      "record_sha256": "e82f4e6c3a3ae4b9a57db2b2009fb0accf49aa6a7971f4caa1edf9cd62fe7535",
+      "response_sha256": "e2c775c626cc9e99027d970bb618504c4884801db4022f7ee50b36440917e3bb"
+    }
+  ]
+}

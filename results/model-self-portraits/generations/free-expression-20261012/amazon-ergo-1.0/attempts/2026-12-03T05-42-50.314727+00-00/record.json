@@ -1,0 +1,28 @@
+{
+  "model": "amazon-ergo-1.0",
+  "model_id": "us.amazon.ergo-1.0",
+  "api": "bedrock",
+  "generation": "free-expression-20261012",
+  "requested_at": "2026-12-03T05:42:50.314727+00:00",
+  "prompt_sha256": "1981e9ee247da0238a3bf243b34da48198fe85e25e80e7e1da1b293975c13eb1",
+  "max_output_tokens": 16384,
+  "temperature": null,
+  "temperature_sent": false,
+  "bedrock_reasoning_effort": "low",
+  "art_thinking_disabled_requested": false,
+  "stream_response": false,
+  "tokens_in": 260,
+  "tokens_out": 16384,
+  "cache_read_tokens": 0,
+  "cache_write_tokens": 0,
+  "finish_reason": "max_tokens",
+  "request_id": "ab2bda76-aac5-4856-931a-cd8f1b106542",
+  "status": "failed",
+  "failed_at": "2026-12-03T05:43:41.333949+00:00",
+  "error": {
+    "type": "ValueError",
+    "message": "ValueError during model request",
+    "retryable": false
+  },
+  "reason": "Model response reached its output budget"
+}

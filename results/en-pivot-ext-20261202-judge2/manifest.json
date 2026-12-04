@@ -1,0 +1,131 @@
+{
+  "run_id": "en-pivot-ext-20261202-judge2",
+  "git_commit": "19614c077b24f09d16e96bcf0e42761db8ccf0cb",
+  "prompt_sha256": "002886c783e9",
+  "rubric_sha256": "d06c98b162ad",
+  "dataset_segments": 3080,
+  "dataset_sha256": "530c6af4e0b59ae9115a761c140f29979812768e7e760d041b6f5dc45c56768c",
+  "aws_region": "us-west-2",
+  "judge_models": [
+    "openai.gpt-6-astra",
+    "us.anthropic.claude-fable-5-1"
+  ],
+  "generation_parameters": {
+    "temperature": 0,
+    "max_tokens": 4096
+  },
+  "models": [
+    {
+      "name": "amazon-ergo-1.0",
+      "api": "bedrock",
+      "model_id": "us.amazon.ergo-1.0",
+      "concurrency": 8,
+      "gpu_hourly_usd": null,
+      "gpu_instance_type": null,
+      "tensor_parallel_size": null,
+      "extra_vllm_args": null,
+      "mantle_region": null,
+      "mantle_reasoning_effort": null,
+      "request_timeout_s": null,
+      "mantle_background": false,
+      "request_max_attempts": 3,
+      "bedrock_reasoning_effort": "low",
+      "max_output_tokens": 16384,
+      "translate_region": null,
+      "price_per_char": null,
+      "price_in": 1.1,
+      "price_out": 3.3,
+      "price_cache_read": 0.033,
+      "price_cache_write": 1.375,
+      "temperature_omitted": true,
+      "thinking_disabled": false,
+      "warmup_excluded": false
+    }
+  ],
+  "started_at": "2026-12-03T05:09:28.335134+00:00",
+  "finished_at": "2026-12-03T05:26:48.130892+00:00",
+  "completion_summary": {
+    "requested": 3080,
+    "successful": 3080,
+    "failed": 0,
+    "cached": 0,
+    "request_attempts": 3081,
+    "models": [
+      {
+        "model": "amazon-ergo-1.0",
+        "requested": 3080,
+        "cached": 0,
+        "successful": 3080,
+        "failed": 0,
+        "request_attempts": 3081
+      }
+    ]
+  },
+  "executions": [
+    {
+      "run_id": "en-pivot-ext-20261202",
+      "git_commit": "19614c077b24f09d16e96bcf0e42761db8ccf0cb",
+      "prompt_sha256": "002886c783e9",
+      "rubric_sha256": "d06c98b162ad",
+      "dataset_segments": 3080,
+      "dataset_sha256": "530c6af4e0b59ae9115a761c140f29979812768e7e760d041b6f5dc45c56768c",
+      "aws_region": "us-west-2",
+      "judge_models": [
+        "openai.gpt-6-astra",
+        "us.anthropic.claude-fable-5-1"
+      ],
+      "generation_parameters": {
+        "temperature": 0,
+        "max_tokens": 4096
+      },
+      "models": [
+        {
+          "name": "amazon-ergo-1.0",
+          "api": "bedrock",
+          "model_id": "us.amazon.ergo-1.0",
+          "concurrency": 8,
+          "gpu_hourly_usd": null,
+          "gpu_instance_type": null,
+          "tensor_parallel_size": null,
+          "extra_vllm_args": null,
+          "mantle_region": null,
+          "mantle_reasoning_effort": null,
+          "request_timeout_s": null,
+          "mantle_background": false,
+          "request_max_attempts": 3,
+          "bedrock_reasoning_effort": "low",
+          "max_output_tokens": 16384,
+          "translate_region": null,
+          "price_per_char": null,
+          "price_in": 1.1,
+          "price_out": 3.3,
+          "price_cache_read": 0.033,
+          "price_cache_write": 1.375,
+          "temperature_omitted": true,
+          "thinking_disabled": false,
+          "warmup_excluded": false
+        }
+      ],
+      "started_at": "2026-12-03T05:09:28.335134+00:00",
+      "finished_at": "2026-12-03T05:26:48.130892+00:00",
+      "completion_summary": {
+        "requested": 3080,
+        "successful": 3080,
+        "failed": 0,
+        "cached": 0,
+        "request_attempts": 3081,
+        "models": [
+          {
+            "model": "amazon-ergo-1.0",
+            "requested": 3080,
+            "cached": 0,
+            "successful": 3080,
+            "failed": 0,
+            "request_attempts": 3081
+          }
+        ]
+      }
+    }
+  ],
+  "collection_source_run_id": "en-pivot-ext-20261202"
+}

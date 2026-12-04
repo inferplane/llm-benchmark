@@ -1,0 +1,23 @@
+{
+  "model": "amazon-ergo-1.0",
+  "model_id": "us.amazon.ergo-1.0",
+  "api": "bedrock",
+  "generation": "lotte-tower-models-20261013",
+  "requested_at": "2026-12-03T06:16:13.867571+00:00",
+  "prompt_sha256": "f31ca4317e0c41b174ee0f8c5d52e43c4ef4d17784031023ba234de55661a5f6",
+  "max_output_tokens": 131072,
+  "temperature": null,
+  "temperature_sent": false,
+  "bedrock_reasoning_effort": "low",
+  "art_thinking_disabled_requested": false,
+  "stream_response": false,
+  "tokens_in": 4,
+  "tokens_out": 60429,
+  "cache_read_tokens": 0,
+  "cache_write_tokens": 32977,
+  "finish_reason": "end_turn",
+  "request_id": "fd5a5710-1d91-478e-b907-11f667629a3e",
+  "status": "generated",
+  "generated_at": "2026-12-03T06:18:33.575185+00:00",
+  "artwork_sha256": "7080bb92f85710c26493d3475e8df9cb242cc572418e79bf3f7a956a53cc96eb"
+}

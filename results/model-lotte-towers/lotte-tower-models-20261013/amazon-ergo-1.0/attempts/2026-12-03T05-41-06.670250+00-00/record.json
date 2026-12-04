@@ -1,0 +1,28 @@
+{
+  "model": "amazon-ergo-1.0",
+  "model_id": "us.amazon.ergo-1.0",
+  "api": "bedrock",
+  "generation": "lotte-tower-models-20261013",
+  "requested_at": "2026-12-03T05:41:06.670250+00:00",
+  "prompt_sha256": "c5e6cf905d2fa322873d282d4bdbbd213c31284f98799c711e98887423379ab4",
+  "max_output_tokens": 16384,
+  "temperature": null,
+  "temperature_sent": false,
+  "bedrock_reasoning_effort": "low",
+  "art_thinking_disabled_requested": false,
+  "stream_response": false,
+  "tokens_in": 695,
+  "tokens_out": 16384,
+  "cache_read_tokens": 0,
+  "cache_write_tokens": 0,
+  "finish_reason": "max_tokens",
+  "request_id": "0247a244-0e00-4fc7-aa42-c4286acf01f3",
+  "status": "failed",
+  "failed_at": "2026-12-03T05:41:59.112885+00:00",
+  "error": {
+    "type": "ValueError",
+    "message": "ValueError during model request",
+    "retryable": false
+  },
+  "reason": "Model response reached its output budget"
+}

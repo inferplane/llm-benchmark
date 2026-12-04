@@ -252,6 +252,39 @@ model_id = "us.amazon.nova-pro-v1:0"
 price_in = 0.80
 price_out = 3.20
 
+# Amazon Ergo-1.0 (launched 2026-12-01; open weights, 1.1T MoE / 55B active,
+# text only). model-card-amazon-ergo-1-0.html: US Geo `us.amazon.ergo-1.0`
+# and Global profiles only, no In-Region. US CRIS Standard rates (checked
+# 2026-12-02; Global CRIS is $1.00/$3.00/$0.03/$1.25, not used, same as every
+# roster entry): $1.10 in / $3.30 out / $0.033 cache read / $1.375 cache write.
+# Live Converse 2026-12-02 (us-west-2):
+# - temperature=0 -> "This model doesn't support the temperature field".
+# - Always reasons (redactedContent block). Flat `reasoning_effort` accepts
+#   "none"/"bogus" (ignored); `reasoning: {effort}` 400s on both, so that
+#   object is the parsed field (run.BEDROCK_REASONING_OBJECT). Effort "low"
+#   is the roster-wide explicit setting.
+# - Implicit prompt caching: inputTokens can be 4 with the prompt counted in
+#   cacheReadInputTokens; both are priced separately.
+# - The shared 4096 cap is too small: on long synthetic financial documents
+#   effort=low used 4.6k-10.8k output tokens (hidden reasoning + ~1.5-2.3k
+#   chars of text); at 4096, 16/16 sampled synthetic segments hit max_tokens
+#   and 14 returned no text. The card requires an output limit >= 8,192;
+#   per the user's decision (2026-12-02) this model alone runs at 16384,
+#   recorded per model in manifests, contracts and reports.
+[[models]]
+name = "amazon-ergo-1.0"
+api = "bedrock"
+model_id = "us.amazon.ergo-1.0"
+price_in = 1.10
+price_out = 3.30
+price_cache_read = 0.033
+price_cache_write = 1.375
+omit_temperature = true
+bedrock_reasoning_effort = "low"
+max_output_tokens = 16384
+request_max_attempts = 3
+enabled = true
+
 # US Geo profile and Standard prices verified against live Bedrock profile API,
 # AWS Price List API and model-card-moonshot-ai-kimi-k3.html on 2026-09-20.
 # Single-turn text Converse is supported. Temperature is rejected; reasoning

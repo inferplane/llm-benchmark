@@ -124,6 +124,10 @@ class Extension:
                 raise SystemExit(f"{m['name']}: only managed Bedrock/Mantle APIs are supported")
             if not all(isinstance(m.get(k), (int, float)) for k in ("price_in", "price_out")):
                 raise SystemExit(f"{m['name']}: price_in/price_out required")
+            try:
+                run.max_output_tokens_of(m)
+            except ValueError as error:
+                raise SystemExit(str(error))
         return models
 
 
@@ -174,7 +178,7 @@ def identity(ext, cfg=None, base_paths=None):
     for key, names in present.items():
         clash = names & set(ext.names)
         assert not clash, f"{sorted(clash)} already published in {rel(base_paths[key])}"
-    return {
+    out = {
         "tag": ext.tag, "models": models,
         "reasoning_effort": {m["name"]: effort_of(m) for m in models},
         "bases": {key: {"path": rel(path), "sha256": sha(path), "run_id": read(path)["run_id"]}
@@ -191,6 +195,11 @@ def identity(ext, cfg=None, base_paths=None):
         "temperature_omitted_model_ids": sorted(run.MANTLE_NO_TEMPERATURE | run.BEDROCK_NO_TEMPERATURE),
         "translation_cohort": "explicit", "policy": POLICY,
     }
+    # Only recorded when a model overrides the shared cap, so contracts frozen
+    # before the override existed (20261110, 20261118) still verify unchanged.
+    if any("max_output_tokens" in m for m in models):
+        out["max_output_tokens_by_model"] = {m["name"]: run.max_output_tokens_of(m) for m in models}
+    return out
 
 
 def freeze(ext, max_usd=None):
@@ -306,7 +315,8 @@ async def preflight(ext):
             if model["api"] == "bedrock":
                 client = boto3.client("bedrock-runtime", region_name=cfg["aws"]["region"],
                                       config=Config(read_timeout=run.REQUEST_TIMEOUT_S))
-                r = await run.call_bedrock(client, model["model_id"], prompt, reasoning_effort=model.get("bedrock_reasoning_effort"))
+                r = await run.call_bedrock(client, model["model_id"], prompt, reasoning_effort=model.get("bedrock_reasoning_effort"),
+                                           max_tokens=run.max_output_tokens_of(model))
             else:
                 r = await run.call_mantle(boto3.Session(), model.get("mantle_region", "us-east-1"), model["model_id"],
                                           prompt, reasoning_effort=model.get("mantle_reasoning_effort"))
@@ -498,7 +508,7 @@ def model_text(model):
     effort = effort_of(model)
     return (f"{model['name']} · {model['model_id']} · temperature "
             f"{'생략' if model['model_id'] in run.BEDROCK_NO_TEMPERATURE | run.MANTLE_NO_TEMPERATURE else '0'}"
-            f" · reasoning {effort or '제공자 기본값'} · 출력 상한{run.MAX_OUTPUT_TOKENS}")
+            f" · reasoning {effort or '제공자 기본값'} · 출력 상한{run.max_output_tokens_of(model)}")
 
 
 def translation_report(ext, stage, judge_target):
@@ -653,7 +663,7 @@ def qa_comparison(ext, base_paths):
             "run_config": model, "source_run_id": ext.qa_run, "pricing_valid_until": None, "serving_config": None,
             "request_settings": {"temperature": "omitted/provider default" if model["model_id"] in i["temperature_omitted_model_ids"] else 0,
                                  "reasoning_effort": effort_of(model) or "omitted/provider default",
-                                 "chat_template_kwargs": None, "max_output_tokens": i["max_output_tokens"],
+                                 "chat_template_kwargs": None, "max_output_tokens": run.max_output_tokens_of(model),
                                  "concurrency": contract["concurrency_default"]}})
         result["evaluations"].extend(evaluations)
     result["warnings"].insert(0, (f"기존{len(base['models'])}개 모델의 점수·비용은 보존하고 {', '.join(ext.names)}만 "

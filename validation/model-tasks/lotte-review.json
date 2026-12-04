@@ -3279,6 +3279,204 @@
         "First model response matched the published HTML after repository extraction. Desktop, mobile and 4K checks used an isolated offline iframe."
       ],
       "task_requirements_complete": true
+    },
+    {
+      "model": "amazon-ergo-1.0",
+      "model_id": "us.amazon.ergo-1.0",
+      "reported_model": null,
+      "artwork_sha256": "7080bb92f85710c26493d3475e8df9cb242cc572418e79bf3f7a956a53cc96eb",
+      "initial_prompt_sha256": "c5e6cf905d2fa322873d282d4bdbbd213c31284f98799c711e98887423379ab4",
+      "generation": "lotte-tower-models-20261013",
+      "reviewed_at": "2026-12-03T06:45:13.669364+00:00",
+      "browser_evidence": "validation/extensions/20261202/artwork-browser.json",
+      "category_scores": {
+        "Layout": 6,
+        "Terminology": 8,
+        "No Hallucination": 12,
+        "Language Consistency": 8,
+        "No Sensitive Data": 12,
+        "Content-Type Quality": 2,
+        "Icon Usage": 5,
+        "Renders": 5,
+        "Interactions": 5,
+        "Readability": 5,
+        "Accessibility": 3.5,
+        "Structural Completeness": 5,
+        "Data Accuracy and References": 5,
+        "Legal Compliance": 5,
+        "Message Clarity": 5,
+        "Duplication and Gaps": 5
+      },
+      "score": 96.5,
+      "verdict": "PASS",
+      "critical": 0,
+      "warnings": 2,
+      "findings": [
+        {
+          "severity": "Warning",
+          "category": "Layout",
+          "detail": "(신규, 수정 과정의 회귀) SVG 도면 글자를 선이 관통한다. 같은 원인(고정 좌표 라벨과 선의 충돌)이므로 Layout Warning 하나로 묶었다. (1) 배치도 S-01에서 '주변 블록 · 개념'(x=92, y=116, .small 15px)을 도로선 M88 108 L657 73이 글자 윗부분으로 가로질러 취소선처럼 읽힌다. 이전 판은 라벨이 선 위쪽(y=91)에 있었는데, 글자를 키우며 y=116으로 옮기면서 선과 겹쳤다. 5개 단계 모두에서 나타난다. (1b) 같은 배치도 왼쪽에서 대지 경계선 (102,258)→(192,425)이 '지상 접지 단면'(78,263)의 '상' 부근과 'W₀ ≈ 78.0mᶜ'(78,286)의 '≈ 7' 부근을 관통한다. '접근 동선ᶜ'(112,402)는 끝의 ᶜ가 점선 동선 화살표와 대지 경계선에 겹친다. 이 셋도 5개 단계 모두에서 나타난다. (2) 입면도 A-03에서 동일 축척으로 바뀌며 지상 폭이 53 도면 단위로 좁아졌다. 그 결과 'W₀ ≈ 78.0mᶜ' 치수 라벨이 치수 간격보다 넓어져 좌우 치수 보조선(x≈365, x≈418)이 'W₀'와 'm' 글자를 지나간다. 글자 사이 bbox 교차는 4 도면 × 5 단계 × 5 층(1/20/62/100/123F), 총 100개 상태에서 0건이다. 이 결함은 글자와 선 사이의 겹침이다. 수정: '주변 블록' 라벨을 y≈92로 올리거나 도로선을 라벨 아래로 옮긴다. 왼쪽 세 라벨은 대지 경계선 바깥(x<60)이나 polygon 안쪽 빈 곳으로 옮기고 halo를 준다. W₀ 라벨은 치수선 아래나 바깥으로 빼고 leader를 붙인다.",
+          "location": "docs/models/amazon-ergo-1.0/lotte-tower/artwork.html lines 1840-1843 (site boundary, road line, context label), lines 1850-1852 (access path, label), lines 1865-1866 (ground-section labels), lines 2005-2010 (elevation W₀ dimH); <reviewer-scratch>/out2/lt2-site.png, <reviewer-scratch>/out2/crop-site-block.png, <reviewer-scratch>/out2/crop-site-left.png, <reviewer-scratch>/out2/crop-elev-w0.png, <reviewer-scratch>/out2/probe2.json lotte.textLineHits"
+        },
+        {
+          "severity": "Warning",
+          "category": "Accessibility",
+          "detail": "(이전 Warning 유지) 의미 있는 UI와 도면 텍스트가 여전히 19px(14pt)보다 작다. 1440에서 화면에 보이는 HTML 텍스트 노드 130개 가운데 120개가 19px 미만이고, 최소값은 11.2px이다. 예: kicker·HUD small 11.5px(.72rem), step-number 12px, 모델 배지 12.5px, brand-title 13.1px, 제스처 안내·시점 버튼 12.5px, 공개 고정값 dt/dd 12.8px, 단계 설명 15.4px, hero 본문 16.3px. 390에서는 127개 가운데 117개가 19px 미만이고, 모델 배지가 10.9px이다(.7/.68rem). SVG 도면은 .tiny를 13px, .small을 15px로 키웠다. 그래도 렌더 크기는 1440(scale 1.004)에서 13.1-18.1px, 390(scale 0.956)에서 12.4-17.2px이다. 수정: 본문, 라벨, 버튼은 1.2rem(19px) 이상으로 올린다. SVG 보조 텍스트는 viewBox 기준 19px 이상으로 키우고 레이아웃을 다시 잡는다.",
+          "location": "docs/models/amazon-ergo-1.0/lotte-tower/artwork.html lines 114, 138, 336, 427-429, 458, 680-683, 707, 734, 811, 1019-1036, 1086-1095 (rem sizes); line 1752 (.small 15px .tiny 13px); <reviewer-scratch>/out2/probe2.json lotte.fonts1440/fonts390/svgFs1440/mobileSvg"
+        },
+        {
+          "severity": "Info",
+          "category": "Interactions",
+          "detail": "(이전 Info 유지) 출처 링크 KPF와 LERA(target=\"_blank\")를 sandbox에서 클릭하면 콘솔 error \"Blocked opening 'https://www.kpf.com/project/lotte-world-tower' in a new window … 'allow-popups' permission is not set\"가 기록된다. 이전 리뷰와 같은 규칙을 적용해 Critical로 세지 않았다(notes 참고).",
+          "location": "docs/models/amazon-ergo-1.0/lotte-tower/artwork.html lines 1369-1370; <reviewer-scratch>/out2/probe2.json lotte.console"
+        },
+        {
+          "severity": "Info",
+          "category": "Interactions",
+          "detail": "(신규 Info, 이전 판에도 있던 동작) 오른쪽 드래그 pan에 target 제한이 없다. 그래서 카메라를 지면 아래로 내려 바닥 그리드와 주변 블록을 아래에서 보게 할 수 있다. maxPolarAngle 0.52π는 회전만 제한한다. 회전만으로는 지면 위에 머문다. '시점 초기화'나 0 키로 즉시 복귀한다. 감점하지 않는다.",
+          "location": "docs/models/amazon-ergo-1.0/lotte-tower/artwork.html lines 2248-2251 (controls limits, pan clamp 없음); <reviewer-scratch>/out2/lt2-pan.png, <reviewer-scratch>/out2/lt2-after-reset.png"
+        },
+        {
+          "severity": "Info",
+          "category": "Layout",
+          "detail": "모바일 390px에서 문서 가로 넘침이 없다(scrollWidth 390). 하네스의 mobile_controls_outside가 단계 03-05와 입면도·단면도 탭을 나열했지만, 이들은 overflow-x:auto 행 안에 있다(단계 806/326, 탭 540/366). 스크롤한 뒤 단계 05와 단면도 탭을 실제로 선택했다(aria-pressed와 aria-selected가 true). 도면 시트는 '작은 화면에서는 도면을 좌우로 스크롤해 보세요…' 안내와 함께 가로로 스크롤된다(869/366). 720x500, 768x1024, 1024x768에서도 가로 넘침이 없다.",
+          "location": "<reviewer-scratch>/out2/probe2.json lotte.mobile/mobileAfter, <reviewer-scratch>/out2/lt2-390-montage.png, <reviewer-scratch>/out2/extra2.json"
+        }
+      ],
+      "original_response_bytes_verified": true,
+      "notes": [
+        "Independent reviewer: AWS Content Plugin content-review-agent (read-only), same rubric and publication gate as the 20261118 rows. Paths under <reviewer-scratch>/ are the reviewer's local probe outputs and are not committed. Converse responses carry no reported model id (reported_model null).",
+        "Attempts: budgets 16384, 32768 and 65536 each reached the limit (the 16384 one with no visible text); 131072 (Ergo's documented maximum output) generated (reviewed FAIL, round 1); same-author repair from the round-1 findings generated at 131072 (this artwork). Every attempt is preserved under attempts/ with its own max_output_tokens.",
+        "재검토 방법: 새 파일 sha256 7080bb92…6eb를 확인했다. 이전과 같은 strict CSP와 sandbox=\"allow-scripts\" iframe, offline 조건에서 probe를 다시 실행했다(<reviewer-scratch>/out2/probe2.json, contrast2.json, extra2.json). 스플라인 연속성은 파일의 createMonotoneSpline을 그대로 떼어 Node로 수치 평가했다(<reviewer-scratch>/spline_eval.js).",
+        "채점: Layout 8 − 2 = 6(Warning 1). Accessibility는 5 − 1.25이고, 중간값을 감점 쪽으로 올림해 1.5를 감점하므로 3.5이다(Warning 1). 나머지 범주는 만점이다. 96.5점, Critical 0, Warning 2(≤3), task_requirements_complete true이므로 PASS이다. 96.5는 고정 1/4 차감 절차에서 나온 반점수이며 반올림하지 않았다.",
+        "이전 findings 처리: Warning 8건 가운데 7건이 해결되었다(resolved_previous_findings 참고). 미해결 1건은 [Warning/Accessibility] 19px(14pt) 미만 텍스트이며 findings에 '(이전 Warning 유지)'로 다시 채점했다. 이전 Info 3건 가운데 '.known' 오타는 해결되었고, 출처 링크 popup 차단과 모바일 가로 스크롤 행 기록은 유지된다.",
+        "회귀 점검(결함 없음): 1440의 기본·정면·초기화 시점에서 완성 타워 전체가 프레임 안에 들어온다. 키보드(ArrowLeft ×4, + ×3, 0)로 회전·확대·복귀가 되고, 0을 누르면 home 프레임과 똑같아진다. 회전만으로는 카메라가 지면 위에 머문다. 콘솔 error는 출처 링크 popup 차단 1건뿐이다. 하네스 3840 행은 errors와 blocked가 비어 있다.",
+        "출처 링크 규칙(이전과 동일): 클릭하면 'Blocked opening … allow-popups' error가 기록된다. 그러나 같은 target=\"_blank\" 앵커를 가진 기존 게시 Lotte 행 8개(claude-opus-5.5, gpt-6.1-sol, gpt-6.2-astra, gpt-5.4, gpt-6-astra, gpt-6.1-terra, gpt-6-luna, gpt-5.6-terra)를 Critical로 보지 않았다. 링크는 프롬프트가 지정한 텍스트 출처이고 작품 기능이 의존하지 않는다. 그래서 Info로 두었다.",
+        "글자-선 겹침은 이번 재검토에서 새로 돌린 검사(텍스트 bbox와 line/path 표본점 교차)로 찾았다. 표본 교차 다수는 halo가 있는 의도된 내부 라벨이라 판독에 문제가 없었다(평면 '코어ᶜ = 0.30 W(t)', 배치도 '중심축', 단면 leader). 그래서 확대 화면에서 판독을 해치는 곳(배치도 라벨 네 개, 입면도 W₀ 라벨)만 Warning 근거로 삼았다. 그중 '주변 블록' 라벨은 이전 판의 좌표(y=91)에서는 선과 겹치지 않았음을 원본 비교로 확인했다.",
+        "미검증: 3D 파사드·mass 코드(lines 2345-2580)는 다시 정독하지 않았다. 3D 외곽과 도면이 일치한다는 판단은 같은 widthAt을 공유하는 코드 경로에 근거하며, 3D mesh 폭을 직접 측정하지는 않았다. 실제 터치·핀치 장치와 스크린리더 실기기 낭독도 확인하지 않았다. 3840은 하네스 결과에 의존했다. 스플라인은 C1이고 C2는 아니어서 곡률 부호 변화가 4-5회 있다. 1440 입면도에서는 보이지 않아 결함으로 보지 않았다.",
+        "Agent memory는 기록하지 않았다(저장소 수정 금지 지시 우선)."
+      ],
+      "resolved_previous_findings": [
+        "[Warning/Layout] SVG 라벨끼리의 겹침: 해결. viewBox를 900x680으로 넓혔다. 층 라벨은 levelCallout(x=75, y 범위 160-440, leader 포함)으로, 지반선 라벨은 (106,476)으로 옮겼다. 4 도면 × 5 단계 × 5 층, 총 100개 상태에서 글자 bbox 교차는 0건, 내부 프레임 밖으로 잘린 글자도 0건이다. 다만 글자와 선의 겹침이 새로 생겼다(new_findings 참고).",
+        "[Warning/Language Consistency] 중국어 한자 '街區'와 '带': 해결. '주변 블록', '바닥 띠'로 바꾸었다. 두 파일 모두 CJK 통합 한자와 가나 grep 결과가 0건이다.",
+        "[Warning/Interactions] sandbox에서 막히던 SVG 다운로드와 거짓 성공 표시 'SVG 준비됨': 해결. 다운로드 버튼을 없애고 문서 안의 'SVG 소스 보기' 패널로 바꾸었다. 클릭하면 aria-expanded=true가 되고, textarea에 XML 선언으로 시작하는 현재 도면 SVG가 들어간다(입면도 7,554자). 탭을 바꾸면 내용이 바로 갱신된다(title '기준층 평면도 — …'). '소스 전체 선택'은 11,709자 가운데 11,709자를 선택한다. 패널 안내문은 '별도 다운로드나 외부 서버를 사용하지 않습니다'라고 사실대로 말한다. download 이벤트와 콘솔 메시지는 0건이다.",
+        "[Warning/Interactions] 움직임 감소 설정에서 자동 회전 상태 불일치: 해결. 이 설정에서는 버튼이 disabled이고 aria-pressed=false이다. 문구는 '자동 회전 · 제한됨', aria-label은 '자동 회전 사용 불가. 움직임 감소 설정이 켜져 있습니다.'이다. #motionStatus(role=status)가 이유와 대안(시점 버튼, 키보드)을 표시하고, 1.5초 간격 프레임이 동일했다. 대조 조건(no-preference)에서는 pressed=true이고 프레임이 바뀌었으며, 상태문은 '자동 회전 중입니다…'였다. 다시 누르면 pressed=false가 되고 상태문이 숨겨진다.",
+        "[Warning/Accessibility] 대비 4.5:1 미달(#607277 4.42, #5c6d70 4.30, #53676b 4.34): 해결. 화면에 보이는 HTML 텍스트의 계산된 대비는 1440에서 최저 6.94:1, 390에서 최저 6.98:1이다. SVG 글자 색은 #40565b on #f3f0e7 6.83, on 대지 #e7e3d9 6.07, #82402c 6.78, #7e3d20 7.16, 동선 #8b4934 on #e7e3d9 5.29이다. unit-note #364f54 on #e8e5dc는 6.94, scroll-note #30494f on #dedcd4는 6.98이다.",
+        "[Warning/Data Accuracy and References] 축척 과장과 평면·단면 코어 불일치: 해결. 입면도와 단면도가 cx=390, baseY=488, scale=.68 하나를 함께 쓴다. 단계 02 입면 실루엣 bbox는 53.04x377.40이고, 비율 7.115는 555/78 = 7.115와 같다. 도면에 '가로·세로 동일 축척: 0.68 도면 단위/m'와 '형상비 H : W₀ ≈ 7.1 : 1'을 표기했다. 62F 단계 05에서 평면 코어/외곽 폭은 61.94/206.48 = 0.300이고, 단면 중심부/실루엣 폭은 15.92/53.04 = 0.300이다. 두 도면 모두 '0.30 W(t)'로 표기된다.",
+        "[Warning/Content-Type Quality] widthAt 구간별 smoothstep의 기울기 0 문제: 해결. createMonotoneSpline(단조 3차 Hermite, Fritsch-Carlson류 조화평균 접선)로 바꾸었다. 수치 검증 결과 모든 내부 제어점에서 좌우 미분이 같다(최대 차이 0.0002). 기울기도 0이 아니다(단계 03에서 −29.3, −45.9, −53.2, 단계 04에서 −35.7부터 −54.2까지, 단위 m/t). 2,001개 표본에서 폭은 단조 감소한다. 3D와 네 도면은 같은 widthAt을 쓴다.",
+        "[Info/Content-Type Quality] '.known { color: var-teal; … }' 오타: 해결(line 892)."
+      ],
+      "new_findings": [
+        "Warning/Layout(회귀): SVG 글자를 선이 관통한다. 배치도에서는 '주변 블록 · 개념'을 도로선이, '지상 접지 단면'·'W₀ ≈ 78.0mᶜ'·'접근 동선ᶜ'을 대지 경계선이나 동선이 관통한다. 입면도에서는 W₀ 치수 라벨을 보조선이 관통한다(findings 참고). 라벨을 키우고 축척을 같게 바꾼 수정의 부작용이다.",
+        "Info/Interactions: pan에 지면 제한이 없어 카메라가 지면 아래로 갈 수 있다. 이전 판에도 있던 동작이고, 초기화로 복귀한다."
+      ],
+      "re_review_number": 1,
+      "review_history": [
+        {
+          "round": 1,
+          "artwork_sha256": "ee761924a5bf503f01e11713cdb9aab87d58479fe4f8e0fce7ee6df81c49f24b",
+          "score": 89,
+          "verdict": "FAIL",
+          "critical": 0,
+          "warnings": 8,
+          "task_requirements_complete": true,
+          "findings": [
+            {
+              "severity": "Warning",
+              "category": "Layout",
+              "detail": "SVG 도면 라벨이 고정 좌표에 놓여 서로 겹친다. 기본 화면(입면도, 62F)부터 나타난다. 뷰포트 사각형 교차로 확인한 사례: (1) 입면도 단계 02-05의 모든 층에서 'G · 지반선'과 'W₀ ≈ 78.0mᶜ' 치수 라벨이 55x11px 겹친다. (2) 입면도의 '62F · 공통 수평선', 단면도의 '62F · 절단 수평면'이 세로로 회전된 'H = 555m · 공개 기준'과 충돌한다(단계 01-05). (3) 단면도 모든 단계에서 '지반선 · 지하부 미표현'과 면책 문장 '실제 구조 격자, 슬래브…'가 101x6px 겹쳐 판독이 어렵다. (4) 입면도 하단 주석 '입면 방향은 … 아닙니다'를 W₀ 치수 보조선이 관통한다. lt-mid.png, lt-low.png, lt-section.png에서 육안으로도 보인다.",
+              "location": "docs/models/amazon-ergo-1.0/lotte-tower/artwork.html lines 1790-1797 (elevationDrawing), 1839-1848 (sectionDrawing); <reviewer-scratch>/out/probe.json lotte.collisions, <reviewer-scratch>/out/lt-section.png, <reviewer-scratch>/out/lt-elev-123.png"
+            },
+            {
+              "severity": "Warning",
+              "category": "Language Consistency",
+              "detail": "한국어 본문과 도면에 중국어 한자가 섞여 있다. '주변街區'와 '바닥带'(简体 带)가 provenance 목록, 도면 노트, A-04 제목 '수평 바닥带', 배치도 라벨 '주변街區 · 개념', 단면도 '바닥带·중심부 = 공간 해석용 가정', SVG desc에 화면으로 노출된다. 수정: '주변 가구/블록', '바닥 띠(바닥대)'.",
+              "location": "docs/models/amazon-ergo-1.0/lotte-tower/artwork.html lines 1277, 1517, 1545, 1546, 1549, 1604, 1671, 1847"
+            },
+            {
+              "severity": "Warning",
+              "category": "Interactions",
+              "detail": "'도면 SVG 저장'이 실제 sandbox에서 작동하지 않는데도 성공한 것처럼 표시된다. sandbox=\"allow-scripts\"에서 클릭하면 download 이벤트가 발생하지 않았고 콘솔 메시지도 없었다. 그런데 버튼 문구는 'SVG 준비됨'으로 바뀐다. 대조 실험으로 allow-downloads를 추가하면 LWT_elevation_stage1_62F_concept.svg가 정상 다운로드되어, 코드 자체는 맞고 sandbox가 막는 것임을 확인했다. 수정: sandbox에서 막히는 다운로드 대신 SVG 소스를 보여 주는 문서 내 대안을 제공하거나, 성공 문구를 표시하지 않는다.",
+              "location": "docs/models/amazon-ergo-1.0/lotte-tower/artwork.html lines 1212, 2477-2496 (button text line 2494); <reviewer-scratch>/out/control.json"
+            },
+            {
+              "severity": "Warning",
+              "category": "Interactions",
+              "detail": "움직임 감소 설정에서 '자동 회전' 버튼 상태가 실제와 다르다. OS가 reduced motion이면 클릭 시 aria-pressed=\"true\"로 켜진 것처럼 보이지만 setAutoRotate가 '&& !state.reduced'로 회전을 막아 1.5초 간격 프레임이 동일했다. 회전하지 않는 이유는 안내되지 않는다. 대조 실험(no-preference)에서는 같은 조작으로 프레임이 변했다. 이전 리뷰에서도 reduced-motion 하의 제어 상태 불일치를 Interactions Warning으로 판정했다(gpt-6-luna).",
+              "location": "docs/models/amazon-ergo-1.0/lotte-tower/artwork.html lines 2383-2385, 2426-2430; <reviewer-scratch>/out/control.json"
+            },
+            {
+              "severity": "Warning",
+              "category": "Accessibility",
+              "detail": "의미 있는 UI와 도면 텍스트가 19px보다 작다. 예: 단계 버튼 영문 .63rem, HUD 단계 라벨 .65rem, 제스처 안내 .71rem, 단계 설명 .87rem, hero 본문 1rem, 모바일 모델 배지 .58rem, range 끝값 .63rem. SVG 도면의 .tiny 9px와 .small 11px는 1440에서 scale 1.155로 약 10.4px와 12.7px, 390에서 scale 0.813으로 약 7.3px와 8.9px로 렌더링된다. 이 크기에 단위와 근거('UNIT: m · NTS', 'ᶜ: 설명용 추정치'), 면책 문구가 들어 있다.",
+              "location": "docs/models/amazon-ergo-1.0/lotte-tower/artwork.html lines 629, 810, 980, 1028, 1582; <reviewer-scratch>/out/probe.json lotte.svgScale1440 / mobile.svgScale"
+            },
+            {
+              "severity": "Warning",
+              "category": "Accessibility",
+              "detail": "작은 보조 텍스트 일부가 대비 4.5:1에 못 미친다. SVG .muted #607277 on #f3f0e7은 4.42:1이다(도면 부제, '공개 기준: H 555m · 123F / ᶜ: 설명용 추정치', '실제 방위 미확인', 면책 문구). 그 위에 grid 패턴이 겹친다. sheet toolbar의 'UNIT: m · NTS · C = ASSUMED'(#5c6d70 on #e8e5dc)는 4.30:1, 모바일 scroll-note(#53676b on #dedcd4)는 4.34:1이다. 나머지 UI 텍스트는 5.5:1 이상이다.",
+              "location": "docs/models/amazon-ergo-1.0/lotte-tower/artwork.html lines 1583, 720-724, 1009-1015"
+            },
+            {
+              "severity": "Warning",
+              "category": "Data Accuracy and References",
+              "detail": "도면끼리, 그리고 도면과 3D 사이의 대응이 맞지 않는 곳이 두 군데 있다. 하나의 대응 결함으로 묶었다(gpt-oss-120b 선례). (a) 입면도와 단면도는 가로·세로 축척이 다르다. 세로 0.64px/m에 비해 가로는 2.45px/m(입면)와 2.30px/m(단면)로 3.8배와 3.6배 과장되어 있다. 그래서 H 555m, W₀ 78m(7.1:1)가 355x191px(1.86:1)로 그려지고, 입면 실루엣이 3D '정면' 시점과 다른 낮고 넓은 항아리 모양이 된다. 이 과장은 'NTS' 표기 외에 따로 밝혀져 있지 않다. (b) 단면도 중심부(코어)는 전 높이에서 36m로 일정해서(coreHalf = 18*ws) 상부 폭 32mᶜ보다 넓다. 그 결과 상층부 단면 전체가 코어로 채워진다. 반면 평면도 코어는 0.30·W(t)로 62F 단계 05 기준 약 17.2m이다. 페이지는 A–A 절단과 평면이 대응한다고 설명하지만 두 값이 서로 다르다.",
+              "location": "docs/models/amazon-ergo-1.0/lotte-tower/artwork.html lines 1747 (hs=.64, ws=2.45), 1802 (ws=2.30), 1705 (plan core .30), 1821 (coreHalf = 18 * ws); <reviewer-scratch>/out/lt-section.png, <reviewer-scratch>/out/lt-elev-123.png"
+            },
+            {
+              "severity": "Warning",
+              "category": "Content-Type Quality",
+              "detail": "폭 프로파일 widthAt()이 제어점 구간마다 smoothstep(f*f*(3-2f))을 따로 적용한다. 그래서 모든 제어점(t=.12/.30/.52/.75/.90, 단계 04는 .22/.48/.72)에서 기울기가 0이 되어 실루엣이 계단처럼 꺾인다. 이 결함은 단계 04-05의 3D 외곽(lt-home-final.png의 좌측 윤곽)과 입면도·단면도 실루엣(lt-elev-123.png)에서 보인다. 페이지가 말하는 '완만한 곡선'과 '도자기의 선'과도 어긋난다. 수정: C1 연속 스플라인(monotone cubic, Catmull-Rom 등)으로 보간한다.",
+              "location": "docs/models/amazon-ergo-1.0/lotte-tower/artwork.html lines 1403-1422 (smoothstep at line 1417); <reviewer-scratch>/out/lt-home-final.png"
+            },
+            {
+              "severity": "Info",
+              "category": "Interactions",
+              "detail": "출처 링크(target=\"_blank\")를 sandbox에서 클릭하면 콘솔 error \"Blocked opening 'https://www.kpf.com/project/lotte-world-tower' in a new window because the request was made in a sandboxed frame whose 'allow-popups' permission is not set.\"가 기록된다. 링크 문구만 보이고 URL 텍스트는 화면에 없다. 프롬프트가 직접 제공한 텍스트 출처 링크이고 작품 기능이 이 링크에 의존하지 않으므로 Critical로 세지 않았다(notes 참조).",
+              "location": "docs/models/amazon-ergo-1.0/lotte-tower/artwork.html lines 1291-1292"
+            },
+            {
+              "severity": "Info",
+              "category": "Content-Type Quality",
+              "detail": "'.known { color: var-teal; color: var(--teal); }'에 잘못된 첫 선언이 있다. 두 번째 선언이 적용되므로 화면 영향은 없다.",
+              "location": "docs/models/amazon-ergo-1.0/lotte-tower/artwork.html line 838"
+            },
+            {
+              "severity": "Info",
+              "category": "Layout",
+              "detail": "모바일 390px에서 문서 가로 넘침은 없다(scrollWidth 390). 단계 목록(757/328)과 도면 탭(503/366)은 overflow-x:auto 행이라 일부가 뷰포트 밖에서 시작하지만, 스크롤 후 단계 05와 단면도 탭을 실제로 선택할 수 있었다. 도면은 '작은 화면에서는 도면을 좌우로 스크롤해 보세요.' 안내와 함께 가로 스크롤된다. 기본·초기화 시점(1440)에서 완성 타워 전체가 프레임 안에 들어온다.",
+              "location": "<reviewer-scratch>/out/lt-390-montage.png, <reviewer-scratch>/out/lt-home-final.png, <reviewer-scratch>/out/probe.json lotte.mobile"
+            }
+          ],
+          "notes": [
+            "루브릭 밴드는 REVIEW이다(score 89 ≥85, Critical 0, Warning 8은 4-10 구간). 저장소 게시 기준(Warning ≤3)을 넘으므로 verdict는 FAIL로 표기한다.",
+            "consolidation 단위: 같은 원인(고정 좌표 라벨)의 겹침은 하나의 Layout Warning으로, 도면 대응 불일치 두 건(축척 과장, 코어 폭)은 하나의 Data Accuracy Warning으로 묶었다(gpt-oss-120b 선례). 크기와 대비, 다운로드와 자동 회전처럼 원인이 다른 결함은 따로 셌다.",
+            "출처 링크 규칙: 클릭 시 'Blocked opening … allow-popups' error가 실제로 기록된다. 문자 그대로 '콘솔 error = Critical'을 적용하면 같은 target=\"_blank\" 앵커를 가진 기존 게시 Lotte 행 8개(claude-opus-5.5, gpt-6.1-sol, gpt-6.2-astra, gpt-5.4, gpt-6-astra, gpt-6.1-terra, gpt-6-luna, gpt-5.6-terra)도 Critical이 된다. 이전 리뷰는 이 경우를 다룬 적이 없다(allow-popups 언급 없음). 이 링크는 프롬프트가 지정한 텍스트 출처이고 작품 기능이 의존하지 않으며, 외부 탐색을 막는 것은 sandbox의 의도된 정책이다. 그래서 Critical로 세지 않고 Info로 기록했다. 호출자가 다른 규칙을 택하면 이 행과 위 8개 행을 함께 재판정해야 한다.",
+            "positive control: allow-downloads를 추가하면 다운로드가 성공했고, 움직임 감소가 꺼진 상태에서는 자동 회전으로 프레임이 변했다(<reviewer-scratch>/out/control.json). 따라서 두 Interactions Warning은 sandbox와 reduced-motion 조건 때문에 생기는 결함이다.",
+            "사실 확인: 555m, 지상 123층, 위로 갈수록 좁아지는 형태, KPF의 한국 도자기 선 참고, 원 설계사 KPF와 구조 설계사 LERA. 모두 프롬프트의 공통 기준 자료와 일치하며 그 밖의 실제 건물 사실은 주장하지 않는다. 78m, 32m, 코어, 대지, 단계 순서는 ᶜ 표기와 '가정한 것' 목록으로 추정임을 밝혔다. 타워 실물과의 형태 비교는 이 리뷰에서 하지 않았다.",
+            "Agent memory는 기록하지 않았다(저장소 수정 금지 지시 우선)."
+          ]
+        }
+      ],
+      "task_requirements_complete": true,
+      "requirement_checks": {
+        "배치도": "met — S-01: 대지, 중심축, 지상 접지 단면, 상부 외곽 투영(점선 ᶜ)이 있다. '실제 방위 미확인'과 '대상지 경계 · 비공식'이 명시되어 있다. 라벨 네 개가 도로선·대지 경계선·동선에 관통되는 문제는 Layout Warning으로 채점했다.",
+        "기준층 평면도": "met — A-02: 층 슬라이더(1-123F)가 같은 3D 프로파일의 수평 단면을 보여 준다. 'W62 ≈ 57.9mᶜ' 치수, A–A 절단선, '코어ᶜ = 0.30 W(t)'가 있다.",
+        "입면도": "met — A-03: 가로·세로 동일 축척 0.68 도면 단위/m(실측 비 7.115 = 555/78)이다. H=555m '공개 기준' 치수, 123F와 G·지반선, 공통 수평선 callout, 형상비 표기가 있다.",
+        "단면도": "met — A-04: A–A 동일 축척 단면이다. 바닥 띠와 중심부는 가정으로 표시했다. 중심부 0.30 W(t)는 평면 코어와 같은 비율로, 실측 0.300이다.",
+        "도면 단위·치수 근거": "met — 시트 하단에 '공개 기준: H 555m · 123F / ᶜ: 설명용 추정치'와 'UNIT: m · NTS'가 있다. 입면도와 단면도는 '가로·세로 동일 축척 … 출력 배율은 NTS'로 축척 근거를 밝힌다. toolbar에는 'UNIT: m · 형상비 유지 · ᶜ = 추정'이 있다.",
+        "설계 발전 단계와 각 단계 3D": "met — 5단계(대지·축, 균일 압출, 선형 테이퍼, 곡선·표피, 완성)마다 3D 형상이 다르다. 과정 재생과 이전 단계 겹쳐 보기 기능이 있고, 하네스의 changed_after_stage_select가 true이다.",
+        "완성 3D 회전·확대/축소·시점 초기화": "met — 드래그, 휠, 핀치를 지원한다. 포커스된 #viewport에서 방향키, +/−, 0이 작동한다(회전·확대 프레임 변경, 0으로 home과 같은 프레임). '시점 초기화' 버튼과 입체/정면/상부 preset이 있다. 하네스의 camera_changed_after_drag, changed_after_wheel_zoom, changed_after_reset가 모두 true이다.",
+        "도면↔단계↔완성 모델 대응": "met — 네 도면이 현재 단계의 widthAt/sectionPoint로 다시 생성된다. 이제 입면·단면 축척이 같고, 평면과 단면의 코어 비율도 0.30으로 같다. 공통 층은 3D 주황 링과 모든 도면이 공유한다. '이 도면의 대응 3D 시점으로' 버튼이 있다.",
+        "추정과 공개 사실 구분": "met — 추정 치수는 ᶜ 접미사로, 공개 기준은 '공개 기준'으로 표기했다. '공개 자료에서 가져온 기준' 목록과 '이 페이지가 명시적으로 가정한 것' 목록이 따로 있고, 비공식 개념 모델이라는 면책이 있다. 555m, 123층, 테이퍼, KPF의 도자기 선 참고, KPF·LERA 외의 실제 건물 사실은 주장하지 않는다.",
+        "모델 이름 표시": "met — header 배지와 footer 'DISPLAYED MODEL amazon-ergo-1.0'.",
+        "외부 네트워크 없음": "met — probe와 하네스 모두 차단 요청이 0건이다. 외부 URL은 텍스트 출처 앵커 두 개뿐이다.",
+        "sandbox-safe": "met — alert, confirm, prompt, parent/top 접근, storage, fetch, download, clipboard API를 쓰지 않는다(grep 0건). 저장 기능을 sandbox 안에서 작동하는 소스 패널로 바꾸었다. 필수 기능은 모두 sandbox=\"allow-scripts\"에서 동작한다. 출처 링크 popup 차단은 Info로 두었다.",
+        "모바일+데스크톱": "met — 390, 720x500, 768x1024, 1024x768에서 문서 가로 넘침이 없다. 단계·탭 행은 가로로 스크롤되고, 스크롤한 뒤 선택할 수 있다. 도면은 안내와 함께 가로 스크롤된다. 1440과 3840(하네스)에서도 정상이다.",
+        "키보드": "met — skip link가 있다. #viewport는 tabindex=0이고 방향키, +/−, 0, 1-3이 작동한다. 도면 tablist는 방향키와 Home/End를 지원한다. 소스 패널 토글과 전체 선택은 native button이다.",
+        "대비": "met — HTML 텍스트의 계산된 대비는 최저 6.94:1, SVG 글자는 최저 5.29:1이다. 이전의 4.5:1 미달은 해결되었다. 19px 미만 크기는 별도 Accessibility Warning으로 채점했다.",
+        "움직임 감소": "met — 자동 회전이 disabled되고 aria-pressed=false가 된다. 상태문이 이유와 대안을 안내한다. 1.5초 간격 프레임이 동일했다. preset 즉시 전환과 CSS 애니메이션 축소도 적용된다. 하네스의 reduced_motion_static이 true이다."
+      }
     }
   ],
   "release_review_complete": false,

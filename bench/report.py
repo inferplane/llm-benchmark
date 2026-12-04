@@ -589,6 +589,8 @@ def run_config_of(model_cfg: dict, default_concurrency: int) -> dict:
         "temperature_omitted": model_id in MANTLE_NO_TEMPERATURE or model_id in BEDROCK_NO_TEMPERATURE,
         "request_max_attempts": model_cfg.get("request_max_attempts", 1),
     }
+    if "max_output_tokens" in model_cfg:  # per-model override of the shared cap (run.max_output_tokens_of)
+        cfg["max_output_tokens"] = model_cfg["max_output_tokens"]
     if model_cfg.get("api") == "bedrock_mantle":
         cfg["mantle_region"] = model_cfg.get("mantle_region", "us-east-1")
         cfg["request_timeout_s"] = REQUEST_TIMEOUT_S

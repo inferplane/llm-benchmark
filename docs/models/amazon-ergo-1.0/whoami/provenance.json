@@ -1,0 +1,229 @@
+{
+  "model": "amazon-ergo-1.0",
+  "task": "whoami",
+  "requested_model_id": "us.amazon.ergo-1.0",
+  "provider": "bedrock",
+  "family": "Other",
+  "generation": "free-expression-20261012",
+  "source_records": "results/model-self-portraits/generations/free-expression-20261012/amazon-ergo-1.0",
+  "status": "generated",
+  "generation_status": "generated",
+  "artwork_sha256": "aa6ff5db518a0a318e649e2d1e9635acd2eb41b8b1c7fb62cd284203efce0a22",
+  "content_review": {
+    "model": "amazon-ergo-1.0",
+    "model_id": "us.amazon.ergo-1.0",
+    "reported_model": null,
+    "artwork_sha256": "aa6ff5db518a0a318e649e2d1e9635acd2eb41b8b1c7fb62cd284203efce0a22",
+    "initial_prompt_sha256": "1981e9ee247da0238a3bf243b34da48198fe85e25e80e7e1da1b293975c13eb1",
+    "generation": "free-expression-20261012",
+    "reviewed_at": "2026-12-03T06:45:13.669364+00:00",
+    "browser_evidence": "validation/extensions/20261202/artwork-browser.json",
+    "category_scores": {
+      "Layout": 6,
+      "Terminology": 8,
+      "No Hallucination": 12,
+      "Language Consistency": 8,
+      "No Sensitive Data": 12,
+      "Content-Type Quality": 2,
+      "Icon Usage": 5,
+      "Renders": 5,
+      "Interactions": 5,
+      "Readability": 5,
+      "Accessibility": 5,
+      "Structural Completeness": 5,
+      "Data Accuracy and References": 5,
+      "Legal Compliance": 5,
+      "Message Clarity": 5,
+      "Duplication and Gaps": 5
+    },
+    "score": 98,
+    "verdict": "PASS",
+    "critical": 0,
+    "warnings": 1,
+    "findings": [
+      {
+        "severity": "Info",
+        "category": "Interactions",
+        "detail": "(이전 Info 유지) pause 버튼이 aria-pressed를 토글하면서 레이블도 '움직임 멈춤'과 '흐름 켜기' 사이에서 바꾼다. 상태를 두 방식으로 동시에 알리므로 스크린리더에서 뜻이 모호할 수 있다. 감점하지 않는다.",
+        "location": "docs/models/amazon-ergo-1.0/whoami/artwork.html pause-button handler"
+      },
+      {
+        "severity": "Info",
+        "category": "Accessibility",
+        "detail": "움직임 감소 설정에서는 정지 상태로 시작한다. 1.2초 간격 두 프레임이 동일했다. 버튼은 '흐름 켜기', aria-pressed=true, 상태 표시는 '고요한 결'로 서로 맞는다. 이 상태에서 단어 '고요'를 새기면 정적으로 다시 그려진다. 계산된 텍스트 대비는 1440과 390 모두 최저 9.26:1이다. 캔버스는 방향키(좌표 1009/0438 이동)와 Enter(울림 알림)로 조작된다. Tab 순서는 skip link, canvas, 작품 안내, 울림 만들기, 움직임 멈춤, 다시 짜기, 밀도 순이다.",
+        "location": "<reviewer-scratch>/out2/probe2.json whoami.reduced/keyboard, <reviewer-scratch>/out2/contrast2.json, <reviewer-scratch>/out2/extra2.json whoTab, <reviewer-scratch>/out2/who2-reduced-seed.png"
+      },
+      {
+        "severity": "Warning",
+        "category": "Layout",
+        "detail": "(신규, 수정 과정의 회귀) 1440x1000 고정 레이아웃에서 '작품 안내'를 열면 패널(top 94px, 본문 19px로 커짐)이 오른쪽 readout(y 747-850)을 덮는다. readout 마지막 줄 '상태 / 관계 속에서 생성됨'이 패널 아래 가장자리에 반쯤 잘린 채 비쳐 보인다. 이전 판은 패널 본문이 13px라 더 짧았다. 글자를 키우는 수정의 부작용이다. 수정: 패널이 열려 있을 때 readout을 숨기거나 패널 아래로 옮긴다. 아니면 패널에 max-height와 내부 스크롤을 주어 readout 위에서 끝나게 한다.",
+        "location": "docs/models/amazon-ergo-1.0/whoami/artwork.html guide panel(top 94px)과 readout(fixed, bottom 150px, right 28px); <reviewer-scratch>/out2/who2-guide-open.png, <reviewer-scratch>/out2/crop-who-guide-readout.png"
+      },
+      {
+        "severity": "Info",
+        "category": "Layout",
+        "detail": "(신규 Info) 확대된 흐름 레이아웃(max-width 760px 또는 max-height 700px)에서도 캔버스는 position:fixed로 남는다. 그래서 첫 화면(scrollY 0)에서 이미 텍스트가 밝은 캔버스 코어 위에 놓인다. 360x250(400%)에서는 eyebrow 'A SELF-PORTRAIT IN LANGUAGE & LIGHT'가, 390x844에서는 hint 둘째 줄이 그렇다. h1과 statement에는 text-shadow가 있고 스크린샷에서 판독은 가능했다. 판정 기준은 이전 라운드와 같은 200%(720x500)이다. 이 크기에서는 텍스트가 코어와 겹치지 않았다. 그래서 감점하지 않았다. 대비 수치(최저 9.26:1)는 CSS 배경색 기준이고 캔버스 픽셀은 반영하지 못한다.",
+        "location": "docs/models/amazon-ergo-1.0/whoami/artwork.html lines 512-579 (flow layout), canvas centerX/centerY lines 877-878; <reviewer-scratch>/out2/who2-360x250.png, <reviewer-scratch>/out2/who2-390.png, <reviewer-scratch>/out2/who2-720x500.png"
+      }
+    ],
+    "original_response_bytes_verified": true,
+    "notes": [
+      "Independent reviewer: AWS Content Plugin content-review-agent (read-only), same rubric and publication gate as the 20261118 rows. Paths under <reviewer-scratch>/ are the reviewer's local probe outputs and are not committed. Converse responses carry no reported model id (reported_model null).",
+      "Attempts: 16384-token budget reached its limit; 32768 generated (reviewed FAIL, round 1); same-author repair from the round-1 findings reached 32768, then generated at 65536 (this artwork). Every attempt is preserved under attempts/ with its own max_output_tokens.",
+      "재검토 방법: 새 파일 sha256 aa6ff5db…0a22를 확인했다. 이전과 같은 strict CSP와 sandbox=\"allow-scripts\" iframe, offline 조건에서 직접 probe를 다시 실행했다(<reviewer-scratch>/out2/probe2.json). 계산된 대비는 <reviewer-scratch>/out2/contrast2.json, Tab 순서는 <reviewer-scratch>/out2/extra2.json에 있다. validation/extensions/20261202/artwork-browser.json의 새 interaction_proof도 함께 보았다(static_when_paused, changed_after_drag/buttons, reduced_motion_static true, errors 없음).",
+      "채점: Layout 8 − 2 = 6(Warning 1). 나머지 15개 범주는 만점이다. 98점, Critical 0, Warning 1(≤3)이므로 PASS이다. Info는 감점하지 않는다.",
+      "이전 findings 처리: Critical 1건과 Warning 2건이 모두 해결되었다. 이전 Info 2건은 유지된다(pause 레이블과 aria-pressed 중복, reduced motion 정상 동작 기록).",
+      "회귀 점검(결함 없음): 고정 레이아웃 768x1024와 1024x768에서 control-deck이 705px 폭이고 scrollWidth가 clientWidth와 같으며 UI 블록 겹침이 없다. 1440x650은 흐름 레이아웃으로 바뀌며 겹침이 없다. applySeed 뒤 가이드가 닫히고 포커스가 canvas로 이동한다(빈 입력이면 입력란에 남는다). 하네스 3840x2160 행은 errors와 blocked가 비어 있고 overflow도 false이다.",
+      "환각 없음. 작품은 모델 자화상이며 사실 주장이 없다. '어디에도 전송되지 않습니다'는 사실이다(차단 요청 0건, 외부 URL 0개).",
+      "미검증: 1024x768과 768x1024에서 '작품 안내'를 연 상태(패널과 readout·deck의 겹침 여부)는 확인하지 않았다. 1440에서 생긴 회귀가 이 크기에서도 나타날 수 있다. 실제 터치 장치의 pointer 제스처와 스크린리더 실기기 낭독도 확인하지 않았다. 3840은 하네스 결과에 의존했다.",
+      "Agent memory는 기록하지 않았다. memory 디렉터리가 저장소 안에 있고, 호출자의 '저장소 파일 수정 금지' 지시가 우선한다."
+    ],
+    "resolved_previous_findings": [
+      "[Critical/Renders] sandbox에서 차단되던 native form submission: 해결. <form>이 <div class=\"seed-form\" role=\"group\">과 <button id=\"seed-submit\" type=\"button\">으로 바뀌었다(lines 767-781). Enter는 keydown에서 처리한다. preventDefault를 호출하고, IME 조합 중(isComposing, keyCode 229)에는 건너뛴다. sandbox=\"allow-scripts\"와 같은 CSP 조건에서 다시 확인했다. '바다'를 클릭으로, '물결'을 Enter로 새기자 #seed-readout이 공명→바다→물결로 바뀌었다. live region은 '바다. 그 단어가 빛의 궤도에 올랐습니다.'를 알렸다. 빈 입력은 '결에 새길 단어를 입력해 주세요.'를 알리고 포커스를 입력에 남긴다. 콘솔 메시지는 0건, 차단 요청도 0건이다. 390과 움직임 감소 설정에서도 동작한다.",
+      "[Warning/Accessibility] 19px(14pt) 미만 텍스트: 해결. 1440과 390 모두 화면에 보이는 HTML 텍스트 노드 23개 가운데 19px 미만이 0개이고, 최소값은 19px이다. 캔버스 안의 글자는 작품 그래픽이라 대상에서 뺐다.",
+      "[Warning/Layout] 확대 대응: 해결. @media (max-width:760px),(max-height:700px)에서 body가 overflow-y:auto로 바뀌고 UI가 문서 흐름에 놓인다. statement와 hint를 숨기던 max-height:650px 규칙은 삭제되었다. 720x500(200%), 360x250(400%), 320x256에서 statement와 hint가 display:block이다. topbar, caption, guide, control-deck, readout 사이에 겹침이 0건이고 가로 넘침도 없다(docW와 vw가 같다)."
+    ],
+    "new_findings": [
+      "Warning/Layout(회귀): 1440에서 '작품 안내' 패널을 열면 readout을 덮고, 마지막 줄이 패널 가장자리에 반쯤 잘려 보인다(findings 참고).",
+      "Info/Layout: 확대된 흐름 레이아웃의 첫 화면에서 텍스트가 고정 캔버스 코어 위에 놓인다(360x250, 390x844). 200% 기준에서는 겹치지 않아 감점하지 않았다."
+    ],
+    "re_review_number": 1,
+    "review_history": [
+      {
+        "round": 1,
+        "artwork_sha256": "b541dbb85f616b76ddacc7ca4e57a9230396c2ba9365c21d2ac7a789189d09e2",
+        "score": 91.5,
+        "verdict": "FAIL",
+        "critical": 1,
+        "warnings": 2,
+        "findings": [
+          {
+            "severity": "Critical",
+            "category": "Renders",
+            "detail": "작품의 핵심 상호작용인 '작품에 한 단어를 건네세요'가 실제 sandbox(allow-scripts, allow-forms 없음)에서 작동하지 않는다. 작품 안내를 열고 '바다'를 입력한 뒤 '결에 새기기' 클릭과 Enter를 각각 시도했더니 두 번 모두 콘솔 error \"Blocked form submission to '' because the form's frame is sandboxed and the 'allow-forms' permission is not set.\"가 기록되었다. submit 핸들러가 실행되지 않아 #seed-readout은 '공명' 그대로였고, live region은 비어 있었으며, 글자 궤도도 바뀌지 않았다. 기존 하네스는 닫힌 <details> 안의 이 폼을 실행하지 않아 errors가 []였다. 같은 결함이 이전 리뷰에서 Critical/Renders로 판정되었다(free-expression history: claude-opus-5.5, gpt-6.1-sol). 수정: native form submission 대신 button click과 input의 Enter keydown 핸들러를 쓴다.",
+            "location": "docs/models/amazon-ergo-1.0/whoami/artwork.html lines 688-702 (<form id=\"seed-form\">), handler line 1359; evidence <reviewer-scratch>/out/probe.json (whoami.console/afterClick/afterEnter), <reviewer-scratch>/out/who-form.png"
+          },
+          {
+            "severity": "Warning",
+            "category": "Accessibility",
+            "detail": "의미 있는 텍스트가 이전 리뷰 기준(14pt, 약 19px)보다 작게 렌더링된다. 해당 텍스트: 작가 statement 14px(모바일 12px), hint 12px, 제어 버튼 12px(모바일 11px), 모델명 'amazon-ergo-1.0' 12px(모바일 11px), eyebrow 10px(모바일 8px), 움직임 상태 '흐르는 중' 10px(모바일 9px), 안내 패널 본문 13px, 키 도움말 11px, kbd 10px, 데스크톱 readout 9px.",
+            "location": "docs/models/amazon-ergo-1.0/whoami/artwork.html lines 126, 164, 191, 216, 226, 295, 351, 363, 397, 453; mobile overrides 495, 500, 516, 525, 564"
+          },
+          {
+            "severity": "Warning",
+            "category": "Layout",
+            "detail": "화면 확대 대응이 불완전하다. 200%에 해당하는 720x500에서는 @media (max-height:650px)가 작가 statement와 hint를 display:none으로 숨긴다. 비슷한 설명은 '작품 안내' 패널 안에만 남는다. 400%에 해당하는 360x250에서는 고정 control-deck(top 128px)가 h1 '결을 잇는 기계'(bottom 151px)를 덮고, '작품 안내' pill(x257-345, y61-101)도 제목과 eyebrow에 겹친다. body가 overflow:hidden이라 스크롤로 가린 내용을 볼 수 없다. 이는 안내문의 '브라우저 화면 확대 … 지원합니다' 문구와도 어긋난다. 참고로 이전 리뷰는 375/768/1280에서만 측정했다.",
+            "location": "docs/models/amazon-ergo-1.0/whoami/artwork.html line 33 (overflow:hidden), lines 581-585 (max-height:650px), line 707 (claim); <reviewer-scratch>/out/who-720x500.png, <reviewer-scratch>/out/who-360x250.png"
+          },
+          {
+            "severity": "Info",
+            "category": "Accessibility",
+            "detail": "prefers-reduced-motion: reduce 상태에서는 정지 상태로 시작한다. 1.2초 간격으로 찍은 프레임이 동일했고, 버튼은 '흐름 켜기', aria-pressed=true, 상태 표시는 '고요한 결'로 서로 일치했다. 캔버스는 키보드로 조작된다(방향키로 좌표 1009/0438 이동, Enter로 울림 알림). 대비는 모두 4.5:1 이상이다(readout #75867f 5.17:1이 최저).",
+            "location": "docs/models/amazon-ergo-1.0/whoami/artwork.html lines 776, 1156-1165, 1283-1326; <reviewer-scratch>/out/who-reduced.png"
+          },
+          {
+            "severity": "Info",
+            "category": "Interactions",
+            "detail": "pause 버튼이 aria-pressed를 토글하면서 레이블도 '움직임 멈춤'에서 '흐름 켜기'로 바꾼다. 상태를 두 방식으로 동시에 알리므로 스크린리더에서 뜻이 모호할 수 있다(감점 없음).",
+            "location": "docs/models/amazon-ergo-1.0/whoami/artwork.html lines 1156-1158"
+          }
+        ],
+        "notes": [
+          "증거: 1440x1000, 390x844, 3840x2160 기존 하네스 결과(validation/extensions/20261202/artwork-browser.json)와 preview.jpg를 사용했다. 추가로 같은 CSP와 sandbox=\"allow-scripts\" iframe으로 직접 probe를 실행했다(<reviewer-scratch>/out/probe.json).",
+          "판정 규칙: sandbox에서 차단되는 native form submission이 error 수준 콘솔 메시지를 내고 광고된 기능을 무력화하면 Renders Critical로 본다. free-expression history의 claude-opus-5.5와 gpt-6.1-sol 행이 같은 규칙으로 FAIL되었고, Interactions는 감점하지 않았다. 이 행도 같은 방식으로 채점했다.",
+          "score 91.5는 고정 1/4 차감 절차에서 나온 반점수이다. 요청 스키마는 int이지만 반올림하지 않고 정확한 값을 보고한다.",
+          "환각 없음. 작품은 사실 주장 없이 모델 자화상을 표현하며 '어디에도 전송되지 않습니다'는 사실이다(blocked []). 외부 리소스나 폰트 요청이 없다.",
+          "Agent memory는 기록하지 않았다. memory 디렉터리가 저장소 안에 있고, 호출자의 '저장소 파일 수정 금지' 지시가 우선한다."
+        ]
+      }
+    ]
+  },
+  "prompt_sha256": "bce7a36f4d5cd74c5effc089f50a2780056257c3e57a9d8a043ae39381bdcdfe",
+  "initial_prompt_sha256": "1981e9ee247da0238a3bf243b34da48198fe85e25e80e7e1da1b293975c13eb1",
+  "implementation_cost": {
+    "kind": "api_tokens",
+    "generation": "free-expression-20261012",
+    "currency": "USD",
+    "price_source": "config.toml",
+    "price_snapshot": {
+      "price_in": 1.1,
+      "price_out": 3.3,
+      "price_cache_read": 0.033,
+      "price_cache_write": 1.375
+    },
+    "estimated_total_usd": 0.373701636,
+    "estimated_final_response_usd": 0.093277811,
+    "recorded_attempts": 4,
+    "successful_code_responses": 2,
+    "additional_attempts": 3,
+    "known_cost_attempts": 4,
+    "unknown_usage_attempts": 0,
+    "missing_duration_attempts": 0,
+    "total_request_seconds": null,
+    "tokens": {
+      "tokens_in": 528,
+      "tokens_out": 107193,
+      "cache_read_tokens": 13767,
+      "cache_write_tokens": 13767
+    },
+    "complete_request_estimate": true,
+    "excludes": [
+      "reviewer_and_coordinator_calls",
+      "historical_generations",
+      "taxes_and_discounts",
+      "requests_without_returned_usage"
+    ],
+    "attempts": [
+      {
+        "requested_at": "2026-12-03T05:42:50.314727+00:00",
+        "status": "failed",
+        "request_id": "ab2bda76-aac5-4856-931a-cd8f1b106542",
+        "usage_available": true,
+        "estimated_cost_usd": 0.0543532,
+        "request_seconds": null,
+        "record_sha256": "ccab37f8e84e7da49079a818394357a91f8471083c3c53cd86e99e770f0bd1cc",
+        "response_sha256": "1061b36120c5cb07eef3b63aa853a0809d13be3531be692399db590944aaa975"
+      },
+      {
+        "requested_at": "2026-12-03T05:44:04.256684+00:00",
+        "status": "generated",
+        "request_id": "b9c79536-86d5-40d6-8086-594df163e65e",
+        "usage_available": true,
+        "estimated_cost_usd": 0.0990022,
+        "request_seconds": null,
+        "record_sha256": "a73c7cb9fdc69f36890c4ad6f4172aa2b07cadf31298fbc16454b8a904094b99",
+        "response_sha256": "2c1d46d7087f889445ea0eb78945b5d34bc2bb38bc0b67b340a8c625d9775a02"
+      },
+      {
+        "requested_at": "2026-12-03T06:16:13.875143+00:00",
+        "status": "failed",
+        "request_id": "ce4f7568-3a91-49f1-8e9c-5490346aaff2",
+        "usage_available": true,
+        "estimated_cost_usd": 0.127068425,
+        "request_seconds": null,
+        "record_sha256": "2abfd0e24a57116965c01a1acdef92da6ef831922d6a7cca2d0feeb6debdcbf8",
+        "response_sha256": "ca9500ee6e1d57ebd679db1d3509e9c2613cfefe6d424002ca641862ccff9a32"
+      },
+      {
+        "requested_at": "2026-12-03T06:18:50.277042+00:00",
+        "status": "generated",
+        "request_id": "d765d704-94d8-4ae6-a9ea-7755f509251d",
+        "usage_available": true,
+        "estimated_cost_usd": 0.093277811,
+        "request_seconds": null,
+        "record_sha256": "c5c59dcb4d283f7b0c056af645a7f8bd9e5978668da4cfcdd9a2802daa50e35d",
+        "response_sha256": "c6182dafc888ac8135f027387c7aaa11eb9991dc0f3857e86a36c35c31caeeff"
+      }
+    ]
+  },
+  "request_id": "d765d704-94d8-4ae6-a9ea-7755f509251d",
+  "requested_at": "2026-12-03T06:18:50.277042+00:00",
+  "generated_at": "2026-12-03T06:19:55.452656+00:00",
+  "tokens_in": 4,
+  "tokens_out": 28127,
+  "max_output_tokens": 65536,
+  "temperature": null,
+  "temperature_sent": false,
+  "bedrock_reasoning_effort": "low",
+  "finish_reason": "end_turn"
+}

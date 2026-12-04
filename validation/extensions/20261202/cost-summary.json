@@ -1,0 +1,15 @@
+{
+  "currency": "USD",
+  "returned_usage_estimate": 201.3651,
+  "breakdown": {
+    "ko": 12.3683,
+    "en": 8.5663,
+    "finqa": 0.0905,
+    "tatqa": 0.5122,
+    "judges": 178.6401,
+    "artwork": 1.1855,
+    "preflight": 0.0022
+  },
+  "grader_attempts_without_returned_usage": 1,
+  "note": "Returned token usage at the frozen rates. Failed grading attempts with no usage counters, off-tag pre-freeze probes, tax and private discounts are excluded. This is not an invoice."
+}

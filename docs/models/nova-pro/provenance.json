@@ -2,7 +2,7 @@
   "model": "nova-pro",
   "requested_model_id": "us.amazon.nova-pro-v1:0",
   "provider": "bedrock",
-  "family": "Amazon Nova",
+  "family": "AWS",
   "generated_at": "2026-10-12T08:08:04.381623+00:00",
   "request_id": "a820746b-390c-4631-a009-c89a79c7adbb",
   "artwork_sha256": "af5c41aaf9458a45836ea605e178b28061bd636a8effed4e604ad33d670ec945",

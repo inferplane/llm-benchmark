@@ -92,7 +92,7 @@ There is no test suite. Each pipeline has an offline selfcheck (no API calls)
 — run the ones for the code you touched: `bench.report --selfcheck` (cost math,
 aggregation), `bench.finqa selfcheck`, `bench.finqa_audited selfcheck`,
 `bench.finqa_compare --selfcheck`, `bench.tatqa --selfcheck`,
-`bench.rejudge selfcheck`, `bench.kimi_benchmark selfcheck`, plus
+`bench.rejudge selfcheck`, `bench.site_frame selfcheck`, `bench.kimi_benchmark selfcheck`, plus
 `bench.model_extension verify --models <m> --tag <tag>` for a frozen contract.
 `bench/judge.py`'s parsing logic (`parse_scores`, `build_rubric_prompt`) is
 pure and can be exercised directly in a `python3 -c` one-liner.
@@ -124,6 +124,12 @@ arithmetic; raw strict correctness stays visible. Never substitute this v2
 score into a historical strict-format pilot.
 Immutable run contracts prevent cached answers from surviving data, prompt,
 model-configuration or runner-code changes. See `scenarios/finqa/README.md`.
+The detail pages in `docs/finqa-results/*.html` come from those frozen
+generators, so they get the shared site navigation and `docs/report.css`
+from `bench/site_frame.py` after they are written (idempotent; the report body
+is untouched; `bench.model_extension` calls it). Run
+`uv run python3 -m bench.site_frame` after writing one by hand, and
+`... site_frame selfcheck` to verify every page is framed.
 
 `bench/finqa_audited.py` adds a separate, pre-audited FinQA-derived sample and
 explicit declared-unit scoring. `scenarios/finqa_audited/freeze.json` must be

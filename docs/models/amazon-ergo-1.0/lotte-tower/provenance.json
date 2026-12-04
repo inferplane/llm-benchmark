@@ -3,7 +3,7 @@
   "task": "lotte-tower",
   "requested_model_id": "us.amazon.ergo-1.0",
   "provider": "bedrock",
-  "family": "Other",
+  "family": "AWS",
   "generation": "lotte-tower-models-20261013",
   "source_records": "results/model-lotte-towers/lotte-tower-models-20261013/amazon-ergo-1.0",
   "status": "generated",

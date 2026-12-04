@@ -1,0 +1,72 @@
+/* Shared chrome for every benchmark tab: translation (index.html), FinQA,
+   TAT-QA and the model media-art pages. One palette, one type family, one
+   navigation bar and one page header pattern, so moving between tabs keeps
+   the same frame. Page-specific data views keep their own stylesheets.
+   Informative text and controls stay at 19px or larger (content-review
+   rubric: 14pt). The translation page maps these tokens onto its own
+   light/dark theme variables. */
+:root {
+  --site-page: #f6f3ea;
+  --site-surface: #ffffff;
+  --site-soft: #fbf9f2;
+  --site-ink: #17140c;
+  --site-muted: #4b4638;
+  --site-line: #d9d1bf;
+  --site-accent: #76521b;
+  --site-accent-soft: #eee3cc;
+  --site-focus: #236ac0;
+  --site-font: "Pretendard Variable", Pretendard, system-ui, -apple-system, "Segoe UI", sans-serif;
+  --site-mono: "IBM Plex Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+  --site-max: 1180px;
+  --site-gutter: 24px;
+  --site-radius: 12px;
+}
+
+body { font-family: var(--site-font); }
+
+/* Navigation: identical markup on every page (see each page's <nav class="site-nav">). */
+.site-nav { background: var(--site-soft); border-bottom: 1px solid var(--site-line); font-family: var(--site-font); line-height: 1.4; }
+.site-nav-inner {
+  max-width: var(--site-max); margin: 0 auto; padding: 10px var(--site-gutter);
+  display: flex; align-items: center; flex-wrap: wrap; gap: 6px 18px;
+}
+.site-nav .site-nav-brand {
+  font-size: 19px; font-weight: 700; letter-spacing: -.01em; color: var(--site-ink);
+  text-decoration: none; padding: 8px 0;
+}
+.site-nav .site-nav-links { display: flex; flex-wrap: wrap; gap: 4px; }
+.site-nav .site-nav-links a {
+  display: inline-flex; align-items: center; min-height: 44px; padding: 6px 12px;
+  font-size: 19px; line-height: 1.4; font-weight: 500; color: var(--site-muted);
+  text-decoration: none; border-radius: 8px; letter-spacing: 0; text-transform: none;
+  font-family: var(--site-font); background: transparent;
+}
+.site-nav .site-nav-links a:hover { background: var(--site-surface); color: var(--site-ink); }
+.site-nav .site-nav-links a[aria-current] { background: var(--site-accent-soft); color: var(--site-accent); font-weight: 700; }
+.site-nav a:focus-visible { outline: 3px solid var(--site-focus); outline-offset: 2px; }
+
+/* Page header: eyebrow, title, lede. */
+.site-eyebrow {
+  font-family: var(--site-font); font-size: 19px; font-weight: 650; letter-spacing: .08em;
+  text-transform: uppercase; color: var(--site-accent); margin: 0 0 10px;
+}
+.site-title {
+  font-family: var(--site-font); font-size: clamp(30px, 4.2vw, 46px); line-height: 1.28;
+  letter-spacing: -.025em; font-weight: 700; color: var(--site-ink); margin: 8px 0 18px;
+  word-break: keep-all; overflow-wrap: anywhere;
+}
+.site-lede { font-size: 19px; line-height: 1.7; color: var(--site-muted); max-width: 860px; margin: 0 0 12px; word-break: keep-all; overflow-wrap: anywhere; }
+
+/* Narrow screens: the four tabs form a 2x2 grid, so every tab (and the
+   current one) stays visible without horizontal scrolling. */
+@media (max-width: 720px) {
+  .site-nav-inner { padding-block: 8px; gap: 2px 10px; }
+  .site-nav .site-nav-brand { flex-basis: 100%; padding: 4px 0 0; }
+  .site-nav .site-nav-links { display: grid; grid-template-columns: 1fr 1fr; gap: 4px; width: 100%; }
+  .site-nav .site-nav-links a { padding: 6px 10px; word-break: keep-all; }
+  /* Same weight as the other tabs so the grid height does not depend on which tab is open. */
+  .site-nav .site-nav-links a[aria-current] { font-weight: 500; }
+}
+@media (max-width: 600px) {
+  :root { --site-gutter: 16px; }
+}

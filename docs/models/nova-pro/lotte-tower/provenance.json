@@ -3,7 +3,7 @@
   "task": "lotte-tower",
   "requested_model_id": "us.amazon.nova-pro-v1:0",
   "provider": "bedrock",
-  "family": "Amazon Nova",
+  "family": "AWS",
   "generation": "lotte-tower-models-20261013",
   "source_records": "results/model-lotte-towers/lotte-tower-models-20261013/nova-pro",
   "status": "task_failed",

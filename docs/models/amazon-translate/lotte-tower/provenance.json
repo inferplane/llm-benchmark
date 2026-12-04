@@ -3,7 +3,7 @@
   "task": "lotte-tower",
   "requested_model_id": "aws.translate.text",
   "provider": "translate",
-  "family": "Amazon Translate",
+  "family": "AWS",
   "generation": "lotte-tower-models-20261013",
   "source_records": "results/model-lotte-towers/lotte-tower-models-20261013/amazon-translate",
   "status": "not_generative",

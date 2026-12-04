@@ -3,7 +3,7 @@
   "task": "whoami",
   "requested_model_id": "aws.translate.text",
   "provider": "translate",
-  "family": "Amazon Translate",
+  "family": "AWS",
   "generation": "free-expression-20261012",
   "source_records": "results/model-self-portraits/generations/free-expression-20261012/amazon-translate",
   "status": "not_generative",

@@ -3,7 +3,7 @@
   "task": "whoami",
   "requested_model_id": "us.amazon.nova-pro-v1:0",
   "provider": "bedrock",
-  "family": "Amazon Nova",
+  "family": "AWS",
   "generation": "free-expression-20261012",
   "source_records": "results/model-self-portraits/generations/free-expression-20261012/nova-pro",
   "status": "generated",

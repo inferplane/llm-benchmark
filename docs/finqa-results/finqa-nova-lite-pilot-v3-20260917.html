@@ -3,7 +3,7 @@
 <title>FinQA 금융 수치 추론</title>
 <style>body{font:16px system-ui;margin:2rem;line-height:1.6;color:#172337}
 table{border-collapse:collapse}th,td{padding:.7rem;border:1px solid #ccd3dd;text-align:right}
-th:first-child,td:first-child{text-align:left}pre{white-space:pre-wrap}.scroll{overflow:auto}</style>
+th:first-child,td:first-child{text-align:left}pre{white-space:pre-wrap}.scroll{overflow:auto}</style><!-- site-frame --><link rel="stylesheet" href="../report.css?v=20261204"><nav class="site-nav" aria-label="벤치마크"><div class="site-nav-inner"><a class="site-nav-brand" href="../index.html">LLM 벤치마크</a><div class="site-nav-links"><a href="../index.html">번역 품질</a><a href="../finqa.html" aria-current="true">FinQA · 감사 20문항</a><a href="../tatqa.html">TAT-QA · 200문항</a><a href="../models/">모델이 만든 미디어아트</a></div></div></nav><div class="report"><p class="report-crumb"><a href="../finqa.html">← FinQA 대시보드</a> · 상세 보고서</p>
 <h1>FinQA 금융 수치 추론</h1><p>실행: finqa-nova-lite-pilot-v3-20260917</p><p><strong>형식 준수·문서 읽기·계산·원본 정답 단위가 섞인 파일럿입니다. 금융 추론 성능 순위로 사용하지 마세요.</strong></p><p>실행 정답률 = 계산 결과가 정답인 문항 / 선택한 전체 문항. 높을수록 좋습니다. 실패·미응답도 분모에 포함합니다. 개발용 소표본 결과이며 공식 리더보드 점수가 아닙니다.</p><div class=scroll><table><thead><tr><th>모델</th><th>정답 / 전체</th><th>실행 정답률</th><th>응답 커버리지</th><th>모델 계산식 실행불가</th><th>요청 실패</th><th>미응답</th><th>근거 ID 완전일치율</th></tr></thead><tbody><tr><td>nova-lite</td><td>1 / 20</td><td>5.0%</td><td>100.0%</td><td>12</td><td>0</td><td>0</td><td>20.0%</td></tr></tbody></table></div><p>근거 지표는 정답 근거 ID 집합과의 일치 여부이며, 다른 타당한 근거도 불일치로 처리될 수 있습니다. 기존 모델별 추론 설정을 유지하며 단위·부호 오류를 자동 보정하지 않습니다.</p><p>nova-lite: 숫자 대신 표·본문 참조 사용 8건 · 연산 인자 개수 오류 1건 · 기타 계산식 오류 3건. 실행은 됐지만 정답과 다른 결과 7건.</p><details><summary>문항별 원본 응답·실행 결과·정답 확인</summary><h3>nova-lite · finqa-dev-MRO/2009/page_139.pdf-3</h3><pre>{
   &quot;question&quot;: &quot;by how much did contingent rental liability decrease from 2007 to 2009?&quot;,
   &quot;status&quot;: &quot;scored&quot;,
@@ -209,4 +209,4 @@ including percentage scale and annotation errors; exe_ans remains authoritative.
 Removing a conflicting prompt instruction does not resolve upstream unit ambiguity.
 Treat these reports as protocol pilots, not validated financial-reasoning rankings.
 The model is never shown qa.answer, qa.exe_ans, qa.program, or qa.gold_inds.
-</pre></details></html>
+</pre></details></div></html>

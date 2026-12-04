@@ -14,11 +14,12 @@ const B = window.BenchmarkView;
 // (language-pair heatmap, translation samples) are specific enough to
 // translation that a structurally different scenario needs its own page
 // rather than being squeezed into this one's conditional rendering.
+// Same labels and order as the static <nav class="site-nav"> on every tab.
 const SCENARIOS = [
-  { id: "translation", name: "언어별 번역 품질", href: "index.html" },
+  { id: "translation", name: "번역 품질", href: "index.html" },
   { id: "finqa", name: "FinQA · 감사 20문항", href: "finqa.html" },
   { id: "tatqa", name: "TAT-QA · 200문항", href: "tatqa.html" },
-  { id: "models", name: "모델이 만든 미디어아트 ↗", href: "models/" },
+  { id: "models", name: "모델이 만든 미디어아트", href: "models/" },
 ];
 
 function renderScenarioNav() {
@@ -26,7 +27,7 @@ function renderScenarioNav() {
   if (!el) return;
   el.innerHTML = SCENARIOS.map((s) => {
     const active = location.pathname.endsWith(`/${s.href}`) || (s.href === "index.html" && /\/(index\.html)?$/.test(location.pathname));
-    return `<a href="${s.href}"${active ? ' class="active"' : ""}>${escapeHtml(s.name)}</a>`;
+    return `<a href="${s.href}"${active ? ' aria-current="page"' : ""}>${escapeHtml(s.name)}</a>`;
   }).join("");
 }
 

@@ -65,6 +65,10 @@ uv run python3 validation/kimi-k3/final_check.py
 # New models (2026-11-10 on): one generic extension pipeline for every surface
 uv run python3 -m bench.model_extension estimate --models claude-fable-5.2 --tag 20261110
 uv run python3 -m bench.model_extension all --models claude-fable-5.2 --tag 20261110 --max-usd 400
+# Primary judge set (astra-6.2 + fable-5.2, dashboard default): regrade published translations
+uv run python3 -m bench.rejudge prepare --surface ko && uv run python3 -m bench.rejudge judge --surface ko --max-usd 2400
+uv run python3 -m bench.rejudge report --surface ko     # same for --surface en
+uv run python3 -m bench.rejudge selfcheck
 uv run python3 tools/bedrock_model_watch.py --dry-run   # What's New triage (Haiku 5.5), no edits
 
 # preview the dashboard locally
@@ -147,6 +151,26 @@ results publish only when a human merges it. Unverifiable drafts land with
 `omit_temperature = true` in config.toml (`run.register_temperature_omissions`)
 instead of editing the hardcoded sets. Artwork tasks (WHOAMI/Lotte Tower,
 `tools/model_pages.py`) are not part of the automated extension.
+
+**The dashboard's default translation basis is the `astra62-fable52` judge
+set (gpt-6.2-astra + claude-fable-5.2, both effort `low`), graded by
+`bench/rejudge.py`, not `bench/judge.py`.** It re-grades the *recorded*
+translations behind the newest `integrated-*` and `en-pivot-<tag>-judge2`
+reports into `results/rejudge-{ko,en}-astra62-fable52/` and publishes
+`ko-astra62-fable52-<date>` / `en-astra62-fable52-<tag>`; older judge sets and
+reports stay untouched. A separate module because `bench/judge.py` is hashed
+into every frozen extension contract (must stay byte-identical), passes no
+effort to Converse judges and drops cache tokens. `prepare` is append-only:
+a newer base only adds its new models' rows, and earlier rows/source runs
+must be unchanged. Each judge skips its own model (`skip_for_models`), so
+gpt-6.2-astra/claude-fable-5.2 are single-judged (two-judge pass/risk metrics
+empty, as in the EN judge2 precedent). Judge-free fields (segments, failures,
+chrF) and all cost/throughput fields must equal the base report — publish
+asserts it. Models the base never paired with the baseline keep
+`paired_segments` 0. `docs/app.js` prefers reports whose `judge_set.name` is
+`PRIMARY_JUDGE_SET`; `model_extension regrade-primary` (last stage of `all`
+and of `model-benchmark.yml`) keeps them current for new models.
+`uv run python3 -m bench.rejudge selfcheck` checks cost math and invariants.
 
 **`config.toml` is the single source of truth for models.** Every model is one
 `[[models]]` table with a `name`, an `api` (`"bedrock"` | `"openai"` |
@@ -548,7 +572,8 @@ than post-processing `<think>` tags out of `output_text`.
   `numbers_entities_dates` axis is still purely LLM-based, not cross-checked
   against a regex-extracted ground truth. Worth adding; not implemented.
 - **Single judge, no pairwise/blind comparison, no human spot-check** — the
-  judge model (`gpt-5.6-sol`) is never shown candidate model names, but
+  judges (default view: `gpt-6.2-astra` + `claude-fable-5.2`; historically
+  `gpt-5.6-sol` + `claude-fable-5`) are never shown candidate model names, but
   same-provider-family bias (judging gpt-5.4/5.5/5.6-terra candidates) isn't
   otherwise mitigated. A second judge on a sample, or blind pairwise A/B for
   close scores, is the documented upgrade path — not built.

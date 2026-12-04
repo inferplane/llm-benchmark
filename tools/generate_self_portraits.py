@@ -53,7 +53,7 @@ def escape(value: object) -> str:
 def family(model: dict) -> str:
     identifier = model["model_id"].lower()
     for needle, label in (
-        ("anthropic", "Claude"), ("openai", "OpenAI"), ("amazon.nova", "Amazon Nova"),
+        ("anthropic", "Claude"), ("openai", "OpenAI"), ("amazon.nova", "Amazon Nova"), ("amazon.ergo", "Amazon Ergo"),
         ("xai", "xAI"), ("meta", "Meta"), ("qwen", "Qwen"), ("google", "Google"),
         ("nvidia", "NVIDIA"), ("mistral", "Mistral"), ("moonshot", "Moonshot AI"),
         ("zai", "Z.AI"), ("exaone", "LG AI Research"),

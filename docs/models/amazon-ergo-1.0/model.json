@@ -1,14 +1,14 @@
 {
   "model": "amazon-ergo-1.0",
   "requested_model_id": "us.amazon.ergo-1.0",
-  "family": "Other",
+  "family": "Amazon Ergo",
   "tasks": {
     "whoami": {
       "model": "amazon-ergo-1.0",
       "task": "whoami",
       "requested_model_id": "us.amazon.ergo-1.0",
       "provider": "bedrock",
-      "family": "Other",
+      "family": "Amazon Ergo",
       "generation": "free-expression-20261012",
       "source_records": "results/model-self-portraits/generations/free-expression-20261012/amazon-ergo-1.0",
       "status": "generated",
@@ -237,7 +237,7 @@
       "task": "lotte-tower",
       "requested_model_id": "us.amazon.ergo-1.0",
       "provider": "bedrock",
-      "family": "Other",
+      "family": "Amazon Ergo",
       "generation": "lotte-tower-models-20261013",
       "source_records": "results/model-lotte-towers/lotte-tower-models-20261013/amazon-ergo-1.0",
       "status": "generated",

@@ -1,0 +1,34 @@
+{
+  "model": "gpt-5.4",
+  "model_id": "openai.gpt-5.4",
+  "subject": "seoul-skyline",
+  "generation": "line-art-20261204",
+  "requested_at": "2026-12-04T07:16:00.108672+00:00",
+  "prompt_sha256": "1425e520ca08f54893bd3e9224c50f0e02796521f9bb05f1fc9b724995ed14a3",
+  "api": "bedrock_mantle",
+  "reasoning_effort": null,
+  "temperature": 0,
+  "max_output_tokens": 8192,
+  "prices": {
+    "price_in": 2.5,
+    "price_out": 15.0,
+    "price_cache_read": null,
+    "price_cache_write": null
+  },
+  "attempts": 1,
+  "tokens_in": 441,
+  "tokens_out": 5286,
+  "response_status": "completed",
+  "http_status": 200,
+  "reported_model": "openai.gpt-5.4",
+  "reported_reasoning": {
+    "summary": null,
+    "effort": "none"
+  },
+  "reasoning_tokens": 0,
+  "request_id": "req_zycwdu7tilicpab5smndlclemh47xsk7fkaggspzs5ssbhli6hpq",
+  "response_id": "resp_ovknuhyofpl5m46wmf4eru4hftygm75gguxsfppxyzlgnxriydwq",
+  "status": "generated",
+  "generated_at": "2026-12-04T07:16:27.404771+00:00",
+  "truncated": false
+}

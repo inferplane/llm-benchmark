@@ -1,0 +1,28 @@
+{
+  "model": "gpt-oss-120b",
+  "model_id": "openai.gpt-oss-120b-1:0",
+  "subject": "moon-jar",
+  "generation": "line-art-20261204",
+  "requested_at": "2026-12-04T07:20:07.197891+00:00",
+  "prompt_sha256": "df1b6ca1a8af4d00486da83fabc9404c743babe70b750124f1a0c7165e87f747",
+  "api": "bedrock",
+  "reasoning_effort": "low",
+  "temperature": 0,
+  "max_output_tokens": 8192,
+  "prices": {
+    "price_in": 0.15,
+    "price_out": 0.6,
+    "price_cache_read": null,
+    "price_cache_write": null
+  },
+  "attempts": 1,
+  "tokens_in": 483,
+  "tokens_out": 237,
+  "cache_read_tokens": 0,
+  "cache_write_tokens": 0,
+  "finish_reason": "end_turn",
+  "request_id": "ffcf9e33-29d6-45b0-8a87-470b5161ec65",
+  "status": "generated",
+  "generated_at": "2026-12-04T07:20:11.814329+00:00",
+  "truncated": false
+}

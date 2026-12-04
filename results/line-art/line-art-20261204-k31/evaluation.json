@@ -1,0 +1,92 @@
+{
+  "evaluated_at": "2026-12-04T07:29:07.022791+00:00",
+  "rows": [
+    {
+      "model": "kimi-k3.1",
+      "subject": "seoul-skyline",
+      "status": "generated",
+      "cost_usd": 0.087904,
+      "tokens_out": 3842,
+      "truncated": false,
+      "passed": true,
+      "violations": [],
+      "metrics": {
+        "fence_stripped": false,
+        "bytes": 2576,
+        "title": "한 줄로 이어 그린 서울의 하늘과 강",
+        "paths": 1,
+        "fill": "none",
+        "stroke": "#17233d",
+        "stroke_width": "2.4",
+        "movetos": 1,
+        "segments": 170,
+        "bbox": [
+          28.0,
+          88.72,
+          770.0,
+          740.88
+        ],
+        "length": 13605.1,
+        "ink": 0.0539
+      }
+    },
+    {
+      "model": "kimi-k3.1",
+      "subject": "moon-jar",
+      "status": "generated",
+      "cost_usd": 0.045895,
+      "tokens_out": 1940,
+      "truncated": false,
+      "passed": true,
+      "violations": [],
+      "metrics": {
+        "fence_stripped": false,
+        "bytes": 846,
+        "title": "달을 품은 한 획",
+        "paths": 1,
+        "fill": "none",
+        "stroke": "#303234",
+        "stroke_width": "2.6",
+        "movetos": 1,
+        "segments": 23,
+        "bbox": [
+          224.9,
+          172.0,
+          574.46,
+          650.75
+        ],
+        "length": 2160.2,
+        "ink": 0.0107
+      }
+    },
+    {
+      "model": "kimi-k3.1",
+      "subject": "bull-bear",
+      "status": "generated",
+      "cost_usd": 0.066685,
+      "tokens_out": 2879,
+      "truncated": false,
+      "passed": true,
+      "violations": [],
+      "metrics": {
+        "fence_stripped": false,
+        "bytes": 1774,
+        "title": "맞선 황소와 곰",
+        "paths": 1,
+        "fill": "none",
+        "stroke": "#20242a",
+        "stroke_width": "3.5",
+        "movetos": 1,
+        "segments": 99,
+        "bbox": [
+          70.04,
+          173.0,
+          750.0,
+          640.0
+        ],
+        "length": 5111.6,
+        "ink": 0.0315
+      }
+    }
+  ]
+}

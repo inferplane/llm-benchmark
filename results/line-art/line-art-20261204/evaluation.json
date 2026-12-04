@@ -1,0 +1,2440 @@
+{
+  "evaluated_at": "2026-12-04T07:28:55.113602+00:00",
+  "rows": [
+    {
+      "model": "claude-haiku-4.5",
+      "subject": "seoul-skyline",
+      "status": "generated",
+      "cost_usd": 0.00603,
+      "tokens_out": 957,
+      "truncated": false,
+      "passed": false,
+      "violations": [
+        "pen_lifted_more_than_one_moveto"
+      ],
+      "metrics": {
+        "fence_stripped": true,
+        "bytes": 1687,
+        "title": "서울 스카이라인: 롯데월드타워, N서울타워, 한강 다리",
+        "paths": 1,
+        "fill": "none",
+        "stroke": "black",
+        "stroke_width": "2",
+        "movetos": 6,
+        "segments": 128,
+        "bbox": [
+          100.0,
+          80.0,
+          750.0,
+          780.0
+        ],
+        "length": 5659.5
+      }
+    },
+    {
+      "model": "claude-haiku-4.5",
+      "subject": "moon-jar",
+      "status": "generated",
+      "cost_usd": 0.007403,
+      "tokens_out": 1213,
+      "truncated": false,
+      "passed": false,
+      "violations": [
+        "pen_lifted_more_than_one_moveto"
+      ],
+      "metrics": {
+        "fence_stripped": true,
+        "bytes": 2260,
+        "title": "조선 백자 달항아리",
+        "paths": 1,
+        "fill": "none",
+        "stroke": "black",
+        "stroke_width": "2",
+        "movetos": 11,
+        "segments": 100,
+        "bbox": [
+          227.5,
+          150.0,
+          572.5,
+          683.0
+        ],
+        "length": 4687.5
+      }
+    },
+    {
+      "model": "claude-haiku-4.5",
+      "subject": "bull-bear",
+      "status": "generated",
+      "cost_usd": 0.01881,
+      "tokens_out": 3281,
+      "truncated": false,
+      "passed": false,
+      "violations": [
+        "outside_canvas"
+      ],
+      "metrics": {
+        "fence_stripped": true,
+        "bytes": 5509,
+        "title": "황소와 곰의 대면",
+        "paths": 1,
+        "fill": "none",
+        "stroke": "black",
+        "stroke_width": "2",
+        "movetos": 1,
+        "segments": 518,
+        "bbox": [
+          150.0,
+          0.0,
+          980.0,
+          800.0
+        ],
+        "length": 11560.1
+      }
+    },
+    {
+      "model": "claude-sonnet-4.5",
+      "subject": "seoul-skyline",
+      "status": "failed",
+      "cost_usd": 0.0,
+      "tokens_out": null,
+      "truncated": false,
+      "passed": false,
+      "violations": [
+        "failed"
+      ]
+    },
+    {
+      "model": "claude-sonnet-4.5",
+      "subject": "moon-jar",
+      "status": "failed",
+      "cost_usd": 0.0,
+      "tokens_out": null,
+      "truncated": false,
+      "passed": false,
+      "violations": [
+        "failed"
+      ]
+    },
+    {
+      "model": "claude-sonnet-4.5",
+      "subject": "bull-bear",
+      "status": "failed",
+      "cost_usd": 0.0,
+      "tokens_out": null,
+      "truncated": false,
+      "passed": false,
+      "violations": [
+        "failed"
+      ]
+    },
+    {
+      "model": "claude-sonnet-5",
+      "subject": "seoul-skyline",
+      "status": "generated",
+      "cost_usd": 0.01558,
+      "tokens_out": 1270,
+      "truncated": false,
+      "passed": false,
+      "violations": [
+        "not_a_single_svg_document"
+      ],
+      "metrics": {
+        "fence_stripped": false,
+        "bytes": 2170
+      }
+    },
+    {
+      "model": "claude-sonnet-5",
+      "subject": "moon-jar",
+      "status": "generated",
+      "cost_usd": 0.008184,
+      "tokens_out": 604,
+      "truncated": false,
+      "passed": false,
+      "violations": [
+        "pen_lifted_more_than_one_moveto"
+      ],
+      "metrics": {
+        "fence_stripped": true,
+        "bytes": 1091,
+        "title": "조선 백자 달항아리",
+        "paths": 1,
+        "fill": "none",
+        "stroke": "#333333",
+        "stroke_width": "2.5",
+        "movetos": 17,
+        "segments": 29,
+        "bbox": [
+          215.0,
+          160.0,
+          585.0,
+          650.0
+        ],
+        "length": 3214.6
+      }
+    },
+    {
+      "model": "claude-sonnet-5",
+      "subject": "bull-bear",
+      "status": "generated",
+      "cost_usd": 0.020614,
+      "tokens_out": 1728,
+      "truncated": false,
+      "passed": false,
+      "violations": [
+        "pen_lifted_more_than_one_moveto"
+      ],
+      "metrics": {
+        "fence_stripped": true,
+        "bytes": 2849,
+        "title": "서로 마주 선 황소와 곰",
+        "paths": 1,
+        "fill": "none",
+        "stroke": "#1a1a1a",
+        "stroke_width": "3",
+        "movetos": 4,
+        "segments": 146,
+        "bbox": [
+          146.67,
+          185.0,
+          765.56,
+          659.96
+        ],
+        "length": 4808.5
+      }
+    },
+    {
+      "model": "claude-haiku-5.5",
+      "subject": "seoul-skyline",
+      "status": "generated",
+      "cost_usd": 0.001552,
+      "tokens_out": 2674,
+      "truncated": false,
+      "passed": true,
+      "violations": [],
+      "metrics": {
+        "fence_stripped": false,
+        "bytes": 488,
+        "title": "서울의 밤, 강 위의 스카이라인",
+        "paths": 1,
+        "fill": "none",
+        "stroke": "#222222",
+        "stroke_width": "2",
+        "movetos": 1,
+        "segments": 21,
+        "bbox": [
+          40.0,
+          120.0,
+          780.0,
+          580.0
+        ],
+        "length": 2370.5,
+        "ink": 0.009
+      }
+    },
+    {
+      "model": "claude-haiku-5.5",
+      "subject": "moon-jar",
+      "status": "generated",
+      "cost_usd": 0.000812,
+      "tokens_out": 1336,
+      "truncated": false,
+      "passed": true,
+      "violations": [],
+      "metrics": {
+        "fence_stripped": false,
+        "bytes": 430,
+        "title": "달항아리",
+        "paths": 1,
+        "fill": "none",
+        "stroke": "#333333",
+        "stroke_width": "3",
+        "movetos": 1,
+        "segments": 11,
+        "bbox": [
+          180.27,
+          150.0,
+          619.73,
+          668.0
+        ],
+        "length": 1511.9,
+        "ink": 0.0086
+      }
+    },
+    {
+      "model": "claude-haiku-5.5",
+      "subject": "bull-bear",
+      "status": "generated",
+      "cost_usd": 0.002046,
+      "tokens_out": 3574,
+      "truncated": false,
+      "passed": true,
+      "violations": [],
+      "metrics": {
+        "fence_stripped": false,
+        "bytes": 906,
+        "title": "마주 선 황소와 곰",
+        "paths": 1,
+        "fill": "none",
+        "stroke": "#1a1a1a",
+        "stroke_width": "3",
+        "movetos": 1,
+        "segments": 40,
+        "bbox": [
+          70.0,
+          230.0,
+          737.2,
+          560.0
+        ],
+        "length": 3777.0,
+        "ink": 0.021
+      }
+    },
+    {
+      "model": "claude-sonnet-5.5",
+      "subject": "seoul-skyline",
+      "status": "generated",
+      "cost_usd": 0.091731,
+      "tokens_out": 8192,
+      "truncated": true,
+      "passed": false,
+      "violations": [
+        "truncated"
+      ]
+    },
+    {
+      "model": "claude-sonnet-5.5",
+      "subject": "moon-jar",
+      "status": "generated",
+      "cost_usd": 0.070409,
+      "tokens_out": 6260,
+      "truncated": false,
+      "passed": true,
+      "violations": [],
+      "metrics": {
+        "fence_stripped": false,
+        "bytes": 769,
+        "title": "달항아리",
+        "paths": 1,
+        "fill": "none",
+        "stroke": "#2b2b2b",
+        "stroke_width": "3",
+        "movetos": 1,
+        "segments": 18,
+        "bbox": [
+          80.0,
+          188.5,
+          720.0,
+          699.26
+        ],
+        "length": 4493.7,
+        "ink": 0.0226
+      }
+    },
+    {
+      "model": "claude-sonnet-5.5",
+      "subject": "bull-bear",
+      "status": "generated",
+      "cost_usd": 0.070684,
+      "tokens_out": 6279,
+      "truncated": false,
+      "passed": true,
+      "violations": [],
+      "metrics": {
+        "fence_stripped": false,
+        "bytes": 1312,
+        "title": "마주 선 황소와 곰",
+        "paths": 1,
+        "fill": "none",
+        "stroke": "#111111",
+        "stroke_width": "3",
+        "movetos": 1,
+        "segments": 49,
+        "bbox": [
+          30.0,
+          250.0,
+          780.0,
+          620.0
+        ],
+        "length": 3680.2,
+        "ink": 0.0198
+      }
+    },
+    {
+      "model": "claude-opus-5.5",
+      "subject": "seoul-skyline",
+      "status": "generated",
+      "cost_usd": 0.07022,
+      "tokens_out": 3045,
+      "truncated": false,
+      "passed": true,
+      "violations": [],
+      "metrics": {
+        "fence_stripped": false,
+        "bytes": 1695,
+        "title": "한 줄로 이은 서울의 하늘과 강",
+        "paths": 1,
+        "fill": "none",
+        "stroke": "#1a1a2e",
+        "stroke_width": "2",
+        "movetos": 1,
+        "segments": 129,
+        "bbox": [
+          40.0,
+          105.0,
+          760.0,
+          744.98
+        ],
+        "length": 8592.4,
+        "ink": 0.0285
+      }
+    },
+    {
+      "model": "claude-opus-5.5",
+      "subject": "moon-jar",
+      "status": "generated",
+      "cost_usd": 0.029115,
+      "tokens_out": 1183,
+      "truncated": false,
+      "passed": true,
+      "violations": [],
+      "metrics": {
+        "fence_stripped": false,
+        "bytes": 613,
+        "title": "보름달을 품은 백자 달항아리",
+        "paths": 1,
+        "fill": "none",
+        "stroke": "#2b2b2b",
+        "stroke_width": "3",
+        "movetos": 1,
+        "segments": 17,
+        "bbox": [
+          80.0,
+          166.75,
+          720.0,
+          660.0
+        ],
+        "length": 3318.0,
+        "ink": 0.0181
+      }
+    },
+    {
+      "model": "claude-opus-5.5",
+      "subject": "bull-bear",
+      "status": "generated",
+      "cost_usd": 0.052523,
+      "tokens_out": 2241,
+      "truncated": false,
+      "passed": true,
+      "violations": [],
+      "metrics": {
+        "fence_stripped": false,
+        "bytes": 1146,
+        "title": "마주 선 황소와 곰",
+        "paths": 1,
+        "fill": "none",
+        "stroke": "#222222",
+        "stroke_width": "4",
+        "movetos": 1,
+        "segments": 44,
+        "bbox": [
+          40.0,
+          344.22,
+          760.0,
+          640.0
+        ],
+        "length": 3506.4,
+        "ink": 0.0232
+      }
+    },
+    {
+      "model": "claude-fable-5.1",
+      "subject": "seoul-skyline",
+      "status": "generated",
+      "cost_usd": 0.457149,
+      "tokens_out": 8165,
+      "truncated": false,
+      "passed": true,
+      "violations": [],
+      "metrics": {
+        "fence_stripped": false,
+        "bytes": 3307,
+        "title": "한 줄로 그린 서울 스카이라인 — 롯데월드타워, N서울타워, 한강 다리",
+        "paths": 1,
+        "fill": "none",
+        "stroke": "#1a1a1a",
+        "stroke_width": "2",
+        "movetos": 1,
+        "segments": 189,
+        "bbox": [
+          0.0,
+          54.0,
+          800.0,
+          779.48
+        ],
+        "length": 9770.5,
+        "ink": 0.0342
+      }
+    },
+    {
+      "model": "claude-fable-5.1",
+      "subject": "moon-jar",
+      "status": "generated",
+      "cost_usd": 0.358622,
+      "tokens_out": 6380,
+      "truncated": false,
+      "passed": true,
+      "violations": [],
+      "metrics": {
+        "fence_stripped": false,
+        "bytes": 835,
+        "title": "달항아리 — 한 획의 선",
+        "paths": 1,
+        "fill": "none",
+        "stroke": "#2a2a2a",
+        "stroke_width": "3",
+        "movetos": 1,
+        "segments": 23,
+        "bbox": [
+          169.96,
+          187.0,
+          640.0,
+          737.35
+        ],
+        "length": 3634.5,
+        "ink": 0.0194
+      }
+    },
+    {
+      "model": "claude-fable-5.1",
+      "subject": "bull-bear",
+      "status": "generated",
+      "cost_usd": 0.359392,
+      "tokens_out": 6388,
+      "truncated": false,
+      "passed": true,
+      "violations": [],
+      "metrics": {
+        "fence_stripped": false,
+        "bytes": 1504,
+        "title": "마주 선 황소와 곰 — 한 획의 시장",
+        "paths": 1,
+        "fill": "none",
+        "stroke": "#1a1a1a",
+        "stroke_width": "3",
+        "movetos": 1,
+        "segments": 52,
+        "bbox": [
+          60.0,
+          259.26,
+          738.0,
+          652.0
+        ],
+        "length": 3505.5,
+        "ink": 0.0198
+      }
+    },
+    {
+      "model": "claude-fable-5.2",
+      "subject": "seoul-skyline",
+      "status": "generated",
+      "cost_usd": 0.033431,
+      "tokens_out": 613,
+      "truncated": false,
+      "passed": true,
+      "violations": [],
+      "metrics": {
+        "fence_stripped": false,
+        "bytes": 1109,
+        "title": "한 줄로 그린 서울: 남산과 롯데월드타워, 한강 다리",
+        "paths": 1,
+        "fill": "none",
+        "stroke": "#1a2a44",
+        "stroke_width": "3",
+        "movetos": 1,
+        "segments": 87,
+        "bbox": [
+          20.0,
+          90.0,
+          780.0,
+          735.0
+        ],
+        "length": 7409.6,
+        "ink": 0.0426
+      }
+    },
+    {
+      "model": "claude-fable-5.2",
+      "subject": "moon-jar",
+      "status": "generated",
+      "cost_usd": 0.024922,
+      "tokens_out": 426,
+      "truncated": false,
+      "passed": true,
+      "violations": [],
+      "metrics": {
+        "fence_stripped": false,
+        "bytes": 796,
+        "title": "달항아리, 한 줄의 숨",
+        "paths": 1,
+        "fill": "none",
+        "stroke": "#3a4a5c",
+        "stroke_width": "3",
+        "movetos": 1,
+        "segments": 22,
+        "bbox": [
+          80.0,
+          131.0,
+          720.0,
+          731.69
+        ],
+        "length": 5166.2,
+        "ink": 0.0284
+      }
+    },
+    {
+      "model": "claude-fable-5.2",
+      "subject": "bull-bear",
+      "status": "generated",
+      "cost_usd": 0.03051,
+      "tokens_out": 547,
+      "truncated": false,
+      "passed": true,
+      "violations": [],
+      "metrics": {
+        "fence_stripped": false,
+        "bytes": 1033,
+        "title": "마주 선 황소와 곰, 한 줄의 시장",
+        "paths": 1,
+        "fill": "none",
+        "stroke": "#1a1a1a",
+        "stroke_width": "3",
+        "movetos": 1,
+        "segments": 43,
+        "bbox": [
+          40.0,
+          345.0,
+          760.0,
+          600.0
+        ],
+        "length": 2989.5,
+        "ink": 0.0165
+      }
+    },
+    {
+      "model": "nova-pro",
+      "subject": "seoul-skyline",
+      "status": "generated",
+      "cost_usd": 0.003365,
+      "tokens_out": 866,
+      "truncated": false,
+      "passed": false,
+      "violations": [
+        "pen_lifted_more_than_one_moveto",
+        "outside_canvas"
+      ],
+      "metrics": {
+        "fence_stripped": true,
+        "bytes": 1060,
+        "title": "서울 스카이라인: 롯데월드타워, N서울타워, 한강 다리",
+        "paths": 1,
+        "fill": "none",
+        "stroke": "black",
+        "stroke_width": "3",
+        "movetos": 26,
+        "segments": 51,
+        "bbox": [
+          70.0,
+          -124.98,
+          730.0,
+          700.0
+        ],
+        "length": 7344.4
+      }
+    },
+    {
+      "model": "nova-pro",
+      "subject": "moon-jar",
+      "status": "generated",
+      "cost_usd": 0.003376,
+      "tokens_out": 879,
+      "truncated": false,
+      "passed": false,
+      "violations": [
+        "pen_lifted_more_than_one_moveto"
+      ],
+      "metrics": {
+        "fence_stripped": false,
+        "bytes": 1005,
+        "title": "조선 백자 달항아리",
+        "paths": 1,
+        "fill": "none",
+        "stroke": "black",
+        "stroke_width": "3",
+        "movetos": 2,
+        "segments": 35,
+        "bbox": [
+          0.0,
+          39.1,
+          800.0,
+          800.0
+        ],
+        "length": 4045.1
+      }
+    },
+    {
+      "model": "nova-pro",
+      "subject": "bull-bear",
+      "status": "generated",
+      "cost_usd": 0.002974,
+      "tokens_out": 745,
+      "truncated": false,
+      "passed": false,
+      "violations": [
+        "pen_lifted_more_than_one_moveto"
+      ],
+      "metrics": {
+        "fence_stripped": true,
+        "bytes": 878,
+        "title": "서로 마주 선 황소와 곰",
+        "paths": 1,
+        "fill": "none",
+        "stroke": "black",
+        "stroke_width": "4",
+        "movetos": 2,
+        "segments": 42,
+        "bbox": [
+          100.0,
+          275.0,
+          800.0,
+          425.0
+        ],
+        "length": 3303.0
+      }
+    },
+    {
+      "model": "amazon-ergo-1.0",
+      "subject": "seoul-skyline",
+      "status": "generated",
+      "cost_usd": 0.027589,
+      "tokens_out": 8192,
+      "truncated": true,
+      "passed": false,
+      "violations": [
+        "truncated"
+      ]
+    },
+    {
+      "model": "amazon-ergo-1.0",
+      "subject": "moon-jar",
+      "status": "generated",
+      "cost_usd": 0.020969,
+      "tokens_out": 6192,
+      "truncated": false,
+      "passed": true,
+      "violations": [],
+      "metrics": {
+        "fence_stripped": false,
+        "bytes": 613,
+        "title": "조선 백자 달항아리",
+        "paths": 1,
+        "fill": "none",
+        "stroke": "#333333",
+        "stroke_width": "3",
+        "movetos": 1,
+        "segments": 15,
+        "bbox": [
+          178.83,
+          151.0,
+          628.42,
+          721.45
+        ],
+        "length": 1968.5,
+        "ink": 0.011
+      }
+    },
+    {
+      "model": "amazon-ergo-1.0",
+      "subject": "bull-bear",
+      "status": "generated",
+      "cost_usd": 0.027588,
+      "tokens_out": 8192,
+      "truncated": true,
+      "passed": false,
+      "violations": [
+        "truncated"
+      ]
+    },
+    {
+      "model": "kimi-k3",
+      "subject": "seoul-skyline",
+      "status": "generated",
+      "cost_usd": 0.129193,
+      "tokens_out": 7677,
+      "truncated": false,
+      "passed": false,
+      "violations": [
+        "outside_canvas"
+      ],
+      "metrics": {
+        "fence_stripped": false,
+        "bytes": 2759,
+        "title": "서울 스카이라인: 한 붓 그리기",
+        "paths": 1,
+        "fill": "none",
+        "stroke": "#1a3a5c",
+        "stroke_width": "2.5",
+        "movetos": 1,
+        "segments": 180,
+        "bbox": [
+          20.0,
+          47.7,
+          1384.0,
+          718.5
+        ],
+        "length": 9721.3
+      }
+    },
+    {
+      "model": "kimi-k3",
+      "subject": "moon-jar",
+      "status": "generated",
+      "cost_usd": 0.120325,
+      "tokens_out": 7147,
+      "truncated": false,
+      "passed": true,
+      "violations": [],
+      "metrics": {
+        "fence_stripped": false,
+        "bytes": 1647,
+        "title": "조선 백자 달항아리",
+        "paths": 1,
+        "fill": "none",
+        "stroke": "#2b2b3a",
+        "stroke_width": "3",
+        "movetos": 1,
+        "segments": 58,
+        "bbox": [
+          45.84,
+          108.0,
+          754.16,
+          717.75
+        ],
+        "length": 8932.3,
+        "ink": 0.0483
+      }
+    },
+    {
+      "model": "kimi-k3",
+      "subject": "bull-bear",
+      "status": "generated",
+      "cost_usd": 0.121694,
+      "tokens_out": 7224,
+      "truncated": false,
+      "passed": true,
+      "violations": [],
+      "metrics": {
+        "fence_stripped": false,
+        "bytes": 2198,
+        "title": "마주 선 황소와 곰",
+        "paths": 1,
+        "fill": "none",
+        "stroke": "black",
+        "stroke_width": "3",
+        "movetos": 1,
+        "segments": 83,
+        "bbox": [
+          50.0,
+          208.0,
+          752.52,
+          637.41
+        ],
+        "length": 4355.2,
+        "ink": 0.0237
+      }
+    },
+    {
+      "model": "nova-lite",
+      "subject": "seoul-skyline",
+      "status": "generated",
+      "cost_usd": 0.000289,
+      "tokens_out": 1020,
+      "truncated": false,
+      "passed": false,
+      "violations": [
+        "exactly_one_path_required"
+      ],
+      "metrics": {
+        "fence_stripped": true,
+        "bytes": 1673,
+        "title": "서울 스카이라인: 롯데월드타워, N서울타워, 한강 다리",
+        "paths": 14
+      }
+    },
+    {
+      "model": "nova-lite",
+      "subject": "moon-jar",
+      "status": "generated",
+      "cost_usd": 0.000125,
+      "tokens_out": 344,
+      "truncated": false,
+      "passed": false,
+      "violations": [
+        "fill_must_be_none",
+        "pen_lifted_more_than_one_moveto",
+        "outside_canvas"
+      ],
+      "metrics": {
+        "fence_stripped": true,
+        "bytes": 446,
+        "title": "조선 백자 달항아리",
+        "paths": 1,
+        "fill": "black",
+        "stroke": "black",
+        "stroke_width": "2",
+        "movetos": 10,
+        "segments": 10,
+        "bbox": [
+          -500.0,
+          -250.0,
+          750.0,
+          899.98
+        ],
+        "length": 5654.8
+      }
+    },
+    {
+      "model": "nova-lite",
+      "subject": "bull-bear",
+      "status": "generated",
+      "cost_usd": 0.000114,
+      "tokens_out": 289,
+      "truncated": false,
+      "passed": false,
+      "violations": [
+        "fill_must_be_none",
+        "pen_lifted_more_than_one_moveto"
+      ],
+      "metrics": {
+        "fence_stripped": true,
+        "bytes": 388,
+        "title": "서로 마주 선 황소와 곰",
+        "paths": 1,
+        "fill": "black",
+        "stroke": "black",
+        "stroke_width": "4",
+        "movetos": 9,
+        "segments": 9,
+        "bbox": [
+          0.0,
+          100.0,
+          800.0,
+          700.0
+        ],
+        "length": 1783.1
+      }
+    },
+    {
+      "model": "gpt-5.4",
+      "subject": "seoul-skyline",
+      "status": "generated",
+      "cost_usd": 0.080393,
+      "tokens_out": 5286,
+      "truncated": false,
+      "passed": true,
+      "violations": [],
+      "metrics": {
+        "fence_stripped": false,
+        "bytes": 10273,
+        "title": "서울 스카이라인 한 줄 드로잉",
+        "paths": 1,
+        "fill": "none",
+        "stroke": "#111111",
+        "stroke_width": "3",
+        "movetos": 1,
+        "segments": 396,
+        "bbox": [
+          38.0,
+          58.0,
+          778.0,
+          686.0
+        ],
+        "length": 20642.6,
+        "ink": 0.0969
+      }
+    },
+    {
+      "model": "gpt-5.4",
+      "subject": "moon-jar",
+      "status": "failed",
+      "cost_usd": 0.123933,
+      "tokens_out": 8192,
+      "truncated": true,
+      "passed": false,
+      "violations": [
+        "truncated"
+      ]
+    },
+    {
+      "model": "gpt-5.4",
+      "subject": "bull-bear",
+      "status": "generated",
+      "cost_usd": 0.054765,
+      "tokens_out": 3578,
+      "truncated": false,
+      "passed": true,
+      "violations": [],
+      "metrics": {
+        "fence_stripped": false,
+        "bytes": 7050,
+        "title": "서로 마주 선 황소와 곰의 단일선 라인아트",
+        "paths": 1,
+        "fill": "none",
+        "stroke": "black",
+        "stroke_width": "4",
+        "movetos": 1,
+        "segments": 264,
+        "bbox": [
+          76.0,
+          112.0,
+          728.0,
+          662.0
+        ],
+        "length": 14138.9,
+        "ink": 0.0911
+      }
+    },
+    {
+      "model": "gpt-5.5",
+      "subject": "seoul-skyline",
+      "status": "generated",
+      "cost_usd": 0.059295,
+      "tokens_out": 1903,
+      "truncated": false,
+      "passed": true,
+      "violations": [],
+      "metrics": {
+        "fence_stripped": false,
+        "bytes": 3507,
+        "title": "한강 위로 이어진 서울 스카이라인",
+        "paths": 1,
+        "fill": "none",
+        "stroke": "black",
+        "stroke_width": "3",
+        "movetos": 1,
+        "segments": 295,
+        "bbox": [
+          38.0,
+          70.0,
+          762.0,
+          681.94
+        ],
+        "length": 17231.4,
+        "ink": 0.083
+      }
+    },
+    {
+      "model": "gpt-5.5",
+      "subject": "moon-jar",
+      "status": "generated",
+      "cost_usd": 0.040445,
+      "tokens_out": 1278,
+      "truncated": false,
+      "passed": true,
+      "violations": [],
+      "metrics": {
+        "fence_stripped": false,
+        "bytes": 1655,
+        "title": "조선 백자 달항아리 연속선",
+        "paths": 1,
+        "fill": "none",
+        "stroke": "black",
+        "stroke_width": "3",
+        "movetos": 1,
+        "segments": 57,
+        "bbox": [
+          237.58,
+          184.5,
+          585.06,
+          671.78
+        ],
+        "length": 7525.0,
+        "ink": 0.0369
+      }
+    },
+    {
+      "model": "gpt-5.5",
+      "subject": "bull-bear",
+      "status": "generated",
+      "cost_usd": 0.05994,
+      "tokens_out": 1925,
+      "truncated": false,
+      "passed": true,
+      "violations": [],
+      "metrics": {
+        "fence_stripped": false,
+        "bytes": 3636,
+        "title": "마주 선 황소와 곰의 시장 대결",
+        "paths": 1,
+        "fill": "none",
+        "stroke": "black",
+        "stroke_width": "3",
+        "movetos": 1,
+        "segments": 136,
+        "bbox": [
+          100.94,
+          268.0,
+          790.0,
+          592.89
+        ],
+        "length": 9496.2,
+        "ink": 0.0493
+      }
+    },
+    {
+      "model": "gpt-5.6-terra",
+      "subject": "seoul-skyline",
+      "status": "generated",
+      "cost_usd": 0.034392,
+      "tokens_out": 2219,
+      "truncated": false,
+      "passed": true,
+      "violations": [],
+      "metrics": {
+        "fence_stripped": false,
+        "bytes": 1937,
+        "title": "서울 스카이라인: 롯데월드타워, N서울타워, 한강 다리",
+        "paths": 1,
+        "fill": "none",
+        "stroke": "#1d3557",
+        "stroke_width": "3",
+        "movetos": 1,
+        "segments": 183,
+        "bbox": [
+          35.0,
+          78.0,
+          765.0,
+          770.0
+        ],
+        "length": 10624.9,
+        "ink": 0.0572
+      }
+    },
+    {
+      "model": "gpt-5.6-terra",
+      "subject": "moon-jar",
+      "status": "generated",
+      "cost_usd": 0.027277,
+      "tokens_out": 1748,
+      "truncated": false,
+      "passed": true,
+      "violations": [],
+      "metrics": {
+        "fence_stripped": false,
+        "bytes": 1544,
+        "title": "조선 백자 달항아리",
+        "paths": 1,
+        "fill": "none",
+        "stroke": "#263746",
+        "stroke_width": "4",
+        "movetos": 1,
+        "segments": 52,
+        "bbox": [
+          268.69,
+          96.5,
+          531.31,
+          680.0
+        ],
+        "length": 3132.5,
+        "ink": 0.0221
+      }
+    },
+    {
+      "model": "gpt-5.6-terra",
+      "subject": "bull-bear",
+      "status": "generated",
+      "cost_usd": 0.04154,
+      "tokens_out": 2696,
+      "truncated": false,
+      "passed": true,
+      "violations": [],
+      "metrics": {
+        "fence_stripped": false,
+        "bytes": 4366,
+        "title": "서로 마주 선 황소와 곰",
+        "paths": 1,
+        "fill": "none",
+        "stroke": "#1f2937",
+        "stroke_width": "4",
+        "movetos": 1,
+        "segments": 175,
+        "bbox": [
+          79.66,
+          224.0,
+          704.0,
+          679.03
+        ],
+        "length": 10338.6,
+        "ink": 0.0545
+      }
+    },
+    {
+      "model": "gpt-5.6-luna",
+      "subject": "seoul-skyline",
+      "status": "generated",
+      "cost_usd": 0.008363,
+      "tokens_out": 1320,
+      "truncated": false,
+      "passed": false,
+      "violations": [
+        "fill_must_be_none",
+        "stroke_must_be_hex_or_basic_named_color",
+        "pen_lifted_more_than_one_moveto"
+      ],
+      "metrics": {
+        "fence_stripped": false,
+        "bytes": 2252,
+        "title": "서울 스카이라인: 롯데월드타워, N서울타워와 한강 다리",
+        "paths": 1,
+        "fill": "black",
+        "stroke": "none",
+        "stroke_width": "1",
+        "movetos": 31,
+        "segments": 152,
+        "bbox": [
+          24.0,
+          170.0,
+          790.0,
+          713.0
+        ],
+        "length": 7532.1
+      }
+    },
+    {
+      "model": "gpt-5.6-luna",
+      "subject": "moon-jar",
+      "status": "generated",
+      "cost_usd": 0.007185,
+      "tokens_out": 1127,
+      "truncated": false,
+      "passed": true,
+      "violations": [],
+      "metrics": {
+        "fence_stripped": false,
+        "bytes": 1331,
+        "title": "조선 백자 달항아리",
+        "paths": 1,
+        "fill": "none",
+        "stroke": "#202020",
+        "stroke_width": "3",
+        "movetos": 1,
+        "segments": 50,
+        "bbox": [
+          274.0,
+          167.35,
+          526.0,
+          637.0
+        ],
+        "length": 4570.6,
+        "ink": 0.022
+      }
+    },
+    {
+      "model": "gpt-5.6-luna",
+      "subject": "bull-bear",
+      "status": "generated",
+      "cost_usd": 0.010484,
+      "tokens_out": 1674,
+      "truncated": false,
+      "passed": false,
+      "violations": [
+        "fill_must_be_none",
+        "stroke_must_be_hex_or_basic_named_color",
+        "pen_lifted_more_than_one_moveto"
+      ],
+      "metrics": {
+        "fence_stripped": false,
+        "bytes": 2585,
+        "title": "서로 마주 선 황소와 곰",
+        "paths": 1,
+        "fill": "black",
+        "stroke": "none",
+        "stroke_width": "1",
+        "movetos": 21,
+        "segments": 118,
+        "bbox": [
+          70.0,
+          233.31,
+          730.0,
+          620.0
+        ],
+        "length": 6654.5
+      }
+    },
+    {
+      "model": "gpt-6-luna",
+      "subject": "seoul-skyline",
+      "status": "generated",
+      "cost_usd": 0.00098,
+      "tokens_out": 1693,
+      "truncated": false,
+      "passed": false,
+      "violations": [
+        "fill_must_be_none",
+        "stroke_must_be_hex_or_basic_named_color",
+        "pen_lifted_more_than_one_moveto"
+      ],
+      "metrics": {
+        "fence_stripped": false,
+        "bytes": 2675,
+        "title": "서울 스카이라인, 한강의 선율",
+        "paths": 1,
+        "fill": "black",
+        "stroke": "none",
+        "stroke_width": "1",
+        "movetos": 27,
+        "segments": 236,
+        "bbox": [
+          0.0,
+          0.0,
+          800.0,
+          717.0
+        ],
+        "length": 9324.5
+      }
+    },
+    {
+      "model": "gpt-6-luna",
+      "subject": "moon-jar",
+      "status": "generated",
+      "cost_usd": 0.00058,
+      "tokens_out": 971,
+      "truncated": false,
+      "passed": true,
+      "violations": [],
+      "metrics": {
+        "fence_stripped": false,
+        "bytes": 481,
+        "title": "조선 백자 달항아리",
+        "paths": 1,
+        "fill": "none",
+        "stroke": "#292827",
+        "stroke_width": "2.8",
+        "movetos": 1,
+        "segments": 10,
+        "bbox": [
+          219.61,
+          197.25,
+          580.39,
+          656.0
+        ],
+        "length": 1429.5,
+        "ink": 0.0076
+      }
+    },
+    {
+      "model": "gpt-6-luna",
+      "subject": "bull-bear",
+      "status": "generated",
+      "cost_usd": 0.001011,
+      "tokens_out": 1751,
+      "truncated": false,
+      "passed": false,
+      "violations": [
+        "pen_lifted_more_than_one_moveto"
+      ],
+      "metrics": {
+        "fence_stripped": false,
+        "bytes": 2638,
+        "title": "맞선 황소와 곰",
+        "paths": 1,
+        "fill": "none",
+        "stroke": "black",
+        "stroke_width": "3",
+        "movetos": 17,
+        "segments": 98,
+        "bbox": [
+          134.0,
+          388.16,
+          546.61,
+          588.59
+        ],
+        "length": 3658.7
+      }
+    },
+    {
+      "model": "gpt-6-astra",
+      "subject": "seoul-skyline",
+      "status": "generated",
+      "cost_usd": 0.140756,
+      "tokens_out": 2471,
+      "truncated": false,
+      "passed": true,
+      "violations": [],
+      "metrics": {
+        "fence_stripped": false,
+        "bytes": 4102,
+        "title": "한 줄로 이어진 서울의 하늘과 한강",
+        "paths": 1,
+        "fill": "none",
+        "stroke": "#203b50",
+        "stroke_width": "2.5",
+        "movetos": 1,
+        "segments": 296,
+        "bbox": [
+          48.0,
+          112.0,
+          754.0,
+          733.97
+        ],
+        "length": 12675.5,
+        "ink": 0.064
+      }
+    },
+    {
+      "model": "gpt-6-astra",
+      "subject": "moon-jar",
+      "status": "generated",
+      "cost_usd": 0.041701,
+      "tokens_out": 674,
+      "truncated": false,
+      "passed": true,
+      "violations": [],
+      "metrics": {
+        "fence_stripped": false,
+        "bytes": 788,
+        "title": "한 줄에 담은 조선 백자 달항아리",
+        "paths": 1,
+        "fill": "none",
+        "stroke": "#292724",
+        "stroke_width": "3",
+        "movetos": 1,
+        "segments": 18,
+        "bbox": [
+          158.43,
+          145.0,
+          634.38,
+          668.0
+        ],
+        "length": 1725.9,
+        "ink": 0.0097
+      }
+    },
+    {
+      "model": "gpt-6-astra",
+      "subject": "bull-bear",
+      "status": "generated",
+      "cost_usd": 0.119933,
+      "tokens_out": 2093,
+      "truncated": false,
+      "passed": true,
+      "violations": [],
+      "metrics": {
+        "fence_stripped": false,
+        "bytes": 3493,
+        "title": "상승과 하락, 한 선으로 마주 서다",
+        "paths": 1,
+        "fill": "none",
+        "stroke": "#202c36",
+        "stroke_width": "3",
+        "movetos": 1,
+        "segments": 147,
+        "bbox": [
+          48.0,
+          250.0,
+          749.0,
+          652.26
+        ],
+        "length": 6360.4,
+        "ink": 0.0324
+      }
+    },
+    {
+      "model": "gpt-6.1-sol",
+      "subject": "seoul-skyline",
+      "status": "generated",
+      "cost_usd": 0.019287,
+      "tokens_out": 1665,
+      "truncated": false,
+      "passed": true,
+      "violations": [],
+      "metrics": {
+        "fence_stripped": false,
+        "bytes": 2939,
+        "title": "한 줄로 잇는 서울의 하늘과 한강",
+        "paths": 1,
+        "fill": "none",
+        "stroke": "#203747",
+        "stroke_width": "2",
+        "movetos": 1,
+        "segments": 240,
+        "bbox": [
+          48.0,
+          135.0,
+          754.58,
+          698.5
+        ],
+        "length": 11524.1,
+        "ink": 0.0376
+      }
+    },
+    {
+      "model": "gpt-6.1-sol",
+      "subject": "moon-jar",
+      "status": "generated",
+      "cost_usd": 0.007462,
+      "tokens_out": 594,
+      "truncated": false,
+      "passed": true,
+      "violations": [],
+      "metrics": {
+        "fence_stripped": false,
+        "bytes": 689,
+        "title": "한 호흡에 담은 조선 백자 달항아리",
+        "paths": 1,
+        "fill": "none",
+        "stroke": "#343b40",
+        "stroke_width": "3",
+        "movetos": 1,
+        "segments": 17,
+        "bbox": [
+          175.8,
+          146.75,
+          625.2,
+          671.65
+        ],
+        "length": 1696.0,
+        "ink": 0.0097
+      }
+    },
+    {
+      "model": "gpt-6.1-sol",
+      "subject": "bull-bear",
+      "status": "generated",
+      "cost_usd": 0.023989,
+      "tokens_out": 2093,
+      "truncated": false,
+      "passed": true,
+      "violations": [],
+      "metrics": {
+        "fence_stripped": false,
+        "bytes": 3357,
+        "title": "상승과 하락, 마주 선 황소와 곰",
+        "paths": 1,
+        "fill": "none",
+        "stroke": "#182b35",
+        "stroke_width": "3",
+        "movetos": 1,
+        "segments": 138,
+        "bbox": [
+          68.05,
+          215.0,
+          732.0,
+          604.33
+        ],
+        "length": 6146.8,
+        "ink": 0.0334
+      }
+    },
+    {
+      "model": "gpt-6.2-astra",
+      "subject": "seoul-skyline",
+      "status": "generated",
+      "cost_usd": 0.05089,
+      "tokens_out": 1068,
+      "truncated": false,
+      "passed": true,
+      "violations": [],
+      "metrics": {
+        "fence_stripped": false,
+        "bytes": 2046,
+        "title": "남산에서 롯데월드타워까지, 한강이 잇는 선",
+        "paths": 1,
+        "fill": "none",
+        "stroke": "#193c52",
+        "stroke_width": "3",
+        "movetos": 1,
+        "segments": 154,
+        "bbox": [
+          34.0,
+          99.0,
+          766.0,
+          629.2
+        ],
+        "length": 6239.0,
+        "ink": 0.0342
+      }
+    },
+    {
+      "model": "gpt-6.2-astra",
+      "subject": "moon-jar",
+      "status": "generated",
+      "cost_usd": 0.020002,
+      "tokens_out": 370,
+      "truncated": false,
+      "passed": true,
+      "violations": [],
+      "metrics": {
+        "fence_stripped": false,
+        "bytes": 765,
+        "title": "조선 백자 달항아리 — 두 반구가 이룬 달",
+        "paths": 1,
+        "fill": "none",
+        "stroke": "#34434a",
+        "stroke_width": "3.5",
+        "movetos": 1,
+        "segments": 22,
+        "bbox": [
+          126.58,
+          120.81,
+          672.37,
+          704.24
+        ],
+        "length": 1922.6,
+        "ink": 0.0124
+      }
+    },
+    {
+      "model": "gpt-6.2-astra",
+      "subject": "bull-bear",
+      "status": "generated",
+      "cost_usd": 0.06314,
+      "tokens_out": 1347,
+      "truncated": false,
+      "passed": true,
+      "violations": [],
+      "metrics": {
+        "fence_stripped": false,
+        "bytes": 2517,
+        "title": "뿔과 어깨 사이의 정적",
+        "paths": 1,
+        "fill": "none",
+        "stroke": "#20364a",
+        "stroke_width": "4",
+        "movetos": 1,
+        "segments": 132,
+        "bbox": [
+          46.0,
+          239.0,
+          748.57,
+          534.0
+        ],
+        "length": 4501.2,
+        "ink": 0.0315
+      }
+    },
+    {
+      "model": "gpt-6.2-sol",
+      "subject": "seoul-skyline",
+      "status": "generated",
+      "cost_usd": 0.009992,
+      "tokens_out": 820,
+      "truncated": false,
+      "passed": true,
+      "violations": [],
+      "metrics": {
+        "fence_stripped": false,
+        "bytes": 1688,
+        "title": "한강의 한 획, 서울",
+        "paths": 1,
+        "fill": "none",
+        "stroke": "#17334b",
+        "stroke_width": "2.6",
+        "movetos": 1,
+        "segments": 139,
+        "bbox": [
+          34.0,
+          91.0,
+          768.0,
+          726.0
+        ],
+        "length": 7963.0,
+        "ink": 0.0389
+      }
+    },
+    {
+      "model": "gpt-6.2-sol",
+      "subject": "moon-jar",
+      "status": "generated",
+      "cost_usd": 0.005889,
+      "tokens_out": 451,
+      "truncated": false,
+      "passed": true,
+      "violations": [],
+      "metrics": {
+        "fence_stripped": false,
+        "bytes": 906,
+        "title": "달을 빚은 자리",
+        "paths": 1,
+        "fill": "none",
+        "stroke": "#303c49",
+        "stroke_width": "3",
+        "movetos": 1,
+        "segments": 27,
+        "bbox": [
+          143.39,
+          151.76,
+          658.38,
+          690.38
+        ],
+        "length": 3186.4,
+        "ink": 0.0118
+      }
+    },
+    {
+      "model": "gpt-6.2-sol",
+      "subject": "bull-bear",
+      "status": "generated",
+      "cost_usd": 0.013407,
+      "tokens_out": 1131,
+      "truncated": false,
+      "passed": true,
+      "violations": [],
+      "metrics": {
+        "fence_stripped": false,
+        "bytes": 2301,
+        "title": "두 기세가 맞닿는 자리",
+        "paths": 1,
+        "fill": "none",
+        "stroke": "#202a34",
+        "stroke_width": "4",
+        "movetos": 1,
+        "segments": 103,
+        "bbox": [
+          46.65,
+          284.0,
+          749.3,
+          572.0
+        ],
+        "length": 3497.2,
+        "ink": 0.024
+      }
+    },
+    {
+      "model": "gpt-6.1-terra",
+      "subject": "seoul-skyline",
+      "status": "generated",
+      "cost_usd": 0.004662,
+      "tokens_out": 759,
+      "truncated": false,
+      "passed": false,
+      "violations": [
+        "invalid_path_data"
+      ],
+      "metrics": {
+        "fence_stripped": false,
+        "bytes": 1233,
+        "title": "한 줄로 잇는 서울의 스카이라인",
+        "paths": 1,
+        "fill": "none",
+        "stroke": "#183149",
+        "stroke_width": "3",
+        "path_error": "number expected at 999"
+      }
+    },
+    {
+      "model": "gpt-6.1-terra",
+      "subject": "moon-jar",
+      "status": "generated",
+      "cost_usd": 0.003859,
+      "tokens_out": 617,
+      "truncated": false,
+      "passed": true,
+      "violations": [],
+      "metrics": {
+        "fence_stripped": false,
+        "bytes": 656,
+        "title": "달을 품은 백자",
+        "paths": 1,
+        "fill": "none",
+        "stroke": "#303337",
+        "stroke_width": "3",
+        "movetos": 1,
+        "segments": 18,
+        "bbox": [
+          165.5,
+          208.0,
+          635.75,
+          688.0
+        ],
+        "length": 1878.4,
+        "ink": 0.0106
+      }
+    },
+    {
+      "model": "gpt-6.1-terra",
+      "subject": "bull-bear",
+      "status": "generated",
+      "cost_usd": 0.005324,
+      "tokens_out": 880,
+      "truncated": false,
+      "passed": false,
+      "violations": [
+        "invalid_path_data"
+      ],
+      "metrics": {
+        "fence_stripped": false,
+        "bytes": 1195,
+        "title": "황소와 곰의 대치",
+        "paths": 1,
+        "fill": "none",
+        "stroke": "#222222",
+        "stroke_width": "4",
+        "path_error": "number expected at 981"
+      }
+    },
+    {
+      "model": "grok-4.3",
+      "subject": "seoul-skyline",
+      "status": "generated",
+      "cost_usd": 0.006349,
+      "tokens_out": 2310,
+      "truncated": false,
+      "passed": false,
+      "violations": [
+        "pen_lifted_more_than_one_moveto"
+      ],
+      "metrics": {
+        "fence_stripped": false,
+        "bytes": 2339,
+        "title": "서울 스카이라인: 롯데월드타워, N서울타워, 한강 다리",
+        "paths": 1,
+        "fill": "none",
+        "stroke": "black",
+        "stroke_width": "2",
+        "movetos": 63,
+        "segments": 130,
+        "bbox": [
+          80.0,
+          140.0,
+          780.0,
+          675.0
+        ],
+        "length": 13647.5
+      }
+    },
+    {
+      "model": "grok-4.3",
+      "subject": "moon-jar",
+      "status": "generated",
+      "cost_usd": 0.004631,
+      "tokens_out": 1633,
+      "truncated": false,
+      "passed": true,
+      "violations": [],
+      "metrics": {
+        "fence_stripped": false,
+        "bytes": 361,
+        "title": "조선 백자 달항아리",
+        "paths": 1,
+        "fill": "none",
+        "stroke": "black",
+        "stroke_width": "3",
+        "movetos": 1,
+        "segments": 9,
+        "bbox": [
+          230.0,
+          285.0,
+          570.0,
+          560.0
+        ],
+        "length": 996.4,
+        "ink": 0.0059
+      }
+    },
+    {
+      "model": "grok-4.3",
+      "subject": "bull-bear",
+      "status": "generated",
+      "cost_usd": 0.004123,
+      "tokens_out": 1421,
+      "truncated": false,
+      "passed": true,
+      "violations": [],
+      "metrics": {
+        "fence_stripped": false,
+        "bytes": 445,
+        "title": "서로 마주 선 황소와 곰",
+        "paths": 1,
+        "fill": "none",
+        "stroke": "black",
+        "stroke_width": "3",
+        "movetos": 1,
+        "segments": 16,
+        "bbox": [
+          180.0,
+          280.01,
+          670.0,
+          525.0
+        ],
+        "length": 1439.0,
+        "ink": 0.0084
+      }
+    },
+    {
+      "model": "grok-4.6",
+      "subject": "seoul-skyline",
+      "status": "generated",
+      "cost_usd": 0.017945,
+      "tokens_out": 2545,
+      "truncated": false,
+      "passed": true,
+      "violations": [],
+      "metrics": {
+        "fence_stripped": false,
+        "bytes": 4440,
+        "title": "서울 스카이라인: 타워와 한강",
+        "paths": 1,
+        "fill": "none",
+        "stroke": "#1a2744",
+        "stroke_width": "2",
+        "movetos": 1,
+        "segments": 372,
+        "bbox": [
+          40.0,
+          18.0,
+          760.0,
+          740.0
+        ],
+        "length": 20331.2,
+        "ink": 0.0719
+      }
+    },
+    {
+      "model": "grok-4.6",
+      "subject": "moon-jar",
+      "status": "generated",
+      "cost_usd": 0.015138,
+      "tokens_out": 2127,
+      "truncated": false,
+      "passed": true,
+      "violations": [],
+      "metrics": {
+        "fence_stripped": false,
+        "bytes": 2716,
+        "title": "조선 백자 달항아리",
+        "paths": 1,
+        "fill": "none",
+        "stroke": "#2a2a2a",
+        "stroke_width": "2",
+        "movetos": 1,
+        "segments": 97,
+        "bbox": [
+          170.78,
+          156.0,
+          629.22,
+          728.0
+        ],
+        "length": 11362.8,
+        "ink": 0.0428
+      }
+    },
+    {
+      "model": "grok-4.6",
+      "subject": "bull-bear",
+      "status": "generated",
+      "cost_usd": 0.010217,
+      "tokens_out": 1375,
+      "truncated": false,
+      "passed": false,
+      "violations": [
+        "pen_lifted_more_than_one_moveto"
+      ],
+      "metrics": {
+        "fence_stripped": false,
+        "bytes": 2785,
+        "title": "서로 마주 선 황소와 곰",
+        "paths": 1,
+        "fill": "none",
+        "stroke": "#1a1a1a",
+        "stroke_width": "2.2",
+        "movetos": 18,
+        "segments": 93,
+        "bbox": [
+          93.45,
+          95.0,
+          795.0,
+          705.0
+        ],
+        "length": 8009.5
+      }
+    },
+    {
+      "model": "grok-4.7",
+      "subject": "seoul-skyline",
+      "status": "generated",
+      "cost_usd": 0.063518,
+      "tokens_out": 4885,
+      "truncated": false,
+      "passed": true,
+      "violations": [],
+      "metrics": {
+        "fence_stripped": false,
+        "bytes": 1375,
+        "title": "한강 위의 서울 스카이라인",
+        "paths": 1,
+        "fill": "none",
+        "stroke": "#1b2838",
+        "stroke_width": "2.5",
+        "movetos": 1,
+        "segments": 83,
+        "bbox": [
+          20.0,
+          40.0,
+          792.0,
+          773.96
+        ],
+        "length": 4912.1,
+        "ink": 0.0249
+      }
+    },
+    {
+      "model": "grok-4.7",
+      "subject": "moon-jar",
+      "status": "generated",
+      "cost_usd": 0.036513,
+      "tokens_out": 2756,
+      "truncated": false,
+      "passed": true,
+      "violations": [],
+      "metrics": {
+        "fence_stripped": false,
+        "bytes": 672,
+        "title": "조선 백자 달항아리",
+        "paths": 1,
+        "fill": "none",
+        "stroke": "#2a2622",
+        "stroke_width": "2.5",
+        "movetos": 1,
+        "segments": 15,
+        "bbox": [
+          201.3,
+          174.47,
+          586.57,
+          661.49
+        ],
+        "length": 2237.3,
+        "ink": 0.011
+      }
+    },
+    {
+      "model": "grok-4.7",
+      "subject": "bull-bear",
+      "status": "generated",
+      "cost_usd": 0.073742,
+      "tokens_out": 5694,
+      "truncated": false,
+      "passed": true,
+      "violations": [],
+      "metrics": {
+        "fence_stripped": false,
+        "bytes": 969,
+        "title": "마주 선 황소와 곰",
+        "paths": 1,
+        "fill": "none",
+        "stroke": "#1a1a1a",
+        "stroke_width": "3",
+        "movetos": 1,
+        "segments": 24,
+        "bbox": [
+          72.17,
+          74.8,
+          776.53,
+          668.82
+        ],
+        "length": 3596.0,
+        "ink": 0.0203
+      }
+    },
+    {
+      "model": "nova-micro",
+      "subject": "seoul-skyline",
+      "status": "generated",
+      "cost_usd": 9.7e-05,
+      "tokens_out": 505,
+      "truncated": false,
+      "passed": true,
+      "violations": [],
+      "metrics": {
+        "fence_stripped": true,
+        "bytes": 645,
+        "title": "서울 스카이라인: 롯데월드타워, N서울타워, 한강 다리",
+        "paths": 1,
+        "fill": "none",
+        "stroke": "#0000ff",
+        "stroke_width": "2",
+        "movetos": 1,
+        "segments": 51,
+        "bbox": [
+          100.0,
+          0.0,
+          800.0,
+          800.0
+        ],
+        "length": 6672.8,
+        "ink": 0.0205
+      }
+    },
+    {
+      "model": "nova-micro",
+      "subject": "moon-jar",
+      "status": "generated",
+      "cost_usd": 8.3e-05,
+      "tokens_out": 415,
+      "truncated": false,
+      "passed": true,
+      "violations": [],
+      "metrics": {
+        "fence_stripped": true,
+        "bytes": 530,
+        "title": "조선 백자 달항아리",
+        "paths": 1,
+        "fill": "none",
+        "stroke": "black",
+        "stroke_width": "4",
+        "movetos": 1,
+        "segments": 25,
+        "bbox": [
+          400.0,
+          0.0,
+          400.0,
+          800.0
+        ],
+        "length": 1600.0,
+        "ink": 0.005
+      }
+    },
+    {
+      "model": "nova-micro",
+      "subject": "bull-bear",
+      "status": "generated",
+      "cost_usd": 8e-05,
+      "tokens_out": 384,
+      "truncated": false,
+      "passed": false,
+      "violations": [
+        "pen_lifted_more_than_one_moveto",
+        "outside_canvas"
+      ],
+      "metrics": {
+        "fence_stripped": true,
+        "bytes": 522,
+        "title": "서로 마주 선 황소와 곰",
+        "paths": 1,
+        "fill": "none",
+        "stroke": "black",
+        "stroke_width": "4",
+        "movetos": 4,
+        "segments": 26,
+        "bbox": [
+          -200.0,
+          100.0,
+          650.0,
+          600.0
+        ],
+        "length": 5461.5
+      }
+    },
+    {
+      "model": "glm-5.3",
+      "subject": "seoul-skyline",
+      "status": "failed",
+      "cost_usd": 0.0,
+      "tokens_out": null,
+      "truncated": false,
+      "passed": false,
+      "violations": [
+        "failed"
+      ]
+    },
+    {
+      "model": "glm-5.3",
+      "subject": "moon-jar",
+      "status": "failed",
+      "cost_usd": 0.0,
+      "tokens_out": null,
+      "truncated": false,
+      "passed": false,
+      "violations": [
+        "failed"
+      ]
+    },
+    {
+      "model": "glm-5.3",
+      "subject": "bull-bear",
+      "status": "failed",
+      "cost_usd": 0.0,
+      "tokens_out": null,
+      "truncated": false,
+      "passed": false,
+      "violations": [
+        "failed"
+      ]
+    },
+    {
+      "model": "gpt-oss-20b",
+      "subject": "seoul-skyline",
+      "status": "generated",
+      "cost_usd": 0.00015,
+      "tokens_out": 381,
+      "truncated": false,
+      "passed": false,
+      "violations": [
+        "pen_lifted_more_than_one_moveto"
+      ],
+      "metrics": {
+        "fence_stripped": false,
+        "bytes": 738,
+        "title": "서울 스카이라인",
+        "paths": 1,
+        "fill": "none",
+        "stroke": "#000000",
+        "stroke_width": "3",
+        "movetos": 7,
+        "segments": 34,
+        "bbox": [
+          100.0,
+          60.0,
+          760.0,
+          700.0
+        ],
+        "length": 4697.9
+      }
+    },
+    {
+      "model": "gpt-oss-20b",
+      "subject": "moon-jar",
+      "status": "generated",
+      "cost_usd": 0.000164,
+      "tokens_out": 434,
+      "truncated": false,
+      "passed": false,
+      "violations": [
+        "pen_lifted_more_than_one_moveto"
+      ],
+      "metrics": {
+        "fence_stripped": false,
+        "bytes": 732,
+        "title": "조선 백자 달항아리",
+        "paths": 1,
+        "fill": "none",
+        "stroke": "#000000",
+        "stroke_width": "3",
+        "movetos": 4,
+        "segments": 28,
+        "bbox": [
+          320.0,
+          100.0,
+          480.0,
+          700.0
+        ],
+        "length": 2945.1
+      }
+    },
+    {
+      "model": "gpt-oss-20b",
+      "subject": "bull-bear",
+      "status": "generated",
+      "cost_usd": 0.001061,
+      "tokens_out": 3419,
+      "truncated": false,
+      "passed": false,
+      "violations": [
+        "pen_lifted_more_than_one_moveto"
+      ],
+      "metrics": {
+        "fence_stripped": false,
+        "bytes": 6586,
+        "title": "황소와 곰",
+        "paths": 1,
+        "fill": "none",
+        "stroke": "black",
+        "stroke_width": "4",
+        "movetos": 40,
+        "segments": 240,
+        "bbox": [
+          265.0,
+          100.0,
+          535.0,
+          787.5
+        ],
+        "length": 42174.2
+      }
+    },
+    {
+      "model": "gpt-oss-120b",
+      "subject": "seoul-skyline",
+      "status": "generated",
+      "cost_usd": 0.000363,
+      "tokens_out": 479,
+      "truncated": false,
+      "passed": true,
+      "violations": [],
+      "metrics": {
+        "fence_stripped": false,
+        "bytes": 793,
+        "title": "서울 스카이라인",
+        "paths": 1,
+        "fill": "none",
+        "stroke": "#000000",
+        "stroke_width": "2",
+        "movetos": 1,
+        "segments": 71,
+        "bbox": [
+          50.0,
+          50.0,
+          750.0,
+          750.0
+        ],
+        "length": 2528.5,
+        "ink": 0.0087
+      }
+    },
+    {
+      "model": "gpt-oss-120b",
+      "subject": "moon-jar",
+      "status": "generated",
+      "cost_usd": 0.000215,
+      "tokens_out": 237,
+      "truncated": false,
+      "passed": true,
+      "violations": [],
+      "metrics": {
+        "fence_stripped": false,
+        "bytes": 440,
+        "title": "조선 백자 달항아리 라인아트",
+        "paths": 1,
+        "fill": "none",
+        "stroke": "#2c3e50",
+        "stroke_width": "3",
+        "movetos": 1,
+        "segments": 15,
+        "bbox": [
+          50.0,
+          100.0,
+          750.0,
+          700.0
+        ],
+        "length": 3983.8,
+        "ink": 0.0234
+      }
+    },
+    {
+      "model": "gpt-oss-120b",
+      "subject": "bull-bear",
+      "status": "generated",
+      "cost_usd": 0.000379,
+      "tokens_out": 506,
+      "truncated": false,
+      "passed": false,
+      "violations": [
+        "pen_lifted_more_than_one_moveto"
+      ],
+      "metrics": {
+        "fence_stripped": false,
+        "bytes": 664,
+        "title": "마주 선 황소와 곰",
+        "paths": 1,
+        "fill": "none",
+        "stroke": "#000000",
+        "stroke_width": "3",
+        "movetos": 9,
+        "segments": 29,
+        "bbox": [
+          179.53,
+          262.5,
+          620.47,
+          527.5
+        ],
+        "length": 3123.2
+      }
+    },
+    {
+      "model": "gemma-4-31b-bedrock",
+      "subject": "seoul-skyline",
+      "status": "generated",
+      "cost_usd": 0.000505,
+      "tokens_out": 1095,
+      "truncated": false,
+      "passed": true,
+      "violations": [],
+      "metrics": {
+        "fence_stripped": false,
+        "bytes": 1358,
+        "title": "서울 스카이라인 라인아트",
+        "paths": 1,
+        "fill": "none",
+        "stroke": "black",
+        "stroke_width": "3",
+        "movetos": 1,
+        "segments": 123,
+        "bbox": [
+          100.0,
+          80.0,
+          700.0,
+          700.0
+        ],
+        "length": 10546.9,
+        "ink": 0.0633
+      }
+    },
+    {
+      "model": "gemma-4-31b-bedrock",
+      "subject": "moon-jar",
+      "status": "generated",
+      "cost_usd": 0.000302,
+      "tokens_out": 596,
+      "truncated": false,
+      "passed": true,
+      "violations": [],
+      "metrics": {
+        "fence_stripped": false,
+        "bytes": 743,
+        "title": "조선 백자 달항아리",
+        "paths": 1,
+        "fill": "none",
+        "stroke": "#555555",
+        "stroke_width": "3",
+        "movetos": 1,
+        "segments": 19,
+        "bbox": [
+          227.5,
+          210.0,
+          572.5,
+          720.0
+        ],
+        "length": 1579.1,
+        "ink": 0.0087
+      }
+    },
+    {
+      "model": "gemma-4-31b-bedrock",
+      "subject": "bull-bear",
+      "status": "generated",
+      "cost_usd": 0.00074,
+      "tokens_out": 1683,
+      "truncated": false,
+      "passed": true,
+      "violations": [],
+      "metrics": {
+        "fence_stripped": false,
+        "bytes": 1911,
+        "title": "황소와 곰의 대결",
+        "paths": 1,
+        "fill": "none",
+        "stroke": "black",
+        "stroke_width": "3",
+        "movetos": 1,
+        "segments": 100,
+        "bbox": [
+          30.0,
+          327.52,
+          780.0,
+          692.48
+        ],
+        "length": 7121.8,
+        "ink": 0.0391
+      }
+    }
+  ]
+}

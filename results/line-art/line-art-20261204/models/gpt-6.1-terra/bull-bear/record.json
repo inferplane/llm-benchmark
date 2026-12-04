@@ -1,0 +1,38 @@
+{
+  "model": "gpt-6.1-terra",
+  "model_id": "openai.gpt-6.1-terra",
+  "subject": "bull-bear",
+  "generation": "line-art-20261204",
+  "requested_at": "2026-12-04T07:18:23.291560+00:00",
+  "prompt_sha256": "e10fe4c5555f72b6388099ee8e4a3a43cdf43423ecb942f109231ba16386f43a",
+  "api": "bedrock_mantle",
+  "reasoning_effort": "low",
+  "temperature": null,
+  "max_output_tokens": 8192,
+  "prices": {
+    "price_in": 1.1,
+    "price_out": 5.5,
+    "price_cache_read": 0.055,
+    "price_cache_write": 1.375
+  },
+  "attempts": 1,
+  "tokens_in": 440,
+  "tokens_out": 880,
+  "response_status": "completed",
+  "http_status": 200,
+  "reported_model": "openai.gpt-6.1-terra",
+  "reported_reasoning": {
+    "summary": null,
+    "effort": "low",
+    "context": "all_turns"
+  },
+  "reasoning_tokens": 303,
+  "cache_read_tokens": 0,
+  "cache_write_tokens": 0,
+  "reported_input_tokens": 440,
+  "request_id": "req_f6b6o2s5yldupvtcwcpohecpmrsrskspf6qzvlrkfupg4sfv22yq",
+  "response_id": "resp_wdoldfhmoocfjddcmrqygn5iuiofb4woln6ltzvip75gahpdqk5a",
+  "status": "generated",
+  "generated_at": "2026-12-04T07:18:31.932234+00:00",
+  "truncated": false
+}

@@ -1,0 +1,35 @@
+{
+  "model": "gpt-5.6-terra",
+  "model_id": "openai.gpt-5.6-terra",
+  "subject": "moon-jar",
+  "generation": "line-art-20261204",
+  "requested_at": "2026-12-04T07:16:55.023847+00:00",
+  "prompt_sha256": "3405ae01fb1f2d91deda2492f4844568d18a05c4a8fc3653d4f88c234330a3e6",
+  "api": "bedrock_mantle",
+  "reasoning_effort": "low",
+  "temperature": null,
+  "max_output_tokens": 8192,
+  "prices": {
+    "price_in": 2.5,
+    "price_out": 15.0,
+    "price_cache_read": null,
+    "price_cache_write": null
+  },
+  "attempts": 1,
+  "tokens_in": 423,
+  "tokens_out": 1748,
+  "response_status": "completed",
+  "http_status": 200,
+  "reported_model": "openai.gpt-5.6-terra",
+  "reported_reasoning": {
+    "summary": null,
+    "effort": "low",
+    "context": "all_turns"
+  },
+  "reasoning_tokens": 1034,
+  "request_id": "req_yfcl2qkqa23ulzqcgk3syunzd4zuxu4hlyyac5crbfgj2n5qao3q",
+  "response_id": "resp_bqntyjshxhafvymlvcwourqartb3oznttcps4ie6sip6spjwaifa",
+  "status": "generated",
+  "generated_at": "2026-12-04T07:17:12.698701+00:00",
+  "truncated": false
+}

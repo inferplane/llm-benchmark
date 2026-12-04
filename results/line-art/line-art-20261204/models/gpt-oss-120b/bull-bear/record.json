@@ -1,0 +1,28 @@
+{
+  "model": "gpt-oss-120b",
+  "model_id": "openai.gpt-oss-120b-1:0",
+  "subject": "bull-bear",
+  "generation": "line-art-20261204",
+  "requested_at": "2026-12-04T07:20:10.049831+00:00",
+  "prompt_sha256": "05f9b6c528d6bd768ef7d46212ad0e1b15f9443ead23da2bd5c06459a9340c7e",
+  "api": "bedrock",
+  "reasoning_effort": "low",
+  "temperature": 0,
+  "max_output_tokens": 8192,
+  "prices": {
+    "price_in": 0.15,
+    "price_out": 0.6,
+    "price_cache_read": null,
+    "price_cache_write": null
+  },
+  "attempts": 1,
+  "tokens_in": 500,
+  "tokens_out": 506,
+  "cache_read_tokens": 0,
+  "cache_write_tokens": 0,
+  "finish_reason": "end_turn",
+  "request_id": "e41057f2-cfcb-4707-96f8-aa91c21ed2ef",
+  "status": "generated",
+  "generated_at": "2026-12-04T07:20:15.722455+00:00",
+  "truncated": false
+}

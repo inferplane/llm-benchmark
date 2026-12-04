@@ -1,0 +1,28 @@
+{
+  "model": "claude-sonnet-5",
+  "model_id": "us.anthropic.claude-sonnet-5",
+  "subject": "moon-jar",
+  "generation": "line-art-20261204",
+  "requested_at": "2026-12-04T07:13:33.604355+00:00",
+  "prompt_sha256": "7c4d5c2d94bba556e5d13a83dfdc3824061d086fa2db4b59383ae55ec1637f80",
+  "api": "bedrock",
+  "reasoning_effort": null,
+  "temperature": null,
+  "max_output_tokens": 8192,
+  "prices": {
+    "price_in": 2.2,
+    "price_out": 11.0,
+    "price_cache_read": 0.22,
+    "price_cache_write": 2.75
+  },
+  "attempts": 1,
+  "tokens_in": 700,
+  "tokens_out": 604,
+  "cache_read_tokens": 0,
+  "cache_write_tokens": 0,
+  "finish_reason": "end_turn",
+  "request_id": "7bc40086-c3f0-4069-9555-bffb8a567366",
+  "status": "generated",
+  "generated_at": "2026-12-04T07:13:41.202445+00:00",
+  "truncated": false
+}

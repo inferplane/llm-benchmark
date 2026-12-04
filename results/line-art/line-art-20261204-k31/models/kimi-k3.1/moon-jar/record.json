@@ -1,0 +1,28 @@
+{
+  "model": "kimi-k3.1",
+  "model_id": "us.moonshotai.kimi-k3.1",
+  "subject": "moon-jar",
+  "generation": "line-art-20261204-k31",
+  "requested_at": "2026-12-04T07:28:15.333839+00:00",
+  "prompt_sha256": "796c4c8e40d9b0e4195b0a1935408bf63c42452c569f800503df46ed90aba45c",
+  "api": "bedrock",
+  "reasoning_effort": "low",
+  "temperature": null,
+  "max_output_tokens": 8192,
+  "prices": {
+    "price_in": 4.4,
+    "price_out": 22.0,
+    "price_cache_read": 0.22,
+    "price_cache_write": 5.5
+  },
+  "attempts": 1,
+  "tokens_in": 7,
+  "tokens_out": 1940,
+  "cache_read_tokens": 0,
+  "cache_write_tokens": 579,
+  "finish_reason": "end_turn",
+  "request_id": "fd641451-5aea-417b-83b6-3022608b364f",
+  "status": "generated",
+  "generated_at": "2026-12-04T07:28:23.977157+00:00",
+  "truncated": false
+}

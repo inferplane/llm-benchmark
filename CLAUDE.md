@@ -77,6 +77,14 @@ uv run python3 -m bench.rejudge prepare --surface ko && uv run python3 -m bench.
 uv run python3 -m bench.rejudge report --surface ko     # same for --surface en
 uv run python3 -m bench.rejudge selfcheck
 uv run python3 tools/bedrock_model_watch.py --dry-run   # What's New triage (Haiku 5.5), no edits
+# SVG one-stroke line art (hand-run, not CI): freeze → generate → evaluate → judge → publish
+uv run python3 -m bench.line_art selfcheck
+uv run python3 -m bench.line_art generate --generation line-art-20261204 --max-usd 30
+uv run python3 -m bench.line_art evaluate --generation line-art-20261204
+uv run python3 -m bench.line_art judge --generation line-art-20261204 --max-usd 15
+uv run python3 -m bench.line_art publish --generation line-art-20261204   # docs/models/line-art/
+uv run python3 -m bench.line_art_pages selfcheck
+uv run python3 -m bench.line_art_extra generate --generation line-art-20261204-k31 --models kimi-k3.1 --max-usd 5  # disabled model, own contract
 
 # preview the dashboard locally
 python3 -m http.server 8000 -d docs   # then open localhost:8000/index.html
@@ -92,7 +100,8 @@ There is no test suite. Each pipeline has an offline selfcheck (no API calls)
 — run the ones for the code you touched: `bench.report --selfcheck` (cost math,
 aggregation), `bench.finqa selfcheck`, `bench.finqa_audited selfcheck`,
 `bench.finqa_compare --selfcheck`, `bench.tatqa --selfcheck`,
-`bench.rejudge selfcheck`, `bench.site_frame selfcheck`, `bench.kimi_benchmark selfcheck`, plus
+`bench.rejudge selfcheck`, `bench.site_frame selfcheck`, `bench.kimi_benchmark selfcheck`,
+`bench.line_art selfcheck`, `bench.line_art_pages selfcheck`, plus
 `bench.model_extension verify --models <m> --tag <tag>` for a frozen contract.
 `bench/judge.py`'s parsing logic (`parse_scores`, `build_rubric_prompt`) is
 pure and can be exercised directly in a `python3 -c` one-liner.
@@ -188,6 +197,26 @@ rewrites most pages; a per-model rebuild drops the Lotte native-retry and
 review history). Make page-wide changes (family labels, navigation) as
 scripted edits that mirror the tool's template output, and update the tool
 in the same change.
+
+**SVG line art (`bench/line_art.py`) is a hand-run media-art task, outside
+`model_extension`.** A generation (`line-art-YYYYMMDD`, or `pilot-*` kept off
+the record) freezes `results/line-art/<gen>/contract.json` — prompt, subjects,
+recognition options, rules, roster settings, prices, judges and the sha256 of
+`bench/line_art.py` itself — so **editing `line_art.py` invalidates every
+frozen generation**: gallery/page changes go in `bench/line_art_pages.py`.
+One request per model×subject at an 8,192-token cap; only transport errors
+`run.failure_details` marks retryable are requested again, and truncated or
+rule-breaking responses are recorded violations, never repaired. The checker
+(own path parser + numpy rasterizer, no cairo) requires exactly one `<path>`
+with one moveto; the judges (`rejudge.judges_of`, each skipping its own model)
+see that rasterizer's PNG for an 8-way recognition and a 4-axis 1–5 rubric.
+The gallery shows the model's SVG via `<img>` only.
+A model kept `enabled = false` in config.toml (kimi-k3.1) runs as a supplement
+`<gen>-<suffix>` through `bench/line_art_extra.py` (enables it in memory only);
+the gallery merges supplements after asserting identical prompt/checker/rules/
+judges. Kimi K3 and Ergo were generated on a separate AWS profile because the
+default account's quota/access is 0 — `results/line-art/<gen>/notes.json`
+records such routing and failure causes.
 
 **The dashboard's default translation basis is the `astra62-fable52` judge
 set (gpt-6.2-astra + claude-fable-5.2, both effort `low`), graded by

@@ -1,0 +1,30 @@
+{
+  "model": "glm-5.3",
+  "model_id": "us.zai.glm-5.3",
+  "subject": "bull-bear",
+  "generation": "line-art-20261204",
+  "requested_at": "2026-12-04T07:21:32.882697+00:00",
+  "prompt_sha256": "b9f367cf751d4bcff062ef031ca40d319c3720e973cd17c4ce02d0f1d37ed853",
+  "api": "bedrock",
+  "reasoning_effort": "low",
+  "temperature": 0,
+  "max_output_tokens": 8192,
+  "prices": {
+    "price_in": 1.848,
+    "price_out": 5.808,
+    "price_cache_read": 0.3432,
+    "price_cache_write": 2.31
+  },
+  "attempts": 2,
+  "status": "failed",
+  "failed_at": "2026-12-04T07:21:33.106631+00:00",
+  "error": {
+    "type": "ThrottlingException",
+    "message": "ThrottlingException: provider returned ThrottlingException",
+    "retryable": true,
+    "http_status": 429,
+    "code": "ThrottlingException",
+    "request_id": "e4f441aa-ba61-4365-828d-f8fc4baab767"
+  },
+  "retryable": true
+}

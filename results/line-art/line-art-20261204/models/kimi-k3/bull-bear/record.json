@@ -1,0 +1,28 @@
+{
+  "model": "kimi-k3",
+  "model_id": "us.moonshotai.kimi-k3",
+  "subject": "bull-bear",
+  "generation": "line-art-20261204",
+  "requested_at": "2026-12-04T07:26:39.982113+00:00",
+  "prompt_sha256": "a06b2a4de4d34bd251d456f82e95375e4075dffc63934c9eae84c33f1e0ea3ce",
+  "api": "bedrock",
+  "reasoning_effort": null,
+  "temperature": null,
+  "max_output_tokens": 8192,
+  "prices": {
+    "price_in": 3.3,
+    "price_out": 16.5,
+    "price_cache_read": 0.33,
+    "price_cache_write": 4.125
+  },
+  "attempts": 3,
+  "tokens_in": 7,
+  "tokens_out": 7224,
+  "cache_read_tokens": 0,
+  "cache_write_tokens": 600,
+  "finish_reason": "end_turn",
+  "request_id": "96945e47-703d-40e1-a4cf-81733f8cab47",
+  "status": "generated",
+  "generated_at": "2026-12-04T07:27:11.643247+00:00",
+  "truncated": false
+}

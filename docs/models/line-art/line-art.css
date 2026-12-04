@@ -10,7 +10,7 @@
 .board caption { text-align: left; color: var(--muted); padding: 0 0 8px; }
 .board th, .board td { padding: 9px 12px; border: 1px solid var(--line); text-align: left; font-variant-numeric: tabular-nums; }
 .board thead th { background: var(--site-soft); }
-.board small { color: var(--muted); }
+.board small { color: var(--muted); font-size: inherit; }
 .la-subject { border-top: 1px solid var(--line); padding-top: 8px; margin-top: 28px; }
 .la-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 24px 20px; margin-top: 18px; }
 .la-card { background: var(--site-surface); border: 1px solid var(--line); border-radius: var(--site-radius); overflow: hidden; }
@@ -22,7 +22,7 @@
 .la-title { color: var(--ink); }
 .la-judges { list-style: none; padding: 0; margin: 6px 0; }
 .la-judges li { margin: 4px 0; }
-.la-card small { color: var(--muted); }
+.la-card small { color: var(--muted); font-size: inherit; }
 .la-foot { color: var(--muted); margin-top: 40px; }
 @media (max-width: 900px) { .la-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
 @media (max-width: 560px) { .la-grid { grid-template-columns: 1fr; } }

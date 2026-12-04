@@ -217,6 +217,10 @@ the gallery merges supplements after asserting identical prompt/checker/rules/
 judges. Kimi K3 and Ergo were generated on a separate AWS profile because the
 default account's quota/access is 0 — `results/line-art/<gen>/notes.json`
 records such routing and failure causes.
+Known checker gap to fix in the next generation's checker (not the frozen
+one): curve sampling steps grow with coordinate size and coordinates are not
+bounded before sampling, so a response with huge numbers can exhaust
+`evaluate` — bound `abs(value)` in `tokenize` and cap points per segment/total.
 
 **The dashboard's default translation basis is the `astra62-fable52` judge
 set (gpt-6.2-astra + claude-fable-5.2, both effort `low`), graded by

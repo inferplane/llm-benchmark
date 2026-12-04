@@ -41,6 +41,27 @@ def esc(value):
     return html.escape(str(value), quote=True)
 
 
+def has_final(word):
+    """Whether the last Hangul syllable has a final consonant other than ㄹ (→ 으로)."""
+    for ch in reversed(word):
+        if "가" <= ch <= "힣":
+            final = (ord(ch) - 0xAC00) % 28
+            return final not in (0, 8)
+        if ch.isalnum():
+            return ch.isdigit() and ch in "036"
+    return False
+
+
+def ro(word):
+    return "으로" if has_final(word) else "로"
+
+
+def fixed(value, digits=2):
+    """Round half up, as readers expect (3.125 → 3.13), not Python's banker-style float rounding."""
+    from decimal import ROUND_HALF_UP, Decimal
+    return str(Decimal(str(value)).quantize(Decimal(1).scaleb(-digits), rounding=ROUND_HALF_UP))
+
+
 def violation_label(code):
     head, _, detail = code.partition(":")
     if head in ("element_not_allowed", "attribute_not_allowed"):
@@ -144,7 +165,8 @@ def collect(generation):
         m["rubric_pieces"] = len(scores)
         m["recognition_rate"] = round(m["recognized"] / m["recognition_possible"], 4) if m["recognition_possible"] else None
         m["cost_usd"] = round(m["cost_usd"], 6)
-    ranked = sorted(models.values(), key=lambda m: (-m["passed"], -(m["recognition_rate"] or 0),
+    responded = {p["model"] for p in pieces if p["status"] == "generated"}
+    ranked = sorted(models.values(), key=lambda m: (m["model"] not in responded, -m["passed"], -(m["recognition_rate"] or 0),
                                                     -(m["rubric_mean"] or 0), m["cost_usd"], m["model"]))
     notes_path = line_art.RECORDS / generation / "notes.json"
     notes = line_art.read(notes_path)["models"] if notes_path.exists() else {}
@@ -157,6 +179,8 @@ def collect(generation):
         "evaluated_at": evaluation["evaluated_at"], "subjects": identity["subjects"], "options": identity["options"],
         "rules": identity["rules"], "judges": judges, "excluded_models": identity["excluded_models"],
         "totals": {"models": len(models), "pieces": len(pieces), "passed": sum(p["passed"] for p in pieces),
+                   "fenced": sum(bool(p["metrics"].get("fence_stripped")) for p in pieces),
+                   "fenced_passed": sum(bool(p["metrics"].get("fence_stripped")) and bool(p["passed"]) for p in pieces),
                    "generation_cost_usd": round(sum(m["cost_usd"] for m in models.values()), 4),
                    "judge_cost_usd": round(judge_cost, 4), "judge_failed_attempts": judge_failures,
                    "judgments_missing": sum(1 for p in pieces if p["passed"] for v in p["judges"].values()
@@ -205,15 +229,17 @@ def pct(value):
 def scoreboard(data):
     rows = []
     for rank, m in enumerate(data["models"], 1):
-        rubric = "—" if m["rubric_mean"] is None else f"{m['rubric_mean']:.2f}"
+        rubric = "—" if m["rubric_mean"] is None else fixed(m["rubric_mean"])
+        remark = " · ".join(part for part in (
+            "" if len(m["judges"]) == len(data["judges"]) else "단일 판정",
+            '<a href="#notes">실행 기록</a>' if m.get("note") else "") if part)
         rows.append(
             f'<tr><td>{rank}</td><th scope="row">{esc(m["model"])}</th><td>{esc(m["family"])}</td>'
             f'<td>{m["passed"]}/{m["pieces"]}</td>'
             f'<td>{m["recognized"]}/{m["recognition_possible"]} <small>({pct(m["recognition_rate"])})</small></td>'
             f'<td>{rubric} <small>(n={m["rubric_pieces"]})</small></td>'
             f'<td>${m["cost_usd"]:.4f}</td><td>{m["tokens_out"]:,}</td>'
-            f'<td>{"" if len(m["judges"]) == len(data["judges"]) else "단일 판정"}'
-            f'{" · <a href=\"#notes\">실행 기록</a>" if m.get("note") else ""}</td></tr>')
+            f'<td>{remark}</td></tr>')
     return ('<div class="scroll"><table class="board"><caption>규칙 통과 → 인식률 → 루브릭 평균 → 비용 순</caption>'
             '<thead><tr><th>#</th><th>모델</th><th>계열</th><th>규칙 통과</th><th>주제 인식</th>'
             '<th>루브릭 평균(1–5)</th><th>생성 비용</th><th>출력 토큰</th><th>비고</th></tr></thead>'
@@ -227,18 +253,20 @@ def piece_card(piece, subject, judge_names, labels):
     if piece["passed"]:
         title = piece["metrics"].get("title") or ""
         visual = (f'<img src="{base}.svg" width="800" height="800" loading="lazy" '
-                  f'alt="{esc(model)}가 그린 {esc(subject["title"])}. 모델이 붙인 제목: {esc(title)}">')
+                  f'alt="{esc(model)}의 {esc(subject["title"])} 라인아트. 모델이 붙인 제목: {esc(title)}">')
         lines = []
         for judge in judge_names:
             verdict = piece["judges"].get(judge)
             if verdict is None:
                 lines.append(f'<li>{esc(labels[judge])} · 자기 모델이라 판정 제외</li>')
                 continue
-            mark = "—" if verdict["correct"] is None else ("✓ 인식" if verdict["correct"] else f'✗ “{esc(verdict["choice"])}”로 봄')
+            mark = "—" if verdict["correct"] is None else ("✓ 인식" if verdict["correct"] else f'✗ “{esc(verdict["choice"])}”{ro(verdict["choice"])} 봄')
             scores = verdict["scores"]
             score_text = " · ".join(f'{AXIS_LABELS[a]} {scores[a]}' for a in line_art.AXES) if scores else "루브릭 없음"
             lines.append(f'<li>{esc(labels[judge])} · {mark}<br><small>{score_text}</small></li>')
-        detail = (f'<p class="la-title">“{esc(title)}”</p><ul class="la-judges">{"".join(lines)}</ul>'
+        fence = ('<p><small>코드 펜스로 감싼 응답(프롬프트 위반, 검사기는 펜스를 벗겨 검사)</small></p>'
+                 if piece["metrics"].get("fence_stripped") else "")
+        detail = (f'<p class="la-title">“{esc(title)}”</p>{fence}<ul class="la-judges">{"".join(lines)}</ul>'
                   f'<p><small>선 길이 {piece["metrics"].get("length", 0):,.0f} · 세그먼트 {piece["metrics"].get("segments")}'
                   f' · 잉크 {piece["metrics"].get("ink", 0) * 100:.1f}%</small></p>')
     else:
@@ -253,15 +281,22 @@ def piece_card(piece, subject, judge_names, labels):
             f'<p><small>${piece["cost_usd"]:.4f} · 출력 {piece["tokens_out"] or 0:,} 토큰{raw}</small></p></div></article>')
 
 
+def judge_failure_text(totals):
+    failed, missing = totals["judge_failed_attempts"], totals["judgments_missing"]
+    if not failed and not missing:
+        return "판정 실패·누락은 없습니다."
+    return f"판정 호출 실패 {failed}건은 재시도로 채웠고, 남은 누락 판정은 {missing}건입니다."
+
+
 def agreement_item(data, labels):
     agr = data.get("agreement")
     if not agr:
         return ""
     a, b = agr["judges"]
-    gaps = " · ".join(f'{esc(k)} {v["mean_gap"]:+.2f}(n={v["pieces"]})' for k, v in agr["gap_by_family"].items())
+    gaps = " · ".join(f'{esc(k)} {"+" if v["mean_gap"] >= 0 else "−"}{fixed(abs(v["mean_gap"]))}(n={v["pieces"]})' for k, v in agr["gap_by_family"].items())
     return (f'<li><strong>판정 모델 간 일치.</strong> 두 모델이 모두 판정한 {agr["pieces"]}점에서 주제 인식 결과가 '
-            f'{agr["recognition_agree"]}점 일치했고, 루브릭 평균은 {esc(labels[a])} {agr["rubric_mean"][0]:.2f} · '
-            f'{esc(labels[b])} {agr["rubric_mean"][1]:.2f}, 피어슨 상관 {agr["rubric_pearson"]:.3f}입니다. '
+            f'{agr["recognition_agree"]}점 일치했고, 루브릭 평균은 {esc(labels[a])} {fixed(agr["rubric_mean"][0])} · '
+            f'{esc(labels[b])} {fixed(agr["rubric_mean"][1])}, 피어슨 상관 {fixed(agr["rubric_pearson"], 3)}입니다. '
             f'계열별 점수 차({esc(labels[a])} − {esc(labels[b])}): {gaps}. 판정 모델과 같은 계열 후보에 유리한 편향은 '
             '보정하지 않았으니 근소한 순위 차는 해석에 주의하세요.</li>')
 
@@ -271,7 +306,8 @@ def notes_section(data):
     if not items:
         return ""
     return ('<section class="la-method" id="notes"><h2>실행 기록</h2>'
-            '<p>생성 후·판정 전에 기록한 실패 원인입니다. 어떤 응답도 다시 요청하거나 고치지 않았습니다.</p>'
+            '<p>게시 전에 기록한 실패 원인과 계정 경로입니다. 받은 응답은 다시 요청하거나 고치지 않았고, '
+            '응답을 받지 못한 요청만 다시 보냈습니다.</p>'
             f'<ul>{items}</ul></section>')
 
 
@@ -302,9 +338,11 @@ def page(data):
         '<section class="intro"><p>SVG / ONE STROKE</p><h1>펜을 떼지 않고,<br>세 장면을 그리다.</h1>'
         f'<div>{totals["models"]}개 모델에 같은 한국어 프롬프트로 세 주제를 요청했습니다. 응답은 path 하나, '
         f'moveto 하나뿐인 SVG여야 하며, 규칙을 어긴 응답은 고치지 않고 위반으로 남겼습니다. '
+        f'단, 프롬프트는 코드 펜스를 금지했지만 검사기는 응답 전체를 감싼 펜스 하나와 XML 선언을 벗겨 내고 검사합니다'
+        f'(펜스를 쓴 응답 {totals["fenced"]}개, 그중 통과 {totals["fenced_passed"]}개). '
         f'모델×주제마다 한 번 생성했고, 응답을 받지 못한 전송 오류(throttling 등)만 다시 요청했습니다. <a href="prompt.txt">공통 프롬프트 ↗</a> · '
         f'<a href="results.json">전체 결과 JSON ↗</a></div>'
-        f'<div>전체 {totals["pieces"]}점 중 {totals["passed"]}점 규칙 통과 · 생성 비용 ${totals["generation_cost_usd"]:.2f}'
+        f'<div>작품 {totals["pieces"]}개 중 {totals["passed"]}개 규칙 통과 · 생성 비용 ${totals["generation_cost_usd"]:.2f}'
         f' · 판정 비용 ${totals["judge_cost_usd"]:.2f} · 주제: {toc}</div></section>'
         '<section class="la-method"><h2>평가 방법</h2><ul>'
         f'<li><strong>규칙 검사(결정적).</strong> 캔버스 viewBox 0 0 {rules["canvas"]} {rules["canvas"]}, '
@@ -319,14 +357,14 @@ def page(data):
         f'<li><strong>판정 모델.</strong> {", ".join(esc(labels[n]) for n in judge_names)}(추론 effort low). 작가 이름은 보여 주지 않았고, '
         '각 판정 모델은 자기 작품을 판정하지 않습니다. 그래서 두 판정 모델의 작품은 상대 모델 하나만 판정했습니다(“단일 판정”).</li>'
         '<li><strong>이 페이지의 그림은 모델이 쓴 SVG 원본</strong>이고, 판정 모델은 같은 path를 벤치마크 자체 래스터라이저로 그린 '
-        'PNG를 봤습니다. Chromium 렌더와의 선 길이·경계 상자 차이는 0.3px 이내로 확인했습니다.</li>'
+        'PNG를 봤습니다. 선 굵기와 곡선 근사가 브라우저 렌더와 미세하게 다를 수 있습니다.</li>'
         + agreement_item(data, labels) +
         '<li><strong>한계.</strong> 주제 3개, 모델당 1회 생성이라 표본이 작습니다. 루브릭은 LLM 판정이며 사람 평가가 아닙니다. '
-        f'판정 호출 실패 {totals["judge_failed_attempts"]}건은 재시도로 채웠고, 남은 누락 판정은 {totals["judgments_missing"]}건입니다.</li>'
+        + judge_failure_text(totals) + '</li>'
         '</ul></section>'
         f'<section><h2>모델별 결과</h2>{scoreboard(data)}</section>' + notes_section(data) + "".join(sections)
-        + f'<p class="la-foot">세대 {esc(data["generation"])}'
-          + "".join(f" · 보충 세대 {esc(g)}" for g in data["supplements"])
+        + f'<p class="la-foot">실행 {esc(data["generation"])}'
+          + "".join(f" · 보충 실행 {esc(g)}" for g in data["supplements"])
           + f' · contract {esc(data["identity_sha256"][:12])} · '
           f'평가 {esc(data["evaluated_at"])}</p></main></body></html>')
 
@@ -343,7 +381,7 @@ CSS = """/* SVG line-art gallery (bench/line_art_pages.py). Shares the media-art
 .board caption { text-align: left; color: var(--muted); padding: 0 0 8px; }
 .board th, .board td { padding: 9px 12px; border: 1px solid var(--line); text-align: left; font-variant-numeric: tabular-nums; }
 .board thead th { background: var(--site-soft); }
-.board small { color: var(--muted); }
+.board small { color: var(--muted); font-size: inherit; }
 .la-subject { border-top: 1px solid var(--line); padding-top: 8px; margin-top: 28px; }
 .la-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 24px 20px; margin-top: 18px; }
 .la-card { background: var(--site-surface); border: 1px solid var(--line); border-radius: var(--site-radius); overflow: hidden; }
@@ -355,7 +393,7 @@ CSS = """/* SVG line-art gallery (bench/line_art_pages.py). Shares the media-art
 .la-title { color: var(--ink); }
 .la-judges { list-style: none; padding: 0; margin: 6px 0; }
 .la-judges li { margin: 4px 0; }
-.la-card small { color: var(--muted); }
+.la-card small { color: var(--muted); font-size: inherit; }
 .la-foot { color: var(--muted); margin-top: 40px; }
 @media (max-width: 900px) { .la-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
 @media (max-width: 560px) { .la-grid { grid-template-columns: 1fr; } }

@@ -389,7 +389,7 @@ def main(argv=None):
         '<div>롯데타워의 최초 요청 본문은 공통입니다. 최종본에는 모델별 추가 수정과 서로 다른 출력 한도가 적용됐습니다.'
         ' 최초 결과·수정본의 조건은 각 페이지의 작성 기록에서 확인하세요. '
         '<a href="lotte-tower-initial-prompt.txt">공통 최초 프롬프트 ↗</a></div>'
-        '<div class="line-art-link"><strong>새 과제 · SVG 한 붓 라인아트.</strong> 같은 모델들이 세 주제를 펜을 떼지 않고 path 하나로 그렸습니다. <a href="line-art/">라인아트 갤러리 ↗</a></div></section>'
+        '<div class="line-art-link"><strong>새 과제 · SVG 한 붓 라인아트.</strong> API 모델 31개가 세 주제를 펜을 떼지 않고 path 하나로 그렸습니다. <a href="line-art/">라인아트 갤러리 ↗</a></div></section>'
         + outcome_summary +
         '<section class="toolbar"><label class="search"><span>모델 검색</span><input id="search" type="search" '
         'placeholder="모델 이름 검색" autocomplete="off"></label><div class="filters" aria-label="모델 계열 필터">'

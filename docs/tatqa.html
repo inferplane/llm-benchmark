@@ -6,25 +6,29 @@
 <meta name="description" content="TAT-QA 공식 test 중 고정 200문항으로 비교한 금융 표·본문 질의응답 모델의 EM, F1, 응답 커버리지와 비용.">
 <title>TAT-QA · 200문항 — 금융 문서 질의응답 벤치마크</title>
 <link rel="icon" type="image/svg+xml" href="favicon.svg">
-<link rel="stylesheet" href="customer.css?v=customer-20260925">
-<link rel="stylesheet" href="tatqa.css?v=20261027">
+<link href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.css" rel="stylesheet">
+<link rel="stylesheet" href="site.css?v=20261204">
+<link rel="stylesheet" href="customer.css?v=20261204">
+<link rel="stylesheet" href="tatqa.css?v=20261204">
 <script src="customer.js?v=customer-20260925" defer></script>
 <script src="tatqa.js?v=20261027" defer></script>
 </head>
 <body>
 <a class="skip-link" href="#main">본문으로 건너뛰기</a>
-<nav aria-label="벤치마크 시나리오"><div class="nav-inner">
-  <span class="nav-brand">LLM 벤치마크</span>
-  <a href="index.html">번역: KO ↔ 15언어</a>
-  <a href="finqa.html">FinQA · 감사 20문항</a>
-  <a href="tatqa.html" aria-current="page">TAT-QA · 200문항</a>
-  <a href="models/">모델이 만든 미디어아트 ↗</a>
+<nav class="site-nav" aria-label="벤치마크"><div class="site-nav-inner">
+  <a class="site-nav-brand" href="index.html">LLM 벤치마크</a>
+  <div class="site-nav-links">
+    <a href="index.html">번역 품질</a>
+    <a href="finqa.html">FinQA · 감사 20문항</a>
+    <a href="tatqa.html" aria-current="page">TAT-QA · 200문항</a>
+    <a href="models/">모델이 만든 미디어아트</a>
+  </div>
 </div></nav>
 <main id="main">
   <header class="hero">
-    <p class="eyebrow">FINANCIAL DOCUMENT QA · OFFICIAL-RULE SUBSET</p>
-    <h1>표와 본문을 함께 읽는<br><span>TAT-QA · 200문항</span></h1>
-    <p class="customer-intro">재무 문서에서 답을 찾고, 여러 값을 모으고, 계산하는 능력을 비교합니다. 정답 일치율과 부분 정답 점수를 응답 커버리지·시간·비용과 함께 확인하세요.</p>
+    <p class="site-eyebrow">FINANCIAL DOCUMENT QA · OFFICIAL-RULE SUBSET</p>
+    <h1 class="site-title">표와 본문을 함께 읽는<br><span>TAT-QA · 200문항</span></h1>
+    <p class="site-lede">재무 문서에서 답을 찾고, 여러 값을 모으고, 계산하는 능력을 비교합니다. 정답 일치율과 부분 정답 점수를 응답 커버리지·시간·비용과 함께 확인하세요.</p>
     <p class="scope-note">공식 test의 고정 부분집합입니다. 전체 공식 리더보드 점수와 구분해 읽어주세요. <a href="finqa.html">기존 FinQA 감사 20문항 결과 ↗</a></p>
   </header>
   <div class="population" aria-label="평가 표본과 범위">

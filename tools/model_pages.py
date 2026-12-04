@@ -249,7 +249,7 @@ def model_home(model, tasks):
     (MODELS / name / "index.html").write_text(
         '<!doctype html><html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">'
         f'<title>{esc(name)} · 모델 홈</title><link rel="stylesheet" href="../portraits.css">'
-        '<link rel="stylesheet" href="../readability.css"></head><body class="catalog">'
+        '<link rel="stylesheet" href="../readability.css"></head><body class="catalog">' + site_nav("../../", "true") +
         f'<header><a href="../">← 전체 모델</a><span>{esc(ui.family(model))}</span></header>'
         f'<main><section class="intro"><p>ONE MODEL · TWO EXPERIENCES</p><h1>{esc(name)}</h1>'
         f'<div>{esc(model["model_id"])}<br>이 모델의 두 가지 항목과 작성 상태를 확인하세요. 실제 결과가 있는 항목에서 원본·프롬프트·비용을 볼 수 있습니다.</div></section>'
@@ -289,6 +289,19 @@ def model_alias(model, target):
     }
     ui.write_json(MODELS / name / "model.json", entry)
     return entry
+
+
+def site_nav(root: str, current: str = "page") -> str:
+    """The navigation bar every benchmark tab shares (docs/site.css). Model
+    homes sit inside the media-art section, so they pass current="true"
+    (the hub link is the current section, not the current page)."""
+    links = (("index.html", "번역 품질"), ("finqa.html", "FinQA · 감사 20문항"),
+             ("tatqa.html", "TAT-QA · 200문항"), ("models/", "모델이 만든 미디어아트"))
+    items = "".join(f'<a href="{root}{href}"{f' aria-current="{current}"' if href == "models/" else ""}>{label}</a>'
+                    for href, label in links)
+    return (f'<nav class="site-nav" aria-label="벤치마크"><div class="site-nav-inner">'
+            f'<a class="site-nav-brand" href="{root}index.html">LLM 벤치마크</a>'
+            f'<div class="site-nav-links">{items}</div></div></nav>')
 
 
 def main(argv=None):
@@ -370,8 +383,7 @@ def main(argv=None):
     (MODELS / "index.html").write_text(
         '<!doctype html><html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">'
         '<title>모델별 구현 · WHOAMI / LOTTE TOWER</title><link rel="stylesheet" href="portraits.css">'
-        '<link rel="stylesheet" href="readability.css"><script src="catalog.js" defer></script></head><body class="catalog"><header><a href="../">LLM BENCHMARK</a>'
-        '<span>EACH MODEL’S OWN IMPLEMENTATION</span></header><main><section class="intro"><p>MODEL / EXPERIENCE</p>'
+        '<link rel="stylesheet" href="readability.css"><script src="catalog.js" defer></script></head><body class="catalog">' + site_nav("../") + '<main><section class="intro"><p>MODEL / EXPERIENCE</p>'
         '<h1>하나의 모델,<br>두 개의 화면.</h1><div>모델을 선택하고 WHOAMI 자기소개와 LOTTE TOWER 3D 모델링을 확인하세요.'
         '<br>각 모델의 원본 코드·프롬프트·작성 비용을 항목별로 분리했습니다.</div>'
         '<div>롯데타워의 최초 요청 본문은 공통입니다. 최종본에는 모델별 추가 수정과 서로 다른 출력 한도가 적용됐습니다.'

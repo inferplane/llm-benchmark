@@ -19,8 +19,9 @@ from pathlib import Path
 from bench import line_art
 
 ROOT = line_art.ROOT
-OUT = ROOT / "docs" / "models" / "line-art"
-CATALOG = ROOT / "docs" / "models" / "catalog.json"
+MODELS = ROOT / "docs" / "models"
+OUT = MODELS / "line-art"
+CATALOG = MODELS / "catalog.json"
 CSS_VERSION = "20261204"
 
 VIOLATIONS = {
@@ -213,14 +214,14 @@ def agreement(data):
             "gap_by_family": {k: {"pieces": len(v), "mean_gap": round(statistics.mean(v), 3)} for k, v in sorted(gaps.items())}}
 
 
-def nav():
+def nav(root="../../"):
     links = (("index.html", "번역 품질"), ("finqa.html", "FinQA · 감사 20문항"),
              ("tatqa.html", "TAT-QA · 200문항"), ("models/", "모델이 만든 미디어아트"))
     current = ' aria-current="true"'
-    items = "".join(f'<a href="../../{href}"{current if href == "models/" else ""}>{label}</a>'
+    items = "".join(f'<a href="{root}{href}"{current if href == "models/" else ""}>{label}</a>'
                     for href, label in links)
     return ('<nav class="site-nav" aria-label="벤치마크"><div class="site-nav-inner">'
-            '<a class="site-nav-brand" href="../../index.html">LLM 벤치마크</a>'
+            f'<a class="site-nav-brand" href="{root}index.html">LLM 벤치마크</a>'
             f'<div class="site-nav-links">{items}</div></div></nav>')
 
 
@@ -248,9 +249,10 @@ def scoreboard(data):
             f'<tbody>{"".join(rows)}</tbody></table></div>')
 
 
-def piece_card(piece, subject, judge_names, labels):
+def piece_card(piece, subject, judge_names, labels, prefix="", card_heading=None):
+    """One artwork card; `prefix` reaches the gallery's pieces/ from another page, `card_heading` replaces the model name."""
     model, key = piece["model"], piece["subject"]
-    base = f'pieces/{esc(model)}/{esc(key)}'
+    base = f'{prefix}pieces/{esc(model)}/{esc(key)}'
     raw = (f' · <a href="{base}.txt">원본 응답</a>' if piece["status"] == "generated" else "")
     usage = (f'${fixed(piece["cost_usd"], 4)} · 출력 {piece["tokens_out"]:,} 토큰' if piece["tokens_out"]
              else "응답 없음 · 비용 —")
@@ -283,7 +285,7 @@ def piece_card(piece, subject, judge_names, labels):
         visual = f'<div class="la-violation"><span>{heading}</span><ul>{reasons}</ul></div>'
         detail = ""
     return (f'<article class="la-card{" la-failed" if not piece["passed"] else ""}" data-model="{esc(model)}">'
-            f'<div class="la-art">{visual}</div><div class="caption"><h3>{esc(model)}</h3>{detail}'
+            f'<div class="la-art">{visual}</div><div class="caption"><h3>{esc(card_heading or model)}</h3>{detail}'
             f'<p><small>{usage}{raw}</small></p></div></article>')
 
 
@@ -406,6 +408,99 @@ CSS = """/* SVG line-art gallery (bench/line_art_pages.py). Shares the media-art
 """
 
 
+CARD_MARK = 'data-task="line-art"'
+HOME_WORDS = (("ONE MODEL · TWO EXPERIENCES", "ONE MODEL · THREE EXPERIENCES"), ("두 가지 항목", "세 가지 항목"))
+
+
+def model_pieces(data, name):
+    order = list(data["subjects"])
+    return sorted((p for p in data["pieces"] if p["model"] == name), key=lambda p: order.index(p["subject"]))
+
+
+def home_card(data, name):
+    """The line-art card on a model's home page (docs/models/<model>/index.html); "" if the model has no pieces.
+
+    `tools/model_pages.py::model_home` calls this through `home_card_for` so a rebuilt home page keeps the card."""
+    m = next((m for m in data["models"] if m["model"] == name), None)
+    if m is None:
+        return ""
+    pieces = model_pieces(data, name)
+    passed = [p for p in pieces if p["passed"]]
+    if passed:
+        subject = data["subjects"][passed[0]["subject"]]["title"]
+        preview = (f'<img src="../line-art/pieces/{esc(name)}/{esc(passed[0]["subject"])}.svg" '
+                   f'alt="{esc(name)}의 {esc(subject)} 라인아트" loading="lazy" style="object-fit:contain;background:#fff">')
+    else:
+        reason = "규칙 통과 작품 없음" if any(p["status"] == "generated" for p in pieces) else "응답 없음"
+        preview = f'<div class="placeholder"><span>LINE-ART</span><strong>{reason}</strong></div>'
+    cost = f'생성 ≈ ${m["cost_usd"]:.4f}' if m["tokens_out"] else "응답 없음 · 비용 —"
+    return (f'<a class="portrait-card" {CARD_MARK} href="line-art/"><div class="preview">{preview}</div>'
+            '<div class="caption"><small>LINE-ART</small><h2>펜을 떼지 않고 그리다.</h2>'
+            '<p>세 주제를 path 하나로 그린 SVG 한 붓 라인아트</p>'
+            f'<span>규칙 통과 {m["passed"]}/{m["pieces"]} ↗</span><p class="implementation-cost">{cost}</p></div></a>')
+
+
+def home_card_for(name, out=OUT):
+    path = out / "results.json"
+    return home_card(json.loads(path.read_text(encoding="utf-8")), name) if path.exists() else ""
+
+
+def patch_home(text, card):
+    """Put `card` into a model home page in place of any earlier line-art card (idempotent)."""
+    text = re.sub(r'<a class="portrait-card" ' + re.escape(CARD_MARK) + r' href="line-art/">.*?</a>', "", text, flags=re.S)
+    if not card:
+        return text
+    assert text.count("</section></main>") == 1, "unexpected model home layout"
+    for old, new in HOME_WORDS:
+        text = text.replace(old, new)
+    return text.replace("</section></main>", card + "</section></main>")
+
+
+def model_page(data, name):
+    """docs/models/<model>/line-art/index.html: one model's three pieces, linked from its home page."""
+    judge_names = [j["name"] for j in data["judges"]]
+    labels = {j["name"]: judge_label(j) for j in data["judges"]}
+    rank, m = next((i, m) for i, m in enumerate(data["models"], 1) if m["model"] == name)
+    cards = "".join(piece_card(p, data["subjects"][p["subject"]], judge_names, labels,
+                               prefix="../../line-art/", card_heading=data["subjects"][p["subject"]]["title"])
+                    for p in model_pieces(data, name))
+    rubric = "—" if m["rubric_mean"] is None else fixed(m["rubric_mean"])
+    single = (f' 판정 모델 자신의 작품이라 {esc(labels[m["judges"][0]])} 하나만 판정했습니다.'
+              if len(m["judges"]) != len(data["judges"]) else "")
+    note = f'<div><strong>실행 기록.</strong> {esc(m["note"])}</div>' if m.get("note") else ""
+    usage = f'생성 비용 ${m["cost_usd"]:.4f} · 출력 {m["tokens_out"]:,} 토큰' if m["tokens_out"] else "응답 없음 · 비용 —"
+    return (
+        '<!doctype html><html lang="ko"><head><meta charset="utf-8">'
+        '<meta name="viewport" content="width=device-width,initial-scale=1">'
+        f'<title>{esc(name)} · 한 붓 라인아트</title>'
+        f'<link rel="stylesheet" href="../../portraits.css?v={CSS_VERSION}"><link rel="stylesheet" href="../../readability.css">'
+        f'<link rel="stylesheet" href="../../line-art/line-art.css?v={CSS_VERSION}"></head><body class="catalog">{nav("../../../")}<main>'
+        f'<p class="la-crumb"><a href="../">← {esc(name)} 모델 홈</a> · <a href="../../line-art/">전체 라인아트 갤러리</a></p>'
+        f'<section class="intro"><p>SVG / ONE STROKE</p><h1>{esc(name)}의<br>한 붓 라인아트.</h1>'
+        f'<div>세 주제를 path 하나, moveto 하나로 그리라는 같은 한국어 프롬프트에 대한 이 모델의 응답입니다. '
+        f'규칙을 어긴 응답은 고치지 않고 위반으로 남겼습니다. <a href="../../line-art/prompt.txt">공통 프롬프트 ↗</a></div>'
+        f'<div>규칙 통과 {m["passed"]}/{m["pieces"]} · 주제 인식 {m["recognized"]}/{m["recognition_possible"]} · '
+        f'루브릭 평균 {rubric}(1–5, n={m["rubric_pieces"]}) · {usage} · '
+        f'{data["totals"]["models"]}개 모델 중 {rank}위(규칙 통과 → 인식률 → 루브릭 평균 → 비용 순).{single} '
+        '평가 방법과 판정 모델 간 편차는 <a href="../../line-art/">전체 갤러리</a>에 있습니다.</div>'
+        f'{note}</section><section class="la-subject"><div class="la-grid">{cards}</div></section>'
+        f'<p class="la-foot">실행 {esc(m["generation"])} · contract {esc(data["identity_sha256"][:12])}</p></main></body></html>')
+
+
+def publish_model_pages(data):
+    """Each model with a home page gets line-art/index.html and a home card; models without one stay gallery-only."""
+    done = []
+    for m in data["models"]:
+        home = MODELS / m["model"] / "index.html"
+        if not home.exists():
+            continue
+        (home.parent / "line-art").mkdir(exist_ok=True)
+        (home.parent / "line-art" / "index.html").write_text(model_page(data, m["model"]), encoding="utf-8")
+        home.write_text(patch_home(home.read_text(encoding="utf-8"), home_card(data, m["model"])), encoding="utf-8")
+        done.append(m["model"])
+    return done
+
+
 def publish(generation, out=None):
     assert out or generation.startswith("line-art-"), "pilot generations are not published to docs/"
     out = Path(out) if out else OUT
@@ -430,6 +525,9 @@ def publish(generation, out=None):
     (out / "results.json").write_text(json.dumps(data, ensure_ascii=False, indent=1) + "\n", encoding="utf-8")
     (out / "line-art.css").write_text(CSS, encoding="utf-8")
     (out / "index.html").write_text(page(data), encoding="utf-8")
+    if out == OUT:
+        pages = publish_model_pages(data)
+        print(f"model pages: {len(pages)} homes carry the line-art card")
     print(f"published {generation}: {data['totals']['passed']}/{data['totals']['pieces']} passing pieces → {out}")
     return data
 
@@ -452,7 +550,40 @@ def selfcheck(out=OUT):
     for m in data["models"]:
         assert m["recognized"] <= m["recognition_judged"] <= m["recognition_possible"], m["model"]
     assert page_text.count('class="site-nav"') == 1
+    if out == OUT:
+        check_model_pages(data)
     print(f"line_art_pages selfcheck passed ({data['totals']['passed']}/{data['totals']['pieces']} pieces)")
+
+
+def resolved(page, text):
+    """Every local src/href in `text` (relative to `page`) names an existing file."""
+    for ref in re.findall(r'(?:src|href)="([^"]+)"', text):
+        ref = ref.split("#")[0].split("?")[0]
+        if not ref or ref.startswith(("http:", "https:", "mailto:")):
+            continue
+        target = (page.parent / ref).resolve()
+        target = target / "index.html" if ref.endswith("/") or target.is_dir() else target
+        assert target.exists(), f"{page}: broken link {ref}"
+
+
+def check_model_pages(data):
+    homes = 0
+    for m in data["models"]:
+        home = MODELS / m["model"] / "index.html"
+        sub_page = MODELS / m["model"] / "line-art" / "index.html"
+        if not home.exists():
+            assert not sub_page.exists(), f"{sub_page}: model has no home page"
+            continue
+        text = home.read_text(encoding="utf-8")
+        card = home_card(data, m["model"])
+        assert text.count(CARD_MARK) == 1 and card in text, f"{home}: line-art card missing or stale"
+        assert patch_home(text, card) == text, f"{home}: patch is not idempotent"
+        assert "THREE EXPERIENCES" in text and "세 가지 항목" in text, f"{home}: item count wording"
+        assert sub_page.read_text(encoding="utf-8") == model_page(data, m["model"]), f"{sub_page}: stale"
+        resolved(home, card)
+        resolved(sub_page, sub_page.read_text(encoding="utf-8"))
+        homes += 1
+    print(f"line-art model pages ok ({homes} homes)")
 
 
 if __name__ == "__main__":

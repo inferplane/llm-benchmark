@@ -246,13 +246,18 @@ def model_home(model, tasks):
                      f'<div class="caption"><small>{task.upper()}</small><h2>{esc(TASKS[task][0])}</h2>'
                      f'<p>{esc(TASKS[task][1])}</p><span>{esc(LABELS.get(item["status"], item["status"]))} ↗</span>'
                      f'<p class="implementation-cost">{esc(ui.cost_summary(item["implementation_cost"]))}</p></div></a>')
+    from bench import line_art_pages  # the SVG line-art card (bench/line_art_pages.py), if this model has pieces
+    line_art = line_art_pages.home_card_for(name)
+    if line_art:
+        cards.append(line_art)
+    count_en, count_ko = {2: ("TWO", "두"), 3: ("THREE", "세")}[len(cards)]
     (MODELS / name / "index.html").write_text(
         '<!doctype html><html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">'
         f'<title>{esc(name)} · 모델 홈</title><link rel="stylesheet" href="../portraits.css">'
         '<link rel="stylesheet" href="../readability.css"></head><body class="catalog">' + site_nav("../../", "true") +
         f'<header><a href="../">← 전체 모델</a><span>{esc(ui.family(model))}</span></header>'
-        f'<main><section class="intro"><p>ONE MODEL · TWO EXPERIENCES</p><h1>{esc(name)}</h1>'
-        f'<div>{esc(model["model_id"])}<br>이 모델의 두 가지 항목과 작성 상태를 확인하세요. 실제 결과가 있는 항목에서 원본·프롬프트·비용을 볼 수 있습니다.</div></section>'
+        f'<main><section class="intro"><p>ONE MODEL · {count_en} EXPERIENCES</p><h1>{esc(name)}</h1>'
+        f'<div>{esc(model["model_id"])}<br>이 모델의 {count_ko} 가지 항목과 작성 상태를 확인하세요. 실제 결과가 있는 항목에서 원본·프롬프트·비용을 볼 수 있습니다.</div></section>'
         '<section class="portrait-grid" style="grid-template-columns:repeat(auto-fit,minmax(min(320px,100%),1fr))">'
         + "".join(cards) + '</section></main></body></html>'
     )

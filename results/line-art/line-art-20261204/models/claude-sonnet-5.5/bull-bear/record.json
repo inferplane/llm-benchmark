@@ -1,0 +1,28 @@
+{
+  "model": "claude-sonnet-5.5",
+  "model_id": "us.anthropic.claude-sonnet-5-5",
+  "subject": "bull-bear",
+  "generation": "line-art-20261204",
+  "requested_at": "2026-12-04T07:13:56.391537+00:00",
+  "prompt_sha256": "be27e384a7438c4b231741173a3577c3c120e310d1433a0bdc647c8a9270b748",
+  "api": "bedrock",
+  "reasoning_effort": null,
+  "temperature": null,
+  "max_output_tokens": 8192,
+  "prices": {
+    "price_in": 2.2,
+    "price_out": 11.0,
+    "price_cache_read": 0.11,
+    "price_cache_write": 2.75
+  },
+  "attempts": 1,
+  "tokens_in": 734,
+  "tokens_out": 6279,
+  "cache_read_tokens": 0,
+  "cache_write_tokens": 0,
+  "finish_reason": "end_turn",
+  "request_id": "b6b41032-b723-413f-8f16-ae71208c27a7",
+  "status": "generated",
+  "generated_at": "2026-12-04T07:14:49.710208+00:00",
+  "truncated": false
+}

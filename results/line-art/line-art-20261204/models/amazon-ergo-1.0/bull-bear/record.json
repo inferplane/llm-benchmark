@@ -1,0 +1,28 @@
+{
+  "model": "amazon-ergo-1.0",
+  "model_id": "us.amazon.ergo-1.0",
+  "subject": "bull-bear",
+  "generation": "line-art-20261204",
+  "requested_at": "2026-12-04T07:14:10.401187+00:00",
+  "prompt_sha256": "73e1a271cbcda2a8e8324d3dc4631ff4bbe74f9931cf9d2432ea399296c2e477",
+  "api": "bedrock",
+  "reasoning_effort": "low",
+  "temperature": null,
+  "max_output_tokens": 8192,
+  "prices": {
+    "price_in": 1.1,
+    "price_out": 3.3,
+    "price_cache_read": 0.033,
+    "price_cache_write": 1.375
+  },
+  "attempts": 1,
+  "tokens_in": 504,
+  "tokens_out": 8192,
+  "cache_read_tokens": 0,
+  "cache_write_tokens": 0,
+  "finish_reason": "max_tokens",
+  "request_id": "6e6ebe41-829c-4f30-b441-f37c846d4ea5",
+  "status": "generated",
+  "generated_at": "2026-12-04T07:14:34.405920+00:00",
+  "truncated": true
+}

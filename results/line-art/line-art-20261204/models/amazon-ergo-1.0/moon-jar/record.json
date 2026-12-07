@@ -1,0 +1,28 @@
+{
+  "model": "amazon-ergo-1.0",
+  "model_id": "us.amazon.ergo-1.0",
+  "subject": "moon-jar",
+  "generation": "line-art-20261204",
+  "requested_at": "2026-12-04T07:13:53.187208+00:00",
+  "prompt_sha256": "f2c7f43f28176652b05c534767718a8bead3f118658da9331397d2e5dbf212f2",
+  "api": "bedrock",
+  "reasoning_effort": "low",
+  "temperature": null,
+  "max_output_tokens": 8192,
+  "prices": {
+    "price_in": 1.1,
+    "price_out": 3.3,
+    "price_cache_read": 0.033,
+    "price_cache_write": 1.375
+  },
+  "attempts": 1,
+  "tokens_in": 487,
+  "tokens_out": 6192,
+  "cache_read_tokens": 0,
+  "cache_write_tokens": 0,
+  "finish_reason": "end_turn",
+  "request_id": "f1e89e57-16cc-4a2c-accd-00c43fb1b32b",
+  "status": "generated",
+  "generated_at": "2026-12-04T07:14:10.400829+00:00",
+  "truncated": false
+}

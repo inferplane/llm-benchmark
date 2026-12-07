@@ -1,0 +1,28 @@
+{
+  "model": "claude-haiku-5.5",
+  "model_id": "us.anthropic.claude-haiku-5-5",
+  "subject": "seoul-skyline",
+  "generation": "line-art-20261204",
+  "requested_at": "2026-12-04T07:13:39.227727+00:00",
+  "prompt_sha256": "4835a835ca56613b07ff13b2a35a30c2f692b9c2629903276fe67fa3c879653b",
+  "api": "bedrock",
+  "reasoning_effort": null,
+  "temperature": null,
+  "max_output_tokens": 8192,
+  "prices": {
+    "price_in": 0.11,
+    "price_out": 0.55,
+    "price_cache_read": 0.011,
+    "price_cache_write": 0.1375
+  },
+  "attempts": 1,
+  "tokens_in": 735,
+  "tokens_out": 2674,
+  "cache_read_tokens": 0,
+  "cache_write_tokens": 0,
+  "finish_reason": "end_turn",
+  "request_id": "fa650d87-160e-43b4-a57a-88e9ace01400",
+  "status": "generated",
+  "generated_at": "2026-12-04T07:13:53.295882+00:00",
+  "truncated": false
+}

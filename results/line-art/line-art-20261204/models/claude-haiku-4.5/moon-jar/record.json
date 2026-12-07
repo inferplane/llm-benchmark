@@ -1,0 +1,28 @@
+{
+  "model": "claude-haiku-4.5",
+  "model_id": "us.anthropic.claude-haiku-4-5-20251001-v1:0",
+  "subject": "moon-jar",
+  "generation": "line-art-20261204",
+  "requested_at": "2026-12-04T07:13:29.631628+00:00",
+  "prompt_sha256": "bed14778125fd89fcce3838b12411ba9f2f5ff5cbfd769677d6c8ef9ff8e4176",
+  "api": "bedrock",
+  "reasoning_effort": null,
+  "temperature": 0,
+  "max_output_tokens": 8192,
+  "prices": {
+    "price_in": 1.1,
+    "price_out": 5.5,
+    "price_cache_read": 0.11,
+    "price_cache_write": 1.375
+  },
+  "attempts": 1,
+  "tokens_in": 665,
+  "tokens_out": 1213,
+  "cache_read_tokens": 0,
+  "cache_write_tokens": 0,
+  "finish_reason": "end_turn",
+  "request_id": "1006e23c-73d6-4ba4-8848-b42ef002af38",
+  "status": "generated",
+  "generated_at": "2026-12-04T07:13:35.058210+00:00",
+  "truncated": false
+}

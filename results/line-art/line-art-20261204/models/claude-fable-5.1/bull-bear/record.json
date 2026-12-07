@@ -1,0 +1,28 @@
+{
+  "model": "claude-fable-5.1",
+  "model_id": "us.anthropic.claude-fable-5-1",
+  "subject": "bull-bear",
+  "generation": "line-art-20261204",
+  "requested_at": "2026-12-04T07:15:00.136852+00:00",
+  "prompt_sha256": "b550e82dd0345272eaea8ae0b9ca3cbb7b9791d09f6047b473d803240cbf7852",
+  "api": "bedrock",
+  "reasoning_effort": null,
+  "temperature": null,
+  "max_output_tokens": 8192,
+  "prices": {
+    "price_in": 11.0,
+    "price_out": 55.0,
+    "price_cache_read": 0.275,
+    "price_cache_write": 13.75
+  },
+  "attempts": 1,
+  "tokens_in": 732,
+  "tokens_out": 6388,
+  "cache_read_tokens": 0,
+  "cache_write_tokens": 0,
+  "finish_reason": "end_turn",
+  "request_id": "c84026d0-0dde-4cb0-8885-0a4587179998",
+  "status": "generated",
+  "generated_at": "2026-12-04T07:16:42.961868+00:00",
+  "truncated": false
+}

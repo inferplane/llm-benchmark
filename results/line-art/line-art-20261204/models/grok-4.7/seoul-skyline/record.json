@@ -1,0 +1,28 @@
+{
+  "model": "grok-4.7",
+  "model_id": "us.xai.grok-4.7",
+  "subject": "seoul-skyline",
+  "generation": "line-art-20261204",
+  "requested_at": "2026-12-04T07:18:33.931304+00:00",
+  "prompt_sha256": "88ca38a87cfea953959734ec8431888936de9d1a4191ee8a69e3ece9a547ed85",
+  "api": "bedrock",
+  "reasoning_effort": "low",
+  "temperature": null,
+  "max_output_tokens": 8192,
+  "prices": {
+    "price_in": 3.3,
+    "price_out": 12.65,
+    "price_cache_read": 0.825,
+    "price_cache_write": 4.125
+  },
+  "attempts": 1,
+  "tokens_in": 522,
+  "tokens_out": 4885,
+  "cache_read_tokens": 0,
+  "cache_write_tokens": 0,
+  "finish_reason": "end_turn",
+  "request_id": "aaac6ae5-756e-4304-950a-402c056707ae",
+  "status": "generated",
+  "generated_at": "2026-12-04T07:20:10.049458+00:00",
+  "truncated": false
+}

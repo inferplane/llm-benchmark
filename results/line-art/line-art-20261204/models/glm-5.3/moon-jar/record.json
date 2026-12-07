@@ -1,0 +1,30 @@
+{
+  "model": "glm-5.3",
+  "model_id": "us.zai.glm-5.3",
+  "subject": "moon-jar",
+  "generation": "line-art-20261204",
+  "requested_at": "2026-12-04T07:21:32.645712+00:00",
+  "prompt_sha256": "b65bdb91d8f4bf5b856c12ccc7dee4062c809f82b01bd93c8b24fd07bdfb06e8",
+  "api": "bedrock",
+  "reasoning_effort": "low",
+  "temperature": 0,
+  "max_output_tokens": 8192,
+  "prices": {
+    "price_in": 1.848,
+    "price_out": 5.808,
+    "price_cache_read": 0.3432,
+    "price_cache_write": 2.31
+  },
+  "attempts": 2,
+  "status": "failed",
+  "failed_at": "2026-12-04T07:21:32.882187+00:00",
+  "error": {
+    "type": "ThrottlingException",
+    "message": "ThrottlingException: provider returned ThrottlingException",
+    "retryable": true,
+    "http_status": 429,
+    "code": "ThrottlingException",
+    "request_id": "e32308fe-5e46-40db-9d47-a980f0f158af"
+  },
+  "retryable": true
+}

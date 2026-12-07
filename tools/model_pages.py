@@ -250,7 +250,7 @@ def model_home(model, tasks):
     line_art = line_art_pages.home_card_for(name)
     if line_art:
         cards.append(line_art)
-    count_en, count_ko = {2: ("TWO", "두"), 3: ("THREE", "세")}.get(len(cards), (str(len(cards)), str(len(cards))))
+    count_en, count_ko = {1: ("ONE", "한"), 2: ("TWO", "두"), 3: ("THREE", "세"), 4: ("FOUR", "네")}[len(cards)]
     (MODELS / name / "index.html").write_text(
         '<!doctype html><html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">'
         f'<title>{esc(name)} · 모델 홈</title><link rel="stylesheet" href="../portraits.css">'

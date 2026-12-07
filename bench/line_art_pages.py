@@ -232,6 +232,7 @@ def pct(value):
 def scoreboard(data):
     rows = []
     for rank, m in enumerate(data["models"], 1):
+        rank, cost = (rank, f'${m["cost_usd"]:.4f}') if m["tokens_out"] else ("—", "—")
         rubric = "—" if m["rubric_mean"] is None else fixed(m["rubric_mean"])
         remark = " · ".join(part for part in (
             "" if len(m["judges"]) == len(data["judges"]) else "단일 판정",
@@ -241,7 +242,7 @@ def scoreboard(data):
             f'<td>{m["passed"]}/{m["pieces"]}</td>'
             f'<td>{m["recognized"]}/{m["recognition_possible"]} <small>({pct(m["recognition_rate"])})</small></td>'
             f'<td>{rubric} <small>(n={m["rubric_pieces"]})</small></td>'
-            f'<td>${m["cost_usd"]:.4f}</td><td>{m["tokens_out"]:,}</td>'
+            f'<td>{cost}</td><td>{m["tokens_out"]:,}</td>'
             f'<td>{remark}</td></tr>')
     return ('<div class="scroll"><table class="board"><caption>응답한 모델 먼저, 규칙 통과 → 주제 인식률 → 루브릭 평균 → 생성 비용 낮은 순</caption>'
             '<thead><tr><th>#</th><th>모델</th><th>계열</th><th>규칙 통과</th><th>주제 인식</th>'
@@ -474,7 +475,7 @@ def model_page(data, name):
     if not responded:
         about = ('세 요청 모두 응답을 받지 못해 작품이 없습니다. 원인은 아래 실행 기록에 있습니다.')
         stats = ['<li><strong>생성 비용</strong> —</li>',
-                 '<li><strong>순위</strong> 순위 없음(응답 없음)</li>']
+                 '<li><strong>순위</strong> 없음(응답 없음)</li>']
     else:
         about = (f'{data["totals"]["models"]}개 모델에 공통으로 보낸 한국어 프롬프트로 세 주제를 요청했습니다. '
                  '응답은 path 하나, moveto(펜을 새 위치에 내려놓는 명령) 하나로 그린 SVG여야 하며, '
@@ -487,7 +488,7 @@ def model_page(data, name):
             f'<small>(작품 {m["pieces"]}개 × 판정 모델 {judges}개, 규칙 위반 작품은 인식 실패로 계산)</small></li>',
             f'<li><strong>루브릭 평균</strong> {rubric}</li>',
             f'<li><strong>생성 비용</strong> ${fixed(m["cost_usd"], 4)} · 출력 {m["tokens_out"]:,} 토큰</li>',
-            f'<li><strong>순위</strong> {data["totals"]["models"]}개 모델 중 {rank}위 <small>(응답한 모델 먼저, 규칙 통과 → 주제 인식률 → 루브릭 평균 → 생성 비용 낮은 순)</small></li>']
+            f'<li><strong>순위</strong> 응답한 {sum(bool(x["tokens_out"]) for x in data["models"])}개 모델 중 {rank}위 <small>(응답한 모델 먼저, 규칙 통과 → 주제 인식률 → 루브릭 평균 → 생성 비용 낮은 순)</small></li>']
     if judges != len(data["judges"]):
         stats.append(f'<li>이 모델은 이 과제의 판정 모델이기도 해서 자기 작품은 판정하지 않았습니다. 판정은 '
                      f'{esc(labels[m["judges"][0]])} 한 모델만 맡았고, 그래서 주제 인식 분모가 {m["recognition_possible"]}입니다.</li>')
@@ -503,7 +504,7 @@ def model_page(data, name):
         f'<div>{about} <a href="../../line-art/prompt.txt">공통 프롬프트 ↗</a></div>'
         f'<ul class="la-stats">{"".join(stats)}</ul>'
         '<div>평가 방법과 판정 모델 간 편차는 <a href="../../line-art/">전체 갤러리</a>에 있습니다.</div>'
-        f'{note}</section><section class="la-subject"><h2>세 주제의 작품</h2><div class="la-grid">{cards}</div></section>'
+        f'{note}</section><section class="la-subject"><h2>세 주제의 {"작품" if responded else "결과"}</h2><div class="la-grid">{cards}</div></section>'
         f'<p class="la-foot">실행 {esc(m["generation"])} · contract {esc(data["identity_sha256"][:12])}</p></main></body></html>')
 
 

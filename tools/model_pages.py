@@ -250,7 +250,7 @@ def model_home(model, tasks):
     line_art = line_art_pages.home_card_for(name)
     if line_art:
         cards.append(line_art)
-    count_en, count_ko = {2: ("TWO", "두"), 3: ("THREE", "세")}[len(cards)]
+    count_en, count_ko = {2: ("TWO", "두"), 3: ("THREE", "세")}.get(len(cards), (str(len(cards)), str(len(cards))))
     (MODELS / name / "index.html").write_text(
         '<!doctype html><html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">'
         f'<title>{esc(name)} · 모델 홈</title><link rel="stylesheet" href="../portraits.css">'
@@ -389,7 +389,7 @@ def main(argv=None):
         '<!doctype html><html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">'
         '<title>모델별 구현 · WHOAMI / LOTTE TOWER</title><link rel="stylesheet" href="portraits.css">'
         '<link rel="stylesheet" href="readability.css"><script src="catalog.js" defer></script></head><body class="catalog">' + site_nav("../") + '<main><section class="intro"><p>MODEL / EXPERIENCE</p>'
-        '<h1>하나의 모델,<br>두 개의 화면.</h1><div>모델을 선택하고 WHOAMI 자기소개와 LOTTE TOWER 3D 모델링을 확인하세요.'
+        '<h1>하나의 모델,<br>여러 개의 화면.</h1><div>모델을 선택하고 WHOAMI 자기소개, LOTTE TOWER 3D 모델링, SVG 한 붓 라인아트(API 모델)를 확인하세요.'
         '<br>각 모델의 원본 코드·프롬프트·작성 비용을 항목별로 분리했습니다.</div>'
         '<div>롯데타워의 최초 요청 본문은 공통입니다. 최종본에는 모델별 추가 수정과 서로 다른 출력 한도가 적용됐습니다.'
         ' 최초 결과·수정본의 조건은 각 페이지의 작성 기록에서 확인하세요. '

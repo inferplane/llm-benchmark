@@ -22,7 +22,7 @@ ROOT = line_art.ROOT
 MODELS = ROOT / "docs" / "models"
 OUT = MODELS / "line-art"
 CATALOG = MODELS / "catalog.json"
-CSS_VERSION = "20261204"
+CSS_VERSION = "20261207"
 
 VIOLATIONS = {
     "empty_response": "빈 응답", "too_large": "40KB 초과", "not_a_single_svg_document": "SVG 문서 하나가 아님",
@@ -243,7 +243,7 @@ def scoreboard(data):
             f'<td>{rubric} <small>(n={m["rubric_pieces"]})</small></td>'
             f'<td>${m["cost_usd"]:.4f}</td><td>{m["tokens_out"]:,}</td>'
             f'<td>{remark}</td></tr>')
-    return ('<div class="scroll"><table class="board"><caption>규칙 통과 → 인식률 → 루브릭 평균 → 비용 순</caption>'
+    return ('<div class="scroll"><table class="board"><caption>응답한 모델 먼저, 규칙 통과 → 주제 인식률 → 루브릭 평균 → 생성 비용 낮은 순</caption>'
             '<thead><tr><th>#</th><th>모델</th><th>계열</th><th>규칙 통과</th><th>주제 인식</th>'
             '<th>루브릭 평균(1–5)</th><th>생성 비용</th><th>출력 토큰</th><th>비고</th></tr></thead>'
             f'<tbody>{"".join(rows)}</tbody></table></div>')
@@ -339,7 +339,7 @@ def page(data):
     return (
         '<!doctype html><html lang="ko"><head><meta charset="utf-8">'
         '<meta name="viewport" content="width=device-width,initial-scale=1">'
-        '<title>한 붓 라인아트 · 모델이 만든 미디어아트</title>'
+        '<title>한 붓 라인아트 · 모델이 만든 미디어아트</title><link rel="icon" href="../../favicon.svg">'
         f'<link rel="stylesheet" href="../portraits.css?v={CSS_VERSION}"><link rel="stylesheet" href="../readability.css">'
         f'<link rel="stylesheet" href="line-art.css?v={CSS_VERSION}"></head><body class="catalog">{nav()}<main>'
         '<p class="la-crumb"><a href="../">← 모델이 만든 미디어아트</a></p>'
@@ -396,6 +396,7 @@ CSS = """/* SVG line-art gallery (bench/line_art_pages.py). Shares the media-art
 .la-art { aspect-ratio: 1; background: #fff; border-bottom: 1px solid var(--line); }
 .la-art img { display: block; width: 100%; height: 100%; }
 .la-violation { height: 100%; padding: 22px; background: var(--site-soft); overflow: auto; }
+.la-violation code { overflow-wrap: anywhere; }
 .la-violation span { letter-spacing: .08em; color: var(--accent); font-weight: 650; }
 .la-card h3 { margin: 4px 0; font-size: 21px; overflow-wrap: anywhere; }
 .la-title { color: var(--ink); }
@@ -403,6 +404,9 @@ CSS = """/* SVG line-art gallery (bench/line_art_pages.py). Shares the media-art
 .la-judges li { margin: 4px 0; }
 .la-card small { color: var(--muted); font-size: inherit; }
 .la-foot { color: var(--muted); margin-top: 40px; }
+.la-stats { list-style: none; padding: 0; margin: 4px 0 0; color: var(--muted); line-height: 1.8; max-width: 900px; }
+.la-stats strong { color: var(--ink); }
+.la-stats small { font-size: inherit; }
 @media (max-width: 900px) { .la-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
 @media (max-width: 560px) { .la-grid { grid-template-columns: 1fr; } }
 """
@@ -433,11 +437,12 @@ def home_card(data, name):
     else:
         reason = "규칙 통과 작품 없음" if any(p["status"] == "generated" for p in pieces) else "응답 없음"
         preview = f'<div class="placeholder"><span>LINE-ART</span><strong>{reason}</strong></div>'
-    cost = f'생성 ≈ ${m["cost_usd"]:.4f}' if m["tokens_out"] else "응답 없음 · 비용 —"
+    cost = f'생성 ≈ ${fixed(m["cost_usd"], 4)}' if m["tokens_out"] else "비용 —"
+    status = f'규칙 통과 {m["passed"]}/{m["pieces"]}' if m["tokens_out"] else "응답 없음"
     return (f'<a class="portrait-card" {CARD_MARK} href="line-art/"><div class="preview">{preview}</div>'
             '<div class="caption"><small>LINE-ART</small><h2>펜을 떼지 않고 그리다.</h2>'
             '<p>세 주제를 path 하나로 그린 SVG 한 붓 라인아트</p>'
-            f'<span>규칙 통과 {m["passed"]}/{m["pieces"]} ↗</span><p class="implementation-cost">{cost}</p></div></a>')
+            f'<span>{status} ↗</span><p class="implementation-cost">{cost}</p></div></a>')
 
 
 def home_card_for(name, out=OUT):
@@ -464,26 +469,41 @@ def model_page(data, name):
     cards = "".join(piece_card(p, data["subjects"][p["subject"]], judge_names, labels,
                                prefix="../../line-art/", card_heading=data["subjects"][p["subject"]]["title"])
                     for p in model_pieces(data, name))
-    rubric = "—" if m["rubric_mean"] is None else fixed(m["rubric_mean"])
-    single = (f' 판정 모델 자신의 작품이라 {esc(labels[m["judges"][0]])} 하나만 판정했습니다.'
-              if len(m["judges"]) != len(data["judges"]) else "")
+    responded = bool(m["tokens_out"])
+    judges = len(m["judges"])
+    if not responded:
+        about = ('세 요청 모두 응답을 받지 못해 작품이 없습니다. 원인은 아래 실행 기록에 있습니다.')
+        stats = ['<li><strong>생성 비용</strong> —</li>',
+                 '<li><strong>순위</strong> 순위 없음(응답 없음)</li>']
+    else:
+        about = (f'{data["totals"]["models"]}개 모델에 공통으로 보낸 한국어 프롬프트로 세 주제를 요청했습니다. '
+                 '응답은 path 하나, moveto(펜을 새 위치에 내려놓는 명령) 하나로 그린 SVG여야 하며, '
+                 '규칙을 어긴 응답은 고치지 않고 위반으로 남겼습니다.')
+        rubric = (f'{fixed(m["rubric_mean"])}/5 <small>(규칙 통과 작품 {m["rubric_pieces"]}개 평균)</small>'
+                  if m["rubric_mean"] is not None else '없음 <small>(규칙 통과 작품 없음)</small>')
+        stats = [
+            f'<li><strong>규칙 통과</strong> {m["passed"]}/{m["pieces"]}</li>',
+            f'<li><strong>주제 인식</strong> {m["recognized"]}/{m["recognition_possible"]} '
+            f'<small>(작품 {m["pieces"]}개 × 판정 모델 {judges}개, 규칙 위반 작품은 인식 실패로 계산)</small></li>',
+            f'<li><strong>루브릭 평균</strong> {rubric}</li>',
+            f'<li><strong>생성 비용</strong> ${fixed(m["cost_usd"], 4)} · 출력 {m["tokens_out"]:,} 토큰</li>',
+            f'<li><strong>순위</strong> {data["totals"]["models"]}개 모델 중 {rank}위 <small>(응답한 모델 먼저, 규칙 통과 → 주제 인식률 → 루브릭 평균 → 생성 비용 낮은 순)</small></li>']
+    if judges != len(data["judges"]):
+        stats.append(f'<li>이 모델은 이 과제의 판정 모델이기도 해서 자기 작품은 판정하지 않았습니다. 판정은 '
+                     f'{esc(labels[m["judges"][0]])} 한 모델만 맡았고, 그래서 주제 인식 분모가 {m["recognition_possible"]}입니다.</li>')
     note = f'<div><strong>실행 기록.</strong> {esc(m["note"])}</div>' if m.get("note") else ""
-    usage = f'생성 비용 ${m["cost_usd"]:.4f} · 출력 {m["tokens_out"]:,} 토큰' if m["tokens_out"] else "응답 없음 · 비용 —"
     return (
         '<!doctype html><html lang="ko"><head><meta charset="utf-8">'
         '<meta name="viewport" content="width=device-width,initial-scale=1">'
-        f'<title>{esc(name)} · 한 붓 라인아트</title>'
+        f'<title>{esc(name)} · 한 붓 라인아트</title><link rel="icon" href="../../../favicon.svg">'
         f'<link rel="stylesheet" href="../../portraits.css?v={CSS_VERSION}"><link rel="stylesheet" href="../../readability.css">'
         f'<link rel="stylesheet" href="../../line-art/line-art.css?v={CSS_VERSION}"></head><body class="catalog">{nav("../../../")}<main>'
         f'<p class="la-crumb"><a href="../">← {esc(name)} 모델 홈</a> · <a href="../../line-art/">전체 라인아트 갤러리</a></p>'
         f'<section class="intro"><p>SVG / ONE STROKE</p><h1>{esc(name)}의<br>한 붓 라인아트.</h1>'
-        f'<div>세 주제를 path 하나, moveto 하나로 그리라는 같은 한국어 프롬프트에 대한 이 모델의 응답입니다. '
-        f'규칙을 어긴 응답은 고치지 않고 위반으로 남겼습니다. <a href="../../line-art/prompt.txt">공통 프롬프트 ↗</a></div>'
-        f'<div>규칙 통과 {m["passed"]}/{m["pieces"]} · 주제 인식 {m["recognized"]}/{m["recognition_possible"]} · '
-        f'루브릭 평균 {rubric}(1–5, n={m["rubric_pieces"]}) · {usage} · '
-        f'{data["totals"]["models"]}개 모델 중 {rank}위(규칙 통과 → 인식률 → 루브릭 평균 → 비용 순).{single} '
-        '평가 방법과 판정 모델 간 편차는 <a href="../../line-art/">전체 갤러리</a>에 있습니다.</div>'
-        f'{note}</section><section class="la-subject"><div class="la-grid">{cards}</div></section>'
+        f'<div>{about} <a href="../../line-art/prompt.txt">공통 프롬프트 ↗</a></div>'
+        f'<ul class="la-stats">{"".join(stats)}</ul>'
+        '<div>평가 방법과 판정 모델 간 편차는 <a href="../../line-art/">전체 갤러리</a>에 있습니다.</div>'
+        f'{note}</section><section class="la-subject"><h2>세 주제의 작품</h2><div class="la-grid">{cards}</div></section>'
         f'<p class="la-foot">실행 {esc(m["generation"])} · contract {esc(data["identity_sha256"][:12])}</p></main></body></html>')
 
 

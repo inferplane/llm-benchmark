@@ -1,188 +1,188 @@
-<!-- generated-by: co-agent · source: CLAUDE.md · claude-md-sha: adb71121addf · generated-at: 2026-07-20 · DO NOT EDIT — edit CLAUDE.md then run /co-agent sync-context -->
+<!-- generated-by: co-agent · source: CLAUDE.md · claude-md-sha: 968b63fdde3d · generated-at: 2026-12-07 · DO NOT EDIT — edit CLAUDE.md then run /co-agent sync-context -->
 
-> You are an external reviewer for this repo — project context below, distilled from CLAUDE.md. This file is shared verbatim by Kiro, Codex, and Agy (not a per-AI copy).
+> You are an external reviewer for this repo — project context below, distilled from CLAUDE.md. This file is shared verbatim by the external review panel (not a per-AI copy).
 
 # Project Context
 
-LLM benchmark harness for financial-industry translation quality/cost comparison
-(Bedrock, OpenAI API, and open-weight models on vLLM). One scenario so far:
-Korean↔15-language document translation.
+Benchmark harness for financial-industry LLM selection (cost/quality per customer
+scenario). Scenarios: Korean↔15-language financial translation (primary), FinQA-style
+numerical QA (fixed dev subset + audited sample), TAT-QA (200-question official-rule
+subset, vendored upstream evaluator, no LLM judge), plus hand-run media-art tasks
+(WHOAMI, Lotte Tower, SVG one-stroke line art). Models: Bedrock (Converse), Bedrock
+`bedrock-mantle` (OpenAI/xAI/Gemma via Responses API), and open-weight models on vLLM.
 
 ## Stack
 
-- Python 3.12, managed with `uv` (no separate venv/pip workflow).
-- Dashboard: vanilla JS + Chart.js from CDN, zero build step (`docs/`), deployed via GitHub Pages.
-- Infra: vLLM runs on `mall-apne2-mgmt`, a **shared** EKS cluster with other live tenants (not
-  owned by this repo) — Karpenter NodePool/EC2NodeClass + raw `kubectl` manifests, no Helm/CDK.
+- Python 3.12 via `uv`. No test framework; each pipeline has an offline `selfcheck`.
+- Dashboard `docs/`: zero-build vanilla JS + Chart.js CDN, GitHub Pages serves `/docs`.
+  `docs/**/*.json` is deliberately **not** LFS; `results/**/*.jsonl` **is** Git LFS.
+- vLLM on the **shared** EKS cluster `fsi-demo-cluster` (ap-northeast-2, demo VPC
+  `fsi-demo-vpc`), other tenants live there. This repo adds only a `gpu-bench`
+  Karpenter NodePool/EC2NodeClass and the `llm-bench` namespace; raw manifests, no Helm/CDK.
+- CI: `.github/workflows/bedrock-model-watch.yml` (daily What's New triage) →
+  `model-benchmark.yml` (opens a PR; humans merge). AWS via OIDC role `llm-benchmark-gha`.
 
 ## Commands
 
 ```bash
 uv sync
-uv run python3 -m bench.dataset flores      # needs HF_TOKEN + accepted license
-uv run python3 -m bench.dataset synthetic
 uv run python3 -m bench.run --models nova-lite --pairs ko-en,en-ko --limit 5
-uv run python3 -m bench.judge --run-id <id>          # no API key — SigV4 via existing AWS credentials
+uv run python3 -m bench.judge --run-id <id>          # SigV4 with ambient AWS creds, no API key
 uv run python3 -m bench.report --run-id <id>
-uv run python3 -m bench.report --selfcheck            # cost/aggregation correctness check
-python3 -m http.server 8000 -d docs                    # preview dashboard locally
+python3 -m http.server 8000 -d docs                  # preview dashboard
+
+# offline selfchecks — run the ones for the code touched
+uv run python3 -m bench.report --selfcheck           # cost math, aggregation
+uv run python3 -m bench.finqa selfcheck
+uv run python3 -m bench.finqa_audited selfcheck
+uv run python3 -m bench.finqa_compare --selfcheck
+uv run python3 -m bench.tatqa --selfcheck
+uv run python3 -m bench.rejudge selfcheck
+uv run python3 -m bench.site_frame selfcheck
+uv run python3 -m bench.kimi_benchmark selfcheck
+uv run python3 -m bench.line_art selfcheck
+uv run python3 -m bench.line_art_pages selfcheck
+uv run python3 -m bench.model_extension verify --models <m> --tag <tag>   # frozen contract
+
+# new models (one generic pipeline for every surface)
+uv run python3 -m bench.model_extension estimate --models <m> --tag YYYYMMDD
+uv run python3 -m bench.model_extension all --models <m> --tag YYYYMMDD --max-usd 400
 ```
 
-No test framework/CI. Correctness on the money path is `bench/report.py --selfcheck`
-(hand-computed assertions on `compute_cost`/`aggregate_full`/`wall_clock_seconds`).
-`bench/judge.py`'s pure parsing functions (`parse_scores`, `build_rubric_prompt`) are
-checkable directly with a `python3 -c` one-liner, no API calls needed.
+`bench/judge.py`'s `parse_scores` / `build_rubric_prompt` are pure and checkable with a
+`python3 -c` one-liner.
 
 ## Architecture boundaries
 
-- **Scenario = directory + config, not a registry.** `scenarios/<name>/{prompt,rubric}.txt`
-  + a `[scenario.<name>]` table in `config.toml`. `bench/run.py`/`bench/judge.py` currently
-  hardcode the `translation` scenario's prompt-building functions. A second scenario adds
-  its own directory/config/builder function — don't add a plugin/registry abstraction for it.
-- **`config.toml` is the only source of truth for models.** Every model is one `[[models]]`
-  table with `api` (`bedrock`|`openai`|`bedrock_mantle`) + pricing. vLLM models are
-  `api = "openai"` with a `base_url` set — that's the sole signal distinguishing "self-hosted"
-  from "real OpenAI API" (see `bench/report.py`'s provider derivation). Don't read pricing
-  or model IDs from anywhere else.
-- **OpenAI's proprietary models (gpt-5.4/5.5/gpt-5.6-sol/terra/luna, including the judge) go
-  through Bedrock's `bedrock-mantle` endpoint (`api = "bedrock_mantle"`), authenticated with
-  the caller's own AWS SigV4 credentials — no `OPENAI_API_KEY` anywhere in this codebase.**
-  Verified live, not from docs alone: the path is `/openai/v1/responses` (the plain
-  `/v1/responses` 400s for every one of these model IDs), it's Responses-API-only (no Chat
-  Completions), and `gpt-5.6-sol`/`terra`/`luna`/`gpt-5.5` reject `temperature` outright — only
-  `gpt-5.4` accepts it. `bench/run.py::MANTLE_NO_TEMPERATURE` hardcodes the exception list.
-- **Pipeline stages compose via the filesystem, not in-process calls**: `bench/dataset.py` →
-  `data/*.jsonl` → `bench/run.py` → `results/<run_id>/translations.jsonl` → `bench/judge.py` →
-  `results/<run_id>/judgments.jsonl` → `bench/report.py` → `docs/results/<run_id>.json`. Each
-  stage's cache is append-only JSONL keyed by `(model, segment id)`, and **only a successful
-  row marks a key done** — a failed attempt is retried on the next run, so a key can have
-  multiple rows on disk. Always dedupe to the last row per key via `bench.run.dedupe_latest`
+- **`config.toml` is the single source of truth for models**: one `[[models]]` table each,
+  `api` = `bedrock` | `openai` | `bedrock_mantle`, plus pricing. vLLM = `api = "openai"` +
+  `base_url`; the dashboard's provider label is derived from `api` + `base_url`, not `api`
+  alone. `enabled = false` keeps a model configured but out of runs (and out of frozen
+  contracts — e.g. kimi-k3.1 must stay disabled so the 20261110 contract still verifies).
+- **Scenario = directory + config table + its own prompt builder**, not a plugin registry.
+  FinQA/TAT-QA/line-art each have their own module and their own `results/<scenario>/`
+  and `docs/` output; never mix them into the translation result index.
+- **Stages compose via the filesystem**: dataset → `data/*.jsonl` → `bench/run.py` →
+  `results/<run>/translations.jsonl` → judge → `judgments.jsonl` → report →
+  `docs/results/<run>.json`. Caches are append-only JSONL keyed by `(model, id)`; **only a
+  success marks a key done**, so dedupe to the last row with `bench.run.dedupe_latest`
   before aggregating.
-- **`translation_error` and `judge_error` are separate fields, never merged.** A translation
-  that succeeded but whose judge call failed must still count as a successful translation
-  (tokens/cost intact); a segment `judge.py` hasn't reached yet is `not_yet_judged`, not a
-  failure. A naive `{**translation, **judgment}` merge (both having an `error` key) was a real
-  shipped bug that zeroed out cost data for any segment whose judge call errored.
-- **Cost/throughput exist only at the whole-model level** — never per-pair or per-track
-  (`by_pair`/`by_track` carry quality fields only, via `aggregate_quality`). A model's segments
-  all share one concurrent batch, so a subset's completion-timestamp span is contaminated by
-  whatever else that model was serving at the same time. The primary cost metric is
-  `cost_per_segment_usd` (every model translates the same fixed segment set), not
-  `usd_per_mtok_out` — normalizing by output tokens rewards verbose models with a misleadingly
-  low per-token rate.
-- **Decoding parameters are pinned identically across providers**: `temperature=0` and one
-  `MAX_OUTPUT_TOKENS` cap, set explicitly in both `call_bedrock` (via `inferenceConfig`) and
-  `call_openai`. Omitting Bedrock's `inferenceConfig` silently falls back to each model's own
-  default sampling temperature — that made Bedrock non-comparable against the greedy-decoded
-  OpenAI/vLLM side.
-- **A benchmark candidate must never generate its own reference.** The synthetic dataset's
-  references are written by claude-sonnet-4.5, itself a candidate — `bench/judge.py` never
-  shows the judge a reference or computes chrF when `seg["ref_source"] == "llm"` (only FLORES's
-  human references are used for either). `by_track` (`flores` vs `synthetic`) keeps the two
-  scored populations visibly separate in the report.
+- **`translation_error` and `judge_error` stay separate**. A translation whose judge call
+  failed still counts as successful (cost/tokens intact, `judge_failures` +1); a segment not
+  yet judged is `not_yet_judged`, not a failure. A `{**translation, **judgment}` merge once
+  zeroed real cost data.
+- **Frozen contracts / immutability.** New models go through `bench/model_extension.py`
+  (tag `YYYYMMDD[letter]`), which freezes `validation/extensions/<tag>/contract.json`
+  (models, bases, datasets, prompts, judges, collection-code hashes) before any paid call.
+  `haiku_/luna_/terra_/kimi_benchmark.py` and `integrated_report.py` are frozen historical
+  extensions — keep for replay, never extend. Collections resume only never-attempted
+  inputs; **recorded failures stay failures**. Use a new run ID/tag whenever frozen code,
+  data, prompt or settings change. Never regenerate model answers or change a token cap to
+  make a report pass.
+- **Hashed files must stay byte-identical**: `bench/judge.py` (in every extension contract)
+  and `bench/line_art.py` (its own sha256 is in each line-art contract). Changes go in
+  `bench/rejudge.py` and `bench/line_art_pages.py` respectively.
+- **Default translation judge set** is `astra62-fable52` (gpt-6.2-astra + claude-fable-5.2,
+  effort `low`), graded by `bench/rejudge.py` over recorded translations. Each judge skips
+  its own model (those two are single-judged). `prepare` is append-only; judge-free fields
+  and all cost/throughput must equal the base report (publish asserts it).
+  `rejudge.parse_judge_text` parses strictly first, then only the single trailing JSON
+  object, flagging `<judge>_json_extracted`.
+- **FinQA**: primary metric is program-execution accuracy over all selected questions
+  (failures/missing count). Never show answer/program/evidence annotations to candidates;
+  never silently accept a 100x percentage mismatch (audited FinQA converts only via the
+  model's own declared unit). **TAT-QA**: invalid/missing/failed/truncated score zero in
+  the full 200 denominator; `--models` runs a subset of the frozen roster, never edits it.
+- **Kimi K3**: rejects temperature, implicitly caches; keep uncached input, cache-read and
+  cache-write tokens separate (each priced). Observed empty/capped outputs stay in the
+  population (`bench/kimi_observed.py`).
+- **Mantle models** (`openai.gpt-*`, `xai.grok-*`, `google.gemma-4-31b`): path
+  `/openai/v1/responses` (plain `/v1/responses` 400s), Responses API only, SigV4 service
+  `bedrock-mantle`. They never appear in `list-foundation-models`/`list-inference-profiles`
+  — verify via the model-card page and a live `call_mantle`.
+- **Decoding parity**: `temperature=0` and one `MAX_OUTPUT_TOKENS` set explicitly
+  everywhere (Converse silently uses model defaults otherwise). Verified exceptions are
+  declared, not hidden: `MANTLE_NO_TEMPERATURE`, `BEDROCK_NO_TEMPERATURE`, or
+  `omit_temperature = true` in config; reasoning disabled/pinned via
+  `mantle_reasoning_effort` / `bedrock_reasoning_effort` / `enable_thinking`; effort `low`
+  roster-wide for new reasoning models. All recorded in the manifest
+  (`temperature_omitted`, effort fields).
+- **Manifest allowlists**: `bench/run.py::write_manifest` and `bench/report.py::run_config_of`
+  are explicit allowlists — any new perf/decoding-affecting field (e.g. `extra_vllm_args`)
+  must be added to both.
+- **Cost/throughput only at whole-model level**, never per-pair/track (`by_pair`/`by_track`
+  carry quality only). Primary cost metric is `cost_per_segment_usd`, not
+  `usd_per_mtok_out` (rewards verbosity). Wall-clock starts at earliest
+  `timestamp - latency_s`.
+- **Contamination guard**: synthetic references are written by claude-sonnet-4.5 (a
+  candidate) — the judge sees a reference and chrF is computed only when
+  `ref_source != "llm"` (FLORES). `by_track` keeps flores/synthetic separate.
+- **Model/media-art pages (`docs/models/`)**: don't regenerate wholesale with
+  `tools/model_pages.py` (it no longer reproduces published pages). Page-wide changes are
+  scripted edits mirroring the tool's template, and the tool is updated in the same change.
+  FinQA detail pages get shared nav via `bench/site_frame.py` (idempotent).
+- **Line art (`bench/line_art.py`)**: one request per model×subject at 8,192 tokens; only
+  transport errors marked retryable by `run.failure_details` are re-requested; truncated or
+  rule-breaking SVGs are recorded violations, never repaired. Supplements for disabled
+  models run as `<gen>-<suffix>` via `bench/line_art_extra.py` (in-memory enable only); the
+  gallery merges them only after asserting identical prompt/checker/rules/judges. SVGs are
+  shown via `<img>` only. `publish` also writes `docs/models/<model>/line-art/` and an
+  idempotent home card.
 
-## Banned patterns (repo-specific, not generic advice)
+## Banned patterns
 
-- **Never call `kubectl` without `--context mall-apne2-mgmt`** in `deploy/serve.sh` — this is a
-  shared kubeconfig; another session has changed the ambient current-context before. Don't
-  refactor the hardcoded `kubectl(){ command kubectl --context mall-apne2-mgmt ... }` wrapper away.
-- **Never remove the `gpu-bench` taint/toleration pair.** Unlike a single-purpose cluster, every
-  NodePool on `mall-apne2-mgmt` is already tainted and CoreDNS/system pods run on a separate
-  dedicated node set — removing this taint would let other teams' non-GPU workloads land on (and
-  waste) an expensive GPU node, the opposite of the risk on a dedicated cluster.
-- **Never drop `$INSTANCE_TYPE` from the pod's `nodeSelector` in `deploy/vllm.yaml`.**
-  `nvidia.com/gpu` is a bare GPU count — Karpenter will provision the cheapest instance type in
-  the NodePool that satisfies the count, not the one with enough VRAM. Silently OOM'd a 27B
-  model onto a 22GB GPU on a live deploy before this was pinned.
-- **Never drop `--max-model-len=8192` from `deploy/vllm.yaml`.** Some models here have a native
-  context window far beyond what a translation segment needs (Qwen3.6: 262144) — without the
-  cap, vLLM reserves KV cache for the full native context and fails to start even on an
-  otherwise-correctly-sized GPU.
-- **Don't switch GPU sizing to the g7e family without checking this cluster's Karpenter
-  version.** Verified twice live (including with all 3 AZs allowed, ruling out a capacity
-  fluke): scheduling fails with "no instance type met all requirements" for g7e.4xlarge even
-  though the AWS API confirms it exists — this cluster's Karpenter is v1.9.0, and g7e only
-  appears in Karpenter's own docs under v1.14. `deploy/karpenter-gpu.yaml` stays on g6
-  (NVIDIA L4) / g6e (L40S) until that cluster's Karpenter is upgraded. The NodePool's zone
-  list is restricted to `ap-northeast-2a` only: g6e schedules in 2a/2b, but 2b's subnet
-  (tagged production/platform) blocks HF downloads with an instant HTTP 504 — a firewall,
-  not a routing gap. Don't widen the zone list back to 2b.
-- **Per-model vLLM flags go through `config.toml`'s `extra_vllm_args` list, not new hardcoded
-  YAML.** `deploy/serve.sh` renders each element into `deploy/vllm.yaml`'s `args:` block via the
-  `EXTRA_VLLM_ARGS_YAML` envsubst var. Any perf/decoding-affecting flag added there must also be
-  echoed into the manifest — `bench/run.py::write_manifest` and `bench/report.py::run_config_of`
-  are explicit allowlists (not generic key-passthroughs), so a new field has to be added to both.
-  `exaone-3.5-32b` uses `["--trust-remote-code", "--enforce-eager"]` (custom HF modeling code +
-  a too-tight 4.9GiB/GPU fit that OOMs at CUDA-graph capture); its throughput is therefore not
-  graph-accelerated — a real cross-model caveat, which is why it's recorded, not hidden.
-- **Don't kill a vLLM pod just because `kubectl logs` has been silent for 10+ minutes at
-  "Loading model from scratch..." — check `du -sh` on the HF cache dir and `top` inside the pod
-  first.** A cold-cache 30B+ download can take 15+ minutes with no new log line (HF's progress
-  bars don't reliably stream through `kubectl logs`); one straggling TP worker at 50-80% CPU
-  while others idle near 0% (NCCL barrier wait) is normal, not a deadlock. A real hang is 0% CPU
-  everywhere AND zero cache-dir growth across several checks. Killing a merely-slow pod discards
-  the whole `emptyDir` download and forces a full re-download from zero.
-- **A single `kubectl port-forward` isn't durable enough for a full-scale vLLM run.** Confirmed
-  live: `llama-3.1-8b` at concurrency=32 over 3170 segments hit ~19% `Connection error.` failures
-  from the port-forward process dying mid-run — not a model issue. Wrap it in a restart loop for
-  any full (non-smoke) run.
-- **`bench/report.py::build_samples` must round-robin across `doc_type` per pair, never a flat
-  `sorted(ids)[:n]`.** `"flores-" < "synthetic-"` lexically, so a flat sort silently produced a
-  150-sample set with zero synthetic (financial-domain) documents — shipped, then fixed.
-- **Mantle-only models (`openai.gpt-5.*`, `xai.grok-4.3`) never show up in `list-foundation-models`/
-  `list-inference-profiles`** — verify a new one via its AWS docs model-card page and a live
-  `call_mantle` test, not those list APIs. `grok-4.3` reuses `call_mantle` unchanged; it needed
-  `mantle_reasoning_effort = "none"` (reasoning defaults on) for decoding parity, same rationale
-  as Qwen3.6's `enable_thinking = false`.
-- **Never bump `synthetic_per_pair` without invalidating existing runs' cached `synthetic-*` rows
-  first.** Unlike FLORES (fixed-seed shuffle+slice, safe to grow), `bench/dataset.py`'s synthetic
-  generator fully overwrites `synthetic.jsonl` with fresh LLM output on every regen — the content
-  under stable ids like `synthetic-ko0` changes even at temperature=0. This silently corrupted a
-  prior run's cache live; the fix was deleting every affected `synthetic-*` row from that run's
-  `translations.jsonl`/`judgments.jsonl` before letting it redo against the new file.
-- **Don't retry `gemma-4-31b` on more/bigger g6/g6e GPUs — it's a documented dead end**
-  (`enabled = false`). It's multimodal; the vision encoder is replicated per-GPU (not TP-sharded)
-  and isn't quantized by `--quantization`, eating ~30GB+/GPU. OOM'd on g6.12xlarge, g6.48xlarge,
-  and g6e.12xlarge+fp8. Needs an 80GB-class GPU this NodePool doesn't provision. Revisit only for
-  a text-only Gemma 4 checkpoint or a new 80GB-GPU NodePool.
-- **Never name the vLLM Service `vllm`** (or reintroduce it) without `enableServiceLinks: false`
-  on the pod. Kubernetes auto-injects `<SERVICE_NAME>_PORT`; a service named `vllm` collides
-  with vLLM's own `VLLM_PORT` env var and crashes the engine ("VLLM_PORT ... appears to be a
-  URI"). Already happened once.
-- **`docs/app.js` fetches with `cache: "no-store"` deliberately** — not leftover debug code.
-  `docs/results/*.json` changes every run and has no `Cache-Control` header, so the default
-  cache silently serves a stale `index.json` after a push. Don't "clean up" this option.
-- **Never merge `translation_error`/`judge_error` into one `error` field**, and never treat
-  `not_yet_judged` (no judgment row exists) the same as `judge_failures` (judged and errored) —
-  see Architecture boundaries above.
+- Security groups open to `0.0.0.0/0` or `::/0`, internet-facing load balancers, public
+  IPs/EIPs on compute. Only public entry is CloudFront → internal LB via VPC origin.
+- Creating a VPC (CDK `new ec2.Vpc`, `AWS::EC2::VPC`, `aws_vpc`, eksctl without existing
+  `vpc.id`). Look up existing VPCs by Name tag; never hardcode VPC IDs in code.
+- Cognito `selfSignUpEnabled: true` (must be explicitly `false`).
+- Secrets, account IDs of the secondary profile, or personal emails in committed/published
+  files. Static access keys instead of role/profile credentials.
+- `kubectl` without an explicit `--context` in `deploy/serve.sh` (shared kubeconfig).
+- Removing `$INSTANCE_TYPE` from the vLLM pod `nodeSelector` (GPU count alone lets
+  Karpenter pick a too-small GPU), `--max-model-len=8192`, the cluster GPU taint
+  toleration, or `enableServiceLinks: false` (Service `vllm` → `VLLM_PORT` collision crash).
+- Installing a second NVIDIA device plugin (cluster already runs one, selected by label
+  `nvidia.com/device-plugin.config=default`).
+- Switching GPU sizing to g7e (cluster Karpenter v1.4.0 can't schedule it); retrying
+  `gemma-4-31b` on vLLM (documented dead end; use `gemma-4-31b-bedrock`).
+- Per-model vLLM flags as hardcoded YAML instead of `extra_vllm_args` in `config.toml`.
+- Flat `sorted(ids)[:n]` in `bench/report.py::build_samples` (must round-robin `doc_type`).
+- Removing `cache: "no-store"` from `docs/app.js` fetches (stale `index.json` bug).
+- Bumping `synthetic_per_pair` without invalidating existing runs' `synthetic-*` rows
+  (the generator overwrites content under stable ids).
+- Hand-editing generated files (`AGENTS.md`, framed pages, rendered indices) instead of
+  their source; building/caching under `/tmp`; piping build/test output to `tail`/`head`.
+- Merging PRs from automation — humans merge.
 
 ## Review checklist
 
-- Cost/report changes: does `bench/report.py --selfcheck` still pass? Any new cost or timing
-  path needs a hand-computed assertion added to `_selfcheck()`, not a new test file/framework.
-- New model in `config.toml`: real `model_id` + pricing verified against a live source
-  (`aws bedrock list-inference-profiles`, `aws pricing get-products`, or the provider's own
-  pricing page), not guessed from training-data memory. Sonnet-5's promotional pricing has an
-  expiry date noted in a config comment — re-check it if it's past.
-- New/changed cost or quality field: does it stay scoped correctly — model-level only for
-  cost/throughput, any-subset-safe for quality (see Architecture boundaries)?
-- Deploy manifest changes: keep the `gpu-bench` taint/toleration and `--context
-  mall-apne2-mgmt`, and don't name a Service `vllm` without `enableServiceLinks: false`
-  (see Banned patterns). This is a shared cluster — any new resource should stay scoped to
-  the `llm-bench` namespace and the `gpu-bench` NodePool, not touch other tenants'.
-- Known non-issue: `g6.4xlarge` (1 GPU/22GB) can't run the 27B+ models already listed in
-  `config.toml` — `gpu_instance_type` per model documents which size each one needs; that's
-  expected, not a bug to flag.
-- Known limitation, not a bug to "fix" unprompted: current sample size (20 FLORES + 5 synthetic
-  per direction) is pilot-scale; `judge_overall_ci95` will often overlap between close models.
-  Scaling it up is a real $ decision for the user, not something to do silently.
-- New vLLM model: check gating with a real `hf_hub_download()` call, not just
-  `model_info()`/`dataset_info()` succeeding (those return public metadata regardless of
-  gating). Currently only Llama-3.1-8B/3.3-70B are gated (manual, Meta-reviewed — can take a
-  while); Gemma-4-31B-it, Qwen3.6-27B, and EXAONE-3.5-32B-Instruct are not gated at all.
-- New vLLM model: check its chat template for non-default behavior (e.g. Qwen3.6 emits
-  `<think>` by default) and use `chat_template_kwargs` in its `config.toml` entry if so, rather
-  than post-processing the model's output text.
-- Before trusting this file's or your own training data's model roster, check for newer
-  releases live — Gemma 4 and Qwen3.6 both superseded what this repo originally used
-  mid-session, and both also happened to drop the gating their predecessors had.
+- Touched code → the matching selfcheck(s) above still pass; new cost/timing paths get a
+  hand-computed assertion in that selfcheck, not a new test framework.
+- Any change to a hashed file (`bench/judge.py`, `bench/line_art.py`, frozen extension
+  modules) or to a frozen contract's inputs is a blocker unless it ships under a new
+  tag/generation.
+- New model in `config.toml`: `model_id` and prices verified live (inference profiles,
+  `aws pricing get-products`, or the model card verbatim), temperature/effort behavior
+  probed live and declared; `enabled = false` if unverifiable.
+- Failures/caps/empty outputs are preserved and counted, never retried away or
+  filtered out of the denominator.
+- Cost/quality fields keep their scope (model-level cost; subset-safe quality).
+- Published numbers in docs/PR text trace to a command or file, not a guess.
+- Deploy changes stay inside the `llm-bench` namespace and `gpu-bench` NodePool on the
+  shared cluster.
+
+## Known non-issues (don't flag)
+
+- gpt-6.2-astra / claude-fable-5.2 single-judged (judges skip their own model); two-judge
+  pass/risk metrics empty for them.
+- Kimi K3 / Amazon Ergo routed through a separate AWS profile for specific runs (recorded
+  in notes files); default-account quota/access is 0.
+- Line-art checker strips one outer code fence though the prompt forbids fences —
+  disclosed, frozen; fixed only in a future generation. Same for the known unbounded-
+  coordinate sampling cost in the frozen checker.
+- `--enforce-eager` on `exaone-3.5-32b` (throughput not CUDA-graph-accelerated) is a
+  recorded caveat. Latency across providers is directional only (concurrency differs).
+- Small-sample limits: bootstrap CIs can overlap; scaling samples is a user $ decision.
+- A silent vLLM pod at "Loading model from scratch..." for 10+ min is usually a cold HF
+  download (check cache growth/CPU before calling it hung).

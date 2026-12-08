@@ -17,6 +17,7 @@
 .la-art { aspect-ratio: 1; background: #fff; border-bottom: 1px solid var(--line); }
 .la-art img { display: block; width: 100%; height: 100%; }
 .la-violation { height: 100%; padding: 22px; background: var(--site-soft); overflow: auto; }
+.la-violation code { overflow-wrap: anywhere; }
 .la-violation span { letter-spacing: .08em; color: var(--accent); font-weight: 650; }
 .la-card h3 { margin: 4px 0; font-size: 21px; overflow-wrap: anywhere; }
 .la-title { color: var(--ink); }
@@ -24,5 +25,8 @@
 .la-judges li { margin: 4px 0; }
 .la-card small { color: var(--muted); font-size: inherit; }
 .la-foot { color: var(--muted); margin-top: 40px; }
+.la-stats { list-style: none; padding: 0; margin: 4px 0 0; color: var(--muted); line-height: 1.8; max-width: 900px; }
+.la-stats strong { color: var(--ink); }
+.la-stats small { font-size: inherit; }
 @media (max-width: 900px) { .la-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
 @media (max-width: 560px) { .la-grid { grid-template-columns: 1fr; } }

@@ -210,7 +210,10 @@ rule-breaking responses are recorded violations, never repaired. The checker
 (own path parser + numpy rasterizer, no cairo) requires exactly one `<path>`
 with one moveto; the judges (`rejudge.judges_of`, each skipping its own model)
 see that rasterizer's PNG for an 8-way recognition and a 4-axis 1–5 rubric.
-The gallery shows the model's SVG via `<img>` only.
+The gallery shows the model's SVG via `<img>` only. `publish` also writes
+`docs/models/<model>/line-art/index.html` and an idempotent third card on each
+existing model home (`line_art_pages.home_card`/`patch_home`; `tools/model_pages.py::model_home`
+calls `home_card_for` so a rebuilt home keeps it); models with no home page stay gallery-only.
 A model kept `enabled = false` in config.toml (kimi-k3.1) runs as a supplement
 `<gen>-<suffix>` through `bench/line_art_extra.py` (enables it in memory only);
 the gallery merges supplements after asserting identical prompt/checker/rules/

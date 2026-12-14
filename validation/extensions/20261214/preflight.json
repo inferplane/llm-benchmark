@@ -1,0 +1,12 @@
+{
+  "checked_at": "2026-12-14T01:33:22.323569+00:00",
+  "results": {
+    "gpt-6.3-astra": {
+      "ok": true,
+      "text": "Our consolidated operating profit for the third quarter of 2026 was KRW 1.2345 trillion, up 12.4% year over year.",
+      "tokens_in": 155,
+      "tokens_out": 35,
+      "finish_reason": null
+    }
+  }
+}

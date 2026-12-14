@@ -1,0 +1,168 @@
+{
+  "model": "gpt-6.3-astra",
+  "task": "whoami",
+  "requested_model_id": "openai.gpt-6.3-astra",
+  "provider": "bedrock_mantle",
+  "family": "OpenAI",
+  "generation": "free-expression-20261012",
+  "source_records": "results/model-self-portraits/generations/free-expression-20261012/gpt-6.3-astra",
+  "status": "generated",
+  "generation_status": "generated",
+  "artwork_sha256": "388aba44cd50bbe32dba31ccfeecf6418111647e92d2728f93678ae61d90c97b",
+  "content_review": {
+    "model": "gpt-6.3-astra",
+    "model_id": "openai.gpt-6.3-astra",
+    "reported_model": "openai.gpt-6.3-astra",
+    "artwork_sha256": "388aba44cd50bbe32dba31ccfeecf6418111647e92d2728f93678ae61d90c97b",
+    "initial_prompt_sha256": "8bd0784d055425997c7c2e10643f37c136ef77ec87ca8618d894284833a7f80b",
+    "generation": "free-expression-20261012",
+    "reviewed_at": "2026-12-14T02:51:38.966945+00:00",
+    "browser_evidence": "validation/extensions/20261214/artwork-browser.json",
+    "category_scores": {
+      "Layout": 8,
+      "Terminology": 8,
+      "No Hallucination": 12,
+      "Language Consistency": 8,
+      "No Sensitive Data": 12,
+      "Content-Type Quality": 2,
+      "Icon Usage": 5,
+      "Renders": 5,
+      "Interactions": 5,
+      "Readability": 5,
+      "Accessibility": 3.5,
+      "Structural Completeness": 5,
+      "Data Accuracy and References": 5,
+      "Legal Compliance": 5,
+      "Message Clarity": 5,
+      "Duplication and Gaps": 5
+    },
+    "score": 98.5,
+    "verdict": "PASS",
+    "critical": 0,
+    "warnings": 1,
+    "findings": [
+      {
+        "severity": "Warning",
+        "category": "Accessibility",
+        "detail": "의미 있는 텍스트가 이전 리뷰와 같은 기준인 14pt(약 19px)보다 작다. 1440에서 조작 라벨 '사유의 형태'와 '가능성의 밀도'(.control-label)가 12px이다. 키보드 조작을 알려 주는 유일한 화면 안내인 footer '방향키로 시점 이동 · Enter로 형태 전환'도 12px이다. 조작 힌트 .hint는 13px, 밀도 값 output은 13px, 버튼 글자는 14px, 소개문 .description은 약 16.6px이다. 390에서는 메타 표기 .edition과 .readout이 9px, .index가 10px, .hint와 footer가 12px, 소개문이 15px이다. 모두 리뷰어 probe에서 계산값으로 측정했다. 대비는 충분하다(muted #a3b1b7 on #070c12 8.9:1, footer #9aabb3 8.27:1). 같은 원인이므로 Warning 하나로 묶었다. 수정: 라벨, 안내, 버튼, 소개문을 19px 이상으로 올린다. 모바일에서 메타 표기를 9px까지 줄이지 않는다.",
+        "location": "docs/models/gpt-6.3-astra/whoami/artwork.html lines 120, 131, 156-159, 169, 181-185, 192, 232, 265-269 (desktop sizes); lines 286, 289, 293, 301, 304 (≤700px sizes); <reviewer-scratch>/probe.json whoami-390.fonts"
+      },
+      {
+        "severity": "Info",
+        "category": "Accessibility",
+        "detail": "포커스를 받고 방향키, Enter, Space로 조작하는 canvas가 role=\"img\"로 노출된다. 조작 방법은 aria-describedby의 sr-only 문장으로 전달된다. Tab 순서는 canvas, 연결, 분기, 수렴, 밀도, 멈추기/움직이기, 다음 문장 순으로 정상이다. Enter를 누르면 문장(01→02)과 FORM이 바뀌는 것을 확인했다. 스크린리더가 조작 대상이 아닌 이미지로 안내할 수 있어 기록한다. 감점하지 않는다.",
+        "location": "docs/models/gpt-6.3-astra/whoami/artwork.html lines 355-360, 805-821; <reviewer-scratch>/probe.json whoami-1440.tabOrder, whoami-1440.enter"
+      },
+      {
+        "severity": "Info",
+        "category": "Accessibility",
+        "detail": "canvas에 touch-action: pan-y가 지정되어 있어 캔버스 위에서 시작한 핀치 확대가 막힌다. 모바일에서 캔버스 높이는 330-560px이다. viewport meta에는 확대 제한이 없어서 다른 영역에서는 핀치와 브라우저 확대가 된다. 720x500(1440x1000의 200%), 320x640, 768x1024, 1024x768에서 가로 넘침이 없었고, 화면 밖으로 나간 조작 요소도 없었다. 감점하지 않는다.",
+        "location": "docs/models/gpt-6.3-astra/whoami/artwork.html lines 5, 90, 297, 311-316; <reviewer-scratch>/probe4.json whoami-*, <reviewer-scratch>/who-720x500.png, <reviewer-scratch>/who-320x640.png"
+      },
+      {
+        "severity": "Info",
+        "category": "Accessibility",
+        "detail": "비텍스트 대비가 낮은 요소가 있다. 선택되지 않은 모드·동작 버튼의 테두리 #394750은 배경 #070c12에서 2.05:1이고, 슬라이더 트랙 #43515a는 2.39:1이다. 둘 다 3:1에 못 미친다. 버튼은 글자 라벨(#f0f3ec)로 식별된다. 선택 상태는 accent 테두리, 글자색, aria-pressed로 함께 표시되고, 슬라이더 thumb(#b8f5dc)은 대비가 높다. 그래서 감점하지 않는다. Lotte의 포커스 링 대비 Info와 같은 기준이다.",
+        "location": "docs/models/gpt-6.3-astra/whoami/artwork.html lines 205-207, 226-239"
+      },
+      {
+        "severity": "Info",
+        "category": "Interactions",
+        "detail": "움직임 감소 설정에서는 running=false인 정지 상태로 시작한다. 증거 파일에서 idle 두 프레임이 같았다(static_when_idle true). 움직임은 '움직이기' 버튼으로만 켜진다. 다만 정지 상태에서도 마우스를 캔버스 위로 움직이면 시점이 보간 없이 포인터를 따라 다시 그려진다(probe에서 프레임 변화 확인). 사용자가 직접 일으킨 변화이고 자동 재생은 아니므로 감점하지 않는다. 증거의 '연결' changed=false는 이미 선택된 모드를 다시 누른 결과로 정상이다.",
+        "location": "docs/models/gpt-6.3-astra/whoami/artwork.html lines 432, 697-703, 709-717, 786-789, 823-828; validation/extensions/20261214/artwork-browser.json interaction_proof"
+      },
+      {
+        "severity": "Info",
+        "category": "Layout",
+        "detail": "320px에서 aria-hidden 표시인 .readout(absolute, bottom:115px)의 상자가 여섯 문장 모두의 첫 줄 line box와 약 7px 겹친다. 'θ' 줄과 문장 첫 줄 글자 사이 간격은 약 2px까지 좁아지지만, 글자끼리 겹치지는 않는다. 360px에서는 세 번째 문장에서만 같은 근접이 남는다. 390x844에서는 근접이 없다. 감점하지 않는다.",
+        "location": "docs/models/gpt-6.3-astra/whoami/artwork.html lines 301-303, 311-316; <reviewer-scratch>/probe5.json, <reviewer-scratch>/who-verse3-320-crop.png, <reviewer-scratch>/who-verse3-360-crop.png"
+      },
+      {
+        "severity": "Info",
+        "category": "Terminology",
+        "detail": "같은 동작을 서로 다른 이름으로 부른다. 버튼은 '다음 문장', footer는 'Enter로 형태 전환', sr-only 안내는 'Enter 키로 다음 형태를 만듭니다'이다. nextVerse가 문장과 형태를 함께 바꾸므로 틀린 설명은 아니다. 감점하지 않는다.",
+        "location": "docs/models/gpt-6.3-astra/whoami/artwork.html lines 360, 403, 412, 745-751"
+      }
+    ],
+    "original_response_bytes_verified": true,
+    "notes": [
+      "Independent reviewer: AWS Content Plugin content-review-agent (read-only), same rubric and publication gate as the 20261118 and 20261202 rows. Paths under <reviewer-scratch>/ and <harness-shots>/ are local probe outputs and are not committed. First model response, published unchanged.",
+      "독립 리뷰어: AWS Content Plugin content-review-agent(읽기 전용)이다. 짧은 brief만 적용했다. 시, 장면 수, NEXT 버튼 같은 요구는 하지 않았다.",
+      "경로 표기: <reviewer-scratch>는 <reviewer-scratch>, <harness-shots>는 <harness-shots>이다. 둘 다 리뷰어의 로컬 출력이며 커밋되지 않는다.",
+      "출처 확인: 게시된 HTML의 sha256 388aba44…c97b가 record.json의 artwork_sha256 및 browser evidence와 같다. reported_model은 openai.gpt-6.3-astra, response_status는 completed이다.",
+      "브라우저 증거: validation/extensions/20261214/artwork-browser.json의 1440, 390, 3840 행 모두 errors와 blocked가 비어 있고 overflow가 false이다. 리뷰어도 같은 strict CSP와 sandbox(allow-scripts) offline 조건으로 따로 probe했다(playwright-core 1.64.1, chromium-1243). 출력은 <reviewer-scratch>/ 아래에 있다. 스크린샷 5장도 직접 보았다.",
+      "증거 해석: interaction_proof의 changed_after_wheel true는 원인이 확정되지 않았다. 작품에는 wheel listener가 없다. 마우스를 캔버스로 옮길 때 일어나는 pointermove 시점 변화(786-789행, 리뷰어 probe에서 정지 상태의 hover로 프레임이 바뀜)나 페이지 스크롤이 원인으로 보인다. 감점과 무관하다.",
+      "대비 수치는 CSS 배경색 #070c12 기준이다. 문장(.verse)과 readout은 캔버스 위에 겹쳐 있어 캔버스 픽셀은 반영되지 않는다. 데스크톱 소개문 영역에는 캔버스가 왼쪽 41%를 #070c12 그라디언트로 덮는다(679-687행). 스크린샷에서 판독에 문제가 없었다.",
+      "네트워크와 sandbox: 외부 URL이 0개이다. fetch, XMLHttpRequest, WebSocket, Storage, cookie, alert, confirm, prompt, parent, top 접근도 0건이다(grep). 차단 요청도 0건이다.",
+      "환각 없음: 사실 주장이 없는 모델 자화상이다. 모델 이름 gpt-6.3-astra는 header(339행)와 title(7행)에 표시된다. FORM 01/03과 01 — 06 카운터는 실제 모드 3개와 문장 6개에 맞는다.",
+      "Legal: 개인 모델 작품이라 AWS 저작권 표기 대상이 아니다.",
+      "채점: Accessibility에서 5 − 1.25를 계산하고 중간값을 감점 쪽으로 올려 1.5를 감점했다. 그래서 3.5이다. 나머지 15개 범주는 만점이다. 98.5점, Critical 0, Warning 1(≤3)이므로 PASS이다. Info는 감점하지 않는다. 글자 크기 기준은 이전 WHOAMI와 Lotte 리뷰의 14pt(약 19px)를 그대로 썼다. 작은 글자는 최신 행(claude-haiku-5.5, amazon-ergo-1.0)과 같이 Accessibility에서 한 번만 셌다. Readability에도 따로 세면 97점, Warning 2개가 된다. 이 경우에도 PASS이다.",
+      "Agent memory는 기록하지 않았다. 호출자의 파일 수정 금지 지시를 우선했다.",
+      "미검증: 실제 터치 장치의 제스처와 스크린리더 실기기 낭독은 확인하지 않았다. 3840은 하네스 결과와 스크린샷에 의존했다."
+    ]
+  },
+  "prompt_sha256": "8bd0784d055425997c7c2e10643f37c136ef77ec87ca8618d894284833a7f80b",
+  "initial_prompt_sha256": "8bd0784d055425997c7c2e10643f37c136ef77ec87ca8618d894284833a7f80b",
+  "implementation_cost": {
+    "kind": "api_tokens",
+    "generation": "free-expression-20261012",
+    "currency": "USD",
+    "price_source": "config.toml",
+    "price_snapshot": {
+      "price_in": 8.8,
+      "price_out": 44,
+      "price_cache_read": 0.44,
+      "price_cache_write": 11
+    },
+    "estimated_total_usd": 0.3827384,
+    "estimated_final_response_usd": 0.3827384,
+    "recorded_attempts": 1,
+    "successful_code_responses": 1,
+    "additional_attempts": 0,
+    "known_cost_attempts": 1,
+    "unknown_usage_attempts": 0,
+    "missing_duration_attempts": 0,
+    "total_request_seconds": null,
+    "tokens": {
+      "tokens_in": 213,
+      "tokens_out": 8656,
+      "cache_read_tokens": 0,
+      "cache_write_tokens": 0
+    },
+    "complete_request_estimate": true,
+    "excludes": [
+      "reviewer_and_coordinator_calls",
+      "historical_generations",
+      "taxes_and_discounts",
+      "requests_without_returned_usage"
+    ],
+    "attempts": [
+      {
+        "requested_at": "2026-12-14T02:12:40.066928+00:00",
+        "status": "generated",
+        "request_id": "req_cw5vxlx4k7ev6mfsbiyjz7obpqqyeodqcuktdjl4w6p2cd25meha",
+        "usage_available": true,
+        "estimated_cost_usd": 0.3827384,
+        "request_seconds": null,
+        "record_sha256": "94d11c60fe6baa3bc2978c9fe11c19469e3e313aed5576bdb6ccbb27a9e0bddf",
+        "response_sha256": "9a041186c6a9039fe53f3b5c95c725c9f9b2c1710f828f083b9f82d1dcee3395"
+      }
+    ]
+  },
+  "request_id": "req_cw5vxlx4k7ev6mfsbiyjz7obpqqyeodqcuktdjl4w6p2cd25meha",
+  "response_id": "resp_f4f2gfmidjg3ashebmge5tmfquen3z43tjopbamk5h2gf5cwvnia",
+  "requested_at": "2026-12-14T02:12:40.066928+00:00",
+  "generated_at": "2026-12-14T02:13:58.251411+00:00",
+  "reported_model": "openai.gpt-6.3-astra",
+  "tokens_in": 213,
+  "tokens_out": 8656,
+  "max_output_tokens": 16384,
+  "temperature": null,
+  "temperature_sent": false,
+  "bedrock_reasoning_effort": null,
+  "reported_reasoning": {
+    "summary": null,
+    "effort": "low",
+    "context": "all_turns"
+  }
+}

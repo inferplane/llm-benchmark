@@ -1,0 +1,307 @@
+{
+  "_method": {
+    "harness": "offline Chromium; each artwork loaded with a strict CSP sandbox (allow-scripts) header; only the artwork and the pinned ../runtime/three-runtime.js served; all other requests and WebSockets blocked and listed in 'blocked'",
+    "viewports": [
+      [
+        1440,
+        1000
+      ],
+      [
+        390,
+        844
+      ],
+      [
+        3840,
+        2160
+      ]
+    ],
+    "note": "changes_after_controls/changed_after_canvas_drag in the viewport rows compare frames of possibly animating artworks and are not interaction proof; interaction_proof rows load with prefers-reduced-motion, confirm two idle frames are identical, and compare frames before and after each input.",
+    "artwork_sha256": {
+      "gpt-6.3-astra/whoami": "388aba44cd50bbe32dba31ccfeecf6418111647e92d2728f93678ae61d90c97b",
+      "gpt-6.3-astra/lotte-tower": "3def821867d2733f8eb14a51885f6a38fb5b63d6b0a0a3333539a32920733990"
+    }
+  },
+  "gpt-6.3-astra/whoami": [
+    {
+      "viewport": [
+        1440,
+        1000
+      ],
+      "errors": [],
+      "blocked": [],
+      "actions": [
+        "5 visible controls activated",
+        "canvas drag"
+      ],
+      "title": "가능성의 단면 — gpt-6.3-astra",
+      "canvas": 1,
+      "svg": 4,
+      "overflow": false,
+      "buttons": [
+        "연결",
+        "분기",
+        "수렴",
+        "멈추기",
+        "다음문장"
+      ],
+      "hasModel": true,
+      "textLength": 339,
+      "changes_after_controls": true,
+      "changed_after_canvas_drag": true,
+      "keyboard_focus": "BUTTON:연결"
+    },
+    {
+      "viewport": [
+        390,
+        844
+      ],
+      "errors": [],
+      "blocked": [],
+      "actions": [],
+      "title": "가능성의 단면 — gpt-6.3-astra",
+      "canvas": 1,
+      "svg": 4,
+      "overflow": false,
+      "buttons": [
+        "연결",
+        "분기",
+        "수렴",
+        "멈추기",
+        "다음문장"
+      ],
+      "hasModel": true,
+      "textLength": 338,
+      "mobile_controls_outside": []
+    },
+    {
+      "viewport": [
+        3840,
+        2160
+      ],
+      "errors": [],
+      "blocked": [],
+      "actions": [],
+      "title": "가능성의 단면 — gpt-6.3-astra",
+      "canvas": 1,
+      "svg": 4,
+      "overflow": false,
+      "buttons": [
+        "연결",
+        "분기",
+        "수렴",
+        "멈추기",
+        "다음문장"
+      ],
+      "hasModel": true,
+      "textLength": 339
+    },
+    {
+      "static_source_checks": {
+        "bytes": 26580,
+        "prefers_reduced_motion": true,
+        "external_urls_in_code": [],
+        "uses_runtime": false
+      }
+    },
+    {
+      "interaction_proof": {
+        "method": "fresh load with prefers-reduced-motion: reduce; no autoplay control activated",
+        "errors": [],
+        "static_when_idle": true,
+        "controls": [
+          {
+            "control": "연결",
+            "changed": false
+          },
+          {
+            "control": "분기",
+            "changed": true
+          },
+          {
+            "control": "수렴",
+            "changed": true
+          },
+          {
+            "control": "움직이기",
+            "changed": true
+          },
+          {
+            "control": "다음 문장",
+            "changed": true
+          }
+        ],
+        "changed_after_canvas_drag": true,
+        "changed_after_wheel": true
+      }
+    }
+  ],
+  "gpt-6.3-astra/lotte-tower": [
+    {
+      "viewport": [
+        1440,
+        1000
+      ],
+      "errors": [],
+      "blocked": [],
+      "actions": [
+        "6 visible controls activated",
+        "canvas drag"
+      ],
+      "title": "롯데월드타워 — 형태의 설계",
+      "canvas": 1,
+      "svg": 9,
+      "overflow": false,
+      "buttons": [
+        "배치도",
+        "기준층평면",
+        "입면도",
+        "단면도",
+        "선택단계",
+        "완성모델",
+        "+",
+        "−",
+        "",
+        "",
+        "←",
+        "→",
+        "01/05기본매스높이와밑면의비례를정합니다.",
+        "02/05점진적축소상부의평면을작게줄입니다.",
+        "03/05곡선다듬기모서리와수직윤곽을부드럽게잇습니다.",
+        "04/05층과외피수평분할과세로결을더합니다.",
+        "05/05외피와정상부가늘게갈라지는정상부를완성합니다."
+      ],
+      "hasModel": true,
+      "textLength": 1775,
+      "changes_after_controls": true,
+      "changed_after_canvas_drag": true,
+      "keyboard_focus": "BUTTON:선택 단계"
+    },
+    {
+      "viewport": [
+        390,
+        844
+      ],
+      "errors": [],
+      "blocked": [],
+      "actions": [],
+      "title": "롯데월드타워 — 형태의 설계",
+      "canvas": 1,
+      "svg": 9,
+      "overflow": false,
+      "buttons": [
+        "배치도",
+        "기준층평면",
+        "입면도",
+        "단면도",
+        "선택단계",
+        "완성모델",
+        "+",
+        "−",
+        "",
+        "",
+        "←",
+        "→",
+        "01/05기본매스높이와밑면의비례를정합니다.",
+        "02/05점진적축소상부의평면을작게줄입니다.",
+        "03/05곡선다듬기모서리와수직윤곽을부드럽게잇습니다.",
+        "04/05층과외피수평분할과세로결을더합니다.",
+        "05/05외피와정상부가늘게갈라지는정상부를완성합니다."
+      ],
+      "hasModel": true,
+      "textLength": 1775,
+      "mobile_controls_outside": [
+        "03 / 05\n곡선 다듬기\n\n모서리와 수직 윤곽을 부드럽게 잇습니다.",
+        "04 / 05\n층과 외피\n\n수평 분할과 세로 결을 더합니다.",
+        "05 / 05\n외피와 정상부\n\n가늘게 갈라지는 정상부를 완성합니다."
+      ]
+    },
+    {
+      "viewport": [
+        3840,
+        2160
+      ],
+      "errors": [],
+      "blocked": [],
+      "actions": [],
+      "title": "롯데월드타워 — 형태의 설계",
+      "canvas": 1,
+      "svg": 9,
+      "overflow": false,
+      "buttons": [
+        "배치도",
+        "기준층평면",
+        "입면도",
+        "단면도",
+        "선택단계",
+        "완성모델",
+        "+",
+        "−",
+        "",
+        "",
+        "←",
+        "→",
+        "01/05기본매스높이와밑면의비례를정합니다.",
+        "02/05점진적축소상부의평면을작게줄입니다.",
+        "03/05곡선다듬기모서리와수직윤곽을부드럽게잇습니다.",
+        "04/05층과외피수평분할과세로결을더합니다.",
+        "05/05외피와정상부가늘게갈라지는정상부를완성합니다."
+      ],
+      "hasModel": true,
+      "textLength": 1775
+    },
+    {
+      "static_source_checks": {
+        "bytes": 40212,
+        "prefers_reduced_motion": true,
+        "external_urls_in_code": [
+          "href=\"https://www.kpf.com/project/lotte-world-tower",
+          "href=\"https://www.lera.com/lotte-world-tower"
+        ],
+        "uses_runtime": true
+      }
+    },
+    {
+      "interaction_proof": {
+        "method": "fresh load with prefers-reduced-motion: reduce; no autoplay control activated",
+        "errors": [],
+        "static_when_idle": true,
+        "controls": [
+          {
+            "control": "배치도",
+            "changed": true
+          },
+          {
+            "control": "기준층 평면",
+            "changed": true
+          },
+          {
+            "control": "입면도",
+            "changed": true
+          },
+          {
+            "control": "단면도",
+            "changed": true
+          },
+          {
+            "control": "선택 단계",
+            "changed": true
+          },
+          {
+            "control": "완성 모델",
+            "changed": true
+          },
+          {
+            "control": "+",
+            "changed": true
+          },
+          {
+            "control": "−",
+            "changed": true
+          }
+        ],
+        "changed_after_canvas_drag": true,
+        "changed_after_wheel": true
+      }
+    }
+  ]
+}

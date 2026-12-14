@@ -1,0 +1,16 @@
+{
+  "currency": "USD",
+  "returned_usage_estimate": 307.4743,
+  "breakdown": {
+    "ko": 20.8938,
+    "en": 17.8598,
+    "finqa": 0.3502,
+    "tatqa": 1.3243,
+    "judges": 265.4182,
+    "artwork": 0.9492,
+    "line_art": 0.6759,
+    "preflight": 0.0029
+  },
+  "grader_attempts_without_returned_usage": 1,
+  "note": "Returned token usage at the frozen rates. judges = KO, EN and EN judge2 sets plus the primary astra-6.2 + fable-5.2 regrade; line_art = generation $0.5559 plus the logged judge spend ($0.12). Candidate calls ran on a separate AWS account (GPT-6.3 Astra is enabled only there); judges ran on the default account. Failed grading attempts with no usage counters, off-tag pre-freeze probes, tax and private discounts are excluded. This is not an invoice."
+}

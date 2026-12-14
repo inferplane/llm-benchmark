@@ -1,0 +1,30 @@
+{
+  "model": "gpt-6.3-astra",
+  "model_id": "openai.gpt-6.3-astra",
+  "api": "bedrock_mantle",
+  "generation": "lotte-tower-models-20261013",
+  "requested_at": "2026-12-14T02:08:26.695628+00:00",
+  "prompt_sha256": "82a215df611b6e45a5e0e502c41365874e3e5e3b973edef0e8be61d1077aa5e7",
+  "max_output_tokens": 16384,
+  "temperature": null,
+  "temperature_sent": false,
+  "bedrock_reasoning_effort": null,
+  "art_thinking_disabled_requested": false,
+  "stream_response": false,
+  "tokens_in": 659,
+  "tokens_out": 12742,
+  "response_status": "completed",
+  "http_status": 200,
+  "reported_model": "openai.gpt-6.3-astra",
+  "reported_reasoning": {
+    "summary": null,
+    "effort": "low",
+    "context": "all_turns"
+  },
+  "reasoning_tokens": 0,
+  "request_id": "req_vetfnl5wd54rnred3mdjwcc2so4d33phcpeowq3du6i5vevrzjwq",
+  "response_id": "resp_ki67e4lid6ogsbpsu6h4s2a5dlc6qtjaj7xamvaym5kb4cmldz7q",
+  "status": "generated",
+  "generated_at": "2026-12-14T02:10:35.578681+00:00",
+  "artwork_sha256": "3def821867d2733f8eb14a51885f6a38fb5b63d6b0a0a3333539a32920733990"
+}

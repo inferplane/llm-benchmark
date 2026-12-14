@@ -1,0 +1,35 @@
+{
+  "model": "gpt-6.3-astra",
+  "model_id": "openai.gpt-6.3-astra",
+  "subject": "seoul-skyline",
+  "generation": "line-art-20261204-g63",
+  "requested_at": "2026-12-14T02:10:36.882503+00:00",
+  "prompt_sha256": "e452c9bc82ce22a54213eb694b2c59d4498583cc06bb1ea4decf43cd8e72a035",
+  "api": "bedrock_mantle",
+  "reasoning_effort": "low",
+  "temperature": null,
+  "max_output_tokens": 8192,
+  "prices": {
+    "price_in": 8.8,
+    "price_out": 44,
+    "price_cache_read": 0.44,
+    "price_cache_write": 11
+  },
+  "attempts": 1,
+  "tokens_in": 443,
+  "tokens_out": 6148,
+  "response_status": "completed",
+  "http_status": 200,
+  "reported_model": "openai.gpt-6.3-astra",
+  "reported_reasoning": {
+    "summary": null,
+    "effort": "low",
+    "context": "all_turns"
+  },
+  "reasoning_tokens": 0,
+  "request_id": "req_oowyr7qcyrlhf467banfeqsqlzhmc4padet3eb55rfuogqkidccq",
+  "response_id": "resp_acjbazdqdhrqqhkxr4ckhdj7aruc54gbnthepqcexbwemptl4sja",
+  "status": "generated",
+  "generated_at": "2026-12-14T02:11:46.182960+00:00",
+  "truncated": false
+}

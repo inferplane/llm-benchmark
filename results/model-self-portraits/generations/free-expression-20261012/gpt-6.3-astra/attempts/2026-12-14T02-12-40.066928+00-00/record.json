@@ -1,0 +1,30 @@
+{
+  "model": "gpt-6.3-astra",
+  "model_id": "openai.gpt-6.3-astra",
+  "api": "bedrock_mantle",
+  "generation": "free-expression-20261012",
+  "requested_at": "2026-12-14T02:12:40.066928+00:00",
+  "prompt_sha256": "8bd0784d055425997c7c2e10643f37c136ef77ec87ca8618d894284833a7f80b",
+  "max_output_tokens": 16384,
+  "temperature": null,
+  "temperature_sent": false,
+  "bedrock_reasoning_effort": null,
+  "art_thinking_disabled_requested": false,
+  "stream_response": true,
+  "tokens_in": 213,
+  "tokens_out": 8656,
+  "response_status": "completed",
+  "http_status": 200,
+  "reported_model": "openai.gpt-6.3-astra",
+  "reported_reasoning": {
+    "summary": null,
+    "effort": "low",
+    "context": "all_turns"
+  },
+  "reasoning_tokens": 0,
+  "request_id": "req_cw5vxlx4k7ev6mfsbiyjz7obpqqyeodqcuktdjl4w6p2cd25meha",
+  "response_id": "resp_f4f2gfmidjg3ashebmge5tmfquen3z43tjopbamk5h2gf5cwvnia",
+  "status": "generated",
+  "generated_at": "2026-12-14T02:13:58.251411+00:00",
+  "artwork_sha256": "388aba44cd50bbe32dba31ccfeecf6418111647e92d2728f93678ae61d90c97b"
+}

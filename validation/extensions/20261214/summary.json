@@ -1,0 +1,60 @@
+{
+  "tag": "20261214",
+  "models": {
+    "gpt-6.3-astra": {
+      "ko": {
+        "segments": 3300,
+        "successful": 3300,
+        "judge_overall": 4.932,
+        "cost_total_usd": 20.8938,
+        "capped": 0
+      },
+      "en": {
+        "segments": 3080,
+        "successful": 3080,
+        "judge_overall": 4.948,
+        "cost_total_usd": 17.8598,
+        "capped": 0
+      },
+      "en2": {
+        "segments": 3080,
+        "successful": 3080,
+        "judge_overall": 4.96,
+        "cost_total_usd": 17.8598,
+        "capped": 0
+      },
+      "qa": {
+        "correct": 20,
+        "questions": 20,
+        "cost_usd": 0.3502
+      },
+      "tatqa": {
+        "exact_match": 0.795,
+        "f1": 0.88715,
+        "cost_usd": 1.3243
+      },
+      "ko_primary": {
+        "judge_overall": 4.913
+      },
+      "en_primary": {
+        "judge_overall": 4.944
+      }
+    }
+  },
+  "judge_cost_usd": {
+    "ko": 68.0341,
+    "en": 52.9636,
+    "en2": 56.0852,
+    "ko_primary": 46.6902,
+    "en_primary": 41.6451
+  },
+  "published": [
+    "docs/results/integrated-2026-12-14.json",
+    "docs/results/en-pivot-20261214.json",
+    "docs/results/en-pivot-20261214-judge2.json",
+    "docs/finqa-results/finqa-ext-20261214.json",
+    "docs/tatqa-results/tatqa-api-200-20261214.json",
+    "docs/results/ko-astra62-fable52-2026-12-14.json",
+    "docs/results/en-astra62-fable52-20261214.json"
+  ]
+}

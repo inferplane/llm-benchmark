@@ -1,0 +1,26 @@
+{
+  "translations_sha256": "1e36d3c95385b84077b0139fac703d78ee427e3ae4a90e00019fa6efcbab00f9",
+  "contract_sha256": "8b5fc66f5d57254b76fa0099da44975255b8f2142db88350e6b78fc51d511b37",
+  "judges": [
+    {
+      "name": "sol",
+      "api": "bedrock_mantle",
+      "model_id": "openai.gpt-5.6-sol",
+      "mantle_region": "us-east-1",
+      "price_in": 5.0,
+      "price_out": 30.0
+    },
+    {
+      "name": "fable-5",
+      "api": "bedrock",
+      "model_id": "us.anthropic.claude-fable-5",
+      "price_in": 10.0,
+      "price_out": 50.0,
+      "fallback_name": "fable-5-fallback",
+      "fallback_model_id": "us.anthropic.claude-opus-4-8",
+      "fallback_price_in": 5.0,
+      "fallback_price_out": 25.0
+    }
+  ],
+  "candidate_regenerated": false
+}

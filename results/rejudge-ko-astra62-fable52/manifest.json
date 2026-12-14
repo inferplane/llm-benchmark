@@ -40,9 +40,9 @@
     }
   ],
   "base_report": {
-    "path": "docs/results/integrated-2026-12-02.json",
-    "sha256": "4c46ecc343b4b86c2c5916092fee46d688f380a994f1e150d37197d3db9b225a",
-    "run_id": "integrated-2026-12-02"
+    "path": "docs/results/integrated-2026-12-14.json",
+    "sha256": "37eb31a7adbfecae7a021d2fbca838d9a16781b588c5fb8547b4a6f008fcb0e1",
+    "run_id": "integrated-2026-12-14"
   },
   "dataset_sha256": "fdcd71a74faded38f4060b0521d8918b896bca0dedb60cae4bc44ced66d09583",
   "dataset_segments": 3300,
@@ -70,6 +70,12 @@
       "translations_sha256": "edb206f38f187d5ed81aee04f05931be547775147293cc182cc7ff334480c1af",
       "models": [
         "amazon-ergo-1.0"
+      ]
+    },
+    "bedrock-ext-20261214": {
+      "translations_sha256": "1e36d3c95385b84077b0139fac703d78ee427e3ae4a90e00019fa6efcbab00f9",
+      "models": [
+        "gpt-6.3-astra"
       ]
     },
     "bedrock-gpt-6-luna-20260925": {
@@ -131,6 +137,20 @@
     }
   },
   "candidate_regenerated": false,
-  "rows": 122100,
-  "returned": 122086
+  "rows": 125400,
+  "returned": 125386,
+  "base_history": [
+    {
+      "path": "docs/results/integrated-2026-12-02.json",
+      "sha256": "4c46ecc343b4b86c2c5916092fee46d688f380a994f1e150d37197d3db9b225a",
+      "run_id": "integrated-2026-12-02",
+      "extended_at": "2026-12-14T02:14:57.748830+00:00"
+    },
+    {
+      "path": "docs/results/integrated-2026-12-14.json",
+      "sha256": "36a526a7d3de61f97fc745d2f04c222ebf76651e0f6e2e295a591f0f6d93e216",
+      "run_id": "integrated-2026-12-14",
+      "extended_at": "2026-12-14T02:53:44.812897+00:00"
+    }
+  ]
 }

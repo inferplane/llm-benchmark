@@ -1,6 +1,10 @@
 {
-  "latest": "tatqa-api-200-20261202",
+  "latest": "tatqa-api-200-20261214",
   "runs": [
+    {
+      "id": "tatqa-api-200-20261214",
+      "label": "tatqa-api-200-20261214"
+    },
     {
       "id": "tatqa-api-200-20261202",
       "label": "tatqa-api-200-20261202"

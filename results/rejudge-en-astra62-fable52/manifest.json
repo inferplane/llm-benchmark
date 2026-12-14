@@ -40,9 +40,9 @@
     }
   ],
   "base_report": {
-    "path": "docs/results/en-pivot-20261202-judge2.json",
-    "sha256": "9df0060122124e4292c26a2ba065b5e48acdd2343fd4f5d0cf73cf20940defe8",
-    "run_id": "en-pivot-20261202-judge2"
+    "path": "docs/results/en-pivot-20261214-judge2.json",
+    "sha256": "95769e8c4f2236a8e1850f63134a370287288b39b6b864648045332b8a0c8782",
+    "run_id": "en-pivot-20261214-judge2"
   },
   "dataset_sha256": "cf760229e611209b4e8a4424f5b315ee0c5b1cb5a85a57fcf3dedc4df197abf9",
   "dataset_segments": 3080,
@@ -110,6 +110,12 @@
         "amazon-ergo-1.0"
       ]
     },
+    "en-pivot-ext-20261214": {
+      "translations_sha256": "0b68fba6aa2984a3fcdf8d6a2eb97266c85653676275eac52c76e609fd3f9af0",
+      "models": [
+        "gpt-6.3-astra"
+      ]
+    },
     "en-pivot-gpt-6.1-terra-20261027": {
       "translations_sha256": "0002c2a356e701f35f3c1edd462374b8276da76dfb19f2cbcb81570ea215ee71",
       "models": [
@@ -118,6 +124,20 @@
     }
   },
   "candidate_regenerated": false,
-  "rows": 135520,
-  "returned": 135502
+  "rows": 138600,
+  "returned": 138582,
+  "base_history": [
+    {
+      "path": "docs/results/en-pivot-20261202-judge2.json",
+      "sha256": "9df0060122124e4292c26a2ba065b5e48acdd2343fd4f5d0cf73cf20940defe8",
+      "run_id": "en-pivot-20261202-judge2",
+      "extended_at": "2026-12-14T02:21:49.453042+00:00"
+    },
+    {
+      "path": "docs/results/en-pivot-20261214-judge2.json",
+      "sha256": "dfc0dab77beb1d30b08fa25e90bf0d7d54d873d9f7d205d389ce0638609a8d6d",
+      "run_id": "en-pivot-20261214-judge2",
+      "extended_at": "2026-12-14T02:54:26.058198+00:00"
+    }
+  ]
 }

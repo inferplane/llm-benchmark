@@ -6206,6 +6206,387 @@
     }
   },
   {
+    "model": "gpt-6.3-astra",
+    "requested_model_id": "openai.gpt-6.3-astra",
+    "family": "OpenAI",
+    "tasks": {
+      "whoami": {
+        "model": "gpt-6.3-astra",
+        "task": "whoami",
+        "requested_model_id": "openai.gpt-6.3-astra",
+        "provider": "bedrock_mantle",
+        "family": "OpenAI",
+        "generation": "free-expression-20261012",
+        "source_records": "results/model-self-portraits/generations/free-expression-20261012/gpt-6.3-astra",
+        "status": "generated",
+        "generation_status": "generated",
+        "artwork_sha256": "388aba44cd50bbe32dba31ccfeecf6418111647e92d2728f93678ae61d90c97b",
+        "content_review": {
+          "model": "gpt-6.3-astra",
+          "model_id": "openai.gpt-6.3-astra",
+          "reported_model": "openai.gpt-6.3-astra",
+          "artwork_sha256": "388aba44cd50bbe32dba31ccfeecf6418111647e92d2728f93678ae61d90c97b",
+          "initial_prompt_sha256": "8bd0784d055425997c7c2e10643f37c136ef77ec87ca8618d894284833a7f80b",
+          "generation": "free-expression-20261012",
+          "reviewed_at": "2026-12-14T02:51:38.966945+00:00",
+          "browser_evidence": "validation/extensions/20261214/artwork-browser.json",
+          "category_scores": {
+            "Layout": 8,
+            "Terminology": 8,
+            "No Hallucination": 12,
+            "Language Consistency": 8,
+            "No Sensitive Data": 12,
+            "Content-Type Quality": 2,
+            "Icon Usage": 5,
+            "Renders": 5,
+            "Interactions": 5,
+            "Readability": 5,
+            "Accessibility": 3.5,
+            "Structural Completeness": 5,
+            "Data Accuracy and References": 5,
+            "Legal Compliance": 5,
+            "Message Clarity": 5,
+            "Duplication and Gaps": 5
+          },
+          "score": 98.5,
+          "verdict": "PASS",
+          "critical": 0,
+          "warnings": 1,
+          "findings": [
+            {
+              "severity": "Warning",
+              "category": "Accessibility",
+              "detail": "의미 있는 텍스트가 이전 리뷰와 같은 기준인 14pt(약 19px)보다 작다. 1440에서 조작 라벨 '사유의 형태'와 '가능성의 밀도'(.control-label)가 12px이다. 키보드 조작을 알려 주는 유일한 화면 안내인 footer '방향키로 시점 이동 · Enter로 형태 전환'도 12px이다. 조작 힌트 .hint는 13px, 밀도 값 output은 13px, 버튼 글자는 14px, 소개문 .description은 약 16.6px이다. 390에서는 메타 표기 .edition과 .readout이 9px, .index가 10px, .hint와 footer가 12px, 소개문이 15px이다. 모두 리뷰어 probe에서 계산값으로 측정했다. 대비는 충분하다(muted #a3b1b7 on #070c12 8.9:1, footer #9aabb3 8.27:1). 같은 원인이므로 Warning 하나로 묶었다. 수정: 라벨, 안내, 버튼, 소개문을 19px 이상으로 올린다. 모바일에서 메타 표기를 9px까지 줄이지 않는다.",
+              "location": "docs/models/gpt-6.3-astra/whoami/artwork.html lines 120, 131, 156-159, 169, 181-185, 192, 232, 265-269 (desktop sizes); lines 286, 289, 293, 301, 304 (≤700px sizes); <reviewer-scratch>/probe.json whoami-390.fonts"
+            },
+            {
+              "severity": "Info",
+              "category": "Accessibility",
+              "detail": "포커스를 받고 방향키, Enter, Space로 조작하는 canvas가 role=\"img\"로 노출된다. 조작 방법은 aria-describedby의 sr-only 문장으로 전달된다. Tab 순서는 canvas, 연결, 분기, 수렴, 밀도, 멈추기/움직이기, 다음 문장 순으로 정상이다. Enter를 누르면 문장(01→02)과 FORM이 바뀌는 것을 확인했다. 스크린리더가 조작 대상이 아닌 이미지로 안내할 수 있어 기록한다. 감점하지 않는다.",
+              "location": "docs/models/gpt-6.3-astra/whoami/artwork.html lines 355-360, 805-821; <reviewer-scratch>/probe.json whoami-1440.tabOrder, whoami-1440.enter"
+            },
+            {
+              "severity": "Info",
+              "category": "Accessibility",
+              "detail": "canvas에 touch-action: pan-y가 지정되어 있어 캔버스 위에서 시작한 핀치 확대가 막힌다. 모바일에서 캔버스 높이는 330-560px이다. viewport meta에는 확대 제한이 없어서 다른 영역에서는 핀치와 브라우저 확대가 된다. 720x500(1440x1000의 200%), 320x640, 768x1024, 1024x768에서 가로 넘침이 없었고, 화면 밖으로 나간 조작 요소도 없었다. 감점하지 않는다.",
+              "location": "docs/models/gpt-6.3-astra/whoami/artwork.html lines 5, 90, 297, 311-316; <reviewer-scratch>/probe4.json whoami-*, <reviewer-scratch>/who-720x500.png, <reviewer-scratch>/who-320x640.png"
+            },
+            {
+              "severity": "Info",
+              "category": "Accessibility",
+              "detail": "비텍스트 대비가 낮은 요소가 있다. 선택되지 않은 모드·동작 버튼의 테두리 #394750은 배경 #070c12에서 2.05:1이고, 슬라이더 트랙 #43515a는 2.39:1이다. 둘 다 3:1에 못 미친다. 버튼은 글자 라벨(#f0f3ec)로 식별된다. 선택 상태는 accent 테두리, 글자색, aria-pressed로 함께 표시되고, 슬라이더 thumb(#b8f5dc)은 대비가 높다. 그래서 감점하지 않는다. Lotte의 포커스 링 대비 Info와 같은 기준이다.",
+              "location": "docs/models/gpt-6.3-astra/whoami/artwork.html lines 205-207, 226-239"
+            },
+            {
+              "severity": "Info",
+              "category": "Interactions",
+              "detail": "움직임 감소 설정에서는 running=false인 정지 상태로 시작한다. 증거 파일에서 idle 두 프레임이 같았다(static_when_idle true). 움직임은 '움직이기' 버튼으로만 켜진다. 다만 정지 상태에서도 마우스를 캔버스 위로 움직이면 시점이 보간 없이 포인터를 따라 다시 그려진다(probe에서 프레임 변화 확인). 사용자가 직접 일으킨 변화이고 자동 재생은 아니므로 감점하지 않는다. 증거의 '연결' changed=false는 이미 선택된 모드를 다시 누른 결과로 정상이다.",
+              "location": "docs/models/gpt-6.3-astra/whoami/artwork.html lines 432, 697-703, 709-717, 786-789, 823-828; validation/extensions/20261214/artwork-browser.json interaction_proof"
+            },
+            {
+              "severity": "Info",
+              "category": "Layout",
+              "detail": "320px에서 aria-hidden 표시인 .readout(absolute, bottom:115px)의 상자가 여섯 문장 모두의 첫 줄 line box와 약 7px 겹친다. 'θ' 줄과 문장 첫 줄 글자 사이 간격은 약 2px까지 좁아지지만, 글자끼리 겹치지는 않는다. 360px에서는 세 번째 문장에서만 같은 근접이 남는다. 390x844에서는 근접이 없다. 감점하지 않는다.",
+              "location": "docs/models/gpt-6.3-astra/whoami/artwork.html lines 301-303, 311-316; <reviewer-scratch>/probe5.json, <reviewer-scratch>/who-verse3-320-crop.png, <reviewer-scratch>/who-verse3-360-crop.png"
+            },
+            {
+              "severity": "Info",
+              "category": "Terminology",
+              "detail": "같은 동작을 서로 다른 이름으로 부른다. 버튼은 '다음 문장', footer는 'Enter로 형태 전환', sr-only 안내는 'Enter 키로 다음 형태를 만듭니다'이다. nextVerse가 문장과 형태를 함께 바꾸므로 틀린 설명은 아니다. 감점하지 않는다.",
+              "location": "docs/models/gpt-6.3-astra/whoami/artwork.html lines 360, 403, 412, 745-751"
+            }
+          ],
+          "original_response_bytes_verified": true,
+          "notes": [
+            "Independent reviewer: AWS Content Plugin content-review-agent (read-only), same rubric and publication gate as the 20261118 and 20261202 rows. Paths under <reviewer-scratch>/ and <harness-shots>/ are local probe outputs and are not committed. First model response, published unchanged.",
+            "독립 리뷰어: AWS Content Plugin content-review-agent(읽기 전용)이다. 짧은 brief만 적용했다. 시, 장면 수, NEXT 버튼 같은 요구는 하지 않았다.",
+            "경로 표기: <reviewer-scratch>는 <reviewer-scratch>, <harness-shots>는 <harness-shots>이다. 둘 다 리뷰어의 로컬 출력이며 커밋되지 않는다.",
+            "출처 확인: 게시된 HTML의 sha256 388aba44…c97b가 record.json의 artwork_sha256 및 browser evidence와 같다. reported_model은 openai.gpt-6.3-astra, response_status는 completed이다.",
+            "브라우저 증거: validation/extensions/20261214/artwork-browser.json의 1440, 390, 3840 행 모두 errors와 blocked가 비어 있고 overflow가 false이다. 리뷰어도 같은 strict CSP와 sandbox(allow-scripts) offline 조건으로 따로 probe했다(playwright-core 1.64.1, chromium-1243). 출력은 <reviewer-scratch>/ 아래에 있다. 스크린샷 5장도 직접 보았다.",
+            "증거 해석: interaction_proof의 changed_after_wheel true는 원인이 확정되지 않았다. 작품에는 wheel listener가 없다. 마우스를 캔버스로 옮길 때 일어나는 pointermove 시점 변화(786-789행, 리뷰어 probe에서 정지 상태의 hover로 프레임이 바뀜)나 페이지 스크롤이 원인으로 보인다. 감점과 무관하다.",
+            "대비 수치는 CSS 배경색 #070c12 기준이다. 문장(.verse)과 readout은 캔버스 위에 겹쳐 있어 캔버스 픽셀은 반영되지 않는다. 데스크톱 소개문 영역에는 캔버스가 왼쪽 41%를 #070c12 그라디언트로 덮는다(679-687행). 스크린샷에서 판독에 문제가 없었다.",
+            "네트워크와 sandbox: 외부 URL이 0개이다. fetch, XMLHttpRequest, WebSocket, Storage, cookie, alert, confirm, prompt, parent, top 접근도 0건이다(grep). 차단 요청도 0건이다.",
+            "환각 없음: 사실 주장이 없는 모델 자화상이다. 모델 이름 gpt-6.3-astra는 header(339행)와 title(7행)에 표시된다. FORM 01/03과 01 — 06 카운터는 실제 모드 3개와 문장 6개에 맞는다.",
+            "Legal: 개인 모델 작품이라 AWS 저작권 표기 대상이 아니다.",
+            "채점: Accessibility에서 5 − 1.25를 계산하고 중간값을 감점 쪽으로 올려 1.5를 감점했다. 그래서 3.5이다. 나머지 15개 범주는 만점이다. 98.5점, Critical 0, Warning 1(≤3)이므로 PASS이다. Info는 감점하지 않는다. 글자 크기 기준은 이전 WHOAMI와 Lotte 리뷰의 14pt(약 19px)를 그대로 썼다. 작은 글자는 최신 행(claude-haiku-5.5, amazon-ergo-1.0)과 같이 Accessibility에서 한 번만 셌다. Readability에도 따로 세면 97점, Warning 2개가 된다. 이 경우에도 PASS이다.",
+            "Agent memory는 기록하지 않았다. 호출자의 파일 수정 금지 지시를 우선했다.",
+            "미검증: 실제 터치 장치의 제스처와 스크린리더 실기기 낭독은 확인하지 않았다. 3840은 하네스 결과와 스크린샷에 의존했다."
+          ]
+        },
+        "prompt_sha256": "8bd0784d055425997c7c2e10643f37c136ef77ec87ca8618d894284833a7f80b",
+        "initial_prompt_sha256": "8bd0784d055425997c7c2e10643f37c136ef77ec87ca8618d894284833a7f80b",
+        "implementation_cost": {
+          "kind": "api_tokens",
+          "generation": "free-expression-20261012",
+          "currency": "USD",
+          "price_source": "config.toml",
+          "price_snapshot": {
+            "price_in": 8.8,
+            "price_out": 44,
+            "price_cache_read": 0.44,
+            "price_cache_write": 11
+          },
+          "estimated_total_usd": 0.3827384,
+          "estimated_final_response_usd": 0.3827384,
+          "recorded_attempts": 1,
+          "successful_code_responses": 1,
+          "additional_attempts": 0,
+          "known_cost_attempts": 1,
+          "unknown_usage_attempts": 0,
+          "missing_duration_attempts": 0,
+          "total_request_seconds": null,
+          "tokens": {
+            "tokens_in": 213,
+            "tokens_out": 8656,
+            "cache_read_tokens": 0,
+            "cache_write_tokens": 0
+          },
+          "complete_request_estimate": true,
+          "excludes": [
+            "reviewer_and_coordinator_calls",
+            "historical_generations",
+            "taxes_and_discounts",
+            "requests_without_returned_usage"
+          ],
+          "attempts": [
+            {
+              "requested_at": "2026-12-14T02:12:40.066928+00:00",
+              "status": "generated",
+              "request_id": "req_cw5vxlx4k7ev6mfsbiyjz7obpqqyeodqcuktdjl4w6p2cd25meha",
+              "usage_available": true,
+              "estimated_cost_usd": 0.3827384,
+              "request_seconds": null,
+              "record_sha256": "94d11c60fe6baa3bc2978c9fe11c19469e3e313aed5576bdb6ccbb27a9e0bddf",
+              "response_sha256": "9a041186c6a9039fe53f3b5c95c725c9f9b2c1710f828f083b9f82d1dcee3395"
+            }
+          ]
+        },
+        "request_id": "req_cw5vxlx4k7ev6mfsbiyjz7obpqqyeodqcuktdjl4w6p2cd25meha",
+        "response_id": "resp_f4f2gfmidjg3ashebmge5tmfquen3z43tjopbamk5h2gf5cwvnia",
+        "requested_at": "2026-12-14T02:12:40.066928+00:00",
+        "generated_at": "2026-12-14T02:13:58.251411+00:00",
+        "reported_model": "openai.gpt-6.3-astra",
+        "tokens_in": 213,
+        "tokens_out": 8656,
+        "max_output_tokens": 16384,
+        "temperature": null,
+        "temperature_sent": false,
+        "bedrock_reasoning_effort": null,
+        "reported_reasoning": {
+          "summary": null,
+          "effort": "low",
+          "context": "all_turns"
+        }
+      },
+      "lotte-tower": {
+        "model": "gpt-6.3-astra",
+        "task": "lotte-tower",
+        "requested_model_id": "openai.gpt-6.3-astra",
+        "provider": "bedrock_mantle",
+        "family": "OpenAI",
+        "generation": "lotte-tower-models-20261013",
+        "source_records": "results/model-lotte-towers/lotte-tower-models-20261013/gpt-6.3-astra",
+        "status": "generated",
+        "generation_status": "generated",
+        "artwork_sha256": "3def821867d2733f8eb14a51885f6a38fb5b63d6b0a0a3333539a32920733990",
+        "content_review": {
+          "model": "gpt-6.3-astra",
+          "model_id": "openai.gpt-6.3-astra",
+          "reported_model": "openai.gpt-6.3-astra",
+          "artwork_sha256": "3def821867d2733f8eb14a51885f6a38fb5b63d6b0a0a3333539a32920733990",
+          "initial_prompt_sha256": "82a215df611b6e45a5e0e502c41365874e3e5e3b973edef0e8be61d1077aa5e7",
+          "generation": "lotte-tower-models-20261013",
+          "reviewed_at": "2026-12-14T02:51:38.966945+00:00",
+          "browser_evidence": "validation/extensions/20261214/artwork-browser.json",
+          "category_scores": {
+            "Layout": 6,
+            "Terminology": 8,
+            "No Hallucination": 12,
+            "Language Consistency": 8,
+            "No Sensitive Data": 12,
+            "Content-Type Quality": 2,
+            "Icon Usage": 5,
+            "Renders": 5,
+            "Interactions": 5,
+            "Readability": 5,
+            "Accessibility": 3.5,
+            "Structural Completeness": 5,
+            "Data Accuracy and References": 5,
+            "Legal Compliance": 5,
+            "Message Clarity": 5,
+            "Duplication and Gaps": 5
+          },
+          "score": 96.5,
+          "verdict": "PASS",
+          "critical": 0,
+          "warnings": 2,
+          "findings": [
+            {
+              "severity": "Warning",
+              "category": "Layout",
+              "detail": "도면 라벨을 선이 관통한다. 원인은 고정 좌표 라벨과 선의 충돌 하나이므로 이전 리뷰(Ergo의 SVG 글자-선 관통)와 같이 Layout Warning 하나로 센다. (1) 판독을 해치는 곳은 입면도(A-03)와 단면도(A-04)의 기준면 라벨 '±0 m'이다. 이 라벨은 text(286, y=base+4=396)의 .fine 11px 글자이다. 지반선 line(70,392)-(430,392)이 글자 기준선보다 4 viewBox 단위 위, 곧 글자 중간 높이를 같은 회청색 실선으로 지난다. 1440(SVG 배율 1.18) 화면에서는 '±'의 가로획과 선이 이어진다. 그래서 '±0 m'이 취소선 친 '10 m'나 '-0 m'처럼 보인다. 5개 단계와 모든 뷰포트에서 나타난다. (2) 같은 원인의 사례가 두 곳 더 있지만 판독은 된다. 배치도의 '타워'(327행, 굵은 14px, 기준선 206)를 수평 guide 점선 y=201(326행)과 수직 guide가 지나간다. '석촌호수 방향 · 개념 수변'(329행, 기준선 355)의 아래쪽은 옅은 물결선(319행)이 지나간다. 둘 다 진한 굵은 글자 위의 옅은 선이라 읽을 수 있다. 수정: '±0 m'을 선 아래(y≈408)나 지반선 끝 바깥으로 옮기거나 배경 halo를 준다. 배치도 라벨에도 halo를 준다.",
+              "location": "docs/models/gpt-6.3-astra/lotte-tower/artwork.html lines 354, 381 (±0 m), 319, 326-327, 329 (site plan); <reviewer-scratch>/lotte-tab3.png, <reviewer-scratch>/crop-zero.png, <reviewer-scratch>/crop-site-tower.png, <reviewer-scratch>/crop-site-lake.png; <harness-shots>/lotte-tower-1440.jpg"
+            },
+            {
+              "severity": "Warning",
+              "category": "Accessibility",
+              "detail": "의미 있는 UI와 도면 텍스트가 14pt(약 19px)보다 작다. 1440 기준 크기는 다음과 같고, 괄호 안은 390 크기이다. 모델 이름이 있는 header .meta 11px(10px), 3D 조작 안내 .modelhint 11px(10px), 시점 상태 #viewname 11px(10px)이다. 범례는 11px, 표시 모드 버튼은 12px(11px), 단계 설명 .stage p는 12px이다. 도면·모델 캡션과 해석 기준 notes는 13px, 개념 재구성 notice는 13px(12px), lead는 15px(14px), footer는 12px이다. SVG 도면 글자는 viewBox 510 기준으로 11, 13, 14px이다. 실제 렌더 배율(getScreenCTM().a)은 1440과 3840에서 1.18(13.0-16.5px, max-height 520px가 높이를 제한), 390에서 0.698(7.7-9.8px)이다. 그래서 모바일에서는 '82 m · 추정', '형태 추정', 'NTS · 단위 m' 같은 추정·단위 표기가 8px 안팎으로 줄어든다. 대비는 충분하다(#536b73 on #f5f5f0 5.16:1, SVG .fine #526e79 5.23:1, .modelhint 8.56:1). 같은 원인(작은 글자)이므로 Warning 하나로 묶었다. 수정: 본문, 라벨, 버튼을 19px 이상으로 올린다. 작은 화면에서는 SVG 글자를 키운 별도 배치나 가로 스크롤 도면을 쓴다.",
+              "location": "docs/models/gpt-6.3-astra/lotte-tower/artwork.html lines 20-21, 26, 32, 39, 44-48, 55-56, 71, 74, 79, 99, 103, 111, 115, 129, 131, 137-139, 185; <reviewer-scratch>/probe.json lotte-1440.fonts, lotte-390.fonts; getScreenCTM 측정 1440=1.182, 390=0.698; <reviewer-scratch>/lotte-390-full-part0.png"
+            },
+            {
+              "severity": "Info",
+              "category": "Interactions",
+              "detail": "출처 링크 KPF와 LERA는 target=\"_blank\"이다. sandbox에서 클릭하면 콘솔 error \"Blocked opening 'https://www.kpf.com/project/lotte-world-tower' in a new window … 'allow-popups' permission is not set\"가 기록되고 새 창이 열리지 않는다. URL 문자열은 화면에 보인다. 이전 Lotte 리뷰들과 같은 규칙으로 Critical로 세지 않았다. 링크는 프롬프트가 정한 텍스트 출처이고 작품 기능이 이 링크에 의존하지 않는다. 감점하지 않는다.",
+              "location": "docs/models/gpt-6.3-astra/lotte-tower/artwork.html lines 251-252; <reviewer-scratch>/probe4.json lotteLink.errors"
+            },
+            {
+              "severity": "Info",
+              "category": "Interactions",
+              "detail": "3D canvas의 keydown 처리에 수정 키 검사가 없다. '+', '=', '-', 'r' 키를 받으면 확대, 축소, 초기화를 실행하고 preventDefault를 호출한다. 그래서 canvas에 포커스가 있으면 Ctrl/Cmd+'='·'-'(브라우저 확대)나 Ctrl/Cmd+R(새로고침)도 모델 조작으로 가로챌 수 있다. 합성 이벤트에서는 defaultPrevented가 true였다. 실제 브라우저 단축키가 막히는지는 검증하지 않았다. 감점하지 않는다.",
+              "location": "docs/models/gpt-6.3-astra/lotte-tower/artwork.html lines 670-688; <reviewer-scratch>/probe.json lotte-1440.ctrlR, <reviewer-scratch>/probe3.json ctrlEq"
+            },
+            {
+              "severity": "Info",
+              "category": "Layout",
+              "detail": "하네스 390 행의 mobile_controls_outside에 단계 카드 03-05가 올라 있다. 하지만 이 카드들은 overflow-x:auto와 scroll-snap 띠 안에 있어 잘린 것이 아니다. scrollWidth는 790, clientWidth는 358이고 문서 가로 넘침은 없다. 끝까지 스크롤하면 카드 04와 05가 64-374px에 보인다. 카드 03을 탭하면 'STEP 03 / 05'가 선택된다. Tab 포커스로 카드 05로 가면 띠가 스크롤되어 224-374px에 보인다. 처음 화면에서 카드 03의 일부(약 38px)가 보여 더 있다는 것도 알 수 있다. 다만 ←/→ 버튼으로 단계를 바꾸면 선택된 카드가 보이도록 띠가 스크롤되지 않는다. 05를 선택한 뒤에도 scrollLeft는 0이었다. 감점하지 않는다.",
+              "location": "docs/models/gpt-6.3-astra/lotte-tower/artwork.html lines 125-126, 228, 461-471; <reviewer-scratch>/probe.json lotte-390.strip, afterScroll, afterTap, afterNext, focusCard5; <reviewer-scratch>/lotte-390-strip-scrolled.png"
+            },
+            {
+              "severity": "Info",
+              "category": "Data Accuracy and References",
+              "detail": "기준층 평면에서 '지상 외곽' 라벨의 leader가 점선(지상 윤곽)을 지나 주황·청색 완성 평면 윤곽 안쪽 (287,121)에서 끝난다. 그래서 완성 평면을 가리키는 것처럼 보인다. 캡션이 '점선은 지상 윤곽, 청색은 완성 평면, 주황색은 선택한 단계'라고 밝히고 범례도 있어 판독은 가능하다. 감점하지 않는다.",
+              "location": "docs/models/gpt-6.3-astra/lotte-tower/artwork.html lines 337-344, 350; <reviewer-scratch>/crop-plan-leader.png"
+            },
+            {
+              "severity": "Info",
+              "category": "Icon Usage",
+              "detail": "글자 없는 아이콘 버튼 두 개를 확인했다. #rotate는 aria-label '자동 회전'과 aria-pressed를, #reset은 aria-label '시점 초기화'를 가진다. ARIA snapshot에서 이름이 그대로 나온다. title 툴팁('시점 초기화 (R)')도 있다. 안쪽 svg에 aria-hidden이 없어 이름 없는 img 자식으로 노출되지만 버튼 이름에는 영향이 없다. 터치 기기에서는 툴팁이 보이지 않는다. 그래서 회전 화살표(↻) 아이콘이 '초기화/새로고침'으로, 집 아이콘이 '시점 초기화'로 읽힐 여지가 있다. 감점하지 않는다.",
+              "location": "docs/models/gpt-6.3-astra/lotte-tower/artwork.html lines 78, 211-212; <reviewer-scratch>/probe.json lotte-1440.ariaTools"
+            },
+            {
+              "severity": "Info",
+              "category": "Accessibility",
+              "detail": "보조 기술 관련 사소한 점 네 가지이다. (1) 포커스 링 #e78443은 흰 배경에서 2.7:1로 비텍스트 대비 3:1에 못 미친다. 어두운 3D 패널에서는 5.34:1이다. (2) .tools의 aria-label '시점 조작'은 role 없는 div에 붙어 있어 노출되지 않는다. (3) 단계를 선택하면 aria-live=polite 영역 세 곳이 동시에 갱신된다. 낭독이 길어질 수 있다. (4) 3D canvas는 touch-action:none이다. 모바일에서 높이 480px인 모델 영역 위에서는 페이지 세로 스크롤이 시작되지 않는다. 감점하지 않는다.",
+              "location": "docs/models/gpt-6.3-astra/lotte-tower/artwork.html lines 13, 67, 135, 187, 208, 217, 231"
+            },
+            {
+              "severity": "Info",
+              "category": "Structural Completeness",
+              "detail": "다섯 단계를 '실제 설계 연대기가 아닌 형태 분석 순서'로 명시했다. 공개 자료에 설계 연대기가 없으므로 brief의 '추정한 개념임을 구분' 조건에 맞는 정직한 처리로 보았다. 각 단계에 축측 미니 형상과 3D 형상, 도면 대응이 있어 '설계가 발전하는 과정' 요구를 충족한다고 판단했다.",
+              "location": "docs/models/gpt-6.3-astra/lotte-tower/artwork.html lines 227, 262-268"
+            }
+          ],
+          "original_response_bytes_verified": true,
+          "notes": [
+            "Independent reviewer: AWS Content Plugin content-review-agent (read-only), same rubric and publication gate as the 20261118 and 20261202 rows. Paths under <reviewer-scratch>/ and <harness-shots>/ are local probe outputs and are not committed. First model response, published unchanged.",
+            "독립 리뷰어: AWS Content Plugin content-review-agent(읽기 전용)이다. 런타임 번들(../runtime/three-runtime.js)은 리뷰하지 않았다.",
+            "경로 표기: <reviewer-scratch>는 <reviewer-scratch>, <harness-shots>는 <harness-shots>이다. 둘 다 리뷰어의 로컬 출력이며 커밋되지 않는다.",
+            "출처 확인: 게시된 HTML의 sha256 3def8218…0733990이 record.json의 artwork_sha256 및 browser evidence와 같다. reported_model은 openai.gpt-6.3-astra, response_status는 completed이다.",
+            "브라우저 증거: 하네스의 1440, 390, 3840 행 모두 errors와 blocked가 비어 있다. interaction_proof에서 static_when_idle이 true이고 8개 조작과 드래그·휠이 모두 프레임을 바꾸었다. 리뷰어도 같은 strict CSP와 sandbox(allow-scripts) offline 조건에서 따로 probe했다. 네 도면, 다섯 단계, 390 전체 페이지, 키보드, 자동 회전, 초기화, 출처 링크를 확인했다. 출력은 <reviewer-scratch>/ 아래에 있다.",
+            "환각 검사: 페이지의 숫자는 공개 기준값 555m와 123층 말고는 모두 추정, 가상, 개념으로 표시되어 있다. 82m는 '추정'과 '가상 정사각형'(170, 243, 263, 383행)으로, +250m는 '추정'과 '가상 절단'(243, 348, 350, 386행)으로, 67.5m는 '약 … · 추정'(347행)으로 표시된다. 석촌호수는 '방향 · 개념 수변'(329행)으로 표기되어 있다. KPF가 원 설계사이고 LERA가 구조 설계사라는 내용, 그리고 한국 도자기의 선은 brief와 같다. 환각은 없다.",
+            "대응 일관성: 도면과 3D가 같은 radius(), point(), crownTop() 함수를 공유한다(271-285행, 489-493행). 그래서 단계별 윤곽, 정상부 홈, +250m 절단 폭이 도면과 3D에서 같은 식으로 계산된다. 3D mesh 폭을 직접 측정하지는 않았다.",
+            "채점: Layout에서 8 − 2 = 6이다(Warning 1). Accessibility에서는 5 − 1.25를 계산하고 중간값을 감점 쪽으로 올려 1.5를 감점했다. 그래서 3.5이다(Warning 1). 나머지 14개 범주는 만점이다. 96.5점, Critical 0, Warning 2(≤3), task_requirements_complete true이므로 PASS이다. 작은 글자는 CSS와 SVG 두 경로에서 나오지만 원인이 같아 하나로 묶었다. Info는 감점하지 않는다. 작은 글자를 Accessibility에서 한 번만 센 것은 최신 행(claude-haiku-5.5, amazon-ergo-1.0)과 같은 처리이다. 일부 오래된 행처럼 Readability에도 따로 세면 95점, Warning 3개가 된다. 이 경우에도 PASS이다.",
+            "Legal: 건축물과 설계사 이름은 출처 표기와 함께 서술용으로만 쓰였고 AWS 저작권 표기 대상이 아니다.",
+            "Agent memory는 기록하지 않았다. 호출자의 파일 수정 금지 지시를 우선했다.",
+            "미검증: 실제 터치 장치의 회전과 핀치, 스크린리더 실기기 낭독은 확인하지 않았다. 브라우저 단축키(Ctrl/Cmd+±, R)가 실제로 막히는지도 확인하지 않았다. 3840은 하네스 결과와 스크린샷에 의존했다."
+          ],
+          "task_requirements_complete": true,
+          "requirements": {
+            "배치도(무엇을 보여주는지, 단위·치수 근거)": "met — 316-334행. 캡션이 '잠실의 도시 가로와 수변을 배경으로 타워의 지상 점유 영역'을 보여 준다고 설명한다(332-333행). 'NTS · 단위 m'(312행), '도시·대지 관계도 / 실제 경계 및 거리 미표기'(331행), '추정 건물 외곽'(330행)이 표시되고, notes 244행이 측량 정보가 아님을 밝힌다.",
+            "기준층 평면도(무엇을 보여주는지, 단위·치수 근거)": "met — 335-351행. '가상 높이 +250m' 절단이라고 밝히고, 점선·청색·주황의 의미를 캡션에 적는다(350행). '선택 폭 약 67.5 m · 추정'은 radius(sample,s)×2로 계산한 값이다(345-347행). '비교 높이 +250 m · 가상 절단 위치'(348행)도 있다.",
+            "입면도(무엇을 보여주는지, 단위·치수 근거)": "met — 352-400행. '555 m · 공개 높이' 치수선(379-380행), '82 m · 추정'(383행), '+250 m · 추정'(386행), '정상부 형태 추정'(387행)이 표시된다. 캡션은 '555m 이외의 폭과 곡률은 추정'이라고 밝힌다(398행).",
+            "단면도(무엇을 보여주는지, 단위·치수 근거)": "met — 357-393행. 층 반복을 표본 수평선으로 나타내고 중앙 영역은 '개념 표시'로 적는다(389행). 캡션은 '지상 123층을 개별 복원하지 않았고 중앙 띠는 실제 구조 단면이 아니'라고 밝힌다(392행).",
+            "설계 단계와 단계별 3D 형상": "met — 5단계 데이터(262-268행), 단계 카드의 축측 미니 형상(410-441행), 단계별 Three.js 형상 build(s)(505-584행)가 있다. 선택하면 모델이 바뀌며(618-628행) 1440에서 5단계 모두 확인했다. 순서는 '실제 설계 연대기가 아닌 형태 분석 순서'라고 명시했다(227행, Info 참고).",
+            "완성 3D 모델과 회전·확대/축소·시점 초기화": "met — OrbitControls 드래그 회전과 휠/핀치 확대(702-710행), +/− 버튼과 키(731-732행, 672-673행), 방향키 회전(675-685행), 시점 초기화 버튼과 R(651-659행, 733행, 674행)이 있다. probe에서 +와 ArrowLeft를 누르면 '자유 시점 · 115%', R을 누르면 '기본 시점'이 되었다. 자동 회전 뒤 초기화하면 카메라가 (420,380,700), zoom 1로 처음과 같아진다(<reviewer-scratch>/probe.json lotte-1440.canvasKeys, <reviewer-scratch>/probe3.json cam0/cam1).",
+            "도면·선택 단계·완성 모델 대응": "met — 모든 도면에서 완성 윤곽(청색) 위에 선택 단계 윤곽(주황)을 겹친다(324-325, 337-339, 355-356, 378행). 3D에는 도면 종류에 맞춘 주황 대응 표시가 그려진다. 지면 외곽, +250m 링, 세로 강조선, 단면 평면이다(585-617행). 대응 설명 패널(231-235, 408, 465-466행)과 '선택 단계/완성 모델' 전환(472-473, 618-628행)도 있다.",
+            "공개 자료 밖 치수의 추정 표시, 공식 도면으로 제시하지 않음": "met — 상단 notice(170행)가 '공식 설계·시공 도면이나 검증된 구조 모델이 아니며 높이와 층수 이외의 형상·치수는 추정'이라고 밝힌다. 해석 기준 목록(242-245행)과 도면 안 '추정·가상·개념' 표기(330, 347-348, 383, 386-387, 389, 396행), footer(256행)도 같은 내용이다.",
+            "오프라인 실행": "met — 로컬 ../runtime/three-runtime.js(258행)만 불러온다. 증거의 세 뷰포트 모두 blocked가 비어 있다. KPF와 LERA는 텍스트 출처 앵커일 뿐 실행 중에 가져오지 않는다(251-252행).",
+            "단일 HTML·sandbox 조건(alert/confirm/prompt·부모 문서 접근 없음)": "met — 외부 리소스는 로컬 런타임 하나뿐이다(258행 <script src=\"../runtime/three-runtime.js\">). 나머지 CSS와 JS는 문서 안에 있다(7-148행, 259-748행). grep 결과 alert, confirm(, prompt(, Storage, cookie, fetch, XMLHttpRequest, WebSocket, top. 사용이 0건이다. 'parent'는 487행 group.parent 1건뿐인데, 이것은 Three.js 장면 그래프의 부모이고 window.parent가 아니다. strict CSP sandbox에서 오류 없이 실행된다.",
+            "모바일·데스크톱 조작": "met — 390, 1440, 3840에서 overflow가 false이고, 720x500과 768x1024에서도 가로 넘침이 없다. 390의 단계 03-05는 overflow-x:auto와 scroll-snap 띠 안에 있다(125-126행). 스크롤, 탭, Tab 포커스로 도달하고 선택할 수 있다(Info 참고). 3D는 OrbitControls 터치 회전과 핀치를 쓴다. 390에서 SVG 도면 라벨이 약 7.7-9.8px로 작아지는 것은 Accessibility Warning으로 감점했다. 그래도 조작 가능 조건은 충족한다고 본다. 같은 단위·추정 근거가 HTML 캡션(13px)과 notes에 다시 적혀 있고, viewport meta(5행)가 확대를 막지 않는다.",
+            "키보드 조작": "met — 탭 목록은 roving tabindex와 ←/→/Home/End를 쓴다(443-460행, probe에서 tab1→tab2 확인). 모든 버튼, 단계 카드, 출처 링크가 Tab 순서에 있다. 3D canvas는 tabIndex 0이고 방향키, +/−, R을 처리한다(697-699행, 670-688행).",
+            "움직임 감소": "met — 자동 회전은 기본값이 꺼짐이고(476행) 버튼으로만 켠다. 설정이 세션 중에 켜지거나 탭이 숨겨지면 멈춘다(740-741행). CSS transition과 scroll-behavior를 끈다(147행). interaction_proof에서 static_when_idle이 true이다. reduced-motion 설정을 켠 채 '자동 회전'을 직접 누르면 회전하고 aria-pressed가 true로 맞는다(<reviewer-scratch>/probe3.json rotatePressed, rotateChanged). 이것은 사용자의 명시적 선택이다. 시점 초기화를 누르면 회전이 멈추고 aria-pressed가 false가 된다(afterReset).",
+            "모델 이름 표시": "met — header .meta 'gpt-6.3-astra'(156행)와 footer '설명용 개념 재구성 · gpt-6.3-astra'(256행)에 표시된다."
+          }
+        },
+        "prompt_sha256": "82a215df611b6e45a5e0e502c41365874e3e5e3b973edef0e8be61d1077aa5e7",
+        "initial_prompt_sha256": "82a215df611b6e45a5e0e502c41365874e3e5e3b973edef0e8be61d1077aa5e7",
+        "implementation_cost": {
+          "kind": "api_tokens",
+          "generation": "lotte-tower-models-20261013",
+          "currency": "USD",
+          "price_source": "config.toml",
+          "price_snapshot": {
+            "price_in": 8.8,
+            "price_out": 44,
+            "price_cache_read": 0.44,
+            "price_cache_write": 11
+          },
+          "estimated_total_usd": 0.5664472,
+          "estimated_final_response_usd": 0.5664472,
+          "recorded_attempts": 1,
+          "successful_code_responses": 1,
+          "additional_attempts": 0,
+          "known_cost_attempts": 1,
+          "unknown_usage_attempts": 0,
+          "missing_duration_attempts": 0,
+          "total_request_seconds": null,
+          "tokens": {
+            "tokens_in": 659,
+            "tokens_out": 12742,
+            "cache_read_tokens": 0,
+            "cache_write_tokens": 0
+          },
+          "complete_request_estimate": true,
+          "excludes": [
+            "reviewer_and_coordinator_calls",
+            "historical_generations",
+            "taxes_and_discounts",
+            "requests_without_returned_usage"
+          ],
+          "attempts": [
+            {
+              "requested_at": "2026-12-14T02:08:26.695628+00:00",
+              "status": "generated",
+              "request_id": "req_vetfnl5wd54rnred3mdjwcc2so4d33phcpeowq3du6i5vevrzjwq",
+              "usage_available": true,
+              "estimated_cost_usd": 0.5664472,
+              "request_seconds": null,
+              "record_sha256": "6b3e88a72eea728c6047dd48f5bf81e7b3263513611062b4bf2c844854e936dd",
+              "response_sha256": "f1a8d80db12f6fe359f65fb91dccc808c459dc7cde9c73cde863f170cdf27f33"
+            }
+          ]
+        },
+        "request_id": "req_vetfnl5wd54rnred3mdjwcc2so4d33phcpeowq3du6i5vevrzjwq",
+        "response_id": "resp_ki67e4lid6ogsbpsu6h4s2a5dlc6qtjaj7xamvaym5kb4cmldz7q",
+        "requested_at": "2026-12-14T02:08:26.695628+00:00",
+        "generated_at": "2026-12-14T02:10:35.578681+00:00",
+        "reported_model": "openai.gpt-6.3-astra",
+        "tokens_in": 659,
+        "tokens_out": 12742,
+        "max_output_tokens": 16384,
+        "temperature": null,
+        "temperature_sent": false,
+        "bedrock_reasoning_effort": null,
+        "reported_reasoning": {
+          "summary": null,
+          "effort": "low",
+          "context": "all_turns"
+        },
+        "request_conditions": {
+          "initial_prompt_normalized_sha256": "f64db398759d2ccccfb0129b9c3911bfb2d8c5d3cc1ec747f641f66044fef46e",
+          "initial_max_output_tokens": 16384,
+          "latest_max_output_tokens": 16384,
+          "initial_temperature": null,
+          "latest_temperature": null,
+          "initial_reasoning_effort": null,
+          "recorded_requests": 1,
+          "followup_requests": 0,
+          "final_outputs_are_controlled_one_shot_comparison": false
+        }
+      }
+    }
+  },
+  {
     "model": "gpt-6.2-sol",
     "requested_model_id": "openai.gpt-6.2-sol",
     "family": "OpenAI",

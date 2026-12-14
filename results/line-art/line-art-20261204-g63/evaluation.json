@@ -1,0 +1,92 @@
+{
+  "evaluated_at": "2026-12-14T02:14:46.742185+00:00",
+  "rows": [
+    {
+      "model": "gpt-6.3-astra",
+      "subject": "seoul-skyline",
+      "status": "generated",
+      "cost_usd": 0.27441,
+      "tokens_out": 6148,
+      "truncated": false,
+      "passed": true,
+      "violations": [],
+      "metrics": {
+        "fence_stripped": false,
+        "bytes": 11335,
+        "title": "한 줄로 이어진 서울, 한강 너머 두 개의 탑",
+        "paths": 1,
+        "fill": "none",
+        "stroke": "#193B50",
+        "stroke_width": "2.4",
+        "movetos": 1,
+        "segments": 1045,
+        "bbox": [
+          47.0,
+          79.0,
+          755.0,
+          718.99
+        ],
+        "length": 30929.8,
+        "ink": 0.1045
+      }
+    },
+    {
+      "model": "gpt-6.3-astra",
+      "subject": "moon-jar",
+      "status": "generated",
+      "cost_usd": 0.092074,
+      "tokens_out": 2008,
+      "truncated": false,
+      "passed": true,
+      "violations": [],
+      "metrics": {
+        "fence_stripped": false,
+        "bytes": 3803,
+        "title": "한 줄에 담긴 조선의 달, 백자 달항아리",
+        "paths": 1,
+        "fill": "none",
+        "stroke": "#273B48",
+        "stroke_width": "3.2",
+        "movetos": 1,
+        "segments": 138,
+        "bbox": [
+          109.32,
+          94.88,
+          687.0,
+          732.15
+        ],
+        "length": 11510.0,
+        "ink": 0.0605
+      }
+    },
+    {
+      "model": "gpt-6.3-astra",
+      "subject": "bull-bear",
+      "status": "generated",
+      "cost_usd": 0.189376,
+      "tokens_out": 4216,
+      "truncated": false,
+      "passed": true,
+      "violations": [],
+      "metrics": {
+        "fence_stripped": false,
+        "bytes": 7620,
+        "title": "상승과 하락의 경계에서 마주 선 황소와 곰",
+        "paths": 1,
+        "fill": "none",
+        "stroke": "#182D38",
+        "stroke_width": "3.5",
+        "movetos": 1,
+        "segments": 425,
+        "bbox": [
+          23.46,
+          211.0,
+          766.0,
+          635.0
+        ],
+        "length": 12078.4,
+        "ink": 0.0703
+      }
+    }
+  ]
+}

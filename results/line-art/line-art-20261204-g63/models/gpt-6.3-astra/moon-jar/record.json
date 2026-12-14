@@ -1,0 +1,35 @@
+{
+  "model": "gpt-6.3-astra",
+  "model_id": "openai.gpt-6.3-astra",
+  "subject": "moon-jar",
+  "generation": "line-art-20261204-g63",
+  "requested_at": "2026-12-14T02:11:46.183363+00:00",
+  "prompt_sha256": "59efe7a5b05a840179ca22c5712f76304757fff768a0f85f18e86c5a09692843",
+  "api": "bedrock_mantle",
+  "reasoning_effort": "low",
+  "temperature": null,
+  "max_output_tokens": 8192,
+  "prices": {
+    "price_in": 8.8,
+    "price_out": 44,
+    "price_cache_read": 0.44,
+    "price_cache_write": 11
+  },
+  "attempts": 1,
+  "tokens_in": 423,
+  "tokens_out": 2008,
+  "response_status": "completed",
+  "http_status": 200,
+  "reported_model": "openai.gpt-6.3-astra",
+  "reported_reasoning": {
+    "summary": null,
+    "effort": "low",
+    "context": "all_turns"
+  },
+  "reasoning_tokens": 0,
+  "request_id": "req_3pikbg3ommputl63557jcqqfyopisjzkxkktp26eomdbdmmrj4oa",
+  "response_id": "resp_sa76bosk55je54qvzivfmmxdk53a6q5rklt4rg4pznaxgj3pvjea",
+  "status": "generated",
+  "generated_at": "2026-12-14T02:12:20.845262+00:00",
+  "truncated": false
+}

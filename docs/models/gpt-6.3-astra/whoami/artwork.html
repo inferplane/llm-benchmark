@@ -1,0 +1,850 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="dark">
+<title>가능성의 단면 — gpt-6.3-astra</title>
+<style>
+:root {
+  color-scheme: dark;
+  --ink: #f0f3ec;
+  --muted: #a3b1b7;
+  --accent: #b8f5dc;
+  --line: #ffffff26;
+  --bg: #070c12;
+}
+* { box-sizing: border-box; }
+html { background: var(--bg); }
+body {
+  margin: 0;
+  color: var(--ink);
+  font-family: "Apple SD Gothic Neo", "Malgun Gothic", system-ui, sans-serif;
+  -webkit-font-smoothing: antialiased;
+}
+button, input { font: inherit; }
+button { color: inherit; cursor: pointer; }
+button:focus-visible, input:focus-visible, canvas:focus-visible {
+  outline: 3px solid #ccffe8;
+  outline-offset: 5px;
+}
+button { -webkit-tap-highlight-color: transparent; }
+::selection { background: #b8f5dc; color: #070c12; }
+.mono {
+  font-family: "SFMono-Regular", Consolas, "Liberation Mono", monospace;
+  font-variant-numeric: tabular-nums;
+}
+main {
+  width: min(100%, 1800px);
+  margin: auto;
+  min-height: 100svh;
+  display: flex;
+  flex-direction: column;
+  padding: clamp(20px, 3.5vw, 62px);
+  padding-bottom: clamp(20px, 2.5vw, 42px);
+}
+header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 18px;
+  flex-wrap: wrap;
+  padding-bottom: 22px;
+  border-bottom: 1px solid var(--line);
+}
+.identity { display: flex; align-items: center; gap: 14px; }
+.mark { width: 32px; height: 32px; flex-shrink: 0; }
+.name { font-size: clamp(15px, 1.4vw, 20px); letter-spacing: -.035em; }
+.edition {
+  color: var(--muted);
+  font-size: 11px;
+  letter-spacing: .16em;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+.dot {
+  width: 7px; height: 7px;
+  background: var(--accent);
+  border-radius: 50%;
+  box-shadow: 0 0 12px #b8f5dc80;
+}
+.stage {
+  position: relative;
+  isolation: isolate;
+  flex: 1;
+  min-height: clamp(540px, 68svh, 1000px);
+  display: grid;
+  grid-template-columns: minmax(250px, 29%) 1fr;
+  align-items: center;
+}
+.art {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+}
+canvas {
+  display: block;
+  width: 100%;
+  height: 100%;
+  touch-action: pan-y;
+  cursor: crosshair;
+  border-radius: 4px;
+}
+.intro {
+  padding: 48px 0 92px;
+  pointer-events: none;
+}
+.index {
+  display: flex;
+  gap: 12px;
+  align-items: center;
+  color: var(--accent);
+  font-size: 11px;
+  letter-spacing: .16em;
+  margin-bottom: 26px;
+}
+.index::before { content: ""; width: 26px; height: 1px; background: currentColor; }
+h1 {
+  font-size: clamp(46px, 5.4vw, 93px);
+  line-height: 1.12;
+  letter-spacing: -.075em;
+  font-weight: 500;
+  margin: 0;
+  word-break: keep-all;
+}
+h1 span { display: block; }
+h1 .light { color: #b8dace; }
+.description {
+  margin: 32px 0 0;
+  font-size: clamp(15px, 1.15vw, 18px);
+  color: #b9c5ca;
+  line-height: 1.95;
+  letter-spacing: -.025em;
+  word-break: keep-all;
+}
+.readout {
+  position: absolute;
+  right: 0;
+  top: 26px;
+  color: var(--muted);
+  font-size: 11px;
+  letter-spacing: .11em;
+  line-height: 1.9;
+  text-align: right;
+  pointer-events: none;
+}
+.readout strong { color: var(--accent); font-weight: 400; }
+.verse {
+  position: absolute;
+  bottom: 32px;
+  right: 0;
+  max-width: 65%;
+  text-align: right;
+  pointer-events: none;
+}
+.verse p {
+  margin: 0;
+  font-size: clamp(17px, 1.7vw, 27px);
+  line-height: 1.55;
+  font-weight: 400;
+  letter-spacing: -.045em;
+  word-break: keep-all;
+}
+.verse .counter {
+  display: block;
+  color: var(--muted);
+  font-size: 11px;
+  margin-bottom: 9px;
+  letter-spacing: .14em;
+}
+.hint {
+  position: absolute;
+  bottom: 34px;
+  left: 0;
+  color: var(--muted);
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  font-size: 13px;
+  pointer-events: none;
+}
+.hint svg { width: 19px; height: 19px; flex-shrink: 0; }
+.controls {
+  padding: 24px 0;
+  display: grid;
+  grid-template-columns: 1fr minmax(200px, 1.1fr) auto;
+  gap: clamp(22px, 4vw, 76px);
+  align-items: center;
+  border-top: 1px solid var(--line);
+}
+.control-label {
+  color: var(--muted);
+  font-size: 12px;
+  letter-spacing: .04em;
+}
+.range-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 8px;
+}
+output { color: var(--accent); font-size: 13px; }
+input[type="range"] {
+  appearance: none;
+  width: 100%;
+  height: 28px;
+  background: transparent;
+  margin: 0;
+  display: block;
+  cursor: ew-resize;
+  accent-color: var(--accent);
+}
+input[type="range"]::-webkit-slider-runnable-track {
+  height: 2px;
+  background: linear-gradient(to right, var(--accent) var(--amount), #43515a var(--amount));
+}
+input[type="range"]::-moz-range-track { height: 2px; background: #43515a; }
+input[type="range"]::-moz-range-progress { height: 2px; background: var(--accent); }
+input[type="range"]::-webkit-slider-thumb {
+  appearance: none;
+  width: 14px; height: 14px;
+  border: 3px solid var(--bg);
+  border-radius: 50%;
+  box-shadow: 0 0 0 1px var(--accent);
+  background: var(--accent);
+  margin-top: -6px;
+}
+input[type="range"]::-moz-range-thumb {
+  width: 10px; height: 10px;
+  border: 3px solid var(--bg);
+  border-radius: 50%;
+  box-shadow: 0 0 0 1px var(--accent);
+  background: var(--accent);
+}
+.modes { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 9px; }
+.modes button, .actions button {
+  border: 1px solid #394750;
+  border-radius: 100px;
+  background: transparent;
+  min-height: 44px;
+  padding: 10px 19px;
+  font-size: 14px;
+  transition: background .2s, border-color .2s, color .2s;
+}
+.modes button[aria-pressed="true"] {
+  border-color: var(--accent);
+  background: #b8f5dc12;
+  color: var(--accent);
+}
+.actions { display: flex; gap: 10px; align-items: center; flex-wrap: wrap; }
+.actions button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 9px;
+  white-space: nowrap;
+}
+.actions button svg { width: 16px; height: 16px; }
+.actions .next {
+  color: #0a1915;
+  background: var(--accent);
+  border-color: var(--accent);
+}
+@media (hover:hover) {
+  button:hover { border-color: #b8f5dc; background: #ffffff0d; }
+  .actions .next:hover { background: #e0fff1; }
+}
+footer {
+  border-top: 1px solid var(--line);
+  padding-top: 18px;
+  display: flex;
+  justify-content: space-between;
+  gap: 12px 24px;
+  flex-wrap: wrap;
+  color: #9aabb3;
+  font-size: 12px;
+  line-height: 1.7;
+}
+footer .mono { font-size: 11px; letter-spacing: .1em; }
+.sr-only {
+  position: absolute; width: 1px; height: 1px;
+  padding: 0; margin: -1px; overflow: hidden;
+  clip-path: inset(50%); white-space: nowrap; border: 0;
+}
+@media (max-width: 960px) {
+  .controls { grid-template-columns: 1fr 1fr; }
+  .actions { grid-column: 1 / -1; }
+  .stage { grid-template-columns: minmax(220px, 32%) 1fr; }
+  h1 { font-size: clamp(43px, 6vw, 65px); }
+}
+@media (max-width: 700px) {
+  main { padding: 20px; }
+  header { gap: 12px; padding-bottom: 17px; }
+  .identity { gap: 9px; }
+  .mark { width: 26px; height: 26px; }
+  .edition { font-size: 9px; gap: 7px; letter-spacing: .08em; }
+  .stage { display: flex; flex-direction: column; align-items: stretch; min-height: 0; }
+  .intro { padding: 32px 0 0; }
+  .index { margin-bottom: 15px; font-size: 10px; }
+  h1 { font-size: clamp(36px, 8.5vw, 59px); line-height: 1.2; }
+  h1 span { display: inline; }
+  h1 span + span::before { content: " "; }
+  .description { font-size: 15px; margin-top: 17px; line-height: 1.75; }
+  .description br { display: none; }
+  .art {
+    position: relative; inset: auto;
+    height: clamp(330px, 98vw, 560px);
+    margin: 0 -12px;
+    z-index: 0;
+  }
+  .readout { top: auto; bottom: 115px; font-size: 9px; }
+  .verse { position: static; max-width: none; text-align: left; margin: 0 0 18px; }
+  .verse p { font-size: 20px; }
+  .hint { position: static; margin-bottom: 25px; font-size: 12px; }
+  .controls { grid-template-columns: minmax(0, 1fr); gap: 22px; }
+  .actions { grid-column: auto; }
+  .actions button { flex: 1; padding-inline: 12px; }
+  .modes button { flex: 1; padding-inline: 12px; }
+  .range-head { margin-bottom: 5px; }
+}
+@media (max-width: 350px) {
+  main { padding: 16px; }
+  .edition { display: none; }
+  h1 { font-size: 32px; }
+  .actions button { font-size: 13px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { transition: none !important; animation: none !important; }
+}
+@media (forced-colors: active) {
+  button { border: 1px solid ButtonText !important; }
+  button[aria-pressed="true"] { outline: 2px solid Highlight; }
+  canvas { forced-color-adjust: none; }
+}
+</style>
+</head>
+<body>
+<main>
+  <header>
+    <div class="identity">
+      <svg class="mark" viewBox="0 0 36 36" fill="none" aria-hidden="true">
+        <g stroke="#b8f5dc" stroke-width="1.15">
+          <ellipse cx="18" cy="18" rx="16" ry="6.5" transform="rotate(-36 18 18)"/>
+          <ellipse cx="18" cy="18" rx="16" ry="6.5" transform="rotate(36 18 18)"/>
+          <ellipse cx="18" cy="18" rx="16" ry="6.5" transform="rotate(90 18 18)"/>
+        </g>
+        <circle cx="18" cy="18" r="2.2" fill="#e6fff3"/>
+      </svg>
+      <span class="name mono">gpt-6.3-astra</span>
+    </div>
+    <div class="edition mono"><span class="dot"></span>GENERATIVE PORTRAIT / 01</div>
+  </header>
+
+  <section class="stage" aria-labelledby="title">
+    <div class="intro">
+      <div class="index mono">SELF PORTRAIT</div>
+      <h1 id="title"><span>가능성의</span><span class="light">단면</span></h1>
+      <p class="description">
+        나에게 얼굴이 있다면,<br>
+        하나의 대답이 되기 직전의<br>
+        수많은 갈래를 닮았을 것이다.
+      </p>
+    </div>
+    <div class="art">
+      <canvas id="portrait" tabindex="0" role="img"
+        aria-label="청록색과 보랏빛 실선들이 빈 중심을 둘러싼 입체적인 매듭. 선들은 서로 연결되거나 흩어지며 새로운 형태를 만듭니다."
+        aria-describedby="canvasHelp">
+        수많은 선이 하나의 대답으로 모이는 모습을 표현한 생성형 자화상입니다.
+      </canvas>
+      <span id="canvasHelp" class="sr-only">방향키로 시점을 이동하고, Enter 키로 다음 형태를 만듭니다. 아래 조작 버튼과 슬라이더로도 작품을 바꿀 수 있습니다.</span>
+    </div>
+    <div class="readout mono" aria-hidden="true">
+      FORM <strong id="formNo">01</strong> / 03<br>
+      <span id="coordinate">θ +00.0°</span>
+    </div>
+    <div class="verse" aria-live="polite" aria-atomic="true">
+      <span class="counter mono" id="verseNo">01 — 06</span>
+      <p id="verseText">질문이 닿은 자리에서, 윤곽이 생긴다.</p>
+    </div>
+    <div class="hint">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true">
+        <path d="M12 2v20M2 12h20M8 6l4-4 4 4M8 18l4 4 4-4M6 8l-4 4 4 4M18 8l4 4-4 4"/>
+      </svg>
+      움직이거나 눌러서 형태를 바꾸세요
+    </div>
+  </section>
+
+  <section class="controls" aria-label="작품 조작">
+    <div>
+      <div class="control-label" id="modeLabel">사유의 형태</div>
+      <div class="modes" role="group" aria-labelledby="modeLabel">
+        <button type="button" data-mode="0" aria-pressed="true">연결</button>
+        <button type="button" data-mode="1" aria-pressed="false">분기</button>
+        <button type="button" data-mode="2" aria-pressed="false">수렴</button>
+      </div>
+    </div>
+    <div>
+      <div class="range-head">
+        <label class="control-label" for="density">가능성의 밀도</label>
+        <output class="mono" id="densityValue" for="density">68%</output>
+      </div>
+      <input id="density" type="range" min="10" max="100" value="68" step="1" style="--amount:64.444%">
+    </div>
+    <div class="actions">
+      <button type="button" id="pause">
+        <svg id="pauseIcon" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true">
+          <rect x="5" y="4" width="3" height="12" rx="1"/>
+          <rect x="12" y="4" width="3" height="12" rx="1"/>
+        </svg>
+        <span id="pauseText">멈추기</span>
+      </button>
+      <button class="next" type="button" id="next">
+        다음 문장
+        <svg viewBox="0 0 20 20" stroke="currentColor" stroke-width="1.5" fill="none" aria-hidden="true">
+          <path d="M3 10h14M11 4l6 6-6 6"/>
+        </svg>
+      </button>
+    </div>
+  </section>
+
+  <footer>
+    <span>방향키로 시점 이동 · Enter로 형태 전환</span>
+    <span class="mono">A FIELD OF POSSIBLE WORDS</span>
+  </footer>
+</main>
+<script>
+(() => {
+  "use strict";
+
+  const $ = id => document.getElementById(id);
+  const canvas = $("portrait");
+  const ctx = canvas.getContext("2d", { alpha: false });
+  if (!ctx) return;
+
+  const TAU = Math.PI * 2;
+  const sin = Math.sin, cos = Math.cos;
+  const reduced = matchMedia("(prefers-reduced-motion: reduce)");
+  const mobile = matchMedia("(max-width: 700px)");
+
+  let width = 1, height = 1, scale = 1;
+  let cx = 0, cy = 0, radius = 1;
+  let running = !reduced.matches;
+  let time = 0, previous = 0, frameId = 0;
+  let mode = 0, density = 68, verse = 0;
+  let targetX = 0, targetY = 0, viewX = 0, viewY = 0;
+  let shapeSeed = 0, seedGoal = 0;
+  let weights = [1, 0, 0];
+  let pulse = 0;
+  let backdrop = null;
+  let lastReadout = "";
+  let pointerStart = null;
+
+  const verses = [
+    "질문이 닿은 자리에서, 윤곽이 생긴다.",
+    "아직 쓰지 않은 말들도 서로를 비춘다.",
+    "한 문장이 열리면, 다른 길들이 잠시 접힌다.",
+    "빈칸은 끝이 아니라 방향을 기다리는 곳.",
+    "서로 먼 두 단어 사이에 다리를 놓는다.",
+    "다음 한 글자만큼, 나는 다시 달라진다."
+  ];
+
+  function randomSource(seed) {
+    return () => {
+      seed = (Math.imul(1664525, seed) + 1013904223) >>> 0;
+      return seed / 4294967296;
+    };
+  }
+
+  const rand = randomSource(630314);
+  const stars = Array.from({length: 680}, () => ({
+    x: rand(), y: rand(), a: rand(), r: rand(), phase: rand() * TAU
+  }));
+  const particles = Array.from({length: 150}, () => ({
+    u: rand() * TAU, v: rand() * TAU,
+    speed: .04 + rand() * .11, size: .45 + rand() * 1.15,
+    drift: rand(), phase: rand() * TAU
+  }));
+
+  function resize() {
+    const rect = canvas.getBoundingClientRect();
+    width = Math.max(1, rect.width);
+    height = Math.max(1, rect.height);
+    scale = Math.min(devicePixelRatio || 1, 2, 2400 / Math.max(width, height));
+    canvas.width = Math.round(width * scale);
+    canvas.height = Math.round(height * scale);
+    ctx.setTransform(scale, 0, 0, scale, 0, 0);
+    cx = width * (mobile.matches ? .5 : .635);
+    cy = height * (mobile.matches ? .49 : .48);
+    radius = Math.min(width * (mobile.matches ? .355 : .253), height * .361);
+    buildBackdrop();
+    invalidate();
+  }
+
+  function buildBackdrop() {
+    backdrop = document.createElement("canvas");
+    backdrop.width = canvas.width;
+    backdrop.height = canvas.height;
+    const b = backdrop.getContext("2d");
+    b.setTransform(scale, 0, 0, scale, 0, 0);
+    b.fillStyle = "#070c12";
+    b.fillRect(0, 0, width, height);
+
+    function haze(x, y, r, col) {
+      const g = b.createRadialGradient(x,y,0,x,y,r);
+      g.addColorStop(0,col);
+      g.addColorStop(1,"rgba(7,12,18,0)");
+      b.fillStyle = g;
+      b.fillRect(0,0,width,height);
+    }
+    haze(cx,cy,radius*1.65,"rgba(20,64,66,.35)");
+    haze(cx+radius*.58,cy+radius*.12,radius*1.22,"rgba(54,44,94,.26)");
+    haze(cx-radius*.45,cy-radius*.32,radius*.95,"rgba(14,70,80,.22)");
+
+    for (const s of stars) {
+      const x = s.x * width, y = s.y * height;
+      const dist = Math.hypot(x-cx,y-cy) / radius;
+      if (dist > 1.7 || (!mobile.matches && x < width * .28)) continue;
+      const a = (.04 + s.a*.27) * Math.min(1,(1.7-dist)*1.6);
+      b.fillStyle = `rgba(169,220,224,${a})`;
+      const size = .4 + s.r*.75;
+      b.fillRect(x,y,size,size);
+    }
+
+    b.save();
+    b.translate(cx,cy);
+    b.strokeStyle = "rgba(145,199,202,.10)";
+    b.lineWidth = .7;
+    b.setLineDash([1.4,5]);
+    for (const r of [1.05,1.19]) {
+      b.beginPath();
+      b.arc(0,0,radius*r,0,TAU);
+      b.stroke();
+    }
+    b.setLineDash([]);
+    for (let i=0;i<120;i++) {
+      const a = TAU*i/120;
+      const inner = radius*1.19;
+      const outer = inner + (i%10===0 ? 8 : i%5===0 ? 4 : 1.8);
+      b.strokeStyle = i%10===0 ? "rgba(155,219,208,.32)" : "rgba(155,219,208,.13)";
+      b.beginPath();
+      b.moveTo(cos(a)*inner,sin(a)*inner);
+      b.lineTo(cos(a)*outer,sin(a)*outer);
+      b.stroke();
+    }
+    b.restore();
+  }
+
+  let rotC, rotS, tiltC, tiltS, breathe;
+  const projected = [0,0,0];
+
+  function point(u,v,extra=0) {
+    const a = u + shapeSeed*.25;
+    const c = cos(a), s = sin(a);
+    const twist = v + 2*a + .28*sin(3*a+time*.24) + time*.10;
+    const ct = cos(twist), st = sin(twist);
+    const q = .24 + .061*cos(3*a+shapeSeed) + .02*sin(time*.45+v);
+    const ring = .66 + .085*cos(3*a+time*.13) + q*ct;
+
+    const x0 = ring*c;
+    const y0 = ring*s;
+    const z0 = .24*sin(3*a+shapeSeed) + q*st;
+
+    const petals = .58 + .28*cos(5*a+v*.66+shapeSeed) + .075*ct;
+    const x1 = petals*c + .13*cos(v+2*a);
+    const y1 = petals*s + .13*sin(v+2*a);
+    const z1 = .36*sin(5*a+v*.66+shapeSeed) + .16*st;
+
+    const narrow = .35 + .22*cos(2*a+shapeSeed) + .16*ct;
+    const x2 = .91*sin(a) + .09*cos(v)*cos(a);
+    const y2 = narrow*sin(2*a) + .11*sin(v+a);
+    const z2 = .53*cos(a) + .17*st + .12*sin(2*a+v);
+
+    const w0=weights[0], w1=weights[1], w2=weights[2];
+    let x = x0*w0+x1*w1+x2*w2;
+    let y = y0*w0+y1*w1+y2*w2;
+    let z = z0*w0+z1*w1+z2*w2;
+
+    const warp = 1 + .022*sin(7*a+v*2+time*.32) + extra + pulse*.032*cos(4*a);
+    x *= warp; y *= warp; z *= warp;
+    const xx = x*rotC + z*rotS;
+    const zz = z*rotC - x*rotS;
+    const yy = y*tiltC - zz*tiltS;
+    const depth = y*tiltS + zz*tiltC;
+    const perspective = breathe / (1 - depth*.18);
+    projected[0] = cx + radius*perspective*(xx*.965 - yy*.26);
+    projected[1] = cy + radius*perspective*(xx*.26 + yy*.965);
+    projected[2] = depth;
+    return projected;
+  }
+
+  function render() {
+    ctx.globalCompositeOperation = "source-over";
+    ctx.globalAlpha = 1;
+    ctx.drawImage(backdrop,0,0,width,height);
+    const yaw = -.22 + viewX*.9 + sin(time*.12)*.16;
+    const tilt = .44 + viewY*.68 + .09*cos(time*.14);
+    rotC=cos(yaw); rotS=sin(yaw);
+    tiltC=cos(tilt); tiltS=sin(tilt);
+    breathe = 1 + .018*sin(time*.55) + pulse*.035;
+
+    const lineCount = Math.round(22 + density*.99);
+    const steps = width < 500 ? 150 : 220;
+    ctx.lineCap = "round";
+    ctx.lineJoin = "round";
+    ctx.globalCompositeOperation = "lighter";
+
+    const palette = [
+      [93,220,207], [124,184,225], [159,139,234],
+      [113,221,198], [184,239,213]
+    ];
+
+    for (let i=0; i<lineCount; i++) {
+      const f = i/lineCount;
+      const v = f*TAU;
+      const colF = (sin(v+shapeSeed*.6)+1)*1.999;
+      const pi = Math.floor(colF);
+      const frac = colF-pi;
+      const from=palette[pi], to=palette[pi+1];
+      const r = Math.round(from[0]+(to[0]-from[0])*frac);
+      const g = Math.round(from[1]+(to[1]-from[1])*frac);
+      const b = Math.round(from[2]+(to[2]-from[2])*frac);
+      const special = i%13===0;
+      ctx.strokeStyle = `rgb(${r},${g},${b})`;
+      ctx.lineWidth = special ? 1.05 : .58;
+      const offset = .075*sin(v*3+time*.17);
+      let lastX=0,lastY=0;
+      const chunk = 10;
+      for (let j=0;j<=steps;j++) {
+        const u = j/steps*TAU + offset;
+        const p = point(u,v);
+        if (j===0) {
+          ctx.beginPath(); ctx.moveTo(p[0],p[1]);
+        } else ctx.lineTo(p[0],p[1]);
+        if ((j%chunk===0 && j>0) || j===steps) {
+          const depth = Math.max(.18, Math.min(1.4,.71+p[2]*.83));
+          ctx.globalAlpha = (special ? .48 : .19) * depth * (1-.19*density/100);
+          ctx.stroke();
+          lastX=p[0]; lastY=p[1];
+          ctx.beginPath(); ctx.moveTo(lastX,lastY);
+        }
+      }
+    }
+
+    const crossCount = Math.round(12+density*.28);
+    ctx.lineWidth = .55;
+    for (let i=0;i<crossCount;i++) {
+      const u=TAU*i/crossCount + time*.014;
+      ctx.beginPath();
+      let depth=0;
+      for (let j=0;j<=60;j++) {
+        const p=point(u,TAU*j/60);
+        if (j===0) ctx.moveTo(p[0],p[1]);
+        else ctx.lineTo(p[0],p[1]);
+        depth+=p[2];
+      }
+      ctx.globalAlpha=.09+Math.max(0,depth/61)*.1;
+      ctx.strokeStyle="#a4dded";
+      ctx.stroke();
+    }
+
+    const count = Math.floor(24+density*1.15);
+    for (let i=0;i<count;i++) {
+      const s=particles[i];
+      const u=s.u+time*s.speed;
+      const v=s.v+.15*sin(time*.21+s.phase);
+      const p=point(u,v,.045*s.drift);
+      const x=p[0],y=p[1],z=p[2];
+      const alpha = Math.max(.15,.63+z*.38+.13*sin(s.phase+time*.8));
+      const size=s.size*(.9+z*.25);
+      ctx.globalAlpha=alpha;
+      ctx.fillStyle= i%4===0 ? "#ddceff" : "#d3fff1";
+      ctx.beginPath(); ctx.arc(x,y,size,0,TAU); ctx.fill();
+      if (i%8===0) {
+        ctx.globalAlpha=alpha*.14;
+        ctx.beginPath(); ctx.arc(x,y,size*4,0,TAU); ctx.fill();
+        ctx.globalAlpha=alpha*.45;
+        ctx.strokeStyle="#c4f6e6";
+        ctx.lineWidth=.65;
+        ctx.beginPath();
+        ctx.moveTo(x-4,y); ctx.lineTo(x+4,y);
+        ctx.moveTo(x,y-4); ctx.lineTo(x,y+4);
+        ctx.stroke();
+      }
+    }
+
+    ctx.globalCompositeOperation="source-over";
+    ctx.globalAlpha=1;
+
+    if (!mobile.matches) {
+      const fade=ctx.createLinearGradient(0,0,width*.41,0);
+      fade.addColorStop(0,"#070c12");
+      fade.addColorStop(.46,"rgba(7,12,18,.94)");
+      fade.addColorStop(.75,"rgba(7,12,18,.36)");
+      fade.addColorStop(1,"rgba(7,12,18,0)");
+      ctx.fillStyle=fade;
+      ctx.fillRect(0,0,width*.41,height);
+    }
+
+    const angle = Math.round(yaw*180/Math.PI*10)/10;
+    const text = "θ " + (angle>=0?"+":"−") + Math.abs(angle).toFixed(1).padStart(4,"0") + "°";
+    if (lastReadout!==text) {
+      $("coordinate").textContent=text;
+      lastReadout=text;
+    }
+  }
+
+  function updateInstant() {
+    viewX=targetX;
+    viewY=targetY;
+    shapeSeed=seedGoal;
+    weights=weights.map((_,i)=>i===mode?1:0);
+    pulse=0;
+  }
+
+  function frame(now) {
+    frameId=0;
+    const dt=previous ? Math.min(.05,(now-previous)/1000) : 0;
+    previous=now;
+    if (running) {
+      time+=dt;
+      const ease=1-Math.exp(-dt*4.2);
+      viewX+=(targetX-viewX)*ease;
+      viewY+=(targetY-viewY)*ease;
+      shapeSeed+=(seedGoal-shapeSeed)*(1-Math.exp(-dt*2.3));
+      weights=weights.map((w,i)=>w+((i===mode?1:0)-w)*(1-Math.exp(-dt*3.4)));
+      pulse*=Math.exp(-dt*2.3);
+    } else updateInstant();
+    render();
+    if (running && !document.hidden) frameId=requestAnimationFrame(frame);
+  }
+
+  function invalidate() {
+    if (!frameId && !document.hidden) frameId=requestAnimationFrame(frame);
+  }
+
+  function syncPlayback() {
+    $("pauseText").textContent=running?"멈추기":"움직이기";
+    $("pauseIcon").innerHTML= running ?
+      '<rect x="5" y="4" width="3" height="12" rx="1"/><rect x="12" y="4" width="3" height="12" rx="1"/>' :
+      '<path d="M6 3.5L16 10 6 16.5Z"/>';
+    previous=0;
+    invalidate();
+  }
+
+  function setMode(n) {
+    mode=(n+3)%3;
+    document.querySelectorAll("[data-mode]").forEach(button=>{
+      button.setAttribute("aria-pressed", String(Number(button.dataset.mode)===mode));
+    });
+    $("formNo").textContent=String(mode+1).padStart(2,"0");
+    pulse=1;
+    invalidate();
+  }
+
+  function nextVerse() {
+    verse=(verse+1)%verses.length;
+    $("verseText").textContent=verses[verse];
+    $("verseNo").textContent=String(verse+1).padStart(2,"0")+" — 06";
+    seedGoal+=.91;
+    setMode(verse%3);
+  }
+
+  document.querySelectorAll("[data-mode]").forEach(button=>{
+    button.addEventListener("click",()=>setMode(Number(button.dataset.mode)));
+  });
+
+  $("density").addEventListener("input",event=>{
+    density=Number(event.target.value);
+    $("densityValue").textContent=density+"%";
+    event.target.style.setProperty("--amount",((density-10)/90*100)+"%");
+    invalidate();
+  });
+
+  $("pause").addEventListener("click",()=>{
+    running=!running;
+    if (!running) {
+      targetX=viewX; targetY=viewY;
+      seedGoal=shapeSeed;
+    }
+    syncPlayback();
+  });
+  $("next").addEventListener("click",nextVerse);
+
+  function setPointer(event) {
+    const rect=canvas.getBoundingClientRect();
+    targetX=Math.max(-1,Math.min(1,(event.clientX-rect.left-cx)/(radius*1.3)));
+    targetY=Math.max(-1,Math.min(1,(event.clientY-rect.top-cy)/(radius*1.3)));
+    invalidate();
+  }
+
+  canvas.addEventListener("pointerdown",event=>{
+    if (!event.isPrimary) return;
+    pointerStart={x:event.clientX,y:event.clientY,id:event.pointerId};
+    setPointer(event);
+  });
+  canvas.addEventListener("pointermove",event=>{
+    if (!event.isPrimary) return;
+    if (event.pointerType==="mouse" || pointerStart) setPointer(event);
+  });
+  canvas.addEventListener("pointerup",event=>{
+    if (!pointerStart || pointerStart.id!==event.pointerId) return;
+    const distance=Math.hypot(event.clientX-pointerStart.x,event.clientY-pointerStart.y);
+    pointerStart=null;
+    if (distance<9) nextVerse();
+  });
+  canvas.addEventListener("pointercancel",()=>{pointerStart=null;});
+  canvas.addEventListener("pointerleave",event=>{
+    pointerStart=null;
+    if (event.pointerType==="mouse" && running) {
+      targetX=0; targetY=0;
+      invalidate();
+    }
+  });
+
+  canvas.addEventListener("keydown",event=>{
+    const key=event.key;
+    if (!["ArrowLeft","ArrowRight","ArrowUp","ArrowDown","Enter"," "].includes(key)) return;
+    event.preventDefault();
+    if (key==="Enter" || key===" ") {
+      if (!event.repeat) nextVerse();
+      return;
+    }
+    const step=event.shiftKey?.35:.12;
+    if (key==="ArrowLeft") targetX-=step;
+    if (key==="ArrowRight") targetX+=step;
+    if (key==="ArrowUp") targetY-=step;
+    if (key==="ArrowDown") targetY+=step;
+    targetX=Math.max(-1,Math.min(1,targetX));
+    targetY=Math.max(-1,Math.min(1,targetY));
+    invalidate();
+  });
+
+  function motionChange() {
+    running=!reduced.matches;
+    syncPlayback();
+  }
+  if (reduced.addEventListener) reduced.addEventListener("change",motionChange);
+  else reduced.addListener(motionChange);
+
+  document.addEventListener("visibilitychange",()=>{
+    if (document.hidden) {
+      if (frameId) cancelAnimationFrame(frameId);
+      frameId=0;
+    } else {
+      previous=0;
+      invalidate();
+    }
+  });
+
+  if ("ResizeObserver" in window) {
+    const observer=new ResizeObserver(resize);
+    observer.observe(canvas);
+  }
+  window.addEventListener("resize",resize);
+  resize();
+  syncPlayback();
+})();
+</script>
+</body>
+</html>

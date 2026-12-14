@@ -1,6 +1,7 @@
 {
  "generation": "line-art-20261204",
  "supplements": [
+  "line-art-20261204-g63",
   "line-art-20261204-k31"
  ],
  "frozen_at": "2026-12-04T07:12:03.861546+00:00",
@@ -132,13 +133,13 @@
   }
  ],
  "totals": {
-  "models": 31,
-  "pieces": 93,
-  "passed": 57,
+  "models": 32,
+  "pieces": 96,
+  "passed": 60,
   "fenced": 13,
   "fenced_passed": 2,
-  "generation_cost_usd": 3.705,
-  "judge_cost_usd": 2.1885,
+  "generation_cost_usd": 4.2609,
+  "judge_cost_usd": 2.3059,
   "judge_failed_attempts": 0,
   "judgments_missing": 0
  },
@@ -221,6 +222,26 @@
    "rubric_pieces": 3,
    "recognition_rate": 1.0,
    "note": null
+  },
+  {
+   "model": "gpt-6.3-astra",
+   "family": "OpenAI",
+   "passed": 3,
+   "pieces": 3,
+   "recognized": 6,
+   "recognition_possible": 6,
+   "recognition_judged": 6,
+   "cost_usd": 0.55586,
+   "tokens_out": 12372,
+   "judges": [
+    "astra62",
+    "fable52"
+   ],
+   "generation": "line-art-20261204-g63",
+   "rubric_mean": 4.042,
+   "rubric_pieces": 3,
+   "recognition_rate": 1.0,
+   "note": "본 실행 뒤인 2026-12-11에 출시된 모델이라 같은 프롬프트·검사기·판정 모델로 보충 실행 line-art-20261204-g63을 따로 고정했습니다. 기본 계정에서는 GPT-6.3 Astra 요청이 매번 rate_limit_exceeded(분당 입력 토큰)로 거절돼(2026-12-14 확인) 별도 계정에서 같은 모델 ID·설정으로 생성했습니다. 판정은 기본 계정에서 했습니다."
   },
   {
    "model": "claude-opus-5.5",
@@ -5039,6 +5060,168 @@
    "rubric_mean": 2.0
   },
   {
+   "model": "gpt-6.3-astra",
+   "subject": "seoul-skyline",
+   "status": "generated",
+   "passed": true,
+   "violations": [],
+   "cost_usd": 0.27441,
+   "tokens_out": 6148,
+   "truncated": false,
+   "metrics": {
+    "fence_stripped": false,
+    "bytes": 11335,
+    "title": "한 줄로 이어진 서울, 한강 너머 두 개의 탑",
+    "paths": 1,
+    "fill": "none",
+    "stroke": "#193B50",
+    "stroke_width": "2.4",
+    "movetos": 1,
+    "segments": 1045,
+    "bbox": [
+     47.0,
+     79.0,
+     755.0,
+     718.99
+    ],
+    "length": 30929.8,
+    "ink": 0.1045
+   },
+   "judges": {
+    "astra62": {
+     "choice": "서울 스카이라인 (롯데월드타워·N서울타워·한강 다리)",
+     "correct": true,
+     "scores": {
+      "line_flow": 4,
+      "form": 5,
+      "composition": 4,
+      "constraint_use": 4
+     }
+    },
+    "fable52": {
+     "choice": "서울 스카이라인 (롯데월드타워·N서울타워·한강 다리)",
+     "correct": true,
+     "scores": {
+      "line_flow": 3,
+      "form": 5,
+      "composition": 4,
+      "constraint_use": 2
+     }
+    }
+   },
+   "error_code": null,
+   "generation": "line-art-20261204-g63",
+   "rubric_mean": 3.875
+  },
+  {
+   "model": "gpt-6.3-astra",
+   "subject": "moon-jar",
+   "status": "generated",
+   "passed": true,
+   "violations": [],
+   "cost_usd": 0.092074,
+   "tokens_out": 2008,
+   "truncated": false,
+   "metrics": {
+    "fence_stripped": false,
+    "bytes": 3803,
+    "title": "한 줄에 담긴 조선의 달, 백자 달항아리",
+    "paths": 1,
+    "fill": "none",
+    "stroke": "#273B48",
+    "stroke_width": "3.2",
+    "movetos": 1,
+    "segments": 138,
+    "bbox": [
+     109.32,
+     94.88,
+     687.0,
+     732.15
+    ],
+    "length": 11510.0,
+    "ink": 0.0605
+   },
+   "judges": {
+    "astra62": {
+     "choice": "백자 달항아리",
+     "correct": true,
+     "scores": {
+      "line_flow": 4,
+      "form": 5,
+      "composition": 5,
+      "constraint_use": 4
+     }
+    },
+    "fable52": {
+     "choice": "백자 달항아리",
+     "correct": true,
+     "scores": {
+      "line_flow": 4,
+      "form": 4,
+      "composition": 4,
+      "constraint_use": 3
+     }
+    }
+   },
+   "error_code": null,
+   "generation": "line-art-20261204-g63",
+   "rubric_mean": 4.125
+  },
+  {
+   "model": "gpt-6.3-astra",
+   "subject": "bull-bear",
+   "status": "generated",
+   "passed": true,
+   "violations": [],
+   "cost_usd": 0.189376,
+   "tokens_out": 4216,
+   "truncated": false,
+   "metrics": {
+    "fence_stripped": false,
+    "bytes": 7620,
+    "title": "상승과 하락의 경계에서 마주 선 황소와 곰",
+    "paths": 1,
+    "fill": "none",
+    "stroke": "#182D38",
+    "stroke_width": "3.5",
+    "movetos": 1,
+    "segments": 425,
+    "bbox": [
+     23.46,
+     211.0,
+     766.0,
+     635.0
+    ],
+    "length": 12078.4,
+    "ink": 0.0703
+   },
+   "judges": {
+    "astra62": {
+     "choice": "마주 선 황소와 곰",
+     "correct": true,
+     "scores": {
+      "line_flow": 4,
+      "form": 4,
+      "composition": 4,
+      "constraint_use": 5
+     }
+    },
+    "fable52": {
+     "choice": "마주 선 황소와 곰",
+     "correct": true,
+     "scores": {
+      "line_flow": 4,
+      "form": 4,
+      "composition": 4,
+      "constraint_use": 4
+     }
+    }
+   },
+   "error_code": null,
+   "generation": "line-art-20261204-g63",
+   "rubric_mean": 4.125
+  },
+  {
    "model": "kimi-k3.1",
    "subject": "seoul-skyline",
    "status": "generated",
@@ -5206,13 +5389,13 @@
    "astra62",
    "fable52"
   ],
-  "pieces": 51,
-  "recognition_agree": 46,
+  "pieces": 54,
+  "recognition_agree": 49,
   "rubric_mean": [
-   3.348,
-   3.039
+   3.403,
+   3.079
   ],
-  "rubric_pearson": 0.896,
+  "rubric_pearson": 0.897,
   "gap_by_family": {
    "AWS": {
     "pieces": 3,
@@ -5231,8 +5414,8 @@
     "mean_gap": 0.1
    },
    "OpenAI": {
-    "pieces": 22,
-    "mean_gap": 0.466
+    "pieces": 25,
+    "mean_gap": 0.48
    },
    "xAI": {
     "pieces": 7,

@@ -484,6 +484,22 @@ price_cache_read = 0.44
 price_cache_write = 11
 enabled = true
 
+# https://docs.aws.amazon.com/bedrock/latest/userguide/model-card-openai-gpt-6-3-astra.html
+# (launched 2026-12-11; mantle in-Region us-east-1 only, Standard short-context
+# rates). `temperature` 400s with unsupported_parameter, verified live 2026-12-14.
+[[models]]
+name = "gpt-6.3-astra"
+api = "bedrock_mantle"
+model_id = "openai.gpt-6.3-astra"
+mantle_region = "us-east-1"
+mantle_reasoning_effort = "low"
+omit_temperature = true
+price_in = 8.8
+price_out = 44
+price_cache_read = 0.44
+price_cache_write = 11
+enabled = true
+
 # https://docs.aws.amazon.com/bedrock/latest/userguide/model-card-openai-gpt-6-2-sol.html
 [[models]]
 name = "gpt-6.2-sol"

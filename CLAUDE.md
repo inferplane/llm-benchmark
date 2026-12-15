@@ -240,8 +240,7 @@ bounded before sampling, so a response with huge numbers can exhaust
 also outside `model_extension`: one request per model for one HTML document
 that renders a 180 s Cybercab drive from Gwanghwamun to Lotte World Tower.**
 The roster is only each company's best model (`ROSTER`, with its AWS profile:
-GPT-6.3 Astra and Kimi K3.1 on `photo`, Fable 5.2 on default; GLM 5.4 is
-recorded in `UNAVAILABLE` because both accounts refuse it), effort `high`,
+GPT-6.3 Astra and Kimi K3.1 on `photo`, Fable 5.2 on default), effort `high`,
 65,536-token cap, streamed. The prompt's time contract is
 `window.renderFrame(t)` as a pure function of t; `tools/record_frames.cjs`
 replaces the page clock/`Math.random`, calls it at 30 fps on 1280×720 headless

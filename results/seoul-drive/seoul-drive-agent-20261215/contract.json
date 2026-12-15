@@ -1,0 +1,145 @@
+{
+  "frozen_at": "2026-12-15T02:48:19.152150+00:00",
+  "identity": {
+    "generation": "seoul-drive-agent-20261215",
+    "kind": "agent-harness",
+    "sha256": {
+      "module": "c7fbff960186894d1df55b07de46e5fadcda980846d3cb1ecc5713468e1735fb",
+      "single_request_module": "e943327879a23dab3fe8614df7b36c8a746437280bc35cb1b55c37c7083d871a",
+      "prompt": "1a7e135871cd3a1d5f16b8250c247b5c383c36088c56c4236bc7ed3b71286d69",
+      "agent_prompt": "f5bec8ac4a050690b0b1744af24903f93ae45976e044c24e51ca1ee2d3457a33",
+      "preview": "e3c1cbab9f70de98508a8ce28b1649f08f5f8d41be5281f66befef42222d5460",
+      "netless": "63bec7acc0f7cf0a165b17059c867e5aa8e62066dab660e5b04b4453a18bc833",
+      "recorder": "25676d14ac73052b98bc6224e99d409a16fd95f7a01986308bcf8340422cfe3e",
+      "runtime": "fcf59ac083f8c06a105e0bf36edd66274329002c027c4ef7a3bee4ad361258c8",
+      "proxy_launcher": "48a8b1e2bf1429f34fd7c8ef30425412d92e983a14bfba7aefccfeab07d572c0",
+      "proxy_config": "c42f26fed214bf97aa324d0f325d23a05a5f4393d512823d806d027ed5545ddc",
+      "proxy_start": "6c0f4a9e6f56d479c354bb66bf2b2b2826c56bb3eb3b09f1225c04a2f2cfe854",
+      "proxy_usage_log": "8e106e0644e93b04e7e1da55a8fdbb5b6eb962384de84d0b58c56c37ddb47e96",
+      "kimi_codex_instructions": "ac8ae107a0d72fe3476b430afb161ea4e67da2e446d778aefc44828160559807"
+    },
+    "binaries_sha256": {
+      "codex": "8258eb0e4ebc1e36afd199f9f043b3b7c81fd3bbd164f497838d5a3c0566c8a5",
+      "claude": "de4bc35db98b4fe09ebfb22ef405aa2f713b6fb51789540b82af90d765c34874"
+    },
+    "recording": {
+      "seconds": 180,
+      "fps": 30,
+      "width": 1280,
+      "height": 720,
+      "chunks": 6,
+      "crf": 26,
+      "frame_timeout_ms": 20000,
+      "renderer": "headless Chromium, SwiftShader WebGL (no GPU)"
+    },
+    "effort": "high",
+    "wall_clock_seconds": 3600,
+    "claude_max_budget_usd": 150,
+    "tools": {
+      "claude-code": {
+        "requested": [
+          "Bash",
+          "Read",
+          "Write",
+          "Edit",
+          "Glob",
+          "Grep"
+        ],
+        "observed_in_pilot": [
+          "Bash",
+          "Edit",
+          "Glob",
+          "Grep",
+          "Read",
+          "Write"
+        ]
+      },
+      "codex": {
+        "config": "web_search disabled, sub-agents off ([agents] enabled=false), features off: apps, browser_use, browser_use_external, browser_use_full_cdp_access, browser_annotation_api, computer_use, image_generation, in_app_browser, plugins, remote_plugin, hooks, goals, tool_suggest, realtime_conversation, worktrees, skill_mcp_dependency_install",
+        "observed_in_pilot": {
+          "gpt-6.3-astra": [
+            "exec_command",
+            "write_stdin",
+            "apply_patch",
+            "view_image",
+            "clock",
+            "code-mode exec/wait",
+            "request_user_input",
+            "MCP resource listing (no servers)"
+          ],
+          "kimi-k3.1": [
+            "exec_command",
+            "write_stdin",
+            "apply_patch",
+            "view_image",
+            "request_user_input",
+            "multi_tool_use.parallel"
+          ]
+        }
+      },
+      "preview": "node /work/tools/preview.cjs <t...>: a queue client; the renderer daemon runs in the same bwrap sandbox outside the harness command sandbox (identical for every harness)",
+      "image_check": "pilot: all three read a random 4-digit number from a PNG with their image tool"
+    },
+    "sandbox": "bubblewrap: system dirs read-only, empty /home and /tmp, /work = workspace, cleared environment; commands run without network: Codex by its workspace-write sandbox, Claude Code's Bash through CLAUDE_CODE_SHELL_PREFIX=tools/agent_netless.sh (a fresh network namespace)",
+    "models": {
+      "claude-fable-5.2": {
+        "harness": "claude-code",
+        "harness_version": "2.1.347",
+        "harness_model": "us.anthropic.claude-fable-5-2",
+        "aws_profile": "default",
+        "region": "us-west-2",
+        "route": "Claude Code → Bedrock (InvokeModelWithResponseStream)",
+        "model_id": "us.anthropic.claude-fable-5-2",
+        "prompt_sha256": "b2342718b678374ea53640968433d59d779ab9ac01204cf83d8cc02b34894367",
+        "prices": {
+          "price_in": 8.8,
+          "price_out": 44.0,
+          "price_cache_read": 0.22,
+          "price_cache_write": 11.0
+        }
+      },
+      "gpt-6.3-astra": {
+        "harness": "codex",
+        "harness_version": "0.177.4",
+        "harness_model": "openai.gpt-6.3-astra",
+        "aws_profile": "photo",
+        "region": "us-east-1",
+        "route": "Codex amazon-bedrock provider → bedrock-mantle Responses API",
+        "model_id": "openai.gpt-6.3-astra",
+        "prompt_sha256": "7c506f26752bc8025d7b7558adef9d2ac747e649e6e42a866ddb5feb20e4316a",
+        "prices": {
+          "price_in": 8.8,
+          "price_out": 44,
+          "price_cache_read": 0.44,
+          "price_cache_write": 11
+        }
+      },
+      "kimi-k3.1": {
+        "harness": "codex",
+        "harness_version": "0.177.4",
+        "harness_model": "kimi-k3.1",
+        "aws_profile": "photo",
+        "region": "us-west-2",
+        "route": "Codex → local LiteLLM 1.113.4 proxy (Responses) → Bedrock Converse us.moonshotai.kimi-k3.1",
+        "model_id": "us.moonshotai.kimi-k3.1",
+        "prompt_sha256": "864b7d7c6468009b74ce5a9aac90d0fb4f13159bb07f8927098c33ad2b2b3106",
+        "prices": {
+          "price_in": 4.4,
+          "price_out": 22.0,
+          "price_cache_read": 0.22,
+          "price_cache_write": 5.5
+        }
+      }
+    },
+    "unavailable_models": {
+      "glm-5.4": {
+        "model_id": "zai.glm-5.4 (us./global. inference profiles)",
+        "checked_at": "2026-12-14T23:20:00+00:00",
+        "default_account": "Converse: 'The provided model identifier is invalid' (not listed in us-west-2/us-east-1); GLM 5.4 CRIS/global TPM quota 0",
+        "photo_profile": "listed, GetFoundationModelAvailability AVAILABLE/AUTHORIZED, 1M TPM quota, but every Converse call returns AccessDeniedException 'zai.glm-5.4 is not available for this account ... contact AWS Sales' (GLM 5.3 returns the same; GLM 5 works), an account-level gate"
+      }
+    },
+    "attempt_policy": "one run per model; the artwork.html present when the agent ends or the wall clock expires is recorded unchanged; invalid or unrecordable output stays a failure"
+  },
+  "identity_sha256": "8f63e00c582dd4fa69a772afedba37e35dd2e769584b782c992faac55ee43990"
+}

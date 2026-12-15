@@ -1,0 +1,178 @@
+{
+  "recorded_at": "2026-12-15T03:34:16.611780+00:00",
+  "settings": {
+    "seconds": 180,
+    "fps": 30,
+    "width": 1280,
+    "height": 720,
+    "chunks": 6,
+    "crf": 26,
+    "frame_timeout_ms": 20000,
+    "renderer": "headless Chromium, SwiftShader WebGL (no GPU)"
+  },
+  "recorder_sha256": "25676d14ac73052b98bc6224e99d409a16fd95f7a01986308bcf8340422cfe3e",
+  "artwork_sha256": "11c70529b86e624227e1bc05d285c1eaeecec6548c3b50eac88ca7b3c404959c",
+  "ok": false,
+  "chunks": [
+    {
+      "chunk": 0,
+      "returncode": 3,
+      "report": {
+        "frames_requested": 900,
+        "frames_captured": 0,
+        "first_frame": 0,
+        "fps": 30,
+        "start_s": 0,
+        "end_s": 30,
+        "viewport": [
+          1280,
+          720
+        ],
+        "render_hook": true,
+        "aborted": {
+          "frame": 0,
+          "t": 0,
+          "error": "Error: frame exceeded 20000 ms"
+        },
+        "errors": [],
+        "error_count": 0,
+        "blocked": [],
+        "wall_seconds": 20.007
+      },
+      "stderr_tail": "[out#0/mp4 @ 0x2f2c08c0] Output file does not contain any stream\nError opening output file /home/atomoh/.tmp/tmptfn4466c/part-00.mp4.\nError opening output files: Invalid argument\n"
+    },
+    {
+      "chunk": 1,
+      "returncode": 0,
+      "report": {
+        "frames_requested": 900,
+        "frames_captured": 900,
+        "first_frame": 900,
+        "fps": 30,
+        "start_s": 30,
+        "end_s": 60,
+        "viewport": [
+          1280,
+          720
+        ],
+        "render_hook": true,
+        "aborted": null,
+        "errors": [],
+        "error_count": 0,
+        "blocked": [],
+        "wall_seconds": 390.854,
+        "frame_ms_p50": 391,
+        "frame_ms_p95": 579
+      },
+      "stderr_tail": "part-01.mp4 frame 900/1800 t=30.0s 20s elapsed\npart-01.mp4 frame 1200/1800 t=40.0s 140s elapsed\npart-01.mp4 frame 1500/1800 t=50.0s 271s elapsed\n"
+    },
+    {
+      "chunk": 2,
+      "returncode": 0,
+      "report": {
+        "frames_requested": 900,
+        "frames_captured": 900,
+        "first_frame": 1800,
+        "fps": 30,
+        "start_s": 60,
+        "end_s": 90,
+        "viewport": [
+          1280,
+          720
+        ],
+        "render_hook": true,
+        "aborted": null,
+        "errors": [],
+        "error_count": 0,
+        "blocked": [],
+        "wall_seconds": 442.511,
+        "frame_ms_p50": 454,
+        "frame_ms_p95": 755
+      },
+      "stderr_tail": "part-02.mp4 frame 1800/2700 t=60.0s 22s elapsed\npart-02.mp4 frame 2100/2700 t=70.0s 178s elapsed\npart-02.mp4 frame 2400/2700 t=80.0s 334s elapsed\n"
+    },
+    {
+      "chunk": 3,
+      "returncode": 0,
+      "report": {
+        "frames_requested": 900,
+        "frames_captured": 900,
+        "first_frame": 2700,
+        "fps": 30,
+        "start_s": 90,
+        "end_s": 120,
+        "viewport": [
+          1280,
+          720
+        ],
+        "render_hook": true,
+        "aborted": null,
+        "errors": [],
+        "error_count": 0,
+        "blocked": [],
+        "wall_seconds": 427.914,
+        "frame_ms_p50": 444,
+        "frame_ms_p95": 643
+      },
+      "stderr_tail": "part-03.mp4 frame 2700/3600 t=90.0s 23s elapsed\npart-03.mp4 frame 3000/3600 t=100.0s 136s elapsed\npart-03.mp4 frame 3300/3600 t=110.0s 287s elapsed\n"
+    },
+    {
+      "chunk": 4,
+      "returncode": 3,
+      "report": {
+        "frames_requested": 900,
+        "frames_captured": 0,
+        "first_frame": 3600,
+        "fps": 30,
+        "start_s": 120,
+        "end_s": 150,
+        "viewport": [
+          1280,
+          720
+        ],
+        "render_hook": true,
+        "aborted": {
+          "frame": 3600,
+          "t": 120,
+          "error": "Error: frame exceeded 20000 ms"
+        },
+        "errors": [],
+        "error_count": 0,
+        "blocked": [],
+        "wall_seconds": 20.006
+      },
+      "stderr_tail": "[out#0/mp4 @ 0x3090b8c0] Output file does not contain any stream\nError opening output file /home/atomoh/.tmp/tmptfn4466c/part-04.mp4.\nError opening output files: Invalid argument\n"
+    },
+    {
+      "chunk": 5,
+      "returncode": 3,
+      "report": {
+        "frames_requested": 900,
+        "frames_captured": 0,
+        "first_frame": 4500,
+        "fps": 30,
+        "start_s": 150,
+        "end_s": 180,
+        "viewport": [
+          1280,
+          720
+        ],
+        "render_hook": true,
+        "aborted": {
+          "frame": 4500,
+          "t": 150,
+          "error": "Error: frame exceeded 20000 ms"
+        },
+        "errors": [],
+        "error_count": 0,
+        "blocked": [],
+        "wall_seconds": 20.006
+      },
+      "stderr_tail": "[out#0/mp4 @ 0x34b858c0] Output file does not contain any stream\nError opening output file /home/atomoh/.tmp/tmptfn4466c/part-05.mp4.\nError opening output files: Invalid argument\n"
+    }
+  ],
+  "video_bytes": null,
+  "video_sha256": null,
+  "errors": 0,
+  "blocked": []
+}

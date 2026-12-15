@@ -1,0 +1,172 @@
+{
+  "recorded_at": "2026-12-15T03:40:02.863200+00:00",
+  "settings": {
+    "seconds": 180,
+    "fps": 30,
+    "width": 1280,
+    "height": 720,
+    "chunks": 6,
+    "crf": 26,
+    "frame_timeout_ms": 20000,
+    "renderer": "headless Chromium, SwiftShader WebGL (no GPU)"
+  },
+  "recorder_sha256": "25676d14ac73052b98bc6224e99d409a16fd95f7a01986308bcf8340422cfe3e",
+  "artwork_sha256": "841b93f44e428d98fd3924b30c3336ebe3c9a8d32aa813851fce234bb217b86d",
+  "ok": true,
+  "chunks": [
+    {
+      "chunk": 0,
+      "returncode": 0,
+      "report": {
+        "frames_requested": 900,
+        "frames_captured": 900,
+        "first_frame": 0,
+        "fps": 30,
+        "start_s": 0,
+        "end_s": 30,
+        "viewport": [
+          1280,
+          720
+        ],
+        "render_hook": true,
+        "aborted": null,
+        "errors": [],
+        "error_count": 0,
+        "blocked": [],
+        "wall_seconds": 289.65,
+        "frame_ms_p50": 277,
+        "frame_ms_p95": 606
+      },
+      "stderr_tail": "part-00.mp4 frame 0/900 t=0.0s 4s elapsed\npart-00.mp4 frame 300/900 t=10.0s 86s elapsed\npart-00.mp4 frame 600/900 t=20.0s 176s elapsed\n"
+    },
+    {
+      "chunk": 1,
+      "returncode": 0,
+      "report": {
+        "frames_requested": 900,
+        "frames_captured": 900,
+        "first_frame": 900,
+        "fps": 30,
+        "start_s": 30,
+        "end_s": 60,
+        "viewport": [
+          1280,
+          720
+        ],
+        "render_hook": true,
+        "aborted": null,
+        "errors": [],
+        "error_count": 0,
+        "blocked": [],
+        "wall_seconds": 325.361,
+        "frame_ms_p50": 319,
+        "frame_ms_p95": 665
+      },
+      "stderr_tail": "part-01.mp4 frame 900/1800 t=30.0s 5s elapsed\npart-01.mp4 frame 1200/1800 t=40.0s 121s elapsed\npart-01.mp4 frame 1500/1800 t=50.0s 242s elapsed\n"
+    },
+    {
+      "chunk": 2,
+      "returncode": 0,
+      "report": {
+        "frames_requested": 900,
+        "frames_captured": 900,
+        "first_frame": 1800,
+        "fps": 30,
+        "start_s": 60,
+        "end_s": 90,
+        "viewport": [
+          1280,
+          720
+        ],
+        "render_hook": true,
+        "aborted": null,
+        "errors": [],
+        "error_count": 0,
+        "blocked": [],
+        "wall_seconds": 317.693,
+        "frame_ms_p50": 311,
+        "frame_ms_p95": 633
+      },
+      "stderr_tail": "part-02.mp4 frame 1800/2700 t=60.0s 5s elapsed\npart-02.mp4 frame 2100/2700 t=70.0s 113s elapsed\npart-02.mp4 frame 2400/2700 t=80.0s 231s elapsed\n"
+    },
+    {
+      "chunk": 3,
+      "returncode": 0,
+      "report": {
+        "frames_requested": 900,
+        "frames_captured": 900,
+        "first_frame": 2700,
+        "fps": 30,
+        "start_s": 90,
+        "end_s": 120,
+        "viewport": [
+          1280,
+          720
+        ],
+        "render_hook": true,
+        "aborted": null,
+        "errors": [],
+        "error_count": 0,
+        "blocked": [],
+        "wall_seconds": 240.066,
+        "frame_ms_p50": 225,
+        "frame_ms_p95": 478
+      },
+      "stderr_tail": "part-03.mp4 frame 2700/3600 t=90.0s 5s elapsed\npart-03.mp4 frame 3000/3600 t=100.0s 100s elapsed\npart-03.mp4 frame 3300/3600 t=110.0s 165s elapsed\n"
+    },
+    {
+      "chunk": 4,
+      "returncode": 0,
+      "report": {
+        "frames_requested": 900,
+        "frames_captured": 900,
+        "first_frame": 3600,
+        "fps": 30,
+        "start_s": 120,
+        "end_s": 150,
+        "viewport": [
+          1280,
+          720
+        ],
+        "render_hook": true,
+        "aborted": null,
+        "errors": [],
+        "error_count": 0,
+        "blocked": [],
+        "wall_seconds": 298.89,
+        "frame_ms_p50": 305,
+        "frame_ms_p95": 630
+      },
+      "stderr_tail": "part-04.mp4 frame 3600/4500 t=120.0s 5s elapsed\npart-04.mp4 frame 3900/4500 t=130.0s 82s elapsed\npart-04.mp4 frame 4200/4500 t=140.0s 200s elapsed\n"
+    },
+    {
+      "chunk": 5,
+      "returncode": 0,
+      "report": {
+        "frames_requested": 900,
+        "frames_captured": 900,
+        "first_frame": 4500,
+        "fps": 30,
+        "start_s": 150,
+        "end_s": 180,
+        "viewport": [
+          1280,
+          720
+        ],
+        "render_hook": true,
+        "aborted": null,
+        "errors": [],
+        "error_count": 0,
+        "blocked": [],
+        "wall_seconds": 322.208,
+        "frame_ms_p50": 306,
+        "frame_ms_p95": 701
+      },
+      "stderr_tail": "part-05.mp4 frame 4500/5400 t=150.0s 6s elapsed\npart-05.mp4 frame 4800/5400 t=160.0s 107s elapsed\npart-05.mp4 frame 5100/5400 t=170.0s 233s elapsed\n"
+    }
+  ],
+  "video_bytes": 38495338,
+  "video_sha256": "902d7dbbdb54b83b5b9548a80ce3e9ad76724302d9ef9c42b75ac35ee94f35a7",
+  "errors": 0,
+  "blocked": []
+}

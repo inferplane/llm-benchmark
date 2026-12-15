@@ -1,0 +1,42 @@
+{
+  "source": "https://publish.x.com/oembed (public, no login), fetched 2026-12-15; post text only — attached media not viewed",
+  "video": "https://www.youtube.com/watch?v=_w4PW9giV_U",
+  "posts": [
+    {
+      "url": "https://x.com/norio/status/2131707015533871262",
+      "topic": "고엔지역 재현",
+      "author": "norio",
+      "text": "GPT-6.3 Astra (max) が40分弱で出してきたもの・・・さっき夕飯を食べる前に初手の指示を出しておいて、食べ終わって確認してみたら、一発でこれ。ご丁寧に動画まで用意してくれてた。凄すぎて恐怖を感じる。… pic.twitter.com/zGWkwOByKH — norio (@norio) December 12, 2026"
+    },
+    {
+      "url": "https://x.com/Dimillian/status/2131676819099361417",
+      "topic": "Afterlight 브라우저 실시간 조명",
+      "author": "Thomas Ricouard",
+      "text": "Here is probably the most impressive demo you can experience right in your browser, built with GPT-6.3 Astra. My initial goal was to make it implement a cleanroom version of global illumination, but we went much further. Welcome to Afterlight! https://t.co/QOkfkV5oNG pic.twitter.com/QYPBAbmEEH — Thomas Ricouard (@Dimillian) December 12, 2026"
+    },
+    {
+      "url": "https://x.com/studio_yebisu/status/2131579293029597259",
+      "topic": "C++ 일본 풍경 단편",
+      "author": "StudioYebisu",
+      "text": "GPT-6.3-Astraで作った、私の全力全開の日本ではまだ誰もやってない驚かせ映像をお見せするぜ。 これ、C++ 実写素材ゼロ。工程は約1時間7分 全19カットで約3,240万ポリゴン もう Three.jsの時代は終わり 時代はC++ pic.twitter.com/HXXUSo8e4E — StudioYebisu (@studio_yebisu) December 12, 2026"
+    },
+    {
+      "url": "https://x.com/xikhar/status/2131710174582960467",
+      "topic": "미래 도시 오픈월드",
+      "author": "Shikhar",
+      "text": "GPT 6.3 Astra. 12 hours of work. Unreal × fal × Blender Something ends. Something begins. Early preview: pic.twitter.com/bLdOmkIUti — Shikhar (@xikhar) December 12, 2026"
+    },
+    {
+      "url": "https://x.com/mattshumer_/status/2131474253505573013",
+      "topic": "건물 파괴 게임 Aftershock",
+      "author": "Matt Shumer",
+      "text": "GPT-6.3 Astra one-shotted this jaw-dropping destruction game. It's fucking unreal. Watch this video. You have to try it: https://t.co/zSXTJEiG88 https://t.co/ZBBfUjGMJJ pic.twitter.com/NH0MKJ1XMK — Matt Shumer (@mattshumer_) December 11, 2026"
+    },
+    {
+      "url": "https://x.com/TheMoustafa_/status/2131471102853722370",
+      "topic": "메시 경기 분석 영상",
+      "author": "Moustafa Elhadary",
+      "text": "i gave GPT 6.3 Astra a video of Messi's goal against Egypt and asked it to analyze where the Egyptian defense went wrong, grade each player and make a video explainer with arrows and a voiceover. it made this video 30 mins later! Everything you see in the video (the editing,… https://t.co/GhvbySvtbt pic.twitter.com/wcLrLk0yz2 — Moustafa Elhadary (@TheMoustafa_) December 11, 2026"
+    }
+  ]
+}

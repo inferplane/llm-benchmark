@@ -1,0 +1,80 @@
+{
+  "frozen_at": "2026-12-14T23:32:39.317492+00:00",
+  "identity": {
+    "generation": "seoul-drive-20261215",
+    "prompt_sha256": "1a7e135871cd3a1d5f16b8250c247b5c383c36088c56c4236bc7ed3b71286d69",
+    "module_sha256": "e943327879a23dab3fe8614df7b36c8a746437280bc35cb1b55c37c7083d871a",
+    "recorder_sha256": "25676d14ac73052b98bc6224e99d409a16fd95f7a01986308bcf8340422cfe3e",
+    "runtime_sha256": "fcf59ac083f8c06a105e0bf36edd66274329002c027c4ef7a3bee4ad361258c8",
+    "recording": {
+      "seconds": 180,
+      "fps": 30,
+      "width": 1280,
+      "height": 720,
+      "chunks": 6,
+      "crf": 26,
+      "frame_timeout_ms": 20000,
+      "renderer": "headless Chromium, SwiftShader WebGL (no GPU)"
+    },
+    "models": {
+      "gpt-6.3-astra": {
+        "api": "bedrock_mantle",
+        "model_id": "openai.gpt-6.3-astra",
+        "region": "us-east-1",
+        "aws_profile": "photo",
+        "reasoning_effort": "high",
+        "max_output_tokens": 65536,
+        "temperature": null,
+        "stream": true,
+        "prices": {
+          "price_in": 8.8,
+          "price_out": 44,
+          "price_cache_read": 0.44,
+          "price_cache_write": 11
+        }
+      },
+      "claude-fable-5.2": {
+        "api": "bedrock",
+        "model_id": "us.anthropic.claude-fable-5-2",
+        "region": "us-west-2",
+        "aws_profile": "default",
+        "reasoning_effort": "high",
+        "max_output_tokens": 65536,
+        "temperature": null,
+        "stream": true,
+        "prices": {
+          "price_in": 8.8,
+          "price_out": 44.0,
+          "price_cache_read": 0.22,
+          "price_cache_write": 11.0
+        }
+      },
+      "kimi-k3.1": {
+        "api": "bedrock",
+        "model_id": "us.moonshotai.kimi-k3.1",
+        "region": "us-west-2",
+        "aws_profile": "photo",
+        "reasoning_effort": "high",
+        "max_output_tokens": 65536,
+        "temperature": null,
+        "stream": true,
+        "prices": {
+          "price_in": 4.4,
+          "price_out": 22.0,
+          "price_cache_read": 0.22,
+          "price_cache_write": 5.5
+        }
+      }
+    },
+    "unavailable_models": {
+      "glm-5.4": {
+        "model_id": "zai.glm-5.4 (us./global. inference profiles)",
+        "checked_at": "2026-12-14T23:20:00+00:00",
+        "default_account": "Converse: 'The provided model identifier is invalid' (not listed in us-west-2/us-east-1); GLM 5.4 CRIS/global TPM quota 0",
+        "photo_profile": "listed, GetFoundationModelAvailability AVAILABLE/AUTHORIZED, 1M TPM quota, but every Converse call returns AccessDeniedException 'zai.glm-5.4 is not available for this account ... contact AWS Sales' (GLM 5.3 returns the same; GLM 5 works), an account-level gate"
+      }
+    },
+    "attempt_policy": "one attempt per model; only transport errors marked retryable are requested again; non-HTML, truncated, contract-breaking or unrecordable responses stay failures"
+  },
+  "identity_sha256": "dc2aaac8dd431653bf21d62b8dd7fe62800f7bea2e5dfb6b8c6478bdf53d5d59"
+}

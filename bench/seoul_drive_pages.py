@@ -20,10 +20,7 @@ from bench import seoul_drive as sd
 ROOT = Path(__file__).resolve().parent.parent
 OUT = ROOT / "docs" / "models" / "seoul-drive"
 CSS_VERSION = "20261215"
-COMPANY = {"gpt-6.3-astra": "OpenAI", "claude-fable-5.2": "Anthropic", "kimi-k3.1": "Moonshot AI", "glm-5.4": "Z.ai"}
-UNAVAILABLE_KO = {"glm-5.4": "기본 계정에는 이 모델 ID가 없습니다(호출 시 invalid identifier, GLM 5.4 TPM 할당량 0). "
-                             "photo 계정은 모델 목록·권한·1M TPM 할당량이 모두 있지만, 모든 호출이 AccessDenied "
-                             "'not available for this account'로 거부됩니다. GLM 5.3도 같고 GLM 5는 호출되므로 계정 단위 제한입니다."}
+COMPANY = {"gpt-6.3-astra": "OpenAI", "claude-fable-5.2": "Anthropic", "kimi-k3.1": "Moonshot AI"}
 CSS = """
 .sd-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(560px,100%),1fr));gap:28px;margin:28px 0}
 .sd-card{border:1px solid rgba(0,0,0,.16);border-radius:14px;overflow:hidden;background:rgba(0,0,0,.02)}
@@ -44,6 +41,11 @@ CSS = """
 .sd-quote{white-space:pre-wrap;font-family:inherit;margin:0}
 .sd-live iframe{width:100%;aspect-ratio:16/9;border:0;border-radius:12px;background:#000;display:block}
 """
+
+
+def published_identity(contract):
+    """The frozen identity as published: models that were never called are left out of the pages."""
+    return {k: v for k, v in contract["identity"].items() if k != "unavailable_models"}
 
 
 def esc(value):
@@ -134,13 +136,6 @@ def card(row, generation):
             + f'</ul><p class="sd-links">{"".join(links)}</p></div></article>')
 
 
-def unavailable_card(name, info):
-    return (f'<article class="sd-card" id="{esc(name)}"><div class="sd-missing">호출 불가 · 이 벤치마크의 두 AWS 계정 모두에서 '
-            f'모델에 접근할 수 없어 요청하지 않았습니다</div><div class="sd-body"><small>{esc(COMPANY.get(name, ""))}</small>'
-            f'<h2>{esc(name)}</h2><p class="sd-note">{esc(UNAVAILABLE_KO.get(name, ""))} (확인 {esc(info["checked_at"][:10])}, 원문은 '
-            f'<a href="results.json">기록 JSON</a>)</p></div></article>')
-
-
 def strip(rows, contract, out=None):
     out = out or OUT
     rec = contract["identity"]["recording"]
@@ -162,7 +157,7 @@ def hub(contract, rows, generation):
     rec = ident["recording"]
     done = sum(r["ok"] for r in rows)
     total_cost = sum(r["cost"] for r in rows)
-    cards = "".join(card(r, generation) for r in rows) + "".join(unavailable_card(n, i) for n, i in ident["unavailable_models"].items())
+    cards = "".join(card(r, generation) for r in rows)
     method = (
         "<section class=\"la-method\"><h2>만든 방법</h2><ul>"
         f"<li><strong>한 번의 요청.</strong> 각 회사의 최상위 모델에 같은 한국어 프롬프트를 한 번 보냈습니다. 응답은 하나의 HTML 문서이며, "
@@ -189,7 +184,7 @@ def hub(contract, rows, generation):
             + f"실제 서울처럼 보이게 하는 것이 목표이며, 지도·사진 텍스처 없이 모든 형상과 질감을 코드로 만들어야 합니다. "
             + '<a href="prompt.txt">공통 프롬프트 ↗</a> · <a href="results.json">전체 기록 JSON ↗</a>'
             + (' · <strong><a href="agent/">에이전트 60분 버전 ↗</a></strong>' if (AGENT_OUT / "index.html").exists() else "") + '</div>'
-            + f"<div>모델 {len(rows) + len(ident['unavailable_models'])}개 중 {done}개 녹화 완료 · 생성 비용 합계 {money(total_cost)} · 실행 ID {esc(generation)}</div></section>"
+            + f"<div>모델 {len(rows)}개 중 {done}개 녹화 완료 · 생성 비용 합계 {money(total_cost)} · 실행 ID {esc(generation)}</div></section>"
             + method + f'<section class="sd-grid">{cards}</section>' + strip(rows, contract) + "</main></body></html>")
 
 
@@ -356,7 +351,7 @@ def agent_hub(contract, rows, generation):
     ident = contract["identity"]
     done = sum(r["ok"] for r in rows)
     total = sum(r["cost"] or 0 for r in rows)
-    cards = "".join(agent_card(r, ident) for r in rows) + "".join(unavailable_card(n, i) for n, i in ident["unavailable_models"].items())
+    cards = "".join(agent_card(r, ident) for r in rows)
     prompts = " · ".join(f'<a href="{esc(r["name"])}/prompt.txt">{esc(r["name"])} 프롬프트 ↗</a>' for r in rows)
     return (head("서울 주행 3분 · 에이전트 버전", "../") + nav("../../../")
             + '<main><p class="la-crumb"><a href="../">← 서울 주행 3분 · 한 번의 요청 버전</a></p><section class="intro"><p>VIDEO / AGENTS / UP TO 60 MINUTES</p>'
@@ -364,7 +359,7 @@ def agent_hub(contract, rows, generation):
             + "<div>한 번의 응답 대신, 각 모델이 코딩 에이전트(Claude Code 또는 Codex CLI) 안에서 직접 코드를 쓰고, 프레임을 렌더링해 보고, 고치며 작업했습니다. "
             + "작업 시간 상한은 60분이고, 세 모델 모두 그 전에 끝났습니다. "
             + f'{prompts} · <a href="results.json">전체 기록 JSON ↗</a></div>'
-            + f"<div>모델 {len(rows) + len(ident['unavailable_models'])}개 중 {done}개 녹화 완료 · 비용 합계 {money(total)} · 실행 ID {esc(generation)}</div></section>"
+            + f"<div>모델 {len(rows)}개 중 {done}개 녹화 완료 · 비용 합계 {money(total)} · 실행 ID {esc(generation)}</div></section>"
             + agent_method(ident, rows) + f'<section class="sd-grid">{cards}</section>' + strip(rows, contract, AGENT_OUT) + "</main></body></html>")
 
 
@@ -418,7 +413,7 @@ def publish_agent(generation):
         (dst / "index.html").write_text(agent_model_page(row, ident), encoding="utf-8")
     keep_out = ("final_message", "workspace_files")
     notes_path = sd.RECORDS / generation / "notes.json"
-    results = {"generation": generation, "contract_sha256": sd.sha(sd.contract_path(generation)), "frozen_identity": ident,
+    results = {"generation": generation, "contract_sha256": sd.sha(sd.contract_path(generation)), "frozen_identity": published_identity(contract),
                "notes": sd.read(notes_path) if notes_path.exists() else None,
                "models": [{**{k: v for k, v in r.items() if k not in ("settings", "record")},
                            "record": {k: v for k, v in r["record"].items() if k not in keep_out}} for r in rows]}
@@ -443,7 +438,7 @@ def publish(generation):
             if (src / filename).exists():
                 shutil.copy2(src / filename, dst / filename)
         (dst / "index.html").write_text(model_page(row, generation), encoding="utf-8")
-    results = {"generation": generation, "contract_sha256": sd.sha(sd.contract_path(generation)), "frozen_identity": contract["identity"],
+    results = {"generation": generation, "contract_sha256": sd.sha(sd.contract_path(generation)), "frozen_identity": published_identity(contract),
                "models": [{k: v for k, v in r.items() if k not in ("settings",)} for r in rows]}
     import json
     (OUT / "results.json").write_text(redact(json.dumps(results, ensure_ascii=False, indent=2)) + "\n", encoding="utf-8")

@@ -67,14 +67,6 @@
         }
       }
     },
-    "unavailable_models": {
-      "glm-5.4": {
-        "model_id": "zai.glm-5.4 (us./global. inference profiles)",
-        "checked_at": "2026-12-14T23:20:00+00:00",
-        "default_account": "Converse: 'The provided model identifier is invalid' (not listed in us-west-2/us-east-1); GLM 5.4 CRIS/global TPM quota 0",
-        "photo_profile": "listed, GetFoundationModelAvailability AVAILABLE/AUTHORIZED, 1M TPM quota, but every Converse call returns AccessDeniedException 'zai.glm-5.4 is not available for this account ... contact AWS Sales' (GLM 5.3 returns the same; GLM 5 works), an account-level gate"
-      }
-    },
     "attempt_policy": "one attempt per model; only transport errors marked retryable are requested again; non-HTML, truncated, contract-breaking or unrecordable responses stay failures"
   },
   "models": [

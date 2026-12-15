@@ -11,3 +11,7 @@ results/finqa/*/.execution.lock
 # Browser crash memory dumps.
 /core
 /core.[0-9]*
+
+# Seoul drive: videos are published under docs/models/seoul-drive/; results keep recording.json (video_sha256)
+results/seoul-drive/**/*.mp4
+tools/seoul_drive_proxy/__pycache__/

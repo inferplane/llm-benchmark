@@ -85,6 +85,17 @@ uv run python3 -m bench.line_art judge --generation line-art-20261204 --max-usd 
 uv run python3 -m bench.line_art publish --generation line-art-20261204   # docs/models/line-art/
 uv run python3 -m bench.line_art_pages selfcheck
 uv run python3 -m bench.line_art_extra generate --generation line-art-20261204-k31 --models kimi-k3.1 --max-usd 5  # disabled model, own contract
+# Seoul drive 3-minute video (hand-run, not CI): freeze → generate → record (CPU WebGL, chunked) → publish
+uv run python3 -m bench.seoul_drive selfcheck
+uv run python3 -m bench.seoul_drive generate --generation seoul-drive-20261215 --max-usd 40
+uv run python3 -m bench.seoul_drive record --generation seoul-drive-20261215   # needs PLAYWRIGHT_MODULE, CHROMIUM_PATH, FFMPEG
+uv run python3 -m bench.seoul_drive_pages publish --generation seoul-drive-20261215   # docs/models/seoul-drive/
+# agent edition: Fable in Claude Code, Astra/Kimi in Codex, 60 min each in bwrap sandboxes
+tools/seoul_drive_proxy/start.sh ~/.tmp/seoul-agent/litellm   # Kimi's Responses→Converse proxy, before run
+uv run python3 -m bench.seoul_drive_agent selfcheck
+uv run python3 -m bench.seoul_drive_agent run --generation seoul-drive-agent-20261215
+uv run python3 -m bench.seoul_drive_agent record --generation seoul-drive-agent-20261215
+uv run python3 -m bench.seoul_drive_pages publish --generation seoul-drive-agent-20261215   # docs/models/seoul-drive/agent/
 
 # preview the dashboard locally
 python3 -m http.server 8000 -d docs   # then open localhost:8000/index.html
@@ -224,6 +235,35 @@ Known checker gap to fix in the next generation's checker (not the frozen
 one): curve sampling steps grow with coordinate size and coordinates are not
 bounded before sampling, so a response with huge numbers can exhaust
 `evaluate` — bound `abs(value)` in `tokenize` and cap points per segment/total.
+
+**Seoul drive (`bench/seoul_drive.py`) is a second hand-run media-art task,
+also outside `model_extension`: one request per model for one HTML document
+that renders a 180 s Cybercab drive from Gwanghwamun to Lotte World Tower.**
+The roster is only each company's best model (`ROSTER`, with its AWS profile:
+GPT-6.3 Astra and Kimi K3.1 on `photo`, Fable 5.2 on default; GLM 5.4 is
+recorded in `UNAVAILABLE` because both accounts refuse it), effort `high`,
+65,536-token cap, streamed. The prompt's time contract is
+`window.renderFrame(t)` as a pure function of t; `tools/record_frames.cjs`
+replaces the page clock/`Math.random`, calls it at 30 fps on 1280×720 headless
+Chromium with SwiftShader (there is no GPU), and `record` renders six chunks in
+parallel and concatenates them (~10-15 min per model; a frame over 20 s fails
+the recording). The contract hashes `seoul_drive.py`, the recorder and the
+runtime, so page changes go in `bench/seoul_drive_pages.py`. No LLM judge.
+Videos are committed under `docs/` (not LFS), so keep each under ~90 MB.
+`bench/seoul_drive_agent.py` is the agent edition of the same prompt (plus
+`agent_prompt.txt`): each model works 60 minutes in its own vendor's harness
+(Claude Code / Codex CLI, pinned versions), effort `high`, inside a bubblewrap
+sandbox where `/home` and `/tmp` are empty and only `/work/seoul-drive` is
+writable. Tools are equalized: no web search/browser/image generation/
+sub-agents/plugins, no network for shell commands (Codex's own sandbox;
+Claude Code via `CLAUDE_CODE_SHELL_PREFIX=tools/agent_netless.sh`). Frame
+previews go through a file queue to a renderer daemon outside the harness
+sandbox (`tools/agent_preview.cjs`; Codex's seccomp blocks Chromium). Kimi
+K3.1 is not on bedrock-mantle, so Codex reaches it through the LiteLLM proxy in
+`tools/seoul_drive_proxy/` (it patches LiteLLM so `reasoning_effort` reaches
+Kimi, and logs per-call usage — Kimi's cost comes from that log because Codex
+does not count discarded/degenerate streams). The file present at the deadline
+is recorded unchanged by the same recorder.
 
 **The dashboard's default translation basis is the `astra62-fable52` judge
 set (gpt-6.2-astra + claude-fable-5.2, both effort `low`), graded by

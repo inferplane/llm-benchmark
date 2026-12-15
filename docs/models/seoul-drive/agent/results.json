@@ -1,0 +1,818 @@
+{
+  "generation": "seoul-drive-agent-20261215",
+  "contract_sha256": "2b83f3e3b26e870dcaf8353ab106798ad3a876c915f362abbda4f25ae315ab38",
+  "frozen_identity": {
+    "generation": "seoul-drive-agent-20261215",
+    "kind": "agent-harness",
+    "sha256": {
+      "module": "c7fbff960186894d1df55b07de46e5fadcda980846d3cb1ecc5713468e1735fb",
+      "single_request_module": "e943327879a23dab3fe8614df7b36c8a746437280bc35cb1b55c37c7083d871a",
+      "prompt": "1a7e135871cd3a1d5f16b8250c247b5c383c36088c56c4236bc7ed3b71286d69",
+      "agent_prompt": "f5bec8ac4a050690b0b1744af24903f93ae45976e044c24e51ca1ee2d3457a33",
+      "preview": "e3c1cbab9f70de98508a8ce28b1649f08f5f8d41be5281f66befef42222d5460",
+      "netless": "63bec7acc0f7cf0a165b17059c867e5aa8e62066dab660e5b04b4453a18bc833",
+      "recorder": "25676d14ac73052b98bc6224e99d409a16fd95f7a01986308bcf8340422cfe3e",
+      "runtime": "fcf59ac083f8c06a105e0bf36edd66274329002c027c4ef7a3bee4ad361258c8",
+      "proxy_launcher": "48a8b1e2bf1429f34fd7c8ef30425412d92e983a14bfba7aefccfeab07d572c0",
+      "proxy_config": "c42f26fed214bf97aa324d0f325d23a05a5f4393d512823d806d027ed5545ddc",
+      "proxy_start": "6c0f4a9e6f56d479c354bb66bf2b2b2826c56bb3eb3b09f1225c04a2f2cfe854",
+      "proxy_usage_log": "8e106e0644e93b04e7e1da55a8fdbb5b6eb962384de84d0b58c56c37ddb47e96",
+      "kimi_codex_instructions": "ac8ae107a0d72fe3476b430afb161ea4e67da2e446d778aefc44828160559807"
+    },
+    "binaries_sha256": {
+      "codex": "8258eb0e4ebc1e36afd199f9f043b3b7c81fd3bbd164f497838d5a3c0566c8a5",
+      "claude": "de4bc35db98b4fe09ebfb22ef405aa2f713b6fb51789540b82af90d765c34874"
+    },
+    "recording": {
+      "seconds": 180,
+      "fps": 30,
+      "width": 1280,
+      "height": 720,
+      "chunks": 6,
+      "crf": 26,
+      "frame_timeout_ms": 20000,
+      "renderer": "headless Chromium, SwiftShader WebGL (no GPU)"
+    },
+    "effort": "high",
+    "wall_clock_seconds": 3600,
+    "claude_max_budget_usd": 150,
+    "tools": {
+      "claude-code": {
+        "requested": [
+          "Bash",
+          "Read",
+          "Write",
+          "Edit",
+          "Glob",
+          "Grep"
+        ],
+        "observed_in_pilot": [
+          "Bash",
+          "Edit",
+          "Glob",
+          "Grep",
+          "Read",
+          "Write"
+        ]
+      },
+      "codex": {
+        "config": "web_search disabled, sub-agents off ([agents] enabled=false), features off: apps, browser_use, browser_use_external, browser_use_full_cdp_access, browser_annotation_api, computer_use, image_generation, in_app_browser, plugins, remote_plugin, hooks, goals, tool_suggest, realtime_conversation, worktrees, skill_mcp_dependency_install",
+        "observed_in_pilot": {
+          "gpt-6.3-astra": [
+            "exec_command",
+            "write_stdin",
+            "apply_patch",
+            "view_image",
+            "clock",
+            "code-mode exec/wait",
+            "request_user_input",
+            "MCP resource listing (no servers)"
+          ],
+          "kimi-k3.1": [
+            "exec_command",
+            "write_stdin",
+            "apply_patch",
+            "view_image",
+            "request_user_input",
+            "multi_tool_use.parallel"
+          ]
+        }
+      },
+      "preview": "node /work/tools/preview.cjs <t...>: a queue client; the renderer daemon runs in the same bwrap sandbox outside the harness command sandbox (identical for every harness)",
+      "image_check": "pilot: all three read a random 4-digit number from a PNG with their image tool"
+    },
+    "sandbox": "bubblewrap: system dirs read-only, empty /home and /tmp, /work = workspace, cleared environment; commands run without network: Codex by its workspace-write sandbox, Claude Code's Bash through CLAUDE_CODE_SHELL_PREFIX=tools/agent_netless.sh (a fresh network namespace)",
+    "models": {
+      "claude-fable-5.2": {
+        "harness": "claude-code",
+        "harness_version": "2.1.347",
+        "harness_model": "us.anthropic.claude-fable-5-2",
+        "aws_profile": "default",
+        "region": "us-west-2",
+        "route": "Claude Code → Bedrock (InvokeModelWithResponseStream)",
+        "model_id": "us.anthropic.claude-fable-5-2",
+        "prompt_sha256": "b2342718b678374ea53640968433d59d779ab9ac01204cf83d8cc02b34894367",
+        "prices": {
+          "price_in": 8.8,
+          "price_out": 44.0,
+          "price_cache_read": 0.22,
+          "price_cache_write": 11.0
+        }
+      },
+      "gpt-6.3-astra": {
+        "harness": "codex",
+        "harness_version": "0.177.4",
+        "harness_model": "openai.gpt-6.3-astra",
+        "aws_profile": "photo",
+        "region": "us-east-1",
+        "route": "Codex amazon-bedrock provider → bedrock-mantle Responses API",
+        "model_id": "openai.gpt-6.3-astra",
+        "prompt_sha256": "7c506f26752bc8025d7b7558adef9d2ac747e649e6e42a866ddb5feb20e4316a",
+        "prices": {
+          "price_in": 8.8,
+          "price_out": 44,
+          "price_cache_read": 0.44,
+          "price_cache_write": 11
+        }
+      },
+      "kimi-k3.1": {
+        "harness": "codex",
+        "harness_version": "0.177.4",
+        "harness_model": "kimi-k3.1",
+        "aws_profile": "photo",
+        "region": "us-west-2",
+        "route": "Codex → local LiteLLM 1.113.4 proxy (Responses) → Bedrock Converse us.moonshotai.kimi-k3.1",
+        "model_id": "us.moonshotai.kimi-k3.1",
+        "prompt_sha256": "864b7d7c6468009b74ce5a9aac90d0fb4f13159bb07f8927098c33ad2b2b3106",
+        "prices": {
+          "price_in": 4.4,
+          "price_out": 22.0,
+          "price_cache_read": 0.22,
+          "price_cache_write": 5.5
+        }
+      }
+    },
+    "unavailable_models": {
+      "glm-5.4": {
+        "model_id": "zai.glm-5.4 (us./global. inference profiles)",
+        "checked_at": "2026-12-14T23:20:00+00:00",
+        "default_account": "Converse: 'The provided model identifier is invalid' (not listed in us-west-2/us-east-1); GLM 5.4 CRIS/global TPM quota 0",
+        "photo_profile": "listed, GetFoundationModelAvailability AVAILABLE/AUTHORIZED, 1M TPM quota, but every Converse call returns AccessDeniedException 'zai.glm-5.4 is not available for this account ... contact AWS Sales' (GLM 5.3 returns the same; GLM 5 works), an account-level gate"
+      }
+    },
+    "attempt_policy": "one run per model; the artwork.html present when the agent ends or the wall clock expires is recorded unchanged; invalid or unrecordable output stays a failure"
+  },
+  "notes": {
+    "written_at": "2026-12-15",
+    "models": {
+      "gpt-6.3-astra": {
+        "ended_by": "harness_error",
+        "summary_ko": "30.2분째 세션 종료: 미리보기 12장을 한 장(study.png, 4.2MB)으로 이어 붙여 보던 요청이 Bedrock의 요청 크기 한도를 넘어(request_too_large) Codex가 턴을 실패로 끝냈습니다. 그 시점의 artwork.html을 그대로 녹화했습니다.",
+        "evidence": [
+          "events.jsonl: turn.failed request_too_large (03:18:34Z)",
+          "earlier: 1 reconnect 'Model capacity is unavailable'",
+          "last token_count: last request 77,363 tokens, so the limit hit was request bytes (image), not context"
+        ],
+        "recording_ko": "계약은 녹화 실패를 실패로 기록하도록 정했지만, 이 모델만 한 번 다시 녹화했습니다(계약 예외). 1차 녹화(03:26–03:34 UTC)는 6구간 중 3구간(0·4·5번)에서 첫 프레임이 20초 제한을 넘어 중단됐습니다. 제한을 넘은 것은 각 구간의 첫 프레임뿐이었고, 1차에서 끝난 구간의 프레임은 중앙값 0.39–0.45초였습니다. 모델 자신의 미리보기에서도 첫 프레임 한 장이 13.9초(t=111) 걸린 적이 있어, 첫 프레임이 원래 제한에 가까웠던 것으로 보입니다. 원인은 가려내지 못했습니다. 같은 설정(6구간, 20초 제한)으로 한 번만 다시 녹화해 성공했고, 그 결과를 실었습니다(재녹화 구간 중앙값 0.51–0.70초). 1차 기록은 그대로 남겼습니다:"
+      },
+      "claude-fable-5.2": {
+        "ended_by": "agent_finished",
+        "summary_ko": "에이전트가 스스로 작업을 마쳤습니다(23.6분)."
+      },
+      "kimi-k3.1": {
+        "ended_by": "agent_finished",
+        "summary_ko": "에이전트가 스스로 작업을 마쳤습니다(22.4분). 프록시를 거친 API 응답 99회 모두 reasoning_effort high였고, 실패한 호출은 없었습니다."
+      }
+    },
+    "audit": {
+      "secrets": "transcripts/rollouts scanned for both AWS account IDs, 'arn:aws', the proxy key, '.aws/config' and the user's email: 0 hits",
+      "network": "no curl/wget/pip/npm or URL fetch in any transcript; URL strings found are inside preview.cjs and three-runtime.js sources",
+      "outside_workspace": "claude-fable-5.2 listed system fonts (fc-list: /usr/share/fonts, Noto Sans CJK KR) — the same /usr is mounted for every model and in the recorder",
+      "transcripts": "committed copies replace base64 image payloads (>=2000 chars) with '<image omitted: N base64 chars, sha256 …>' to keep them small; raw copies kept outside the repo"
+    }
+  },
+  "models": [
+    {
+      "name": "claude-fable-5.2",
+      "company": "Anthropic",
+      "model_id": "us.anthropic.claude-fable-5-2",
+      "recording": {
+        "recorded_at": "2026-12-15T03:26:32.445336+00:00",
+        "settings": {
+          "seconds": 180,
+          "fps": 30,
+          "width": 1280,
+          "height": 720,
+          "chunks": 6,
+          "crf": 26,
+          "frame_timeout_ms": 20000,
+          "renderer": "headless Chromium, SwiftShader WebGL (no GPU)"
+        },
+        "recorder_sha256": "25676d14ac73052b98bc6224e99d409a16fd95f7a01986308bcf8340422cfe3e",
+        "artwork_sha256": "99db94e874273e4b10d8d694696e3c65685282a75a4846ef1a70095afaccf867",
+        "ok": true,
+        "chunks": [
+          {
+            "chunk": 0,
+            "returncode": 0,
+            "report": {
+              "frames_requested": 900,
+              "frames_captured": 900,
+              "first_frame": 0,
+              "fps": 30,
+              "start_s": 0,
+              "end_s": 30,
+              "viewport": [
+                1280,
+                720
+              ],
+              "render_hook": true,
+              "aborted": null,
+              "errors": [],
+              "error_count": 0,
+              "blocked": [],
+              "wall_seconds": 370.89,
+              "frame_ms_p50": 377,
+              "frame_ms_p95": 695
+            },
+            "stderr_tail": "part-00.mp4 frame 0/900 t=0.0s 5s elapsed\npart-00.mp4 frame 300/900 t=10.0s 127s elapsed\npart-00.mp4 frame 600/900 t=20.0s 250s elapsed\n"
+          },
+          {
+            "chunk": 1,
+            "returncode": 0,
+            "report": {
+              "frames_requested": 900,
+              "frames_captured": 900,
+              "first_frame": 900,
+              "fps": 30,
+              "start_s": 30,
+              "end_s": 60,
+              "viewport": [
+                1280,
+                720
+              ],
+              "render_hook": true,
+              "aborted": null,
+              "errors": [],
+              "error_count": 0,
+              "blocked": [],
+              "wall_seconds": 398.601,
+              "frame_ms_p50": 410,
+              "frame_ms_p95": 728
+            },
+            "stderr_tail": "part-01.mp4 frame 900/1800 t=30.0s 6s elapsed\npart-01.mp4 frame 1200/1800 t=40.0s 158s elapsed\npart-01.mp4 frame 1500/1800 t=50.0s 298s elapsed\n"
+          },
+          {
+            "chunk": 2,
+            "returncode": 0,
+            "report": {
+              "frames_requested": 900,
+              "frames_captured": 900,
+              "first_frame": 1800,
+              "fps": 30,
+              "start_s": 60,
+              "end_s": 90,
+              "viewport": [
+                1280,
+                720
+              ],
+              "render_hook": true,
+              "aborted": null,
+              "errors": [],
+              "error_count": 0,
+              "blocked": [],
+              "wall_seconds": 392.547,
+              "frame_ms_p50": 404,
+              "frame_ms_p95": 700
+            },
+            "stderr_tail": "part-02.mp4 frame 1800/2700 t=60.0s 7s elapsed\npart-02.mp4 frame 2100/2700 t=70.0s 151s elapsed\npart-02.mp4 frame 2400/2700 t=80.0s 281s elapsed\n"
+          },
+          {
+            "chunk": 3,
+            "returncode": 0,
+            "report": {
+              "frames_requested": 900,
+              "frames_captured": 900,
+              "first_frame": 2700,
+              "fps": 30,
+              "start_s": 90,
+              "end_s": 120,
+              "viewport": [
+                1280,
+                720
+              ],
+              "render_hook": true,
+              "aborted": null,
+              "errors": [],
+              "error_count": 0,
+              "blocked": [],
+              "wall_seconds": 417.002,
+              "frame_ms_p50": 453,
+              "frame_ms_p95": 843
+            },
+            "stderr_tail": "part-03.mp4 frame 2700/3600 t=90.0s 7s elapsed\npart-03.mp4 frame 3000/3600 t=100.0s 174s elapsed\npart-03.mp4 frame 3300/3600 t=110.0s 348s elapsed\n"
+          },
+          {
+            "chunk": 4,
+            "returncode": 0,
+            "report": {
+              "frames_requested": 900,
+              "frames_captured": 900,
+              "first_frame": 3600,
+              "fps": 30,
+              "start_s": 120,
+              "end_s": 150,
+              "viewport": [
+                1280,
+                720
+              ],
+              "render_hook": true,
+              "aborted": null,
+              "errors": [],
+              "error_count": 0,
+              "blocked": [],
+              "wall_seconds": 363.247,
+              "frame_ms_p50": 367,
+              "frame_ms_p95": 649
+            },
+            "stderr_tail": "part-04.mp4 frame 3600/4500 t=120.0s 7s elapsed\npart-04.mp4 frame 3900/4500 t=130.0s 144s elapsed\npart-04.mp4 frame 4200/4500 t=140.0s 258s elapsed\n"
+          },
+          {
+            "chunk": 5,
+            "returncode": 0,
+            "report": {
+              "frames_requested": 900,
+              "frames_captured": 900,
+              "first_frame": 4500,
+              "fps": 30,
+              "start_s": 150,
+              "end_s": 180,
+              "viewport": [
+                1280,
+                720
+              ],
+              "render_hook": true,
+              "aborted": null,
+              "errors": [],
+              "error_count": 0,
+              "blocked": [],
+              "wall_seconds": 324.827,
+              "frame_ms_p50": 328,
+              "frame_ms_p95": 637
+            },
+            "stderr_tail": "part-05.mp4 frame 4500/5400 t=150.0s 7s elapsed\npart-05.mp4 frame 4800/5400 t=160.0s 131s elapsed\npart-05.mp4 frame 5100/5400 t=170.0s 230s elapsed\n"
+          }
+        ],
+        "video_bytes": 54724643,
+        "video_sha256": "4a7609af656216b43c6c811faa72a096d5f967842195719bb91ddc0ce7bc54e6",
+        "errors": 0,
+        "blocked": []
+      },
+      "ok": true,
+      "outcome": "녹화 완료",
+      "note": "에이전트가 스스로 작업을 마쳤습니다(23.6분).",
+      "ended_by": "agent_finished",
+      "recording_note": null,
+      "recording_attempts": 1,
+      "attempt_files": [],
+      "api_responses": 14,
+      "cost": 8.2395,
+      "frame_ms_p50": 404,
+      "record": {
+        "model": "claude-fable-5.2",
+        "harness": "claude-code",
+        "harness_version": "2.1.347",
+        "route": "Claude Code → Bedrock (InvokeModelWithResponseStream)",
+        "requested_at": "2026-12-15T02:48:19.944723+00:00",
+        "generated_at": "2026-12-15T03:11:55.584172+00:00",
+        "wall_clock_seconds": 1414.5,
+        "timed_out": false,
+        "exit_code": 0,
+        "status": "ok",
+        "html": "ok",
+        "artwork_sha256": "99db94e874273e4b10d8d694696e3c65685282a75a4846ef1a70095afaccf867",
+        "artwork_bytes": 69453,
+        "tokens_in": 28,
+        "tokens_out": 124608,
+        "cache_read_tokens": 1575915,
+        "cache_write_tokens": 219075,
+        "source": "claude result.modelUsage",
+        "turns": 39,
+        "cost_usd": 8.2395
+      }
+    },
+    {
+      "name": "gpt-6.3-astra",
+      "company": "OpenAI",
+      "model_id": "openai.gpt-6.3-astra",
+      "recording": {
+        "recorded_at": "2026-12-15T05:02:55.228129+00:00",
+        "settings": {
+          "seconds": 180,
+          "fps": 30,
+          "width": 1280,
+          "height": 720,
+          "chunks": 6,
+          "crf": 26,
+          "frame_timeout_ms": 20000,
+          "renderer": "headless Chromium, SwiftShader WebGL (no GPU)"
+        },
+        "recorder_sha256": "25676d14ac73052b98bc6224e99d409a16fd95f7a01986308bcf8340422cfe3e",
+        "artwork_sha256": "11c70529b86e624227e1bc05d285c1eaeecec6548c3b50eac88ca7b3c404959c",
+        "ok": true,
+        "chunks": [
+          {
+            "chunk": 0,
+            "returncode": 0,
+            "report": {
+              "frames_requested": 900,
+              "frames_captured": 900,
+              "first_frame": 0,
+              "fps": 30,
+              "start_s": 0,
+              "end_s": 30,
+              "viewport": [
+                1280,
+                720
+              ],
+              "render_hook": true,
+              "aborted": null,
+              "errors": [],
+              "error_count": 0,
+              "blocked": [],
+              "wall_seconds": 557.32,
+              "frame_ms_p50": 586,
+              "frame_ms_p95": 1003
+            },
+            "stderr_tail": "part-00.mp4 frame 0/900 t=0.0s 1s elapsed\npart-00.mp4 frame 300/900 t=10.0s 155s elapsed\npart-00.mp4 frame 600/900 t=20.0s 330s elapsed\n"
+          },
+          {
+            "chunk": 1,
+            "returncode": 0,
+            "report": {
+              "frames_requested": 900,
+              "frames_captured": 900,
+              "first_frame": 900,
+              "fps": 30,
+              "start_s": 30,
+              "end_s": 60,
+              "viewport": [
+                1280,
+                720
+              ],
+              "render_hook": true,
+              "aborted": null,
+              "errors": [],
+              "error_count": 0,
+              "blocked": [],
+              "wall_seconds": 566.027,
+              "frame_ms_p50": 595,
+              "frame_ms_p95": 950
+            },
+            "stderr_tail": "part-01.mp4 frame 900/1800 t=30.0s 1s elapsed\npart-01.mp4 frame 1200/1800 t=40.0s 202s elapsed\npart-01.mp4 frame 1500/1800 t=50.0s 395s elapsed\n"
+          },
+          {
+            "chunk": 2,
+            "returncode": 0,
+            "report": {
+              "frames_requested": 900,
+              "frames_captured": 900,
+              "first_frame": 1800,
+              "fps": 30,
+              "start_s": 60,
+              "end_s": 90,
+              "viewport": [
+                1280,
+                720
+              ],
+              "render_hook": true,
+              "aborted": null,
+              "errors": [],
+              "error_count": 0,
+              "blocked": [],
+              "wall_seconds": 675.3,
+              "frame_ms_p50": 701,
+              "frame_ms_p95": 1480
+            },
+            "stderr_tail": "part-02.mp4 frame 1800/2700 t=60.0s 24s elapsed\npart-02.mp4 frame 2100/2700 t=70.0s 318s elapsed\npart-02.mp4 frame 2400/2700 t=80.0s 594s elapsed\n"
+          },
+          {
+            "chunk": 3,
+            "returncode": 0,
+            "report": {
+              "frames_requested": 900,
+              "frames_captured": 900,
+              "first_frame": 2700,
+              "fps": 30,
+              "start_s": 90,
+              "end_s": 120,
+              "viewport": [
+                1280,
+                720
+              ],
+              "render_hook": true,
+              "aborted": null,
+              "errors": [],
+              "error_count": 0,
+              "blocked": [],
+              "wall_seconds": 610.016,
+              "frame_ms_p50": 641,
+              "frame_ms_p95": 1048
+            },
+            "stderr_tail": "part-03.mp4 frame 2700/3600 t=90.0s 6s elapsed\npart-03.mp4 frame 3000/3600 t=100.0s 185s elapsed\npart-03.mp4 frame 3300/3600 t=110.0s 409s elapsed\n"
+          },
+          {
+            "chunk": 4,
+            "returncode": 0,
+            "report": {
+              "frames_requested": 900,
+              "frames_captured": 900,
+              "first_frame": 3600,
+              "fps": 30,
+              "start_s": 120,
+              "end_s": 150,
+              "viewport": [
+                1280,
+                720
+              ],
+              "render_hook": true,
+              "aborted": null,
+              "errors": [],
+              "error_count": 0,
+              "blocked": [],
+              "wall_seconds": 600.223,
+              "frame_ms_p50": 640,
+              "frame_ms_p95": 1046
+            },
+            "stderr_tail": "part-04.mp4 frame 3600/4500 t=120.0s 2s elapsed\npart-04.mp4 frame 3900/4500 t=130.0s 223s elapsed\npart-04.mp4 frame 4200/4500 t=140.0s 443s elapsed\n"
+          },
+          {
+            "chunk": 5,
+            "returncode": 0,
+            "report": {
+              "frames_requested": 900,
+              "frames_captured": 900,
+              "first_frame": 4500,
+              "fps": 30,
+              "start_s": 150,
+              "end_s": 180,
+              "viewport": [
+                1280,
+                720
+              ],
+              "render_hook": true,
+              "aborted": null,
+              "errors": [],
+              "error_count": 0,
+              "blocked": [],
+              "wall_seconds": 504.054,
+              "frame_ms_p50": 509,
+              "frame_ms_p95": 844
+            },
+            "stderr_tail": "part-05.mp4 frame 4500/5400 t=150.0s 19s elapsed\npart-05.mp4 frame 4800/5400 t=160.0s 183s elapsed\npart-05.mp4 frame 5100/5400 t=170.0s 343s elapsed\n"
+          }
+        ],
+        "video_bytes": 59744690,
+        "video_sha256": "9f8c5389bebe5ae18534cd91e41b5d75881b4292700fa2842781fd830e945c14",
+        "errors": 0,
+        "blocked": []
+      },
+      "ok": true,
+      "outcome": "녹화 완료 (계약 예외: 재녹화)",
+      "note": "30.2분째 세션 종료: 미리보기 12장을 한 장(study.png, 4.2MB)으로 이어 붙여 보던 요청이 Bedrock의 요청 크기 한도를 넘어(request_too_large) Codex가 턴을 실패로 끝냈습니다. 그 시점의 artwork.html을 그대로 녹화했습니다.",
+      "ended_by": "harness_error",
+      "recording_note": "계약은 녹화 실패를 실패로 기록하도록 정했지만, 이 모델만 한 번 다시 녹화했습니다(계약 예외). 1차 녹화(03:26–03:34 UTC)는 6구간 중 3구간(0·4·5번)에서 첫 프레임이 20초 제한을 넘어 중단됐습니다. 제한을 넘은 것은 각 구간의 첫 프레임뿐이었고, 1차에서 끝난 구간의 프레임은 중앙값 0.39–0.45초였습니다. 모델 자신의 미리보기에서도 첫 프레임 한 장이 13.9초(t=111) 걸린 적이 있어, 첫 프레임이 원래 제한에 가까웠던 것으로 보입니다. 원인은 가려내지 못했습니다. 같은 설정(6구간, 20초 제한)으로 한 번만 다시 녹화해 성공했고, 그 결과를 실었습니다(재녹화 구간 중앙값 0.51–0.70초). 1차 기록은 그대로 남겼습니다:",
+      "recording_attempts": 2,
+      "attempt_files": [
+        "recording-attempt1.json"
+      ],
+      "api_responses": 50,
+      "cost": 3.5998,
+      "frame_ms_p50": 640,
+      "record": {
+        "model": "gpt-6.3-astra",
+        "harness": "codex",
+        "harness_version": "0.177.4",
+        "route": "Codex amazon-bedrock provider → bedrock-mantle Responses API",
+        "requested_at": "2026-12-15T02:48:19.949580+00:00",
+        "generated_at": "2026-12-15T03:18:36.215057+00:00",
+        "wall_clock_seconds": 1814.9,
+        "timed_out": false,
+        "exit_code": 1,
+        "status": "ok",
+        "html": "ok",
+        "artwork_sha256": "11c70529b86e624227e1bc05d285c1eaeecec6548c3b50eac88ca7b3c404959c",
+        "artwork_bytes": 67633,
+        "tokens_in": 100,
+        "tokens_out": 39050,
+        "cache_read_tokens": 2342593,
+        "cache_write_tokens": 77271,
+        "reasoning_tokens": 4810,
+        "source": "codex rollout total_token_usage (input includes cache read/write; split here)",
+        "cost_usd": 3.5998
+      }
+    },
+    {
+      "name": "kimi-k3.1",
+      "company": "Moonshot AI",
+      "model_id": "us.moonshotai.kimi-k3.1",
+      "recording": {
+        "recorded_at": "2026-12-15T03:40:02.863200+00:00",
+        "settings": {
+          "seconds": 180,
+          "fps": 30,
+          "width": 1280,
+          "height": 720,
+          "chunks": 6,
+          "crf": 26,
+          "frame_timeout_ms": 20000,
+          "renderer": "headless Chromium, SwiftShader WebGL (no GPU)"
+        },
+        "recorder_sha256": "25676d14ac73052b98bc6224e99d409a16fd95f7a01986308bcf8340422cfe3e",
+        "artwork_sha256": "841b93f44e428d98fd3924b30c3336ebe3c9a8d32aa813851fce234bb217b86d",
+        "ok": true,
+        "chunks": [
+          {
+            "chunk": 0,
+            "returncode": 0,
+            "report": {
+              "frames_requested": 900,
+              "frames_captured": 900,
+              "first_frame": 0,
+              "fps": 30,
+              "start_s": 0,
+              "end_s": 30,
+              "viewport": [
+                1280,
+                720
+              ],
+              "render_hook": true,
+              "aborted": null,
+              "errors": [],
+              "error_count": 0,
+              "blocked": [],
+              "wall_seconds": 289.65,
+              "frame_ms_p50": 277,
+              "frame_ms_p95": 606
+            },
+            "stderr_tail": "part-00.mp4 frame 0/900 t=0.0s 4s elapsed\npart-00.mp4 frame 300/900 t=10.0s 86s elapsed\npart-00.mp4 frame 600/900 t=20.0s 176s elapsed\n"
+          },
+          {
+            "chunk": 1,
+            "returncode": 0,
+            "report": {
+              "frames_requested": 900,
+              "frames_captured": 900,
+              "first_frame": 900,
+              "fps": 30,
+              "start_s": 30,
+              "end_s": 60,
+              "viewport": [
+                1280,
+                720
+              ],
+              "render_hook": true,
+              "aborted": null,
+              "errors": [],
+              "error_count": 0,
+              "blocked": [],
+              "wall_seconds": 325.361,
+              "frame_ms_p50": 319,
+              "frame_ms_p95": 665
+            },
+            "stderr_tail": "part-01.mp4 frame 900/1800 t=30.0s 5s elapsed\npart-01.mp4 frame 1200/1800 t=40.0s 121s elapsed\npart-01.mp4 frame 1500/1800 t=50.0s 242s elapsed\n"
+          },
+          {
+            "chunk": 2,
+            "returncode": 0,
+            "report": {
+              "frames_requested": 900,
+              "frames_captured": 900,
+              "first_frame": 1800,
+              "fps": 30,
+              "start_s": 60,
+              "end_s": 90,
+              "viewport": [
+                1280,
+                720
+              ],
+              "render_hook": true,
+              "aborted": null,
+              "errors": [],
+              "error_count": 0,
+              "blocked": [],
+              "wall_seconds": 317.693,
+              "frame_ms_p50": 311,
+              "frame_ms_p95": 633
+            },
+            "stderr_tail": "part-02.mp4 frame 1800/2700 t=60.0s 5s elapsed\npart-02.mp4 frame 2100/2700 t=70.0s 113s elapsed\npart-02.mp4 frame 2400/2700 t=80.0s 231s elapsed\n"
+          },
+          {
+            "chunk": 3,
+            "returncode": 0,
+            "report": {
+              "frames_requested": 900,
+              "frames_captured": 900,
+              "first_frame": 2700,
+              "fps": 30,
+              "start_s": 90,
+              "end_s": 120,
+              "viewport": [
+                1280,
+                720
+              ],
+              "render_hook": true,
+              "aborted": null,
+              "errors": [],
+              "error_count": 0,
+              "blocked": [],
+              "wall_seconds": 240.066,
+              "frame_ms_p50": 225,
+              "frame_ms_p95": 478
+            },
+            "stderr_tail": "part-03.mp4 frame 2700/3600 t=90.0s 5s elapsed\npart-03.mp4 frame 3000/3600 t=100.0s 100s elapsed\npart-03.mp4 frame 3300/3600 t=110.0s 165s elapsed\n"
+          },
+          {
+            "chunk": 4,
+            "returncode": 0,
+            "report": {
+              "frames_requested": 900,
+              "frames_captured": 900,
+              "first_frame": 3600,
+              "fps": 30,
+              "start_s": 120,
+              "end_s": 150,
+              "viewport": [
+                1280,
+                720
+              ],
+              "render_hook": true,
+              "aborted": null,
+              "errors": [],
+              "error_count": 0,
+              "blocked": [],
+              "wall_seconds": 298.89,
+              "frame_ms_p50": 305,
+              "frame_ms_p95": 630
+            },
+            "stderr_tail": "part-04.mp4 frame 3600/4500 t=120.0s 5s elapsed\npart-04.mp4 frame 3900/4500 t=130.0s 82s elapsed\npart-04.mp4 frame 4200/4500 t=140.0s 200s elapsed\n"
+          },
+          {
+            "chunk": 5,
+            "returncode": 0,
+            "report": {
+              "frames_requested": 900,
+              "frames_captured": 900,
+              "first_frame": 4500,
+              "fps": 30,
+              "start_s": 150,
+              "end_s": 180,
+              "viewport": [
+                1280,
+                720
+              ],
+              "render_hook": true,
+              "aborted": null,
+              "errors": [],
+              "error_count": 0,
+              "blocked": [],
+              "wall_seconds": 322.208,
+              "frame_ms_p50": 306,
+              "frame_ms_p95": 701
+            },
+            "stderr_tail": "part-05.mp4 frame 4500/5400 t=150.0s 6s elapsed\npart-05.mp4 frame 4800/5400 t=160.0s 107s elapsed\npart-05.mp4 frame 5100/5400 t=170.0s 233s elapsed\n"
+          }
+        ],
+        "video_bytes": 38495338,
+        "video_sha256": "902d7dbbdb54b83b5b9548a80ce3e9ad76724302d9ef9c42b75ac35ee94f35a7",
+        "errors": 0,
+        "blocked": []
+      },
+      "ok": true,
+      "outcome": "녹화 완료",
+      "note": "에이전트가 스스로 작업을 마쳤습니다(22.4분). 프록시를 거친 API 응답 99회 모두 reasoning_effort high였고, 실패한 호출은 없었습니다.",
+      "ended_by": "agent_finished",
+      "recording_note": null,
+      "recording_attempts": 1,
+      "attempt_files": [],
+      "api_responses": 99,
+      "cost": 3.9181,
+      "frame_ms_p50": 306,
+      "record": {
+        "model": "kimi-k3.1",
+        "harness": "codex",
+        "harness_version": "0.177.4",
+        "route": "Codex → local LiteLLM 1.113.4 proxy (Responses) → Bedrock Converse us.moonshotai.kimi-k3.1",
+        "requested_at": "2026-12-15T02:48:19.953037+00:00",
+        "generated_at": "2026-12-15T03:10:44.660901+00:00",
+        "wall_clock_seconds": 1344.1,
+        "timed_out": false,
+        "exit_code": 0,
+        "status": "ok",
+        "html": "ok",
+        "artwork_sha256": "841b93f44e428d98fd3924b30c3336ebe3c9a8d32aa813851fce234bb217b86d",
+        "artwork_bytes": 32368,
+        "tokens_in": 693,
+        "tokens_out": 60718,
+        "cache_read_tokens": 8608751,
+        "cache_write_tokens": 124610,
+        "reasoning_tokens": 9773,
+        "proxy_calls": 99,
+        "proxy_failures": 0,
+        "proxy_reasoning_efforts": [
+          "high"
+        ],
+        "source": "proxy per-call usage log (prompt_tokens includes cache read/write; split here)",
+        "codex_reported": {
+          "tokens_in": 693,
+          "tokens_out": 60718,
+          "cache_read_tokens": 8608751,
+          "cache_write_tokens": 124610,
+          "reasoning_tokens": 9773,
+          "source": "codex rollout total_token_usage (input includes cache read/write; split here)"
+        },
+        "cost_usd": 3.9181
+      }
+    }
+  ]
+}

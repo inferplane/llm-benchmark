@@ -1,0 +1,12 @@
+# LiteLLM proxy for Kimi K3.1 in Codex (bench.seoul_drive_agent). Started by start.sh.
+model_list:
+  - model_name: kimi-k3.1
+    litellm_params:
+      model: bedrock/converse/us.moonshotai.kimi-k3.1
+      aws_profile_name: photo
+      aws_region_name: us-west-2
+      max_tokens: 65536
+      additional_drop_params: ["temperature", "top_p"]
+litellm_settings:
+  drop_params: true
+  callbacks: usage_log.handler

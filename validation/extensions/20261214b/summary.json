@@ -1,0 +1,60 @@
+{
+  "tag": "20261214b",
+  "models": {
+    "kimi-k3.1": {
+      "ko": {
+        "segments": 3300,
+        "successful": 3290,
+        "judge_overall": 4.889,
+        "cost_total_usd": 31.0241,
+        "capped": 0
+      },
+      "en": {
+        "segments": 3080,
+        "successful": 3080,
+        "judge_overall": 4.926,
+        "cost_total_usd": 23.2791,
+        "capped": 1
+      },
+      "en2": {
+        "segments": 3080,
+        "successful": 3080,
+        "judge_overall": 4.933,
+        "cost_total_usd": 23.2791,
+        "capped": 1
+      },
+      "qa": {
+        "correct": 20,
+        "questions": 20,
+        "cost_usd": 0.2601
+      },
+      "tatqa": {
+        "exact_match": 0.8,
+        "f1": 0.87835,
+        "cost_usd": 1.1839
+      },
+      "ko_primary": {
+        "judge_overall": 4.84
+      },
+      "en_primary": {
+        "judge_overall": 4.897
+      }
+    }
+  },
+  "judge_cost_usd": {
+    "ko": 67.4748,
+    "en": 51.913,
+    "en2": 56.4158,
+    "ko_primary": 46.1512,
+    "en_primary": 41.4954
+  },
+  "published": [
+    "docs/results/integrated-2026-12-14b.json",
+    "docs/results/en-pivot-20261214b.json",
+    "docs/results/en-pivot-20261214b-judge2.json",
+    "docs/finqa-results/finqa-ext-20261214b.json",
+    "docs/tatqa-results/tatqa-api-200-20261214b.json",
+    "docs/results/ko-astra62-fable52-2026-12-14b.json",
+    "docs/results/en-astra62-fable52-20261214b.json"
+  ]
+}

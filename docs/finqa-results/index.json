@@ -1,6 +1,10 @@
 {
-  "latest": "finqa-ext-20261214",
+  "latest": "finqa-ext-20261214b",
   "runs": [
+    {
+      "id": "finqa-ext-20261214b",
+      "label": "kimi-k3.1 추가 · 감사된 금융 QA · 38개 모델"
+    },
     {
       "id": "finqa-ext-20261214",
       "label": "gpt-6.3-astra 추가 · 감사된 금융 QA · 37개 모델"

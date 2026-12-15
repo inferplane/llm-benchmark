@@ -251,12 +251,15 @@ the recording). The contract hashes `seoul_drive.py`, the recorder and the
 runtime, so page changes go in `bench/seoul_drive_pages.py`. No LLM judge.
 Videos are committed under `docs/` (not LFS), so keep each under ~90 MB.
 `bench/seoul_drive_agent.py` is the agent edition of the same prompt (plus
-`agent_prompt.txt`): each model works 60 minutes in its own vendor's harness
-(Claude Code / Codex CLI, pinned versions), effort `high`, inside a bubblewrap
-sandbox where `/home` and `/tmp` are empty and only `/work/seoul-drive` is
-writable. Tools are equalized: no web search/browser/image generation/
-sub-agents/plugins, no network for shell commands (Codex's own sandbox;
-Claude Code via `CLAUDE_CODE_SHELL_PREFIX=tools/agent_netless.sh`). Frame
+`agent_prompt.txt`): each model works up to 60 minutes in a coding agent
+(Fable in Claude Code; Astra and Kimi in Codex CLI — Kimi has no agent of its
+own on Bedrock; pinned versions), effort `high`, inside a bubblewrap sandbox
+with an empty tmpfs root. Writable: `/work/seoul-drive`, the fake home
+`/home/agent` and `/tmp`; `~/.aws/config` (no credentials) is mounted
+read-only there for the harness's Bedrock calls. Tools are reduced, not
+identical (per-harness lists are on the page): no web search/browser/image
+generation/sub-agents/plugins, no network for shell commands (Codex's own
+sandbox; Claude Code via `CLAUDE_CODE_SHELL_PREFIX=tools/agent_netless.sh`). Frame
 previews go through a file queue to a renderer daemon outside the harness
 sandbox (`tools/agent_preview.cjs`; Codex's seccomp blocks Chromium). Kimi
 K3.1 is not on bedrock-mantle, so Codex reaches it through the LiteLLM proxy in
@@ -264,6 +267,16 @@ K3.1 is not on bedrock-mantle, so Codex reaches it through the LiteLLM proxy in
 Kimi, and logs per-call usage — Kimi's cost comes from that log because Codex
 does not count discarded/degenerate streams). The file present at the deadline
 is recorded unchanged by the same recorder.
+Known preview-daemon gaps to fix in the next agent generation (not the frozen
+one — `agent_preview.cjs` is hashed into its contract): the daemon runs with
+the bwrap sandbox's network and write access, outside the harness sandbox, so
+(1) it follows symlinks when writing `preview/*.png` and `.preview-queue/res-*`
+(lstat/`O_NOFOLLOW`, daemon-owned output dir), (2) its file route checks the
+lexical path, not `realpath`, and (3) `page.route` does not cover WebSocket/
+WebRTC — launch Chromium in a no-network namespace or with a refusing proxy and
+`routeWebSocket`. The 2026-12-15 runs were audited for this: no agent-made
+symlinks in any workspace, and no URL, WebSocket, RTCPeerConnection or
+EventSource in any artwork.
 
 **The dashboard's default translation basis is the `astra62-fable52` judge
 set (gpt-6.2-astra + claude-fable-5.2, both effort `low`), graded by

@@ -1,0 +1,46 @@
+{
+  "kind": "api_tokens",
+  "generation": "free-expression-20261012",
+  "currency": "USD",
+  "price_source": "config.toml",
+  "price_snapshot": {
+    "price_in": 4.4,
+    "price_out": 22.0,
+    "price_cache_read": 0.22,
+    "price_cache_write": 5.5
+  },
+  "estimated_total_usd": 0.2080023,
+  "estimated_final_response_usd": 0.2080023,
+  "recorded_attempts": 1,
+  "successful_code_responses": 1,
+  "additional_attempts": 0,
+  "known_cost_attempts": 1,
+  "unknown_usage_attempts": 0,
+  "missing_duration_attempts": 0,
+  "total_request_seconds": null,
+  "tokens": {
+    "tokens_in": 7,
+    "tokens_out": 9363,
+    "cache_read_tokens": 0,
+    "cache_write_tokens": 361
+  },
+  "complete_request_estimate": true,
+  "excludes": [
+    "reviewer_and_coordinator_calls",
+    "historical_generations",
+    "taxes_and_discounts",
+    "requests_without_returned_usage"
+  ],
+  "attempts": [
+    {
+      "requested_at": "2026-12-14T23:34:28.412194+00:00",
+      "status": "generated",
+      "request_id": "63db7287-5692-4ccf-8dde-9c1c96d97ad6",
+      "usage_available": true,
+      "estimated_cost_usd": 0.2080023,
+      "request_seconds": null,
+      "record_sha256": "560d5524334effb240f1270f4482bea8bc57015f1d5370417a39e83b9d54206c",
+      "response_sha256": "c2e34a062ab9ecbdbc58f6d22d6a655853e5d8b4e964fb4c08931beb099f8922"
+    }
+  ]
+}

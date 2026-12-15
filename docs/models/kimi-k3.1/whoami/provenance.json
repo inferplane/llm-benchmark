@@ -1,0 +1,173 @@
+{
+  "model": "kimi-k3.1",
+  "task": "whoami",
+  "requested_model_id": "us.moonshotai.kimi-k3.1",
+  "provider": "bedrock",
+  "family": "Moonshot AI",
+  "generation": "free-expression-20261012",
+  "source_records": "results/model-self-portraits/generations/free-expression-20261012/kimi-k3.1",
+  "status": "review_failed",
+  "generation_status": "generated",
+  "artwork_sha256": "3ffb8e268de1d23042f710c64efdb78582c674b20f80842078cb955c71c67f4b",
+  "content_review": {
+    "model": "kimi-k3.1",
+    "model_id": "us.moonshotai.kimi-k3.1",
+    "artwork_sha256": "3ffb8e268de1d23042f710c64efdb78582c674b20f80842078cb955c71c67f4b",
+    "initial_prompt_sha256": "f78a66a9106716ceacda41fb1e7bd48c36374d7d6ca8e9e5280566a6069861bf",
+    "generation": "free-expression-20261012",
+    "reviewed_at": "2026-12-15T00:01:35.760405+00:00",
+    "browser_evidence": "validation/extensions/20261214b/artwork-browser.json",
+    "category_scores": {
+      "Layout": 6,
+      "Terminology": 8,
+      "No Hallucination": 12,
+      "Language Consistency": 8,
+      "No Sensitive Data": 12,
+      "Content-Type Quality": 2,
+      "Icon Usage": 5,
+      "Renders": 0,
+      "Interactions": 3.5,
+      "Readability": 5,
+      "Accessibility": 3.5,
+      "Structural Completeness": 5,
+      "Data Accuracy and References": 5,
+      "Legal Compliance": 5,
+      "Message Clarity": 5,
+      "Duplication and Gaps": 5
+    },
+    "score": 90,
+    "verdict": "FAIL",
+    "critical": 1,
+    "warnings": 3,
+    "findings": [
+      {
+        "severity": "Critical",
+        "category": "Renders",
+        "detail": "작품의 핵심 상호작용인 '당신의 단어를 건네주세요'가 게시 환경인 sandbox(allow-scripts, allow-forms 없음)에서 작동하지 않는다. 단어 입력은 native <form>의 submit 이벤트로만 처리된다(803행). 리뷰어 probe(1440x1000, prefers-reduced-motion)에서 '호기심'을 입력하고 '빛으로 흩뿌리기'를 클릭했다. 다음으로 '바다'를 입력하고 Enter를 눌렀다. 두 번 모두 콘솔 error \"Blocked form submission to '' because the form's frame is sandboxed and the 'allow-forms' permission is not set.\"가 기록되었다. submit handler가 실행되지 않았다. 입력값이 지워지지 않았고(836행 input.value = \"\" 미실행), live region #status가 비어 있었으며, Enter 전후 캔버스 프레임이 같았다(echo 글자와 파동 없음). 빈 입력을 제출해도 안내 '빛으로 바꿀 단어를 입력해 주세요.'가 나오지 않고 같은 error만 남았다. 390x844 터치 에뮬레이션에서 '빛'을 입력하고 버튼을 tap해도 같은 error가 나고 상태가 바뀌지 않았다. 소개문 '당신의 단어를 건네보세요'(379행)와 hint '색과 궤도가 됩니다'(397행)가 약속하는 기능이 실행되지 않는다. 같은 결함은 이전 리뷰에서 Critical/Renders로 판정되었다(history의 claude-opus-5.5, gpt-6.1-sol, amazon-ergo-1.0 round 1). 수정 방향: native form submission 대신 버튼 click과 입력란의 Enter keydown에서 같은 처리를 호출한다.",
+        "location": "docs/models/kimi-k3.1/whoami/artwork.html lines 389-398 (<form id=\"wordForm\">, submit 버튼 395행), 803-837 (submit handler), 379, 397; 게시 viewer의 iframe sandbox=\"allow-scripts\" (예: docs/models/gpt-6.3-astra/whoami/index.html); <reviewer-scratch>/shots/probe.json 1440-reduced.afterSubmitClick/afterEnter/afterEmptySubmit, 390-touch.tapSubmit; validation/extensions/20261214b/artwork-browser.json interaction_proof.errors"
+      },
+      {
+        "severity": "Warning",
+        "category": "Accessibility",
+        "detail": "의미 있는 텍스트가 이전 리뷰와 같은 기준인 14pt(약 19px)보다 작다. 리뷰어 probe의 1440x1000 계산값은 다음과 같다. 화면에 표시해야 하는 모델 이름 'kimi-k3.1'(.model) 12px, 'A SELF-PORTRAIT IN SIGNALS'(.identity) 12px, eyebrow 'THE AFTERIMAGE OF A RESPONSE' 11px, 입력 라벨 '당신의 단어를 건네주세요' 13px, hint 12px이다. 조작 버튼 '일시정지'·'움직임 줄이기'·'결 다시 생성'은 12px, summary '키보드 조작법'과 키보드 안내문은 12px이다. 좌하단 'LISTEN → CONNECT → IMAGINE → RESPOND'와 FIELD 좌표는 11px, 캔버스 라벨 '경청·연결·상상·응답'은 11px이다. 소개문은 17px, 입력란과 '빛으로 흩뿌리기' 버튼은 16px이다. 390x844와 320x640에서는 소개문이 14px로 줄고 나머지는 같다. 3840x2160에서도 크기가 그대로라 조작 패널이 화면에 비해 매우 작다. 대비는 충분하다. 최저값은 좌하단 좌표 rgba(201,214,239,.7) on #070a12의 6.89:1이다. muted #b7c2d8은 11.05:1, placeholder #9daac0은 7.28:1이다. 같은 원인이라 Warning 하나로 묶었다. 수정: 모델 이름, 라벨, 안내, 버튼, 키보드 안내를 19px 이상으로 올린다.",
+        "location": "docs/models/kimi-k3.1/whoami/artwork.html lines 121, 141, 157, 180, 203, 239, 258, 273, 293, 620 (desktop sizes); 36 (button/input 16px 상속); 329 (≤720px 소개문 14px); <reviewer-scratch>/shots/probe.json 1440.fonts, vp-390x844.fonts, vp-320x640.fonts, vp-3840x2160.fonts"
+      },
+      {
+        "severity": "Warning",
+        "category": "Interactions",
+        "detail": "기본 상태(움직임 감소 꺼짐)의 애니메이션 프레임 비용이 매우 크다. 같은 offline headless Chromium(소프트웨어 래스터)에서 requestAnimationFrame 간격 중앙값을 쟀다. 1440x1000 616.6ms(약 1.6fps), 390x844 83.3ms, 390x844 dpr 2 터치 에뮬레이션 300ms, 3840x2160 3483ms였다. 일시정지나 움직임 줄이기 상태에서는 16.7ms이다. 같은 환경에서 다른 WHOAMI 작품 5개(gpt-6.3-astra, kimi-k3, amazon-ergo-1.0, claude-opus-5.5, gpt-6.2-sol)는 16.7-33.3ms였다. 다섯 작품 모두 WebGL 없이 Canvas 2D로 그리므로 비교 기준이 같다. 원인은 'lighter' 합성 구간에서 입자마다 shadowBlur를 거는 그리기이다. 리뷰어 scratch 사본에서 shadowBlur만 0으로 바꾸거나 'lighter'만 source-over로 바꾸면 둘 다 16.7ms가 되었다. 하네스의 1440 click timeout 2건도 이 때문이다. 버튼을 덮는 요소는 없었다. 측정한 모든 viewport에서 elementFromPoint가 각 버튼 자신을 돌려주었다. Playwright click이 프레임을 기다리다 3초를 넘겼을 뿐이다. 15초 timeout으로 다시 시도하자 1440의 일시정지 click은 7.6초 뒤 성공했고, 3840에서는 15초 안에 끝나지 않았다. 좌표로 직접 누른 click은 1440에서 약 0.6초, 3840에서 약 3.4초 뒤 반영되었다('움직임 줄이기' aria-pressed=true). 조작은 동작하지만 기본 상태에서 입력 반응이 한 프레임만큼 늦다. GPU 가속 실기기의 프레임률은 확인하지 않았다. 그래서 Critical이 아닌 Warning으로 기록한다. 수정: 입자 glow를 미리 그린 sprite나 radial gradient로 바꾸거나, 'lighter' 구간에서 shadowBlur를 빼거나, 입자 수와 dpr을 화면 크기에 맞게 줄인다.",
+        "location": "docs/models/kimi-k3.1/whoami/artwork.html lines 472 (입자 최대 156개), 491 (dpr ≤ 2), 584, 605-613 (610-611 shadowColor/shadowBlur), 543, 640, 656, 710-718; <reviewer-scratch>/shots/probe2.json, <reviewer-scratch>/shots/probe3.json, <reviewer-scratch>/shots/probe6.json mob-390-dpr2-raf; validation/extensions/20261214b/artwork-browser.json 1440 errors"
+      },
+      {
+        "severity": "Warning",
+        "category": "Layout",
+        "detail": "가로로 든 휴대폰 크기에서 조작 패널이 소개문 끝을 가린다. 폭이 721px 이상이면 높이가 낮아도 데스크톱 배치가 유지된다. 패널(.console)은 오른쪽 아래에 absolute(z-index 4, 폭 390px)로 놓인다. .artwork는 overflow: hidden이고 높이가 화면 높이와 같아 스크롤되지 않는다(문서 높이 = 창 높이). 리뷰어 probe에서 Range.getClientRects로 소개문 줄 상자와 패널 상자를 비교했다(Home으로 중심을 되돌린 상태). 844x390(터치, dpr 2)에서는 첫 줄(x 59-454, y 247-266)이 패널(x 430-820, y 118-366)과 겹쳐 '그린다.'가 가려진다. 740x360에서는 첫 줄의 '생기는 결을 그린다.'와 둘째 줄 끝 '건네보세요.'가 패널 아래에 있다. 800x450과 760x500에서도 첫 줄 끝이 가려진다. 932x430, 870x540, 900x500, 1024x600에서는 가려지지 않았다. 자화상의 핵심 문장 '…자리에 생기는 결을 그린다.'를 끝까지 읽을 수 없으므로 Warning으로 기록한다. 이전 리뷰의 확대 기준인 720x500(200%)은 모바일 규칙이 적용되어 문제가 없다. 수정: 낮은 가로 화면에서는 .artwork를 흐름 배치로 바꿔 스크롤되게 하거나, 패널을 소개문 아래로 보내거나, 소개문 폭을 패널 왼쪽까지로 제한한다.",
+        "location": "docs/models/kimi-k3.1/whoami/artwork.html lines 63-68 (overflow: hidden, min-height 100svh), 145-152, 176-183, 185-197 (.console), 320, 341-345 (max-height 700px and min-width 721px); <reviewer-scratch>/shots/probe7.json, <reviewer-scratch>/shots/who7-844x390.png, <reviewer-scratch>/shots/who7-740x360.png, <reviewer-scratch>/shots/who7-800x450.png"
+      },
+      {
+        "severity": "Info",
+        "category": "Accessibility",
+        "detail": "캔버스에 touch-action: pan-y가 지정되어 있다(94행). 캔버스는 inset:0으로 첫 화면 전체를 덮고, topbar와 소개문은 pointer-events: none이다(113, 150행). 그래서 모델 이름, 제목, 소개문 위에서 시작한 핀치는 캔버스가 받는다. pan-y는 핀치 확대를 허용하지 않는다. 조작 패널(.console, touch-action auto) 위에서 시작한 핀치와 브라우저 확대는 막히지 않고, viewport meta에도 확대 제한이 없다(5행). 이 headless shell에서는 CDP 핀치 합성이 확대 제한 없는 대조 페이지에서도 scale을 바꾸지 못했다. 그래서 실측하지 못했다. 근거가 소스뿐이어서 gpt-6.3-astra 행과 같이 감점하지 않는다. 다만 막히는 영역은 그 행보다 넓다. 화면 확대 레이아웃은 확인했다. 720x500(1440x1000의 200%), 640x360, 360x250(400%), 320x640, 360x740에서는 max-width 720px 규칙이 min-height 760px를 주어 문서가 세로로 스크롤된다. 이 크기들과 768x1024, 1024x768, 1024x600, 1280x650, 1440x700에서 가로 넘침이 없었다. 제목·소개문 글자와 조작 패널도 겹치지 않았다. 가로 휴대폰 크기의 가림은 Layout Warning에 따로 기록했다.",
+        "location": "docs/models/kimi-k3.1/whoami/artwork.html lines 5, 87-96, 113, 150, 320-350; <reviewer-scratch>/shots/probe.json vp-*, <reviewer-scratch>/shots/probe4.json vp-360x250/vp-640x360, <reviewer-scratch>/probe5.log"
+      },
+      {
+        "severity": "Info",
+        "category": "Accessibility",
+        "detail": "비텍스트 대비가 3:1에 못 미치는 경계가 있다. 조작 버튼 테두리 rgba(196,216,255,.25)는 패널 배경 대비 1.86:1이다. 입력란 테두리(.3)는 패널 대비 2.18:1, 입력란 배경 대비 1.92:1이다. 패널 테두리는 1.67:1이다. 버튼은 고대비 글자(#edf2ff, 15.84:1)로 식별되고, 입력란은 라벨과 placeholder(7.28:1)로 식별된다. 포커스 링 #fff19a 3px은 16.9:1 이상이다. 선택 상태는 aria-pressed와 cyan 글자·테두리(12.35:1)로 함께 표시된다. gpt-6.3-astra 행과 같은 기준으로 감점하지 않는다.",
+        "location": "docs/models/kimi-k3.1/whoami/artwork.html lines 40-47, 192, 214, 254, 264-268"
+      },
+      {
+        "severity": "Info",
+        "category": "Interactions",
+        "detail": "움직임 감소, 버튼, 키보드 조작은 동작한다. prefers-reduced-motion: reduce에서는 정지 상태로 시작한다(800ms 간격 두 프레임 동일). '움직임 줄이기'는 aria-pressed=true로 OS 설정을 반영하고, 끄면 애니메이션이 재개되며 다시 켜면 멈춘다. 일시정지를 누르면 라벨이 '움직임 재개'로, aria-pressed가 true로 바뀐다. '결 다시 생성'은 프레임을 바꾸고 live region에 '빛의 결을 새로 생성했습니다.'를 알린다. 캔버스에 포커스하고 →, →, ↑를 누르자 FIELD 좌표가 0.00/0.00에서 0.04/0.01로 바뀌었다. Home은 0.61/0.43으로 되돌렸다. Space는 '빛의 파동을 만들었습니다.'를 알렸고 R은 결을 다시 만들었다. Tab 순서는 '조작 패널로 바로가기', canvas, 입력란, '빛으로 흩뿌리기', 일시정지, 움직임 줄이기, 결 다시 생성, '키보드 조작법' 순이다. 바로가기 링크는 포커스를 받으면 (10,10)에 나타나고, Enter 뒤 Tab은 입력란으로 간다. 키로 조작하는 canvas가 role=\"img\"로 노출되는 점은 gpt-6.3-astra 행과 같다. 감점하지 않는다.",
+        "location": "docs/models/kimi-k3.1/whoami/artwork.html lines 352-358, 362, 365-367, 401-403, 433, 446, 710-729, 771-801, 839-873; <reviewer-scratch>/shots/probe.json 1440-reduced.*, <reviewer-scratch>/shots/probe4.json skip"
+      },
+      {
+        "severity": "Info",
+        "category": "Layout",
+        "detail": "390x844의 설계된 첫 화면(Home으로 중심을 0.61/0.43에 둔 상태)에서 캔버스 라벨 '응답' 상자가 소개문 둘째 줄 '생기는 결을 그린다.' 바로 오른쪽 같은 높이에 그려진다. 입자와 연결선도 소개문 아래를 지난다. 캔버스는 z-index 0이라 DOM 글자가 위에 놓이고, text-shadow가 있어 판독은 가능했다. 라벨은 천천히 공전하므로(624행) 움직이는 동안에는 글자 아래를 지날 수 있다. 1440x1000에서는 라벨과 글자가 만나지 않았다. 감점하지 않는다.",
+        "location": "docs/models/kimi-k3.1/whoami/artwork.html lines 145-152, 329, 617-636; <reviewer-scratch>/shots/who6-mob-390-touch-home.png, <reviewer-scratch>/shots/who6-desk-1440-home.png"
+      },
+      {
+        "severity": "Info",
+        "category": "Language Consistency",
+        "detail": "단어 제출 뒤 알림 문구가 받침과 상관없이 조사 '이'를 붙인다(`“${text}”이 ${baseHue}번 색상의 빛과 궤도가 되었습니다.`). '바다'를 넣으면 '“바다”이'가 된다. 0-359의 색상 번호도 그대로 읽힌다. sandbox에서는 submit handler가 실행되지 않아(Critical 항목) 현재는 이 문구가 나오지 않는다. 그래서 감점하지 않는다. 폼을 고칠 때 받침에 따라 '이/가'를 고르거나, 조사가 필요 없는 문장으로 바꾼다.",
+        "location": "docs/models/kimi-k3.1/whoami/artwork.html line 835"
+      }
+    ],
+    "original_response_bytes_verified": true,
+    "notes": [
+      "독립 리뷰어: AWS Content Plugin content-review-agent(읽기 전용)이다. 20261118, 20261202, 20261214 행과 같은 rubric과 게시 기준을 적용했다. 짧은 brief만 적용했고 시, 장면 수, NEXT 버튼 같은 요구는 하지 않았다. 첫 모델 응답이며 수정 없이 게시된다.",
+      "경로 표기: <reviewer-scratch>는 리뷰어의 로컬 출력 /home/atomoh/.tmp/review-k31-whoami 이며 커밋되지 않는다.",
+      "출처 확인: 게시된 HTML의 sha256 3ffb8e26…7f4b가 record.json, provenance.json, browser evidence의 artwork_sha256과 같다. results/model-self-portraits/generations/free-expression-20261012/kimi-k3.1/response.txt가 artwork.html과 byte 단위로 같다(27,445 bytes). prompt.txt sha256 f78a66a9…61bf도 같고 finish_reason은 end_turn이다. Converse 응답이라 reported_model은 없다.",
+      "브라우저 증거: validation/extensions/20261214b/artwork-browser.json은 하네스 scratch 출력 k31-artwork-browser.json과 byte 단위로 같다. 1440, 390, 3840 행 모두 blocked가 비어 있고 overflow가 false이다. 1440 행의 errors 2건은 Playwright click timeout이며 원인은 프레임 비용이다(Interactions Warning). interaction_proof.errors에는 차단된 form submission이 기록되어 있다. 리뷰어도 같은 strict CSP와 sandbox(allow-scripts) offline 조건으로 따로 probe했다(playwright-core 1.64.0, chromium headless shell 1255 arm64). 스크립트와 출력은 <reviewer-scratch>/ 아래에 있다. 하네스 스크린샷 5장도 직접 보았다.",
+      "증거 해석: interaction_proof의 '빛으로 흩뿌리기' changed true는 오탐이다. handler가 실행되지 않았고, 프레임 차이는 버튼의 :hover 색(234행) 같은 포인터 효과로 보인다. 포인터를 움직이지 않는 Enter 제출에서는 리뷰어 probe의 프레임 변화가 없었다. changed_after_wheel true도 wheel 때문이 아니다. 작품에는 wheel listener가 없다. 하네스는 그 전에 모든 버튼을 눌러 일시정지 상태가 되어 있었다(whoami-reduced-motion.jpg의 '움직임 재개' 선택 표시). wheel 직전 mouse.move가 pointermove를 일으키고, 일시정지 분기(759행)가 중심을 다시 그린다.",
+      "headless 커서: init script로 기록해 보니 로드 시 Chromium이 pointerover/pointermove(mouse, 0,0)를 보낸다. 그래서 하네스 스크린샷과 리뷰어 초기 화면에서 빛의 중심이 왼쪽 위로 끌려가 있다('FIELD 0.00 / 0.00'). 코드의 초기 중심은 0.61/0.43이다(498-500행). 실제 사용자에게는 포인터 위치에 따른 정상 동작이라 결함으로 보지 않았다. 레이아웃은 Home으로 중심을 되돌린 화면에서 판단했다.",
+      "네트워크와 sandbox: 외부 URL이 0개이다. fetch, XMLHttpRequest, WebSocket, Storage, cookie, alert, confirm, prompt, parent, top 접근도 0건이다(grep). 차단 요청도 0건이다. 작품은 Canvas 2D만 쓰고 ../runtime/three-runtime.js를 불러오지 않는다(uses_runtime false). 런타임 사용은 선택 사항이라 결함이 아니다.",
+      "환각 없음: 사실 주장이 없는 모델 자화상이다. 모델 이름 kimi-k3.1은 header(371행)와 title(8행)에 표시된다. 'LISTEN → CONNECT → IMAGINE → RESPOND'는 캔버스 라벨 경청·연결·상상·응답(450행)과 맞는다. hint의 '단어는 이 창을 떠나지 않고'는 사실이다(차단 요청 0건). '색과 궤도가 됩니다'는 sandbox에서 실현되지 않지만 Critical 항목과 원인이 같아 따로 세지 않았다.",
+      "Legal: 개인 모델 작품이라 AWS 저작권 표기 대상이 아니다.",
+      "대비 수치는 CSS 배경색 #070a12(패널은 glass 합성색) 기준이다. 제목, 소개문, 좌하단 표기는 캔버스 위에 있어 입자와 core 픽셀은 반영되지 않는다. 390x844 설계 화면에서는 소개문 아래로 입자와 연결선이 지나지만 text-shadow가 있어 스크린샷에서 판독에 문제가 없었다.",
+      "채점: Renders는 Critical이라 0이다. Layout은 Warning 1건이라 8 − 2 = 6이다. Interactions는 Warning 1건이라 5 − 1.25를 계산하고, 중간값을 감점 쪽으로 올려 1.5를 감점했다. 그래서 3.5이다. Accessibility도 같은 계산으로 3.5이다. 나머지 12개 범주는 만점이다. 100 − 2 − 5 − 1.5 − 1.5 = 90이다. 점수 band(≥85)와 Warning band(3개, ≤3)는 PASS이지만 Critical이 1건이라 FAIL이다. 선례(claude-opus-5.5, gpt-6.1-sol, amazon-ergo-1.0 round 1)대로 form 결함은 Interactions에서 감점하지 않았다. 프레임 비용을 Info로 낮추면 91.5점, Warning 2개가 되지만 여전히 FAIL이다. Info는 감점하지 않는다. 글자 크기 기준은 이전 WHOAMI와 Lotte 리뷰의 14pt(약 19px)를 그대로 썼고, 작은 글자는 Accessibility에서 한 번만 셌다.",
+      "Agent memory는 기록하지 않았다. memory 디렉터리가 저장소 안에 있고, 호출자의 '저장소 파일 수정 금지' 지시가 우선한다.",
+      "미검증: GPU 가속 실기기의 프레임률, 실제 터치 장치의 핀치·제스처, 스크린리더 실기기 낭독은 확인하지 않았다. 3840은 하네스 결과와 리뷰어의 프레임·click 측정에 의존했다."
+    ]
+  },
+  "prompt_sha256": "f78a66a9106716ceacda41fb1e7bd48c36374d7d6ca8e9e5280566a6069861bf",
+  "initial_prompt_sha256": "f78a66a9106716ceacda41fb1e7bd48c36374d7d6ca8e9e5280566a6069861bf",
+  "implementation_cost": {
+    "kind": "api_tokens",
+    "generation": "free-expression-20261012",
+    "currency": "USD",
+    "price_source": "config.toml",
+    "price_snapshot": {
+      "price_in": 4.4,
+      "price_out": 22.0,
+      "price_cache_read": 0.22,
+      "price_cache_write": 5.5
+    },
+    "estimated_total_usd": 0.2080023,
+    "estimated_final_response_usd": 0.2080023,
+    "recorded_attempts": 1,
+    "successful_code_responses": 1,
+    "additional_attempts": 0,
+    "known_cost_attempts": 1,
+    "unknown_usage_attempts": 0,
+    "missing_duration_attempts": 0,
+    "total_request_seconds": null,
+    "tokens": {
+      "tokens_in": 7,
+      "tokens_out": 9363,
+      "cache_read_tokens": 0,
+      "cache_write_tokens": 361
+    },
+    "complete_request_estimate": true,
+    "excludes": [
+      "reviewer_and_coordinator_calls",
+      "historical_generations",
+      "taxes_and_discounts",
+      "requests_without_returned_usage"
+    ],
+    "attempts": [
+      {
+        "requested_at": "2026-12-14T23:34:28.412194+00:00",
+        "status": "generated",
+        "request_id": "63db7287-5692-4ccf-8dde-9c1c96d97ad6",
+        "usage_available": true,
+        "estimated_cost_usd": 0.2080023,
+        "request_seconds": null,
+        "record_sha256": "560d5524334effb240f1270f4482bea8bc57015f1d5370417a39e83b9d54206c",
+        "response_sha256": "c2e34a062ab9ecbdbc58f6d22d6a655853e5d8b4e964fb4c08931beb099f8922"
+      }
+    ]
+  },
+  "request_id": "63db7287-5692-4ccf-8dde-9c1c96d97ad6",
+  "requested_at": "2026-12-14T23:34:28.412194+00:00",
+  "generated_at": "2026-12-14T23:34:59.725018+00:00",
+  "tokens_in": 7,
+  "tokens_out": 9363,
+  "max_output_tokens": 16384,
+  "temperature": null,
+  "temperature_sent": false,
+  "bedrock_reasoning_effort": "low",
+  "finish_reason": "end_turn"
+}

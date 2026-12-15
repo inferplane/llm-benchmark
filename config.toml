@@ -343,8 +343,9 @@ enabled = true
 # temperature ("doesn't support the temperature field"). Reasoning defaults
 # to `max`; the card says Converse accepts `reasoning_effort` but does not
 # validate it, so `bench.model_extension preflight` must confirm "low" is
-# honored before collection. Disabled until the account's Kimi K3.1 TPM
-# quota (L-B37A8021, 0 on 2026-11-10; 4M requested) is granted.
+# honored before collection. The default account's TPM quota (L-B37A8021)
+# stayed 0, so it was disabled 2026-11-10; enabled 2026-12-14 for extension
+# 20261214b, whose candidate calls run on the `photo` AWS profile (1M TPM there).
 [[models]]
 name = "kimi-k3.1"
 api = "bedrock"
@@ -355,7 +356,6 @@ price_cache_read = 0.22
 price_cache_write = 5.50
 omit_temperature = true
 bedrock_reasoning_effort = "low"
-enabled = false
 
 [[models]]
 name = "nova-lite"

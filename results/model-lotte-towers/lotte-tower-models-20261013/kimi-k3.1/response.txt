@@ -1,0 +1,506 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>롯데월드타워 — 형태의 설계 아틀라스</title>
+<style>
+  :root{
+    --ink:#17313a;--muted:#61747a;--paper:#f5f3ed;--panel:#fffefa;
+    --line:#d8ddd8;--teal:#087b78;--teal2:#17aaa1;--gold:#bb8545;
+    --navy:#071b25;--soft:#e8efeb;--shadow:0 14px 36px rgba(18,45,50,.09)
+  }
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{margin:0;background:var(--paper);color:var(--ink);font-family:system-ui,-apple-system,"Segoe UI","Noto Sans KR",sans-serif;line-height:1.55}
+  button,input{font:inherit}
+  button{color:inherit}
+  button:focus-visible,a:focus-visible,input:focus-visible,canvas:focus-visible{outline:3px solid #f1ae52;outline-offset:3px}
+  a{color:inherit}
+  .skip{position:absolute;left:12px;top:-60px;background:#fff;padding:10px 16px;z-index:100}
+  .skip:focus{top:12px}
+  header{padding:28px clamp(18px,4vw,58px) 22px;border-bottom:1px solid var(--line);background:rgba(245,243,237,.95)}
+  .topline{display:flex;align-items:center;justify-content:space-between;gap:16px;margin-bottom:28px}
+  .brand{font-size:12px;letter-spacing:.18em;font-weight:800}
+  .brand span{color:var(--teal)}
+  .model-id{font:700 11px ui-monospace,SFMono-Regular,monospace;padding:6px 10px;border:1px solid #b9c9c5;border-radius:99px;background:#fff}
+  .hero{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:end;gap:30px}
+  .eyebrow{font-size:12px;color:var(--teal);font-weight:800;letter-spacing:.12em;margin-bottom:8px}
+  h1{font-size:clamp(29px,4.4vw,58px);line-height:1.08;letter-spacing:-.045em;margin:0 0 12px;font-weight:750}
+  .subtitle{margin:0;color:var(--muted);max-width:760px;font-size:14px}
+  .facts{display:flex;gap:26px;padding-bottom:4px}
+  .fact strong{display:block;font-size:30px;letter-spacing:-.04em;line-height:1.1}
+  .fact span{font-size:11px;color:var(--muted);letter-spacing:.05em}
+  main{padding:24px clamp(14px,3vw,44px) 40px;max-width:1700px;margin:auto}
+  .notice{display:flex;gap:10px;align-items:flex-start;padding:11px 15px;border-left:3px solid var(--gold);background:#f0eadf;font-size:12px;margin-bottom:20px}
+  .notice b{white-space:nowrap}
+  .section-label{display:flex;align-items:center;gap:10px;font-size:11px;font-weight:800;letter-spacing:.12em;color:var(--muted);margin:0 0 10px}
+  .section-label:after{content:"";height:1px;background:var(--line);flex:1}
+  .steps{display:grid;grid-template-columns:repeat(5,1fr);gap:8px;margin-bottom:18px}
+  .step{position:relative;text-align:left;border:1px solid var(--line);background:transparent;border-radius:10px;padding:12px 13px;min-height:80px;cursor:pointer;transition:.18s}
+  .step:hover{background:#fff;transform:translateY(-2px)}
+  .step[aria-pressed="true"]{background:var(--ink);color:#fff;border-color:var(--ink);box-shadow:var(--shadow)}
+  .step-no{font:700 10px ui-monospace,monospace;color:var(--teal);display:block;margin-bottom:4px}
+  .step[aria-pressed="true"] .step-no{color:#75d8ce}
+  .step strong{font-size:13px;display:block}
+  .step small{display:block;font-size:10px;opacity:.65;margin-top:3px}
+  .workbench{display:grid;grid-template-columns:minmax(0,1.06fr) minmax(0,1fr);gap:14px}
+  .card{background:var(--panel);border:1px solid var(--line);border-radius:14px;overflow:hidden;box-shadow:var(--shadow);min-width:0}
+  .card-head{min-height:58px;display:flex;align-items:center;justify-content:space-between;gap:10px;padding:10px 14px;border-bottom:1px solid var(--line)}
+  .card-title{font-size:12px;font-weight:800;letter-spacing:.05em;white-space:nowrap}
+  .card-title span{display:block;font-size:10px;font-weight:500;color:var(--muted);letter-spacing:0;margin-top:2px}
+  .tabs{display:flex;gap:4px;flex-wrap:wrap}
+  .tab,.icon-btn,.action{border:1px solid var(--line);background:#fff;border-radius:7px;cursor:pointer;font-size:11px;font-weight:700;padding:7px 10px}
+  .tab:hover,.icon-btn:hover,.action:hover{background:var(--soft)}
+  .tab[aria-selected="true"]{background:var(--teal);border-color:var(--teal);color:#fff}
+  .drawing-wrap{position:relative;height:465px;background-color:#fbfaf5;background-image:linear-gradient(#dfe5df55 1px,transparent 1px),linear-gradient(90deg,#dfe5df55 1px,transparent 1px);background-size:24px 24px;overflow:auto;display:grid;place-items:center}
+  #drawingSvg{width:100%;height:100%;transition:transform .2s;transform-origin:center}
+  #drawingSvg text{font-family:system-ui,-apple-system,"Noto Sans KR",sans-serif;fill:#25434b}
+  #drawingSvg .small{font-size:11px;fill:#61747a}
+  #drawingSvg .tiny{font-size:9px;fill:#61747a}
+  #drawingSvg .dim{stroke:#a47138;fill:none;stroke-width:1}
+  #drawingSvg .object{stroke:#183e48;fill:none;stroke-width:2}
+  #drawingSvg .light{stroke:#9db0ae;fill:none;stroke-width:1}
+  .drawing-tools{position:absolute;right:10px;bottom:10px;display:flex;gap:5px;align-items:center;background:#fffffff0;border:1px solid var(--line);padding:4px;border-radius:8px}
+  .icon-btn{padding:4px 9px;min-width:31px}
+  #zoomDrawing{font:700 10px ui-monospace,monospace;min-width:38px;text-align:center}
+  .drawing-caption{padding:12px 15px 14px;border-top:1px solid var(--line);min-height:88px}
+  .drawing-caption strong{font-size:12px}
+  .drawing-caption p{font-size:11px;color:var(--muted);margin:4px 0 0}
+  .model-card{background:var(--navy);border-color:#163642;color:#e9f4f2;display:flex;flex-direction:column}
+  .model-card .card-head{border-color:#29424c}
+  .model-card .card-title span{color:#9db4bb}
+  .live-badge{font:700 9px ui-monospace,monospace;letter-spacing:.1em;color:#75d8ce;display:flex;align-items:center;gap:6px}
+  .live-badge:before{content:"";width:6px;height:6px;border-radius:50%;background:#62d8c7;box-shadow:0 0 8px #62d8c7}
+  .model-wrap{position:relative;height:465px;min-height:360px;overflow:hidden;background:radial-gradient(circle at 50% 35%,#153541,#071b25 70%)}
+  .model-wrap canvas{display:block;width:100%;height:100%;touch-action:none}
+  .model-overlay{position:absolute;left:16px;top:14px;pointer-events:none}
+  .model-overlay .stage-kicker{font:700 9px ui-monospace,monospace;color:#76cfc6;letter-spacing:.12em}
+  .model-overlay h2{font-size:20px;margin:4px 0 2px;letter-spacing:-.03em}
+  .model-overlay p{font-size:10px;color:#a9c1c6;margin:0}
+  .height-mark{position:absolute;right:14px;top:70px;bottom:85px;width:30px;border-right:1px solid #8cb3b844;pointer-events:none}
+  .height-mark:before,.height-mark:after{position:absolute;right:-1px;font:600 9px ui-monospace,monospace;color:#96b2b8;white-space:nowrap}
+  .height-mark:before{content:"555 m";top:-4px;transform:translateY(-100%)}
+  .height-mark:after{content:"±0";bottom:-20px}
+  .model-controls{position:absolute;left:12px;right:12px;bottom:12px;display:flex;justify-content:space-between;gap:8px;align-items:center}
+  .control-group{display:flex;gap:5px;background:#071820d9;border:1px solid #36505a;padding:5px;border-radius:9px;backdrop-filter:blur(6px)}
+  .model-card .icon-btn{background:#102d38;color:#e8f5f3;border-color:#36505a}
+  .model-card .icon-btn[aria-pressed="true"]{background:var(--teal);border-color:#4bbab1}
+  .control-hint{font-size:9px;color:#9db4bb;background:#071820b8;padding:5px 7px;border-radius:6px}
+  .model-foot{padding:12px 15px 14px;border-top:1px solid #29424c;min-height:88px}
+  .model-foot p{margin:0;color:#bdd0d4;font-size:11px}
+  .model-foot b{color:#fff}
+  .connection{display:grid;grid-template-columns:1fr 1.25fr 1fr;gap:14px;margin-top:14px}
+  .readout{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:15px 17px}
+  .readout h3{font-size:11px;margin:0 0 7px;text-transform:uppercase;letter-spacing:.1em;color:var(--teal)}
+  .readout p{font-size:11px;color:var(--muted);margin:0}
+  .readout strong{font-size:13px;color:var(--ink)}
+  .floor-control{display:flex;align-items:center;gap:10px;margin-top:10px}
+  input[type="range"]{width:100%;accent-color:var(--teal);cursor:pointer}
+  #floorValue{font:800 18px ui-monospace,monospace;white-space:nowrap}
+  .legend{display:flex;gap:14px;flex-wrap:wrap;margin-top:8px;font-size:10px;color:var(--muted)}
+  .dot{display:inline-block;width:8px;height:8px;border-radius:50%;margin-right:5px}
+  .notes{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:28px}
+  .note-card{padding:22px;border-top:2px solid var(--ink);background:#eeeee7}
+  .note-card h2{font-size:17px;margin:0 0 9px}
+  .note-card p,.note-card li{font-size:12px;color:#526970}
+  .note-card ul{padding-left:18px;margin:8px 0}
+  .sources{display:flex;gap:12px;flex-wrap:wrap;margin-top:12px}
+  .sources a{font-size:11px;font-weight:700;color:var(--teal);text-underline-offset:3px}
+  footer{max-width:1700px;margin:auto;padding:18px clamp(18px,4vw,58px) 30px;border-top:1px solid var(--line);display:flex;justify-content:space-between;gap:12px;font-size:10px;color:var(--muted)}
+  .fallback{position:absolute;inset:0;display:grid;place-items:center;padding:35px;text-align:center;color:#d7e5e5;font-size:13px}
+  @media(max-width:1050px){
+    .workbench{grid-template-columns:1fr}.drawing-wrap,.model-wrap{height:500px}
+    .connection{grid-template-columns:1fr 1fr}.connection .readout:nth-child(2){grid-row:span 2}
+  }
+  @media(max-width:700px){
+    header{padding-top:18px}.topline{margin-bottom:20px}.hero{grid-template-columns:1fr}.facts{gap:32px}
+    .steps{display:flex;overflow-x:auto;padding:2px 2px 8px;scroll-snap-type:x mandatory}
+    .step{min-width:155px;scroll-snap-align:start}
+    .card-head{align-items:flex-start;flex-direction:column}.tabs{width:100%}.tab{flex:1;padding:7px 5px}
+    .drawing-wrap,.model-wrap{height:420px}.connection{grid-template-columns:1fr}.connection .readout:nth-child(2){grid-row:auto}
+    .notes{grid-template-columns:1fr}.control-hint{display:none}.notice{display:block}.notice b{display:block;margin-bottom:3px}
+    footer{flex-direction:column}.height-mark{display:none}
+  }
+  @media(prefers-reduced-motion:reduce){*{scroll-behavior:auto!important;transition:none!important}.step:hover{transform:none}}
+</style>
+</head>
+<body>
+<a class="skip" href="#studio">설계 스튜디오로 건너뛰기</a>
+<header>
+  <div class="topline">
+    <div class="brand">FORM ATLAS <span>/</span> SEOUL 555</div>
+    <div class="model-id" title="화면 표시용 모델 이름">MODEL · kimi-k3.1</div>
+  </div>
+  <div class="hero">
+    <div>
+      <div class="eyebrow">LOTTE WORLD TOWER · CONCEPT RECONSTRUCTION</div>
+      <h1>하나의 곡선,<br>다섯 단계의 설계.</h1>
+      <p class="subtitle">도면에서 입체로, 입체에서 다시 도면으로. 롯데월드타워의 형태·외관·구조 아이디어를 단계별로 비교하는 설명용 인터랙티브 아틀라스입니다.</p>
+    </div>
+    <div class="facts" aria-label="공개된 건물 정보">
+      <div class="fact"><strong>555<small>m</small></strong><span>공개된 높이</span></div>
+      <div class="fact"><strong>123</strong><span>지상 층수</span></div>
+    </div>
+  </div>
+</header>
+<main id="studio">
+  <div class="notice"><b>읽기 전에</b><span>공개 자료를 바탕으로 한 <strong>개념 재구성</strong>입니다. 공식 시공 도면이나 검증된 구조 설계가 아니며, 평면 치수·단면·부재·주변 대지 표현은 형태 이해를 위한 추정입니다.</span></div>
+
+  <div class="section-label">01 — DESIGN EVOLUTION · 단계를 선택하세요</div>
+  <div class="steps" role="group" aria-label="설계 발전 단계">
+    <button class="step" data-stage="0" aria-pressed="false"><span class="step-no">STAGE 01</span><strong>도시와 대지</strong><small>맥락 · 배치 · 보행 동선</small></button>
+    <button class="step" data-stage="1" aria-pressed="false"><span class="step-no">STAGE 02</span><strong>테이퍼 매스</strong><small>상부 축소 · 볼륨 분할</small></button>
+    <button class="step" data-stage="2" aria-pressed="false"><span class="step-no">STAGE 03</span><strong>도자기의 곡선</strong><small>연속 프로필 · 모서리 정제</small></button>
+    <button class="step" data-stage="3" aria-pressed="false"><span class="step-no">STAGE 04</span><strong>구조와 공간</strong><small>코어 · 외곽 골조 · 연결</small></button>
+    <button class="step" data-stage="4" aria-pressed="true"><span class="step-no">STAGE 05</span><strong>파사드와 완성</strong><small>123층 리듬 · 크라운</small></button>
+  </div>
+
+  <div class="workbench">
+    <section class="card" aria-label="인터랙티브 설계 도면">
+      <div class="card-head">
+        <div class="card-title">DRAWING BOARD<span>도면과 3D의 같은 층·형태를 연결</span></div>
+        <div class="tabs" role="tablist" aria-label="도면 종류">
+          <button class="tab" role="tab" data-drawing="site" aria-selected="false">배치도</button>
+          <button class="tab" role="tab" data-drawing="plan" aria-selected="false">평멏도</button>
+          <button class="tab" role="tab" data-drawing="elevation" aria-selected="true">입멏도</button>
+          <button class="tab" role="tab" data-drawing="section" aria-selected="false">단멏도</button>
+        </div>
+      </div>
+      <div class="drawing-wrap" id="drawingWrap">
+        <div id="drawingSvg" role="img" aria-label="롯데월드타워 개념 입멸도"></div>
+        <div class="drawing-tools" aria-label="도면 확대 축소">
+          <button class="icon-btn" id="drawingMinus" aria-label="도면 축소">−</button>
+          <span id="zoomDrawing">100%</span>
+          <button class="icon-btn" id="drawingPlus" aria-label="도면 확대">+</button>
+          <button class="icon-btn" id="drawingReset" aria-label="도면 확대 초기화">1:1</button>
+        </div>
+      </div>
+      <div class="drawing-caption" aria-live="polite">
+        <strong id="drawingTitle">개념 입멸도 · 높이 기준</strong>
+        <p id="drawingDesc"></p>
+      </div>
+    </section>
+
+    <section class="card model-card" aria-label="단계별 3D 모델">
+      <div class="card-head">
+        <div class="card-title">3D MASSING LAB<span>드래그 회전 · 휠/핀치 확대 · R 초기화</span></div>
+        <div class="live-badge">REAL-TIME MODEL</div>
+      </div>
+      <div class="model-wrap" id="modelWrap">
+        <div class="model-overlay">
+          <div class="stage-kicker" id="stageKicker">STAGE 05 / 05</div>
+          <h2 id="stageName">파사드와 완성</h2>
+          <p id="stageSub">최종 형상 · 개념적 재구성</p>
+        </div>
+        <div class="height-mark" aria-hidden="true"></div>
+        <div class="model-controls">
+          <div class="control-group">
+            <button class="icon-btn" id="rotateBtn" aria-pressed="false" title="자동 회전">↻ 회전</button>
+            <button class="icon-btn" id="zoomOut" aria-label="3D 모델 축소">−</button>
+            <button class="icon-btn" id="zoomIn" aria-label="3D 모델 확대">+</button>
+            <button class="icon-btn" id="resetView" title="단축키 R">시점 초기화</button>
+          </div>
+          <div class="control-hint">TOUCH · MOUSE · KEYBOARD</div>
+        </div>
+      </div>
+      <div class="model-foot" aria-live="polite"><p id="stageDescription"></p></div>
+    </section>
+  </div>
+
+  <div class="connection">
+    <section class="readout">
+      <h3>Current link</h3>
+      <strong id="connectionTitle">완성 파사드 ↔ 입멸도</strong>
+      <p id="connectionText">3D의 뾰족해지는 외곽선과 123개 층 리듬을 입멸도에서 함께 읽습니다.</p>
+      <div class="legend"><span><i class="dot" style="background:#087b78"></i>공개 사실 기반</span><span><i class="dot" style="background:#bb8545"></i>추정·개념 표현</span></div>
+    </section>
+    <section class="readout">
+      <h3>Linked level · 대응 층 탐색</h3>
+      <div class="floor-control">
+        <input id="floorRange" type="range" min="1" max="123" value="72" aria-label="대응 층 선택">
+        <output id="floorValue" for="floorRange">72F</output>
+      </div>
+      <p id="levelText">비례 환산 약 325m · 실제 층고가 아닌 위치 안내입니다. 평면 크기와 3D의 청록색 링이 함께 바뀝니다.</p>
+    </section>
+    <section class="readout">
+      <h3>Form principle</h3>
+      <strong>아래에서 위로, 부드럽게 좁아지는 실루엣</strong>
+      <p>KPF가 밝힌 한국 도자기의 유려한 선에서 형태 아이디어를 읽고, 기준층 면적과 외곽이 점진적으로 축소되도록 표현했습니다.</p>
+    </section>
+  </div>
+
+  <div class="notes">
+    <section class="note-card">
+      <h2>도면의 근거와 한계</h2>
+      <ul>
+        <li><b>공개 수치:</b> 높이 555m, 지상 123층, 상부로 갈수록 좁아지는 형태.</li>
+        <li><b>개념 수치:</b> 배치·평면의 미터 치수, 코어 폭, 기둥 위치, 층고와 구조 부재는 비교를 위한 가정입니다.</li>
+        <li><b>축척:</b> 입멸도의 555m 수직 기준만 공개 수치에 대응합니다. 나머지 도면은 ‘개념도’이며 시공용 축척으로 사용할 수 없습니다.</li>
+        <li><b>구조:</b> 중앙 코어·외곽 골조·수평 연결은 시스템 이해를 돕는 모식이며 실제 부재 제원이 아닙니다.</li>
+      </ul>
+    </section>
+    <section class="note-card">
+      <h2>출처와 조작 방법</h2>
+      <p>원 설계사 KPF의 형태·외관 설명과 구조 설계사 LERA의 프로젝트 자료를 참고했습니다. 링크는 출처 확인용이며, 이 페이지는 실행 중 외부 자료를 가져오지 않습니다.</p>
+      <div class="sources">
+        <a href="https://www.kpf.com/project/lotte-world-tower" target="_blank" rel="noopener noreferrer">KPF · 원 설계사 ↗</a>
+        <a href="https://www.lera.com/lotte-world-tower" target="_blank" rel="noopener noreferrer">LERA · 구조 설계사 ↗</a>
+      </div>
+      <p>3D 영역을 마우스로 드래그하거나 한 손가락으로 문질러 회전하고, 휠 또는 두 손가락으로 확대하세요. 3D 영역에 초점을 둔 뒤 <b>R</b>은 초기화, <b>+/−</b>는 확대·축소, <b>Space</b>는 자동 회전입니다.</p>
+    </section>
+  </div>
+</main>
+<footer><span>LOTTE WORLD TOWER · EDUCATIONAL CONCEPT ATLAS</span><span>PROCEDURAL DRAWINGS + THREE.JS · kimi-k3.1</span></footer>
+
+<script src="../runtime/three-runtime.js"></script>
+<script>
+(function(){
+  "use strict";
+  const $ = s => document.querySelector(s);
+  const $$ = s => Array.from(document.querySelectorAll(s));
+  const stages = [
+    {name:"도시와 대지",sub:"맥락과 접근 · 추정 배치",desc:"주변 가로, 수변, 포디움과 타워의 관계를 살핍니다. <b>투명한 상부 볼륨</b>은 아직 정해지지 않은 설계 목표를 뜻합니다.",drawing:"site"},
+    {name:"테이퍼 매스",sub:"상부로 갈수록 작아지는 볼륨",desc:"여러 개의 볼륨을 겹쳐 높이에 따른 면적 축소를 시험합니다. 분할선과 크기는 실제 설계 변경 이력이 아닌 <b>설명용 매스 스터디</b>입니다.",drawing:"elevation"},
+    {name:"도자기의 곡선",sub:"연속적인 외곽과 둥근 모서리",desc:"단절된 매스를 하나의 연속 프로필로 다듬습니다. KPF가 언급한 <b>한국 도자기의 선</b>을 참고한 부드러운 실루엣을 강조했습니다.",drawing:"plan"},
+    {name:"구조와 공간",sub:"외곽 골조 + 코어 · 개념 모식",desc:"투명한 외피 안에 중앙 코어, 외곽 기둥, 수평 연결대를 배치해 공간과 구조의 대응을 보여줍니다. 모든 부재와 위치는 <b>추정 개념</b>입니다.",drawing:"section"},
+    {name:"파사드와 완성",sub:"최종 형상 · 개념적 재구성",desc:"555m, 지상 123층의 공개 정보를 바탕으로 수평 층선과 수직 프레임을 입혔습니다. 청록색 링은 도면에서 선택한 <b>대응 층</b>입니다.",drawing:"elevation"}
+  ];
+  const drawings = {
+    site:{title:"개념 배치도 · 도시 맥락",desc:"단위 m · 대지 경계, 도로, 수변과 70m 광장 기준선은 모두 설명용 추정입니다. 공식 대지 측량도가 아니며 북쪽 표시도 개념적 방향입니다."},
+    plan:{title:"기준층 개념 평멸도 · 선택 층 연동",desc:"단위 m · 외곽 폭, 코어와 기둥은 추정 개념입니다. 층 선택에 따라 상부로 좁아지는 평면과 3D 대응 링을 함께 보여줍니다."},
+    elevation:{title:"개념 입멸도 · 높이 기준",desc:"단위 m · 555m와 123층은 공개 자료 기반입니다. 폭, 곡률, 개별 층고와 크라운 세부는 형태 설명을 위한 개념이며 시공 축척이 아닙니다."},
+    section:{title:"개념 단멸도 · 구조와 공간",desc:"단위 m · 555m 수직 기준 외 코어, 아웃리거, 기둥 및 남남 공간은 추정 모식입니다. 실제 구조 부재나 검증된 단면으로 사용할 수 없습니다."}
+  };
+  let activeStage=4, activeDrawing="elevation", floor=72, drawingScale=1;
+  const reduceMotion=window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+  function arrowDefs(){
+    return `<defs><marker id="arr" markerWidth="7" markerHeight="7" refX="3.5" refY="3.5" orient="auto"><path d="M7 0L0 3.5L7 7" fill="none" stroke="#a47138"/></marker><pattern id="hatch" width="7" height="7" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><line x1="0" y1="0" x2="0" y2="7" stroke="#b8c3bd" stroke-width="2"/></pattern></defs>`;
+  }
+  function siteSVG(){
+    return `<svg viewBox="0 0 700 460" width="100%" height="100%" role="img" aria-label="대지, 도로, 수변, 포디움과 타워를 나타내는 개념 배치도">${arrowDefs()}
+      <rect x="0" y="0" width="700" height="460" fill="#fbfaf5"/>
+      <path d="M0 350 Q135 295 270 365 T700 335 L700 460H0Z" fill="#d8e9e4"/><path d="M0 377 Q160 327 295 392 T700 366" class="light" stroke="#80aaa4"/>
+      <text x="535" y="420" class="small">수변 · 위치 관계 개념</text>
+      <path d="M-20 110L720 255" stroke="#e2e3dd" stroke-width="58"/><path d="M-20 110L720 255" stroke="#a8b3ae" stroke-width="1" stroke-dasharray="10 9"/>
+      <path d="M530 -20L465 350" stroke="#e2e3dd" stroke-width="46"/><path d="M530 -20L465 350" stroke="#a8b3ae" stroke-width="1" stroke-dasharray="10 9"/>
+      <path d="M145 118L444 152L421 331L116 291Z" fill="#edf0e9" stroke="#bb8545" stroke-width="1.5" stroke-dasharray="6 4"/>
+      <path d="M170 213L399 232L388 306L156 278Z" fill="#d9ded7" stroke="#183e48" stroke-width="1.5"/>
+      <text x="182" y="268" class="small">PODIUM · 개념</text>
+      <path d="M244 166 Q290 140 340 174 Q366 215 332 245 Q278 264 235 229 Q218 194 244 166Z" fill="#f9fbf7" stroke="#087b78" stroke-width="3"/>
+      <path d="M260 177L326 186M248 199L342 208M249 221L327 230" class="light"/>
+      <circle cx="289" cy="201" r="54" fill="none" stroke="#17aaa1" stroke-dasharray="3 4"/>
+      <text x="274" y="142" font-size="12" font-weight="700">LOTTE WORLD TOWER</text>
+      <path d="M345 176L390 133" class="dim"/><text x="393" y="128" class="small">타워 외곽 · 추정</text>
+      <path d="M118 311L418 347" class="dim" marker-start="url(#arr)" marker-end="url(#arr)"/><text x="234" y="342" class="small" fill="#a47138">대지 가로 약 120m · 개념</text>
+      <g transform="translate(625 55)"><path d="M0 35V0M0 0L-6 13M0 0L6 13" class="object"/><text x="-4" y="-7" font-size="12" font-weight="700">N</text></g>
+      <g transform="translate(35 405)"><path d="M0 0H120M0-5V5M60-5V5M120-5V5" class="object"/><text x="0" y="20" class="tiny">0</text><text x="53" y="20" class="tiny">20</text><text x="109" y="20" class="tiny">40m · 개념</text></g>
+      <text x="24" y="28" font-size="12" font-weight="700">SITE 01</text><text x="24" y="45" class="small">개념도 · 축척 아님 · unit: m</text>
+      <text x="535" y="278" class="small">주요 가로</text><text x="435" y="74" class="small" transform="rotate(81 435 74)">접근 도로</text>
+    </svg>`;
+  }
+  function superellipsePoints(cx,cy,rx,ry,n,count=64){
+    const pts=[];
+    for(let i=0;i<count;i++){const a=i/count*Math.PI*2,c=Math.cos(a),s=Math.sin(a);pts.push([cx+rx*Math.sign(c)*Math.pow(Math.abs(c),2/n),cy+ry*Math.sign(s)*Math.pow(Math.abs(s),2/n)]);}
+    return pts;
+  }
+  function pathFrom(pts){return pts.map((p,i)=>(i?"L":"M")+p[0].toFixed(1)+" "+p[1].toFixed(1)).join(" ")+"Z";}
+  function planSVG(){
+    const t=(floor-1)/122, rx=150*(1-.5*t),ry=137*(1-.5*t),n=4.4-.5*t;
+    const pts=superellipsePoints(330,224,rx,ry,n), coreW=118*(1-.15*t),coreH=125*(1-.15*t);
+    let columns="";
+    superellipsePoints(330,224,rx*.77,ry*.77,n,16).forEach(p=>columns+=`<circle cx="${p[0]}" cy="${p[1]}" r="4" fill="#bb8545"/>`);
+    let grids="";[-180,-90,0,90,180].forEach(x=>{grids+=`<line x1="${330+x}" y1="48" x2="${330+x}" y2="400" class="light" stroke-dasharray="3 5"/>`;});
+    return `<svg viewBox="0 0 700 460" width="100%" height="100%" role="img" aria-label="${floor}층 기준층 개념 평멸도">${arrowDefs()}
+      <rect width="700" height="460" fill="#fbfaf5"/>${grids}
+      <path d="${pathFrom(pts)}" fill="#e7f1ed" stroke="#183e48" stroke-width="2.5"/>
+      <path d="${pathFrom(superellipsePoints(330,224,rx*.9,ry*.9,n))}" class="light"/>
+      <rect x="${330-coreW/2}" y="${224-coreH/2}" width="${coreW}" height="${coreH}" fill="url(#hatch)" stroke="#183e48" stroke-width="2"/>
+      <rect x="308" y="198" width="44" height="52" fill="#fbfaf5" stroke="#183e48"/>
+      <text x="315" y="225" class="small">CORE</text>${columns}
+      <path d="M${330-rx} 407H${330+rx}" class="dim" marker-start="url(#arr)" marker-end="url(#arr)"/>
+      <path d="M${330-rx} ${224+ry}V420M${330+rx} ${224+ry}V420" class="dim"/>
+      <text x="265" y="432" class="small">개념 외곽 폭 ${(70*(1-.5*t)).toFixed(1)} m</text>
+      <path d="M562 ${224-ry}V${224+ry}" class="dim" marker-start="url(#arr)" marker-end="url(#arr)"/><text x="574" y="230" class="small">폭 · 추정</text>
+      <path d="M485 93L525 64" class="dim"/><text x="500" y="52" class="small">외곽 기둥 · 위치 개념</text>
+      <path d="M379 175L455 120" class="dim"/><text x="459" y="116" class="small">중앙 코어 · 개념</text>
+      <text x="25" y="28" font-size="12" font-weight="700">TYPICAL PLAN · ${floor}F</text><text x="25" y="45" class="small">개념도 · unit: m · 선택 층 ${floor}/123</text>
+      <g transform="translate(625 65)"><path d="M0 35V0M0 0L-6 13M0 0L6 13" class="object"/><text x="-4" y="-7" font-size="12" font-weight="700">N</text></g>
+      <text x="25" y="427" class="tiny">● 외곽 골조(개념)　▨ 코어(개념)　━ 외장 커튼월(개념)</text>
+    </svg>`;
+  }
+  function elevationPath(){
+    return "M292 408 C286 349 294 287 306 232 C316 180 326 121 336 58 Q350 46 364 58 C374 121 384 180 394 232 C406 287 414 349 408 408 Z";
+  }
+  function elevationSVG(){
+    const y=408-(floor/123)*350;
+    let floors="";for(let i=1;i<123;i++){const yy=408-i/123*350;const half=58-30*i/123;floors+=`<line x1="${350-half}" y1="${yy}" x2="${350+half}" y2="${yy}" stroke="#9db0ae" stroke-width=".45" opacity=".65"/>`;}
+    return `<svg viewBox="0 0 700 460" width="100%" height="100%" role="img" aria-label="높이 555미터 지상 123층의 개념 입멸도">${arrowDefs()}
+      <rect width="700" height="460" fill="#fbfaf5"/>
+      <path d="${elevationPath()}" fill="#e5efeb" stroke="#183e48" stroke-width="2"/>${floors}
+      <path d="M350 49V408M317 175L383 175" class="light"/><path d="M336 58L383 173" stroke="#087b78" stroke-width="1.5" fill="none"/>
+      <path d="M188 58V408" class="dim" marker-start="url(#arr)" marker-end="url(#arr)"/><path d="M188 58H331M188 408H288" class="dim"/>
+      <text x="172" y="246" class="small" transform="rotate(-90 172 246)">555 m · 공개 높이</text>
+      <line x1="275" y1="${y}" x2="440" y2="${y}" stroke="#17aaa1" stroke-width="2"/><circle cx="440" cy="${y}" r="4" fill="#17aaa1"/><text x="452" y="${y+4}" font-size="11" font-weight="700" fill="#087b78">${floor}F · 대응 층</text>
+      <path d="M82 408H610" class="object"/><path d="M82 414H610" class="light"/>
+      <path d="M430 58L505 76" class="dim"/><text x="509" y="72" class="small">크라운 · 형태 개념</text>
+      <path d="M394 232L507 220" class="dim"/><text x="511" y="217" class="small">연속적인 테이퍼</text><text x="511" y="233" class="tiny">곡률·폭은 추정</text>
+      <text x="25" y="28" font-size="12" font-weight="700">ELEVATION · SOUTH (CONCEPT)</text><text x="25" y="45" class="small">높이·층수: 공개 / 폭·곡률·층고: 개념 · unit: m</text>
+      <text x="287" y="433" class="small">지상 123층 · ±0.000</text>
+    </svg>`;
+  }
+  function sectionSVG(){
+    const y=408-(floor/123)*350;
+    let floors="";for(let i=1;i<123;i++){const yy=408-i/123*350;const half=58-30*i/123;floors+=`<line x1="${350-half}" y1="${yy}" x2="${350+half}" y2="${yy}" stroke="#b1bdb8" stroke-width=".5"/>`;}
+    let out="";[270,185,100].forEach(yy=>{out+=`<path d="M300 ${yy}H400" stroke="#bb8545" stroke-width="4"/><path d="M300 ${yy-6}V${yy+6}M400 ${yy-6}V${yy+6}" stroke="#bb8545" stroke-width="3"/>`;});
+    return `<svg viewBox="0 0 700 460" width="100%" height="100%" role="img" aria-label="코어 외곽 골조 수평 연결을 나타내는 개념 단멸도">${arrowDefs()}
+      <rect width="700" height="460" fill="#fbfaf5"/>
+      <path d="${elevationPath()}" fill="#edf2ed" stroke="#183e48" stroke-width="2"/>${floors}
+      <path d="M329 408L337 66H363L371 408Z" fill="url(#hatch)" stroke="#183e48" stroke-width="1.5"/>
+      <path d="M298 408L309 232M402 408L391 232" stroke="#bb8545" stroke-width="5"/>${out}
+      <line x1="272" y1="${y}" x2="432" y2="${y}" stroke="#17aaa1" stroke-width="2"/><text x="444" y="${y+4}" font-size="11" font-weight="700">${floor}F</text>
+      <path d="M188 58V408" class="dim" marker-start="url(#arr)" marker-end="url(#arr)"/><text x="172" y="246" class="small" transform="rotate(-90 172 246)">555 m · 공개 높이</text>
+      <path d="M350 123L480 89" class="dim"/><text x="485" y="85" class="small">중앙 코어 · 개념</text>
+      <path d="M396 186L490 172" class="dim"/><text x="495" y="169" class="small">수평 연결 · 개념</text>
+      <path d="M302 330L484 326" class="dim"/><text x="489" y="323" class="small">외곽 골조 · 개념</text>
+      <path d="M82 408H610" class="object"/>
+      <text x="25" y="28" font-size="12" font-weight="700">SECTION A–A · SYSTEM DIAGRAM</text><text x="25" y="45" class="small">구조 거동 설명용 모식 · 실제 부재 제원 아님 · unit: m</text>
+      <text x="25" y="433" class="tiny">▨ 코어　━ 외곽 기둥　━ 수평 연결　모두 추정된 개념 표현</text>
+    </svg>`;
+  }
+  function renderDrawing(){
+    const el=$("#drawingSvg");
+    el.innerHTML=activeDrawing==="site"?siteSVG():activeDrawing==="plan"?planSVG():activeDrawing==="section"?sectionSVG():elevationSVG();
+    el.setAttribute("aria-label",drawings[activeDrawing].title);
+    $("#drawingTitle").textContent=drawings[activeDrawing].title;
+    $("#drawingDesc").textContent=drawings[activeDrawing].desc;
+  }
+  function updateConnection(){
+    const dn={site:"배치도",plan:"평멸도",elevation:"입멸도",section:"단멸도"}[activeDrawing];
+    $("#connectionTitle").textContent=stages[activeStage].name+" ↔ "+dn;
+    const links={
+      site:"투명한 타워 위치와 포디움, 가로·수변의 관계를 배치도에서 대응시킵니다.",
+      plan:`${floor}층의 좁아진 외곽 평면과 3D 청록색 링, 중앙 코어의 위치를 비교합니다.`,
+      elevation:"3D의 상부 축소 곡선과 층 리듬을 입멸도의 555m 기준선에서 함께 읽습니다.",
+      section:"투명한 3D 외피 안의 코어·외곽 골조·수평 연결을 단면 모식과 연결합니다."
+    };
+    $("#connectionText").textContent=links[activeDrawing];
+  }
+  function setDrawing(name,update=true){
+    activeDrawing=name;
+    $$("[data-drawing]").forEach(b=>b.setAttribute("aria-selected",String(b.dataset.drawing===name)));
+    renderDrawing();updateConnection();
+    if(update && name==="plan") updateLevelRing();
+  }
+  function setStage(i,linkDrawing=true){
+    activeStage=i;
+    $$("[data-stage]").forEach(b=>b.setAttribute("aria-pressed",String(+b.dataset.stage===i)));
+    $("#stageKicker").textContent="STAGE 0"+(i+1)+" / 05";
+    $("#stageName").textContent=stages[i].name;
+    $("#stageSub").textContent=stages[i].sub;
+    $("#stageDescription").innerHTML=stages[i].desc;
+    if(linkDrawing)setDrawing(stages[i].drawing,false);
+    updateConnection();updateModelVisibility();
+  }
+  $$("[data-stage]").forEach(b=>b.addEventListener("click",()=>setStage(+b.dataset.stage)));
+  $$("[data-drawing]").forEach(b=>b.addEventListener("click",()=>setDrawing(b.dataset.drawing)));
+  $("#floorRange").addEventListener("input",e=>{
+    floor=+e.target.value;$("#floorValue").textContent=floor+"F";
+    $("#levelText").textContent=`비례 환산 약 ${Math.round(floor/123*555)}m · 실제 층고가 아닌 위치 안내입니다. 평면 크기와 3D의 청록색 링이 함께 바뀝니다.`;
+    if(activeDrawing!=="site")renderDrawing();
+    updateConnection();updateLevelRing();
+  });
+  function setDrawingZoom(v){drawingScale=Math.max(.8,Math.min(1.8,v));$("#drawingSvg").style.transform=`scale(${drawingScale})`;$("#zoomDrawing").textContent=Math.round(drawingScale*100)+"%";}
+  $("#drawingMinus").addEventListener("click",()=>setDrawingZoom(drawingScale-.2));
+  $("#drawingPlus").addEventListener("click",()=>setDrawingZoom(drawingScale+.2));
+  $("#drawingReset").addEventListener("click",()=>setDrawingZoom(1));
+
+  let scene,camera,renderer,controls,modelGroups=[],levelRing,levelDisc,autoRotate=false;
+  const initialCamera={x:150,y:105,z:165};
+  function mat(color,opacity=1,metalness=.05,roughness=.65){return new THREE.MeshStandardMaterial({color,transparent:opacity<1,opacity,metalness,roughness,side:THREE.DoubleSide,depthWrite:opacity>.5});}
+  function profileAt(t,angle,scale=1){
+    const rx=(20*(1-.53*t))*scale, ry=(18.2*(1-.51*t))*scale,n=4.4-.55*t;
+    const c=Math.cos(angle),s=Math.sin(angle);
+    return [rx*Math.sign(c)*Math.pow(Math.abs(c),2/n),t*125,ry*Math.sign(s)*Math.pow(Math.abs(s),2/n)];
+  }
+  function towerGeometry(scale=1){
+    const seg=64,rings=70,pos=[],idx=[];
+    for(let j=0;j<=rings;j++)for(let i=0;i<seg;i++){const p=profileAt(j/rings,i/seg*Math.PI*2,scale);pos.push(...p);}
+    for(let j=0;j<rings;j++)for(let i=0;i<seg;i++){const a=j*seg+i,b=j*seg+(i+1)%seg,c=(j+1)*seg+i,d=(j+1)*seg+(i+1)%seg;idx.push(a,c,b,b,c,d);}
+    const bottom=pos.length/3;pos.push(0,0,0);const top=bottom+1;pos.push(0,125,0);
+    for(let i=0;i<seg;i++){idx.push(bottom,(i+1)%seg,i);const a=rings*seg+i,b=rings*seg+(i+1)%seg;idx.push(top,a,b);}
+    const g=new THREE.BufferGeometry();g.setAttribute("position",new THREE.Float32BufferAttribute(pos,3));g.setIndex(idx);g.computeVertexNormals();return g;
+  }
+  function lineLoopAt(t,color,scale=1.006){
+    const pts=[];for(let i=0;i<64;i++){const p=profileAt(t,i/64*Math.PI*2,scale);pts.push(new THREE.Vector3(...p));}
+    const geo=new THREE.BufferGeometry().setFromPoints(pts);return new THREE.LineLoop(geo,new THREE.LineBasicMaterial({color,transparent:true,opacity:.85}));
+  }
+  function addFacade(group){
+    const pts=[];
+    for(let f=1;f<123;f++)for(let i=0;i<64;i++){const a=profileAt(f/123,i/64*Math.PI*2,1.004),b=profileAt(f/123,(i+1)/64*Math.PI*2,1.004);pts.push(...a,...b);}
+    for(let i=0;i<64;i+=2)for(let j=0;j<28;j++){const a=profileAt(j/28,i/64*Math.PI*2,1.005),b=profileAt((j+1)/28,i/64*Math.PI*2,1.005);pts.push(...a,...b);}
+    const g=new THREE.BufferGeometry();g.setAttribute("position",new THREE.Float32BufferAttribute(pts,3));
+    group.add(new THREE.LineSegments(g,new THREE.LineBasicMaterial({color:0x99c4c2,transparent:true,opacity:.34})));
+    const seam=[];for(let j=0;j<70;j++){const t=j/69,a=.15+t*.62;seam.push(new THREE.Vector3(...profileAt(t,a,1.009)));}
+    group.add(new THREE.Line(new THREE.BufferGeometry().setFromPoints(seam),new THREE.LineBasicMaterial({color:0xd5b074,linewidth:2})));
+  }
+  function addPodium(group){
+    const podium=new THREE.Mesh(new THREE.BoxGeometry(66,7,49),mat(0x879a98,1,.1,.8));podium.position.y=3.5;group.add(podium);
+    const glass=new THREE.Mesh(new THREE.BoxGeometry(67,2.2,50),mat(0x4d7a80,.75,.25,.35));glass.position.y=3.6;group.add(glass);
+    const canopy=new THREE.Mesh(new THREE.BoxGeometry(25,.6,14),mat(0xbac5bc));canopy.position.set(25,4,28);group.add(canopy);
+  }
+  function addContext(group){
+    const blocks=[[-68,10,-38,28,20,25],[-55,17,42,25,34,23],[59,13,-44,28,26,23],[68,8,33,22,16,30],[-92,6,7,18,12,22],[83,22,4,20,44,19]];
+    blocks.forEach((b,i)=>{const m=new THREE.Mesh(new THREE.BoxGeometry(b[3],b[4],b[5]),mat(i%2?0x36515a:0x294650));m.position.set(b[0],b[1],b[2]);group.add(m);});
+    const water=new THREE.Mesh(new THREE.CircleGeometry(47,48),mat(0x154653,1,.1,.3));water.rotation.x=-Math.PI/2;water.scale.y=.45;water.position.set(-55,.08,82);group.add(water);
+  }
+  function createModels(){
+    const context=new THREE.Group();addContext(context);scene.add(context);
+    for(let s=0;s<5;s++){const g=new THREE.Group();modelGroups.push(g);scene.add(g);addPodium(g);
+      if(s===0){
+        const ghost=new THREE.Mesh(towerGeometry(),mat(0x73b9b4,.12));g.add(ghost);
+        const edges=new THREE.LineSegments(new THREE.EdgesGeometry(towerGeometry(),24),new THREE.LineBasicMaterial({color:0x65c8bd,transparent:true,opacity:.35}));g.add(edges);
+        const ring=new THREE.Mesh(new THREE.RingGeometry(28,28.5,64),new THREE.MeshBasicMaterial({color:0x52d4c4,side:THREE.DoubleSide}));ring.rotation.x=-Math.PI/2;ring.position.y=.3;g.add(ring);
+      }else if(s===1){
+        for(let k=0;k<6;k++){const t0=k/6,t1=(k+1)/6;const geom=towerSegment(t0,t1);const m=new THREE.Mesh(geom,mat(k%2?0x90aaa7:0xa9bbb5));m.position.y=k*.45;g.add(m);}
+      }else if(s===2){
+        const m=new THREE.Mesh(towerGeometry(),mat(0xc1c8bd,1,.08,.58));g.add(m);
+        for(let t=.1;t<1;t+=.1)g.add(lineLoopAt(t,0x789b98));
+      }else if(s===3){
+        g.add(new THREE.Mesh(towerGeometry(),mat(0x6ba3a4,.1)));
+        const core=new THREE.Mesh(new THREE.BoxGeometry(13,119,14),mat(0xc9a56c,.85));core.position.y=59.5;g.add(core);
+        for(let i=0;i<12;i++){const a=i/12*Math.PI*2;const p0=profileAt(0,a,.82),p1=profileAt(.98,a,.82);const curve=new THREE.LineCurve3(new THREE.Vector3(...p0),new THREE.Vector3(...p1));const col=new THREE.Mesh(new THREE.TubeGeometry(curve,1,.55,5,false),mat(0xd1b57d));g.add(col);}
+        [.23,.48,.73].forEach(t=>{const ring=lineLoopAt(t,0xe3b875,.81);g.add(ring);const beam=new THREE.Mesh(new THREE.BoxGeometry(27*(1-.4*t),1.3,29*(1-.4*t)),mat(0xc9a56c,.35));beam.position.y=t*125;g.add(beam);});
+      }else{
+        const m=new THREE.Mesh(towerGeometry(),mat(0x819c9d,1,.38,.34));g.add(m);addFacade(g);
+        const crown=new THREE.Mesh(new THREE.CylinderGeometry(5,8.7,2.2,32),mat(0xacc1b9,1,.4,.3));crown.position.y=125.5;g.add(crown);
+      }
+    }
+    levelRing=lineLoopAt(floor/123,0x39f5d3,1.025);levelRing.material.opacity=1;scene.add(levelRing);
+    const dg=new THREE.CircleGeometry(23,64);levelDisc=new THREE.Mesh(dg,new THREE.MeshBasicMaterial({color:0x20d5c0,transparent:true,opacity:.06,side:THREE.DoubleSide,depthWrite:false}));levelDisc.rotation.x=-Math.PI/2;scene.add(levelDisc);
+    updateModelVisibility();updateLevelRing();
+  }
+  function towerSegment(t0,t1){
+    const seg=64,pos=[],idx=[];
+    for(let j=0;j<=1;j++)for(let i=0;i<seg;i++)pos.push(...profileAt(j?t1:t0,i/seg*Math.PI*2));
+    for(let i=0;i<seg;i++){idx.push(i,seg+i,(i+1)%seg,(i+1)%seg,seg+i,seg+(i+1)%seg);}
+    const g=new THREE.BufferGeometry();g.setAttribute("position",new THREE.Float32BufferAttribute(pos,3));g.setIndex(idx);g.computeVertexNormals();return g;
+  }
+  function updateModelVisibility(){if(!modelGroups.length)return;modelGroups.forEach((g,i)=>g.visible=i===activeStage);}
+  function updateLevelRing(){
+    if(!levelRing)return;const t=floor/123;
+    levelRing.geometry.dispose();const replacement=lineLoopAt(t,0x39f5d3,1.025);levelRing.geometry=replacement.geometry;
+    levelDisc.position.y=t*125;const sc=1-.5*t;levelDisc.scale.set(sc,sc,sc);
+  }
+  function resetCamera(){if(!camera)return;camera.position.set(initialCamera.x,initialCamera.y,initialCamera.z);controls.target.set(0,54,0);controls.update();}
+  function zoomModel(factor){if(!camera)return;const v=camera.position.clone().sub(controls.target);v.multiplyScalar(factor);const len=Math.max(65,Math.min(340,v.length()));v.setLength(len);camera.position.copy(controls.target).add(v);controls.update();}
+  function toggleRotate(){autoRotate=!autoRotate;$("#rotateBtn").setAttribute("aria-pressed",String(autoRotate));}
+  function init3D(){
+    const wrap=$("#modelWrap");
+    if(!window.THREE||!THREE.OrbitControls){const d=document.createElement("div");d.className="fallback";d.textContent="로컬 3D 실행 환경을 불러오지 못했습니다. 도면과 단계 설명은 계속 이용할 수 있습니다.";wrap.appendChild(d);return;}
+    scene=new THREE.Scene();scene.fog=new THREE.Fog(0x071b25,170,390);
+    camera=new THREE.PerspectiveCamera(39,1,.1,800);camera.position.set(initialCamera.x,initialCamera.y,initialCamera.z);
+    renderer=new THREE.WebGLRenderer({antialias:true,alpha:true});renderer.setPixelRatio(Math.min(window.devicePixelRatio,2));renderer.setClearColor(0x071b25,0);renderer.outputColorSpace=THREE.SRGBColorSpace;
+    const canvas=renderer.domElement;canvas.tabIndex=0;canvas.setAttribute("aria-label","롯데월드타워 3D 모델. 드래그 회전, 휠 확대, R 초기화, 스페이스 자동 회전");wrap.prepend(canvas);
+    controls=new THREE.OrbitControls(camera,canvas);controls.enableDamping=!reduceMotion;controls.dampingFactor=.07;controls.target.set(0,54,0);controls.minDistance=65;controls.maxDistance=

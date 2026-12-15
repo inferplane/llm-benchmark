@@ -1,0 +1,135 @@
+{
+  "_method": {
+    "harness": "offline Chromium; each artwork loaded with a strict CSP sandbox (allow-scripts) header; only the artwork and the pinned ../runtime/three-runtime.js served; all other requests and WebSockets blocked and listed in 'blocked'",
+    "viewports": [
+      [
+        1440,
+        1000
+      ],
+      [
+        390,
+        844
+      ],
+      [
+        3840,
+        2160
+      ]
+    ],
+    "note": "changes_after_controls/changed_after_canvas_drag in the viewport rows compare frames of possibly animating artworks and are not interaction proof; interaction_proof rows load with prefers-reduced-motion, confirm two idle frames are identical, and compare frames before and after each input.",
+    "artwork_sha256": {
+      "kimi-k3.1/whoami": "3ffb8e268de1d23042f710c64efdb78582c674b20f80842078cb955c71c67f4b"
+    }
+  },
+  "kimi-k3.1/whoami": [
+    {
+      "viewport": [
+        1440,
+        1000
+      ],
+      "errors": [
+        "Control click: locator.click: Timeout 3000ms exceeded.\nCall log:\n  - waiting for locator('button').first()\n    - locator resolved to <button type=\"submit\" class=\"sub",
+        "Control click: locator.click: Timeout 3000ms exceeded.\nCall log:\n  - waiting for locator('button').nth(1)\n    - locator resolved to <button id=\"pause\" type=\"button\" "
+      ],
+      "blocked": [],
+      "actions": [
+        "2 visible controls activated",
+        "canvas drag"
+      ],
+      "title": "응답의 잔상 — kimi-k3.1",
+      "canvas": 1,
+      "svg": 0,
+      "overflow": false,
+      "buttons": [
+        "빛으로흩뿌리기",
+        "일시정지",
+        "움직임줄이기",
+        "결다시생성"
+      ],
+      "hasModel": true,
+      "textLength": 292,
+      "changes_after_controls": true,
+      "changed_after_canvas_drag": true,
+      "keyboard_focus": "INPUT:"
+    },
+    {
+      "viewport": [
+        390,
+        844
+      ],
+      "errors": [],
+      "blocked": [],
+      "actions": [],
+      "title": "응답의 잔상 — kimi-k3.1",
+      "canvas": 1,
+      "svg": 0,
+      "overflow": false,
+      "buttons": [
+        "빛으로흩뿌리기",
+        "일시정지",
+        "움직임줄이기",
+        "결다시생성"
+      ],
+      "hasModel": true,
+      "textLength": 237,
+      "mobile_controls_outside": []
+    },
+    {
+      "viewport": [
+        3840,
+        2160
+      ],
+      "errors": [],
+      "blocked": [],
+      "actions": [],
+      "title": "응답의 잔상 — kimi-k3.1",
+      "canvas": 1,
+      "svg": 0,
+      "overflow": false,
+      "buttons": [
+        "빛으로흩뿌리기",
+        "일시정지",
+        "움직임줄이기",
+        "결다시생성"
+      ],
+      "hasModel": true,
+      "textLength": 292
+    },
+    {
+      "static_source_checks": {
+        "bytes": 27445,
+        "prefers_reduced_motion": true,
+        "external_urls_in_code": [],
+        "uses_runtime": false
+      }
+    },
+    {
+      "interaction_proof": {
+        "method": "fresh load with prefers-reduced-motion: reduce; no autoplay control activated",
+        "errors": [
+          "Blocked form submission to '' because the form's frame is sandboxed and the 'allow-forms' permission is not set."
+        ],
+        "static_when_idle": true,
+        "controls": [
+          {
+            "control": "빛으로 흩뿌리기",
+            "changed": true
+          },
+          {
+            "control": "일시정지",
+            "changed": true
+          },
+          {
+            "control": "움직임 줄이기",
+            "changed": true
+          },
+          {
+            "control": "결 다시 생성",
+            "changed": true
+          }
+        ],
+        "changed_after_canvas_drag": true,
+        "changed_after_wheel": true
+      }
+    }
+  ]
+}

@@ -1,0 +1,28 @@
+{
+  "model": "kimi-k3.1",
+  "model_id": "us.moonshotai.kimi-k3.1",
+  "api": "bedrock",
+  "generation": "lotte-tower-models-20261013",
+  "requested_at": "2026-12-14T23:35:00.070938+00:00",
+  "prompt_sha256": "193b4e1997b2c5d18c244c830976e90738a348f0806a2ba2393dba7ccc472a0e",
+  "max_output_tokens": 16384,
+  "temperature": null,
+  "temperature_sent": false,
+  "bedrock_reasoning_effort": "low",
+  "art_thinking_disabled_requested": false,
+  "stream_response": false,
+  "tokens_in": 7,
+  "tokens_out": 16384,
+  "cache_read_tokens": 0,
+  "cache_write_tokens": 925,
+  "finish_reason": "max_tokens",
+  "request_id": "5516c13a-26fd-4f5a-be2e-d3298dba14dc",
+  "status": "failed",
+  "failed_at": "2026-12-14T23:36:00.514499+00:00",
+  "error": {
+    "type": "ValueError",
+    "message": "ValueError during model request",
+    "retryable": false
+  },
+  "reason": "Model response reached its output budget"
+}

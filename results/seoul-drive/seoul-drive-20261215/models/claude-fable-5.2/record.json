@@ -1,0 +1,47 @@
+{
+  "model": "claude-fable-5.2",
+  "model_id": "us.anthropic.claude-fable-5-2",
+  "generation": "seoul-drive-20261215",
+  "requested_at": "2026-12-15T00:39:52.277883+00:00",
+  "prompt_sha256": "479e5e3e511a325dacbb32e26b7f8055c83c65bcb30dd01dfbb595a8712114f1",
+  "api": "bedrock",
+  "region": "us-west-2",
+  "aws_profile": "default",
+  "reasoning_effort": "high",
+  "max_output_tokens": 65536,
+  "temperature": null,
+  "stream": true,
+  "account_route": "default",
+  "account_suffix": "3052",
+  "attempts": 2,
+  "status": "failed",
+  "failed_at": "2026-12-15T01:39:58.651144+00:00",
+  "error": {
+    "type": "ReadTimeoutError",
+    "message": "ReadTimeoutError during model request",
+    "retryable": false
+  },
+  "retryable": false,
+  "server_side_usage": {
+    "source": "CloudWatch AWS/Bedrock metrics, the benchmark default account, us-west-2, ModelId us.anthropic.claude-fable-5-2, 5-minute buckets; this generation made the only Fable 5.2 calls with 1,568 input tokens in these windows",
+    "attempt_1": {
+      "bucket": "2026-12-14T23:45Z",
+      "invocations": 1,
+      "input_tokens": 1568,
+      "output_tokens": 65536
+    },
+    "attempt_2": {
+      "bucket": "2026-12-15T00:50Z",
+      "invocations": 1,
+      "input_tokens": 1568,
+      "output_tokens": 65536,
+      "invocation_latency_ms": 767587
+    },
+    "client_side": "converse_stream returned headers but the client received no stream events before the 3,600 s read timeout, so no response text, stop reason or usage reached this harness"
+  },
+  "tokens_in": 1568,
+  "tokens_out": 65536,
+  "usage_source": "CloudWatch (server-side), not the response",
+  "truncated": true,
+  "outcome_note": "출력 한도 도달 · 두 번 모두 Bedrock에서 65,536 토큰 전부를 생성(CloudWatch)했지만 스트림 이벤트가 도착하지 않아 받은 응답 본문 없음"
+}

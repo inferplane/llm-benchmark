@@ -1,0 +1,879 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#070a12">
+  <meta name="color-scheme" content="dark">
+  <title>응답의 잔상 — kimi-k3.1</title>
+  <style>
+    :root {
+      --bg: #070a12;
+      --ink: #f4f7ff;
+      --muted: #b7c2d8;
+      --line: rgba(196, 216, 255, .22);
+      --glass: rgba(9, 14, 27, .76);
+      --cyan: #75f4ed;
+      --violet: #b8a0ff;
+      --amber: #ffd88a;
+      --focus: #fff19a;
+    }
+
+    * { box-sizing: border-box; }
+
+    html, body {
+      margin: 0;
+      min-width: 280px;
+      min-height: 100%;
+      background: var(--bg);
+      color: var(--ink);
+      font-family: Pretendard, "Noto Sans KR", "Apple SD Gothic Neo",
+                   "Segoe UI", system-ui, sans-serif;
+    }
+
+    body { overflow-x: hidden; }
+
+    button, input { font: inherit; }
+
+    button, summary, input { -webkit-tap-highlight-color: transparent; }
+
+    button:focus-visible,
+    input:focus-visible,
+    summary:focus-visible,
+    canvas:focus-visible,
+    a:focus-visible {
+      outline: 3px solid var(--focus);
+      outline-offset: 4px;
+    }
+
+    .skip {
+      position: fixed;
+      z-index: 20;
+      top: 10px;
+      left: 10px;
+      padding: 10px 14px;
+      color: #071013;
+      background: var(--focus);
+      border-radius: 8px;
+      transform: translateY(-160%);
+    }
+
+    .skip:focus { transform: translateY(0); }
+
+    .artwork {
+      position: relative;
+      isolation: isolate;
+      min-height: 100vh;
+      min-height: 100svh;
+      overflow: hidden;
+      background:
+        radial-gradient(circle at 50% 42%, rgba(65, 86, 146, .13), transparent 45%),
+        linear-gradient(145deg, #080b14, #05070d);
+    }
+
+    .artwork::after {
+      content: "";
+      position: absolute;
+      z-index: 1;
+      inset: 0;
+      pointer-events: none;
+      background:
+        linear-gradient(rgba(255,255,255,.018) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(255,255,255,.018) 1px, transparent 1px);
+      background-size: 48px 48px;
+      mask-image: radial-gradient(circle at center, black, transparent 80%);
+    }
+
+    canvas {
+      position: absolute;
+      z-index: 0;
+      inset: 0;
+      display: block;
+      width: 100%;
+      height: 100%;
+      touch-action: pan-y;
+      cursor: crosshair;
+    }
+
+    canvas:focus-visible {
+      outline-offset: -7px;
+      outline-color: rgba(255, 241, 154, .9);
+    }
+
+    .topbar {
+      position: relative;
+      z-index: 3;
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 20px;
+      padding: max(22px, env(safe-area-inset-top))
+               max(24px, env(safe-area-inset-right)) 0
+               max(24px, env(safe-area-inset-left));
+      pointer-events: none;
+    }
+
+    .identity {
+      display: flex;
+      align-items: center;
+      gap: 11px;
+      color: var(--muted);
+      font-size: 12px;
+      letter-spacing: .14em;
+      text-transform: uppercase;
+    }
+
+    .identity::before {
+      content: "";
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: var(--cyan);
+      box-shadow: 0 0 18px var(--cyan);
+    }
+
+    .model {
+      padding: 8px 11px;
+      border: 1px solid var(--line);
+      border-radius: 999px;
+      color: #e8edff;
+      background: rgba(7, 10, 18, .58);
+      font: 600 12px/1.2 ui-monospace, SFMono-Regular, Consolas, monospace;
+      letter-spacing: .04em;
+    }
+
+    .intro {
+      position: relative;
+      z-index: 2;
+      width: min(560px, calc(100% - 48px));
+      margin: clamp(48px, 10vh, 112px) 0 0 max(24px, 7vw);
+      pointer-events: none;
+      text-shadow: 0 2px 24px rgba(0,0,0,.7);
+    }
+
+    .eyebrow {
+      margin: 0 0 14px;
+      color: var(--cyan);
+      font: 600 11px/1.4 ui-monospace, SFMono-Regular, Consolas, monospace;
+      letter-spacing: .22em;
+    }
+
+    h1 {
+      margin: 0;
+      max-width: 520px;
+      font-size: clamp(40px, 6.3vw, 88px);
+      font-weight: 650;
+      line-height: 1.03;
+      letter-spacing: -.065em;
+    }
+
+    h1 span {
+      display: block;
+      color: transparent;
+      -webkit-text-stroke: 1px rgba(229, 237, 255, .68);
+    }
+
+    .statement {
+      max-width: 410px;
+      margin: 22px 0 0;
+      color: #d3daea;
+      font-size: clamp(14px, 1.5vw, 17px);
+      line-height: 1.75;
+      word-break: keep-all;
+    }
+
+    .console {
+      position: absolute;
+      z-index: 4;
+      right: max(24px, env(safe-area-inset-right));
+      bottom: max(24px, env(safe-area-inset-bottom));
+      width: min(390px, calc(100% - 48px));
+      padding: 18px;
+      border: 1px solid var(--line);
+      border-radius: 18px;
+      background: var(--glass);
+      box-shadow: 0 18px 70px rgba(0, 0, 0, .32);
+      backdrop-filter: blur(16px);
+    }
+
+    .console label {
+      display: block;
+      margin-bottom: 9px;
+      color: #e9eefb;
+      font-size: 13px;
+      font-weight: 650;
+    }
+
+    .input-row { display: flex; gap: 8px; }
+
+    input {
+      min-width: 0;
+      flex: 1;
+      height: 44px;
+      padding: 0 13px;
+      border: 1px solid rgba(196, 216, 255, .3);
+      border-radius: 10px;
+      color: var(--ink);
+      background: rgba(255,255,255,.06);
+    }
+
+    input::placeholder { color: #9daac0; }
+
+    .submit {
+      flex: 0 0 auto;
+      min-height: 44px;
+      padding: 0 15px;
+      border: 0;
+      border-radius: 10px;
+      color: #061113;
+      background: var(--cyan);
+      font-weight: 750;
+      cursor: pointer;
+    }
+
+    .submit:hover { background: #a1fff9; }
+
+    .hint {
+      margin: 9px 0 15px;
+      color: var(--muted);
+      font-size: 12px;
+      line-height: 1.55;
+    }
+
+    .controls {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      padding-top: 13px;
+      border-top: 1px solid var(--line);
+    }
+
+    .control {
+      min-height: 40px;
+      padding: 8px 12px;
+      border: 1px solid rgba(196,216,255,.25);
+      border-radius: 9px;
+      color: #edf2ff;
+      background: rgba(255,255,255,.045);
+      font-size: 12px;
+      cursor: pointer;
+    }
+
+    .control:hover { background: rgba(255,255,255,.11); }
+
+    .control[aria-pressed="true"] {
+      border-color: rgba(117,244,237,.65);
+      color: var(--cyan);
+      background: rgba(117,244,237,.09);
+    }
+
+    details {
+      margin-top: 11px;
+      color: var(--muted);
+      font-size: 12px;
+      line-height: 1.65;
+    }
+
+    summary {
+      width: fit-content;
+      min-height: 30px;
+      padding: 5px 0;
+      color: #dbe4f7;
+      cursor: pointer;
+    }
+
+    details p { margin: 5px 0 0; }
+
+    .coordinate {
+      position: absolute;
+      z-index: 2;
+      left: max(24px, env(safe-area-inset-left));
+      bottom: max(26px, env(safe-area-inset-bottom));
+      color: rgba(201, 214, 239, .7);
+      font: 11px/1.7 ui-monospace, SFMono-Regular, Consolas, monospace;
+      letter-spacing: .1em;
+      pointer-events: none;
+    }
+
+    .sr-only {
+      position: absolute !important;
+      width: 1px !important;
+      height: 1px !important;
+      padding: 0 !important;
+      margin: -1px !important;
+      overflow: hidden !important;
+      clip: rect(0, 0, 0, 0) !important;
+      white-space: nowrap !important;
+      border: 0 !important;
+    }
+
+    noscript {
+      position: fixed;
+      z-index: 30;
+      inset: auto 16px 16px;
+      padding: 16px;
+      color: #111;
+      background: #fff19a;
+      border-radius: 10px;
+    }
+
+    @media (max-width: 720px) {
+      .artwork { min-height: 100svh; }
+
+      .intro {
+        margin-top: clamp(42px, 8vh, 70px);
+        margin-left: 24px;
+      }
+
+      h1 { font-size: clamp(42px, 13vw, 65px); }
+      .statement { max-width: 310px; font-size: 14px; }
+
+      .console {
+        right: 16px;
+        bottom: max(16px, env(safe-area-inset-bottom));
+        width: calc(100% - 32px);
+        padding: 15px;
+      }
+
+      .coordinate { display: none; }
+    }
+
+    @media (max-height: 700px) and (min-width: 721px) {
+      .intro { margin-top: 40px; }
+      h1 { font-size: 52px; }
+      .statement { margin-top: 14px; }
+    }
+
+    @media (max-width: 720px) and (max-height: 740px) {
+      .artwork { min-height: 760px; }
+      .intro { margin-top: 35px; }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        scroll-behavior: auto !important;
+        animation: none !important;
+        transition: none !important;
+      }
+    }
+  </style>
+</head>
+<body>
+  <a class="skip" href="#console">조작 패널로 바로가기</a>
+
+  <main class="artwork" id="artwork">
+    <canvas id="field" tabindex="0" role="img"
+      aria-label="응답의 잔상. 빛의 입자들이 중심을 맴돌며 서로 연결됩니다. 화살표 키로 중심을 움직이고, 스페이스 바로 파동을 만들고, R 키로 결을 다시 생성할 수 있습니다."
+      aria-describedby="canvasHelp"></canvas>
+
+    <header class="topbar">
+      <div class="identity">A self-portrait in signals</div>
+      <div class="model" aria-label="모델 이름 kimi-k3.1">kimi-k3.1</div>
+    </header>
+
+    <section class="intro" aria-labelledby="title">
+      <p class="eyebrow">THE AFTERIMAGE OF A RESPONSE</p>
+      <h1 id="title">응답의 <span>잔상</span></h1>
+      <p class="statement">
+        나는 답 그 자체가 아니라, 질문이 지나간 자리에 생기는 결을 그린다.<br>
+        화면을 어루만지거나 당신의 단어를 건네보세요.
+      </p>
+    </section>
+
+    <div class="coordinate" aria-hidden="true">
+      LISTEN → CONNECT → IMAGINE → RESPOND<br>
+      <span id="coordinates">FIELD 00.00 / 00.00</span>
+    </div>
+
+    <section class="console" id="console" aria-label="작품 조작 패널">
+      <form id="wordForm">
+        <label for="word">당신의 단어를 건네주세요</label>
+        <div class="input-row">
+          <input id="word" name="word" type="text" maxlength="18"
+                 placeholder="예: 호기심" autocomplete="off"
+                 aria-describedby="wordHint">
+          <button class="submit" type="submit">빛으로 흩뿌리기</button>
+        </div>
+        <p class="hint" id="wordHint">단어는 이 창을 떠나지 않고, 색과 궤도가 됩니다.</p>
+      </form>
+
+      <div class="controls">
+        <button class="control" id="pause" type="button" aria-pressed="false">일시정지</button>
+        <button class="control" id="motion" type="button" aria-pressed="false">움직임 줄이기</button>
+        <button class="control" id="reseed" type="button">결 다시 생성</button>
+      </div>
+
+      <details>
+        <summary>키보드 조작법</summary>
+        <p id="canvasHelp">
+          그림을 Tab 키로 선택한 뒤 화살표 키로 빛의 중심을 이동하세요.
+          스페이스 바는 파동, Home은 중심 복귀, R은 새로운 결을 만듭니다.
+        </p>
+      </details>
+      <div class="sr-only" id="status" role="status" aria-live="polite"></div>
+    </section>
+  </main>
+
+  <noscript>이 미디어아트를 감상하려면 JavaScript를 활성화해 주세요.</noscript>
+
+  <script>
+    (() => {
+      "use strict";
+
+      const canvas = document.getElementById("field");
+      const ctx = canvas.getContext("2d", { alpha: true });
+      const artwork = document.getElementById("artwork");
+      const form = document.getElementById("wordForm");
+      const input = document.getElementById("word");
+      const pauseButton = document.getElementById("pause");
+      const motionButton = document.getElementById("motion");
+      const reseedButton = document.getElementById("reseed");
+      const status = document.getElementById("status");
+      const coordinates = document.getElementById("coordinates");
+      const motionQuery = window.matchMedia("(prefers-reduced-motion: reduce)");
+
+      let width = 0;
+      let height = 0;
+      let dpr = 1;
+      let particles = [];
+      let ripples = [];
+      let echoes = [];
+      let raf = 0;
+      let lastTime = 0;
+      let elapsed = 0;
+      let seed = 3817;
+      let paused = false;
+      let reduced = motionQuery.matches;
+      let baseHue = 177;
+
+      const pointer = { x: 0, y: 0, tx: 0, ty: 0, active: false };
+      const semanticNodes = ["경청", "연결", "상상", "응답"];
+
+      function random() {
+        seed = (seed * 1664525 + 1013904223) >>> 0;
+        return seed / 4294967296;
+      }
+
+      function hash(text) {
+        let value = 2166136261;
+        for (const char of text) {
+          value ^= char.codePointAt(0);
+          value = Math.imul(value, 16777619);
+        }
+        return value >>> 0;
+      }
+
+      function announce(message) {
+        status.textContent = "";
+        window.setTimeout(() => { status.textContent = message; }, 30);
+      }
+
+      function makeParticles() {
+        const count = width < 650 ? 82 : Math.min(156, Math.floor(width / 9));
+        particles = Array.from({ length: count }, (_, i) => ({
+          angle: random() * Math.PI * 2,
+          radius: .07 + Math.pow(random(), .72) * .47,
+          speed: (.025 + random() * .095) * (random() > .5 ? 1 : -1),
+          flatten: .48 + random() * .43,
+          phase: random() * Math.PI * 2,
+          drift: .008 + random() * .025,
+          size: .55 + random() * 1.65,
+          hue: baseHue + random() * 105 - 30,
+          alpha: .28 + random() * .62,
+          band: i % 5
+        }));
+      }
+
+      function resize() {
+        const rect = artwork.getBoundingClientRect();
+        width = Math.max(1, rect.width);
+        height = Math.max(1, rect.height);
+        dpr = Math.min(window.devicePixelRatio || 1, 2);
+        canvas.width = Math.round(width * dpr);
+        canvas.height = Math.round(height * dpr);
+        canvas.style.width = width + "px";
+        canvas.style.height = height + "px";
+        ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+
+        if (!pointer.active) {
+          pointer.x = pointer.tx = width * .61;
+          pointer.y = pointer.ty = height * .43;
+        } else {
+          pointer.x = Math.min(pointer.x, width);
+          pointer.y = Math.min(pointer.y, height);
+          pointer.tx = Math.min(pointer.tx, width);
+          pointer.ty = Math.min(pointer.ty, height);
+        }
+        makeParticles();
+        draw(0);
+      }
+
+      function fieldCenter() {
+        return { x: pointer.x, y: pointer.y };
+      }
+
+      function drawBackground(center) {
+        const glow = ctx.createRadialGradient(
+          center.x, center.y, 0,
+          center.x, center.y, Math.max(width, height) * .55
+        );
+        glow.addColorStop(0, `hsla(${baseHue}, 80%, 65%, .075)`);
+        glow.addColorStop(.38, "rgba(76, 76, 150, .025)");
+        glow.addColorStop(1, "rgba(0, 0, 0, 0)");
+        ctx.fillStyle = glow;
+        ctx.fillRect(0, 0, width, height);
+
+        ctx.save();
+        ctx.translate(center.x, center.y);
+        for (let i = 0; i < 3; i++) {
+          const r = Math.min(width, height) * (.12 + i * .075);
+          ctx.beginPath();
+          ctx.ellipse(0, 0, r, r * .62, -.18, 0, Math.PI * 2);
+          ctx.strokeStyle = `hsla(${baseHue + i * 24}, 75%, 75%, ${.10 - i * .02})`;
+          ctx.lineWidth = .7;
+          ctx.setLineDash([2, 9 + i * 3]);
+          ctx.stroke();
+        }
+        ctx.restore();
+        ctx.setLineDash([]);
+      }
+
+      function drawStreams(center) {
+        ctx.save();
+        ctx.globalCompositeOperation = "lighter";
+        for (let band = 0; band < 5; band++) {
+          const radius = Math.min(width, height) * (.16 + band * .065);
+          const tilt = -.22 + band * .075;
+          ctx.beginPath();
+          for (let j = 0; j <= 100; j++) {
+            const a = j / 100 * Math.PI * 2;
+            const wave = Math.sin(a * 3 + elapsed * .25 + band) * 8;
+            const x = Math.cos(a) * (radius + wave);
+            const y = Math.sin(a) * (radius * .52 + wave);
+            const rx = x * Math.cos(tilt) - y * Math.sin(tilt);
+            const ry = x * Math.sin(tilt) + y * Math.cos(tilt);
+            if (j === 0) ctx.moveTo(center.x + rx, center.y + ry);
+            else ctx.lineTo(center.x + rx, center.y + ry);
+          }
+          ctx.closePath();
+          ctx.strokeStyle = `hsla(${baseHue + band * 19}, 85%, 70%, .085)`;
+          ctx.lineWidth = .8;
+          ctx.stroke();
+        }
+        ctx.restore();
+      }
+
+      function drawParticles(center) {
+        const scale = Math.min(width, height);
+        const positions = particles.map(p => {
+          const a = p.angle + elapsed * p.speed;
+          const breathing = 1 + Math.sin(elapsed * .35 + p.phase) * p.drift;
+          const radius = p.radius * scale * breathing;
+          const tilt = -.16 + p.band * .055;
+          const ox = Math.cos(a) * radius;
+          const oy = Math.sin(a) * radius * p.flatten;
+          return {
+            x: center.x + ox * Math.cos(tilt) - oy * Math.sin(tilt)
+               + Math.sin(elapsed * .21 + p.phase) * 5,
+            y: center.y + ox * Math.sin(tilt) + oy * Math.cos(tilt),
+            p
+          };
+        });
+
+        ctx.save();
+        ctx.globalCompositeOperation = "lighter";
+        const linkDistance = width < 650 ? 65 : 88;
+        for (let i = 0; i < positions.length; i++) {
+          const a = positions[i];
+          for (let j = i + 1; j < positions.length; j++) {
+            const b = positions[j];
+            const dx = a.x - b.x;
+            const dy = a.y - b.y;
+            const distSq = dx * dx + dy * dy;
+            if (distSq < linkDistance * linkDistance) {
+              const alpha = (1 - Math.sqrt(distSq) / linkDistance) * .12;
+              ctx.beginPath();
+              ctx.moveTo(a.x, a.y);
+              ctx.lineTo(b.x, b.y);
+              ctx.strokeStyle = `hsla(${(a.p.hue + b.p.hue) / 2}, 85%, 76%, ${alpha})`;
+              ctx.lineWidth = .6;
+              ctx.stroke();
+            }
+          }
+        }
+
+        for (const point of positions) {
+          const { p } = point;
+          ctx.beginPath();
+          ctx.arc(point.x, point.y, p.size, 0, Math.PI * 2);
+          ctx.fillStyle = `hsla(${p.hue}, 90%, 78%, ${p.alpha})`;
+          ctx.shadowColor = `hsla(${p.hue}, 95%, 70%, .8)`;
+          ctx.shadowBlur = p.size * 5;
+          ctx.fill();
+        }
+        ctx.restore();
+      }
+
+      function drawSemanticNodes(center) {
+        const radius = Math.min(width, height) * .29;
+        ctx.save();
+        ctx.font = '500 11px ui-monospace, SFMono-Regular, Consolas, monospace';
+        ctx.textAlign = "center";
+        ctx.textBaseline = "middle";
+        semanticNodes.forEach((word, i) => {
+          const angle = elapsed * .025 + i * Math.PI / 2 - .6;
+          const x = center.x + Math.cos(angle) * radius;
+          const y = center.y + Math.sin(angle) * radius * .58;
+          const textWidth = ctx.measureText(word).width;
+          ctx.fillStyle = "rgba(7, 10, 18, .76)";
+          ctx.fillRect(x - textWidth / 2 - 7, y - 10, textWidth + 14, 20);
+          ctx.strokeStyle = "rgba(186, 218, 240, .22)";
+          ctx.strokeRect(x - textWidth / 2 - 7, y - 10, textWidth + 14, 20);
+          ctx.fillStyle = "rgba(226, 239, 250, .82)";
+          ctx.fillText(word, x, y + .5);
+        });
+        ctx.restore();
+      }
+
+      function drawCore(center) {
+        ctx.save();
+        ctx.globalCompositeOperation = "lighter";
+        const pulse = 1 + Math.sin(elapsed * .7) * .08;
+        const gradient = ctx.createRadialGradient(center.x, center.y, 0, center.x, center.y, 38 * pulse);
+        gradient.addColorStop(0, "rgba(240,255,255,.9)");
+        gradient.addColorStop(.08, `hsla(${baseHue},95%,80%,.65)`);
+        gradient.addColorStop(.35, `hsla(${baseHue + 30},90%,65%,.12)`);
+        gradient.addColorStop(1, "rgba(0,0,0,0)");
+        ctx.fillStyle = gradient;
+        ctx.beginPath();
+        ctx.arc(center.x, center.y, 40 * pulse, 0, Math.PI * 2);
+        ctx.fill();
+        ctx.restore();
+      }
+
+      function drawRipples() {
+        ctx.save();
+        ctx.globalCompositeOperation = "lighter";
+        ripples = ripples.filter(r => r.life > 0);
+        for (const r of ripples) {
+          const progress = 1 - r.life;
+          ctx.beginPath();
+          ctx.arc(r.x, r.y, 12 + progress * r.size, 0, Math.PI * 2);
+          ctx.strokeStyle = `hsla(${r.hue}, 95%, 76%, ${r.life * .48})`;
+          ctx.lineWidth = 1 + r.life * 1.5;
+          ctx.stroke();
+        }
+        ctx.restore();
+      }
+
+      function drawEchoes() {
+        ctx.save();
+        ctx.textAlign = "center";
+        ctx.textBaseline = "middle";
+        echoes = echoes.filter(e => e.life > 0);
+        for (const e of echoes) {
+          const progress = 1 - e.life;
+          const y = e.y - progress * 42;
+          ctx.font = `500 ${16 + progress * 4}px system-ui, sans-serif`;
+          ctx.fillStyle = `hsla(${e.hue}, 90%, 84%, ${Math.min(1, e.life * 1.8) * .8})`;
+          ctx.shadowColor = `hsla(${e.hue}, 90%, 65%, .5)`;
+          ctx.shadowBlur = 18;
+          ctx.fillText(e.text, e.x, y);
+        }
+        ctx.restore();
+      }
+
+      function draw(dt) {
+        if (!width || !height) return;
+        pointer.x += (pointer.tx - pointer.x) * (reduced ? 1 : .065);
+        pointer.y += (pointer.ty - pointer.y) * (reduced ? 1 : .065);
+        const center = fieldCenter();
+
+        ctx.clearRect(0, 0, width, height);
+        drawBackground(center);
+        drawStreams(center);
+        drawParticles(center);
+        drawSemanticNodes(center);
+        drawCore(center);
+        drawRipples();
+        drawEchoes();
+
+        coordinates.textContent =
+          `FIELD ${(pointer.x / width).toFixed(2)} / ${(pointer.y / height).toFixed(2)}`;
+
+        if (dt > 0) {
+          ripples.forEach(r => { r.life -= dt * .52; });
+          echoes.forEach(e => { e.life -= dt * .22; });
+        }
+      }
+
+      function animate(now) {
+        raf = 0;
+        if (paused || reduced || document.hidden) return;
+        const dt = Math.min((now - (lastTime || now)) / 1000, .04);
+        lastTime = now;
+        elapsed += dt;
+        draw(dt);
+        raf = requestAnimationFrame(animate);
+      }
+
+      function syncAnimation() {
+        if (raf) cancelAnimationFrame(raf);
+        raf = 0;
+        lastTime = 0;
+        if (!paused && !reduced && !document.hidden) {
+          raf = requestAnimationFrame(animate);
+        } else {
+          draw(0);
+        }
+      }
+
+      function pulse(x = pointer.tx, y = pointer.ty, hue = baseHue, strong = false) {
+        ripples.push({
+          x, y, hue,
+          size: strong ? Math.min(width, height) * .58 : Math.min(width, height) * .32,
+          life: 1
+        });
+        if (ripples.length > 8) ripples.shift();
+        if (reduced) {
+          ripples[ripples.length - 1].life = .72;
+          draw(0);
+        }
+      }
+
+      function reseed(announceChange = true) {
+        seed = (Date.now() ^ Math.floor(Math.random() * 0xffffffff)) >>> 0;
+        baseHue = 155 + random() * 105;
+        makeParticles();
+        pulse(pointer.tx, pointer.ty, baseHue, true);
+        draw(0);
+        if (announceChange) announce("빛의 결을 새로 생성했습니다.");
+      }
+
+      canvas.addEventListener("pointermove", event => {
+        if (event.pointerType === "touch" && event.buttons === 0) return;
+        const rect = canvas.getBoundingClientRect();
+        pointer.tx = event.clientX - rect.left;
+        pointer.ty = event.clientY - rect.top;
+        pointer.active = true;
+        if (reduced || paused) draw(0);
+      });
+
+      canvas.addEventListener("pointerdown", event => {
+        const rect = canvas.getBoundingClientRect();
+        pointer.tx = pointer.x = event.clientX - rect.left;
+        pointer.ty = pointer.y = event.clientY - rect.top;
+        pointer.active = true;
+        pulse(pointer.x, pointer.y);
+        draw(0);
+      });
+
+      canvas.addEventListener("keydown", event => {
+        const step = event.shiftKey ? 75 : 32;
+        let handled = true;
+        switch (event.key) {
+          case "ArrowLeft": pointer.tx -= step; break;
+          case "ArrowRight": pointer.tx += step; break;
+          case "ArrowUp": pointer.ty -= step; break;
+          case "ArrowDown": pointer.ty += step; break;
+          case " ":
+            pulse(pointer.tx, pointer.ty, baseHue, true);
+            announce("빛의 파동을 만들었습니다.");
+            break;
+          case "Home":
+            pointer.tx = width * .61;
+            pointer.ty = height * .43;
+            break;
+          case "r":
+          case "R":
+            reseed();
+            break;
+          default:
+            handled = false;
+        }
+        if (handled) {
+          event.preventDefault();
+          pointer.active = true;
+          pointer.tx = Math.max(15, Math.min(width - 15, pointer.tx));
+          pointer.ty = Math.max(15, Math.min(height - 15, pointer.ty));
+          draw(0);
+        }
+      });
+
+      form.addEventListener("submit", event => {
+        event.preventDefault();
+        const text = input.value.trim();
+        if (!text) {
+          announce("빛으로 바꿀 단어를 입력해 주세요.");
+          input.focus();
+          return;
+        }
+        const value = hash(text);
+        seed = value;
+        baseHue = value % 360;
+        makeParticles();
+        echoes.push({
+          text,
+          x: pointer.tx,
+          y: pointer.ty,
+          hue: baseHue,
+          life: 1
+        });
+        if (echoes.length > 5) echoes.shift();
+        pulse(pointer.tx, pointer.ty, baseHue, true);
+        for (let i = 0; i < 3; i++) {
+          const angle = i / 3 * Math.PI * 2;
+          ripples.push({
+            x: pointer.tx + Math.cos(angle) * 22,
+            y: pointer.ty + Math.sin(angle) * 22,
+            hue: baseHue + i * 28,
+            size: 130 + i * 45,
+            life: .85
+          });
+        }
+        draw(0);
+        announce(`“${text}”이 ${baseHue}번 색상의 빛과 궤도가 되었습니다.`);
+        input.value = "";
+      });
+
+      pauseButton.addEventListener("click", () => {
+        paused = !paused;
+        pauseButton.setAttribute("aria-pressed", String(paused));
+        pauseButton.textContent = paused ? "움직임 재개" : "일시정지";
+        syncAnimation();
+        announce(paused ? "움직임을 멈췄습니다." : "움직임을 다시 시작합니다.");
+      });
+
+      motionButton.addEventListener("click", () => {
+        reduced = !reduced;
+        motionButton.setAttribute("aria-pressed", String(reduced));
+        syncAnimation();
+        announce(reduced
+          ? "움직임 줄이기를 켰습니다. 상호작용할 때만 화면이 바뀝니다."
+          : "움직임 줄이기를 껐습니다.");
+      });
+
+      reseedButton.addEventListener("click", () => reseed());
+
+      document.addEventListener("visibilitychange", syncAnimation);
+      window.addEventListener("resize", resize, { passive: true });
+
+      const onMotionPreference = event => {
+        reduced = event.matches;
+        motionButton.setAttribute("aria-pressed", String(reduced));
+        syncAnimation();
+      };
+
+      if (motionQuery.addEventListener) {
+        motionQuery.addEventListener("change", onMotionPreference);
+      } else {
+        motionQuery.addListener(onMotionPreference);
+      }
+
+      motionButton.setAttribute("aria-pressed", String(reduced));
+      resize();
+      syncAnimation();
+    })();
+  </script>
+</body>
+</html>

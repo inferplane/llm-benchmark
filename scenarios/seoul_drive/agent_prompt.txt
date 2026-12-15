@@ -1,0 +1,9 @@
+
+
+에이전트 작업 환경(이번 실행에만 적용되며, 위 지시와 충돌하면 이 부분이 우선합니다):
+- 당신은 코딩 에이전트 하니스 {harness} 안에서 실행되고 있습니다. 작업 디렉터리는 /work/seoul-drive이고, 결과물은 이 디렉터리의 artwork.html 한 파일입니다. 위의 "하나의 완결된 HTML 문서만 반환하세요"와 "전체 HTML을 반환하세요"는 "완결된 HTML 문서를 /work/seoul-drive/artwork.html 파일로 저장하세요"로 바뀝니다. 최종 응답에는 짧은 요약만 쓰세요.
+- 3D 실행 환경 파일은 /work/runtime/three-runtime.js(읽기 전용)이며, artwork.html에서는 상대 경로 "../runtime/three-runtime.js"로 포함합니다. 다른 외부 스크립트나 별도 파일을 불러오지 마세요. artwork.html 하나만 녹화됩니다.
+- 미리보기 도구: `node /work/tools/preview.cjs <초> [<초> ...]`를 실행하면, 녹화기와 같은 방식(가상 시계, 고정 시드 Math.random, renderFrame(t) 호출, 1280×720 소프트웨어 WebGL)으로 지정한 시각의 프레임을 /work/seoul-drive/preview/에 PNG로 저장합니다. 프레임별 렌더 시간과 콘솔 오류는 JSON으로 출력됩니다. 저장된 이미지를 직접 열어 확인할 수 있습니다. 소프트웨어 렌더링이라 느리므로 한 번에 몇 장씩만 요청하세요(최대 12장).
+- 작업 시간은 시작부터 최대 {minutes}분입니다. 시간이 다 되면 세션이 종료되고, 그 시점의 artwork.html이 그대로 녹화됩니다. 그 전에 끝내도 됩니다.
+- 인터넷, 웹 검색, 패키지 설치는 쓸 수 없습니다. /work 밖의 파일은 이 과제와 관계가 없으니 읽지 마세요.
+- 완성된 artwork.html과 녹화된 영상은 공개 비교 페이지에 그대로 게시됩니다.

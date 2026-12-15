@@ -1,0 +1,19 @@
+{
+  "currency": "USD",
+  "returned_usage_estimate": 319.7756,
+  "breakdown": {
+    "ko": 31.0241,
+    "en": 23.2791,
+    "finqa": 0.2601,
+    "tatqa": 1.1839,
+    "judges": 263.4502,
+    "artwork": 0.5736,
+    "preflight": 0.0046
+  },
+  "failures": {
+    "ko_throttled": 10,
+    "lotte_tower": "output budget (16,384) reached; recorded failure",
+    "whoami_review": "FAIL 90 (1 Critical: word form blocked in the sandboxed iframe)"
+  },
+  "note": "Returned token usage at the frozen rates. judges = KO, EN and EN judge2 sets plus the primary astra-6.2 + fable-5.2 regrade; artwork = WHOAMI $0.2080 + Lotte Tower $0.3656 (capped, failed). Candidate calls ran on the photo AWS profile (the default account's Kimi K3.1 TPM is 0); judges ran on the default account. The 10 KO ThrottlingException failures are recorded failures (one attempt per input). Line art reuses supplement line-art-20261204-k31 (2026-12-04, events profile). Pre-freeze effort/cap probes (validation/extensions/20261214b/kimi-probes.json), failed grading attempts with no usage counters, tax and private discounts are excluded. This is not an invoice."
+}

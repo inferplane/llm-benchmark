@@ -1,0 +1,53 @@
+{
+  "recorded_at": "2026-12-14T23:25:00+00:00",
+  "profile": "photo (AssumeRole into the account where Kimi K3.1 has 1M TPM; default account quota is 0)",
+  "effort_check": {
+    "note": "Same preflight prompt, us-west-2, 4,096 cap; output tokens fall with lower effort, so 'low' is honored (preflight alone only checks the call succeeds).",
+    "output_tokens": {
+      "low": 172,
+      "high": 324,
+      "default (none sent)": 515
+    }
+  },
+  "cap_check": {
+    "note": "Two longest KO-surface and two longest EN-surface inputs at effort low and the shared 4,096 cap, before freeze; tokens_in is uncached input (Kimi caches the prompt prefix implicitly).",
+    "rows": [
+      {
+        "id": "synthetic-pt7-pt-ko",
+        "pair": "pt-ko",
+        "src_chars": 2650,
+        "tokens_in": 7,
+        "tokens_out": 1542,
+        "finish": "end_turn",
+        "text_chars": 1399
+      },
+      {
+        "id": "synthetic-en7-en-ko",
+        "pair": "en-ko",
+        "src_chars": 2642,
+        "tokens_in": 7,
+        "tokens_out": 1561,
+        "finish": "end_turn",
+        "text_chars": 1468
+      },
+      {
+        "id": "synthetic-pt7-pt-en",
+        "pair": "pt-en",
+        "src_chars": 2650,
+        "tokens_in": 7,
+        "tokens_out": 1115,
+        "finish": "end_turn",
+        "text_chars": 2481
+      },
+      {
+        "id": "synthetic-en7-en-ja",
+        "pair": "en-ja",
+        "src_chars": 2642,
+        "tokens_in": 7,
+        "tokens_out": 1522,
+        "finish": "end_turn",
+        "text_chars": 1466
+      }
+    ]
+  }
+}

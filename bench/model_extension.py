@@ -33,6 +33,11 @@ estimates, not invoices.
 
     uv run python3 -m bench.model_extension estimate --models claude-fable-5.2 --tag 20261110
     uv run python3 -m bench.model_extension all --models claude-fable-5.2 --tag 20261110 --max-usd 400
+
+``--primary-only`` (recorded in the contract at freeze) skips the two older
+judge sets: the new models are graded by ``bench.rejudge`` alone and are absent
+from the ``integrated-*`` and ``en-pivot-*`` reports. ``report`` then writes the
+ungraded ``results/<run>/collection-report.json`` that bench.rejudge composes.
 """
 import argparse
 import asyncio
@@ -73,6 +78,10 @@ POLICY = (
     "output, cache read and cache write priced separately), not the experiment invoice. All prior "
     "model snapshots are preserved; prompt cohort and measurement dates are reported."
 )
+PRIMARY_ONLY_POLICY = (
+    " Primary-only extension: translations are graded by the primary judge set (bench.rejudge) alone; "
+    "the older judge-set reports do not include these models."
+)
 
 
 # ── small helpers ────────────────────────────────────────────────────────────
@@ -99,7 +108,7 @@ def effort_of(model):
 class Extension:
     """All paths and run ids derived from (tag, models)."""
 
-    def __init__(self, tag, names):
+    def __init__(self, tag, names, primary_only=False):
         if not TAG.fullmatch(tag):
             raise SystemExit(f"tag must look like 20261110 or 20261110b, got {tag!r}")
         if not names:
@@ -108,6 +117,12 @@ class Extension:
         date = f"{tag[:4]}-{tag[4:6]}-{tag[6:8]}{tag[8:]}"
         self.folder = VALIDATION / tag
         self.contract = self.folder / "contract.json"
+        # The mode is fixed at freeze; the flag matters only before that.
+        self.primary_only = primary_only
+        if self.contract.exists():
+            self.primary_only = read(self.contract)["identity"].get("primary_judge_set_only", False)
+            if primary_only and not self.primary_only:
+                raise SystemExit(f"{tag} was frozen without --primary-only; use a new --tag")
         self.ko_run, self.en_run = f"bedrock-ext-{tag}", f"en-pivot-ext-{tag}"
         self.en_run2 = self.en_run + "-judge2"
         self.qa_run, self.tatqa_run = f"finqa-ext-{tag}", f"tatqa-ext-{tag}"
@@ -207,6 +222,8 @@ def identity(ext, cfg=None, base_paths=None):
     # before the override existed (20261110, 20261118) still verify unchanged.
     if any("max_output_tokens" in m for m in models):
         out["max_output_tokens_by_model"] = {m["name"]: run.max_output_tokens_of(m) for m in models}
+    if ext.primary_only:  # absent otherwise, so earlier contracts verify unchanged
+        out.update(primary_judge_set_only=True, policy=POLICY + PRIMARY_ONLY_POLICY)
     return out
 
 
@@ -216,6 +233,8 @@ def freeze(ext, max_usd=None):
         return read(ext.contract)
     for path in (ext.ko_dir, ext.en_dir, ext.qa_dir, ext.tatqa_dir):
         assert not path.exists(), f"{rel(path)} exists without a contract; use a new --tag"
+    published = {m["name"] for _, path in rejudge.primary_only_reports("ko") for m in read(path)["models"]}
+    assert not published & set(ext.names), f"{sorted(published & set(ext.names))} already published by a primary-only extension"
     expected = identity(ext)
     estimate = estimate_cost(ext)
     if max_usd is not None and estimate["total_usd"] > max_usd:
@@ -241,6 +260,11 @@ def verify(ext, base_paths=None):
                 # tag; every set the contract recorded must stay unchanged.
                 frozen_sets = saved["identity"][key].get("judge_sets", {})
                 value = {**value, "judge_sets": {k: v for k, v in value.get("judge_sets", {}).items() if k in frozen_sets}}
+            if key == "temperature_omitted_model_ids":
+                # Likewise a model added to config.toml later; this tag's own
+                # models and every recorded ID must stay unchanged.
+                known = {*saved["identity"][key], *(m["model_id"] for m in current["models"])}
+                value = [i for i in value if i in known]
             assert value == saved["identity"][key], f"contract field changed since freeze: {key}"
     return saved
 
@@ -274,7 +298,8 @@ def estimate_cost(ext):
     tq = read(tatqa.REPORTS / "tatqa-api-200-20261027.json")
     tq_ref = next(m for m in tq["models"] if m["name"] == "gpt-6.1-terra")
     qa_ref = next(m for m in finqa_ref["models"] if m["name"] == "gpt-6.1-terra")
-    judges_per_model = ko["judge_cost"]["cost_usd_total"] + en["judge_cost"]["cost_usd_total"] + en2["judge_cost"]["cost_usd_total"]
+    judges_per_model = 0 if ext.primary_only else (
+        ko["judge_cost"]["cost_usd_total"] + en["judge_cost"]["cost_usd_total"] + en2["judge_cost"]["cost_usd_total"])
     primary_per_model = sum(PRIMARY_SEGMENTS.values()) * rejudge.usd_per_judgment()
     rows, margin = [], 2.0
     for model in ext.models(cfg):
@@ -309,7 +334,7 @@ def spent(ext):
     ref = {"ko": ("bedrock-gpt-6.1-terra-20261027", ext.ko_dir), "en": ("en-pivot-gpt-6.1-terra-20261027", ext.en_dir),
            "en2": ("en-pivot-gpt-6.1-terra-20261027-judge2", ext.en_dir)}
     judges = 0.0
-    for key, (run_id, folder) in ref.items():
+    for key, (run_id, folder) in ({} if ext.primary_only else ref).items():
         reference = read(report.DOCS_RESULTS_DIR / f"{run_id}.json")
         per_segment = reference["judge_cost"]["cost_usd_total"] / reference["models"][0]["aggregate"]["segments"]
         path = folder / "translations.jsonl"
@@ -494,6 +519,8 @@ def clone_for_judge2(ext):
 
 async def grade(ext, target):
     saved = verify(ext)
+    if ext.primary_only:
+        raise SystemExit(f"{ext.tag} is primary-only: use `report`, then `regrade-primary`")
     scenario = saved["identity"]["translation_scenario"]
     folder, run_id, judge_set = {
         "ko": (ext.ko_dir, ext.ko_run, None), "en": (ext.en_dir, ext.en_run, None),
@@ -540,6 +567,19 @@ def model_text(model):
             f" · reasoning {effort or '제공자 기본값'} · 출력 상한{run.max_output_tokens_of(model)}")
 
 
+def collection_diagnostics(mine, total):
+    ok = [r for r in mine if r.get("error") is None]
+    return {
+        "scheduled_inputs": total, "recorded_attempts": sum(r.get("request_attempt", 1) for r in mine),
+        "returned_outputs": len(ok), "unreturned_outputs": total - len(ok),
+        "capped_outputs": sum(capped(r) for r in mine),
+        "capped_with_text": sum(capped(r) and r.get("error") is None for r in mine),
+        "capped_without_text": sum(capped(r) and r.get("error") is not None for r in mine),
+        "all_input_quality_coverage": len(ok) / total,
+        "error_types": dict(Counter(r.get("translation_error_details", {}).get("type", "unknown") for r in mine if r.get("error"))),
+    }
+
+
 def translation_report(ext, stage, judge_target):
     saved = verify(ext)
     folder = {"ko": ext.ko_dir, "en": ext.en_dir, "en2": ext.en_dir2}[judge_target]
@@ -559,17 +599,7 @@ def translation_report(ext, stage, judge_target):
     assert sorted(m["name"] for m in new["models"]) == ext.names
     total = len(dataset)
     for entry in new["models"]:
-        mine = [r for r in rows if r["model"] == entry["name"]]
-        ok = [r for r in mine if r.get("error") is None]
-        entry["collection_diagnostics"] = {
-            "scheduled_inputs": total, "recorded_attempts": sum(r.get("request_attempt", 1) for r in mine),
-            "returned_outputs": len(ok), "unreturned_outputs": total - len(ok),
-            "capped_outputs": sum(capped(r) for r in mine),
-            "capped_with_text": sum(capped(r) and r.get("error") is None for r in mine),
-            "capped_without_text": sum(capped(r) and r.get("error") is not None for r in mine),
-            "all_input_quality_coverage": len(ok) / total,
-            "error_types": dict(Counter(r.get("translation_error_details", {}).get("type", "unknown") for r in mine if r.get("error"))),
-        }
+        entry["collection_diagnostics"] = collection_diagnostics([r for r in rows if r["model"] == entry["name"]], total)
     all_judgments = finqa.read_rows(folder / "judgments.jsonl")
     new["grading_diagnostics"] = {
         "recorded_rows": len(all_judgments), "latest_successful_segments": len(graded),
@@ -588,6 +618,26 @@ def translation_report(ext, stage, judge_target):
         new["interpretation"] += (f' 평가 요청 실패 {new["grading_diagnostics"]["failed_evaluation_attempts"]}건은 같은 평가 '
                                   "설정으로 재시도했고 번역은 다시 생성하지 않았습니다.")
     return new
+
+
+def collection_report(ext, stage):
+    """Ungraded entries of a primary-only extension for bench.rejudge: failures,
+    cost and throughput as in translation_report, quality fields still empty."""
+    saved = verify(ext)
+    folder, run_id = (ext.ko_dir, ext.ko_run) if stage == "ko" else (ext.en_dir, ext.en_run)
+    assert not (folder / "judgments.jsonl").exists(), f"{run_id} has older-judge-set grades"
+    dataset = finqa.read_rows(folder / "dataset.jsonl")
+    rows = translation_rows(folder, dataset, ext.names)
+    new = report.build_report(run_id, saved["identity"]["translation_scenario"], run.load_config()["models"],
+                              [folder / "dataset.jsonl"])
+    assert sorted(m["name"] for m in new["models"]) == ext.names
+    for entry in new["models"]:
+        entry["collection_diagnostics"] = collection_diagnostics([r for r in rows if r["model"] == entry["name"]], len(dataset))
+        if stage == "ko":
+            entry.update(evaluation_cohort="explicit", source_report=run_id)
+    finqa.write_json(folder / "collection-report.json", {
+        "run_id": run_id, "graded": False, "measurement_contract_sha256": sha(ext.contract),
+        "measured_dataset_sha256": finqa.digest(dataset), "source_runs": new["source_runs"], "models": new["models"]})
 
 
 def merge_samples(result, new, names):
@@ -764,13 +814,17 @@ def tatqa_comparison(ext, base_paths):
 def report_all(ext):
     base_paths = bases(ext)  # latest published reports, excluding this extension's own
     verify(ext, base_paths)  # same datasets/prompts, and the new models are not already published
-    ko = translation_report(ext, "ko", "ko")
-    report.write_report(ko)
-    report.write_report(ko_comparison(ext, ko, base_paths))
-    for alternate in (False, True):
-        new = translation_report(ext, "en", "en2" if alternate else "en")
-        report.write_report(new)
-        report.write_report(en_comparison(ext, new, alternate, base_paths))
+    if ext.primary_only:
+        for stage in ("ko", "en"):
+            collection_report(ext, stage)
+    else:
+        ko = translation_report(ext, "ko", "ko")
+        report.write_report(ko)
+        report.write_report(ko_comparison(ext, ko, base_paths))
+        for alternate in (False, True):
+            new = translation_report(ext, "en", "en2" if alternate else "en")
+            report.write_report(new)
+            report.write_report(en_comparison(ext, new, alternate, base_paths))
     publish_qa(qa_comparison(ext, base_paths), ext.names)
     tatqa.write_report(tatqa_comparison(ext, base_paths))
     summary = summarize(ext)
@@ -816,11 +870,17 @@ def primary_reports():
 
 def summarize(ext):
     """Headline numbers for the PR body and validation README."""
-    out = {"tag": ext.tag, "models": {}}
-    reports = {"ko": ext.ko_run, "en": ext.en_run, "en2": ext.en_run2}
-    for key, run_id in reports.items():
-        data = read(report.DOCS_RESULTS_DIR / f"{run_id}.json")
-        out.setdefault("judge_cost_usd", {})[key] = data["judge_cost"]["cost_usd_total"]
+    out = {"tag": ext.tag, "models": {}, "judge_cost_usd": {}}
+    if ext.primary_only:
+        out["primary_judge_set_only"] = True
+        reports = {"ko": ext.ko_dir / "collection-report.json", "en": ext.en_dir / "collection-report.json"}
+    else:
+        reports = {key: report.DOCS_RESULTS_DIR / f"{run_id}.json"
+                   for key, run_id in {"ko": ext.ko_run, "en": ext.en_run, "en2": ext.en_run2}.items()}
+    for key, path in reports.items():
+        data = read(path)
+        if not ext.primary_only:
+            out["judge_cost_usd"][key] = data["judge_cost"]["cost_usd_total"]
         for m in data["models"]:
             a = m["aggregate"]
             out["models"].setdefault(m["name"], {})[key] = {
@@ -834,8 +894,8 @@ def summarize(ext):
         out["models"][name]["qa"] = {"correct": a["correct"], "questions": QA_QUESTIONS, "cost_usd": a["estimated_cost_usd"]}
         t = next(m for m in tq["models"] if m["name"] == name)["metrics"]
         out["models"][name]["tatqa"] = {"exact_match": t["exact_match"], "f1": t["f1"], "cost_usd": t["estimated_cost_usd"]}
-    out["published"] = [f"docs/results/{ext.ko_comparison}.json", f"docs/results/{ext.en_comparison}.json",
-                        f"docs/results/{ext.en_comparison2}.json", f"docs/finqa-results/{ext.qa_run}.json",
+    older = [] if ext.primary_only else [ext.ko_comparison, ext.en_comparison, ext.en_comparison2]
+    out["published"] = [*(f"docs/results/{r}.json" for r in older), f"docs/finqa-results/{ext.qa_run}.json",
                         f"docs/tatqa-results/{ext.tatqa_comparison}.json"]
     for surface, path in primary_reports().items():
         data = read(path)
@@ -862,9 +922,11 @@ def summary_markdown(ext, s):
     primary = lambda m, k: fmt(m.get(k, {}).get("judge_overall")) if k in m else "pending"
     for name, m in s["models"].items():
         lines.append(f"| {name} | {primary(m, 'ko_primary')} | {primary(m, 'en_primary')} | "
-                     f"{fmt(m['ko']['judge_overall'])} | {fmt(m['en']['judge_overall'])} | {fmt(m['en2']['judge_overall'])} | "
+                     f"{fmt(m['ko']['judge_overall'])} | {fmt(m['en']['judge_overall'])} | {fmt(m.get('en2', {}).get('judge_overall'))} | "
                      f"{m['qa']['correct']}/{m['qa']['questions']} | {m['tatqa']['exact_match']:.3f} / {m['tatqa']['f1']:.3f} | "
                      f"${m['ko']['cost_total_usd'] + m['en']['cost_total_usd']:.2f} |")
+    if s.get("primary_judge_set_only"):
+        lines += ["", "Primary-only extension: graded by astra-6.2 + fable-5.2 alone, so these models are absent from the older judge-set reports."]
     lines += ["", f"Judge cost estimates (USD): {json.dumps(s['judge_cost_usd'])}", "",
               "Published: " + ", ".join(f"`{p}`" for p in s["published"]), ""]
     return "\n".join(lines)
@@ -883,7 +945,7 @@ async def run_all(ext, max_usd):
                          "qa": lambda: collect_qa(ext), "tatqa": lambda: collect_tatqa(ext)}[stage]()
     # Judges only read candidate outputs; grading the three cohorts concurrently
     # does not affect any candidate measurement.
-    results = await asyncio.gather(grade(ext, "ko"), grade(ext, "en"), grade(ext, "en2"))
+    results = [] if ext.primary_only else await asyncio.gather(grade(ext, "ko"), grade(ext, "en"), grade(ext, "en2"))
     if any(results):
         raise SystemExit("some judge calls failed; rerun `judge-*` (cached grades are kept), then `report`")
     report_all(ext)
@@ -899,8 +961,10 @@ def main(argv=None):
     p.add_argument("--models", required=True, help="comma-separated config.toml names")
     p.add_argument("--tag", required=True, help="YYYYMMDD[letter]")
     p.add_argument("--max-usd", type=float, help="abort before freezing when the estimate exceeds this")
+    p.add_argument("--primary-only", action="store_true",
+                   help="grade with the primary judge set alone (fixed at freeze; needed only for estimate/freeze/all)")
     args = p.parse_args(argv)
-    ext = Extension(args.tag, [n.strip() for n in args.models.split(",") if n.strip()])
+    ext = Extension(args.tag, [n.strip() for n in args.models.split(",") if n.strip()], args.primary_only)
     c = args.command
     if c == "estimate":
         print(json.dumps(estimate_cost(ext), indent=2))

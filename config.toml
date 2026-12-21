@@ -315,7 +315,7 @@ price_cache_read = 0.11
 price_cache_write = 2.75
 omit_temperature = true
 bedrock_reasoning_effort = "low"
-enabled = true
+enabled = false  # verified live; benchmark not run yet (extension budget), see 20261221
 
 [[models]]
 name = "nova-pro"

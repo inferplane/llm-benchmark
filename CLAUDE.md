@@ -72,6 +72,9 @@ uv run python3 validation/kimi-k3/final_check.py
 # New models (2026-11-10 on): one generic extension pipeline for every surface
 uv run python3 -m bench.model_extension estimate --models claude-fable-5.2 --tag 20261110
 uv run python3 -m bench.model_extension all --models claude-fable-5.2 --tag 20261110 --max-usd 400
+# cheaper: primary judge set only (flag at freeze); models are absent from integrated-*/en-pivot-* reports
+uv run python3 -m bench.model_extension all --models claude-opus-5.6,claude-sonnet-5.6 --tag 20261221b --primary-only --max-usd 400
+uv run python3 tools/model_cards.py            # official facts for the MODEL COMPARISON cards; --check is offline
 # Primary judge set (astra-6.2 + fable-5.2, dashboard default): regrade published translations
 uv run python3 -m bench.rejudge prepare --surface ko && uv run python3 -m bench.rejudge judge --surface ko --max-usd 2400
 uv run python3 -m bench.rejudge report --surface ko     # same for --surface en
@@ -276,6 +279,18 @@ WebRTC — launch Chromium in a no-network namespace or with a refusing proxy an
 `routeWebSocket`. The 2026-12-15 runs were audited for this: no agent-made
 symlinks in any workspace, and no URL, WebSocket, RTCPeerConnection or
 EventSource in any artwork.
+
+**Primary-only extensions** (`--primary-only`, contract field
+`primary_judge_set_only`) skip the two older judge sets. Their ungraded entries
+live in `results/<run>/collection-report.json`; `bench.rejudge` finds them
+through the contracts and appends them to the newest base on every command, so
+later extensions keep them. Never add such a model to an ordinary extension:
+the merge asserts that a model comes from one source only.
+
+**Model cards** (`docs/model-cards.json`, written by `tools/model_cards.py`)
+hold only what the official page or the AWS Price List states; `null` renders as
+"확인되지 않음". `docs/app.js` reads our own results from the newest reports.
+After publishing a new model, add its page slug to `BEDROCK_PAGES` and rerun it.
 
 **The dashboard's default translation basis is the `astra62-fable52` judge
 set (gpt-6.2-astra + claude-fable-5.2, both effort `low`), graded by

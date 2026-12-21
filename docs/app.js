@@ -478,6 +478,84 @@ function runConfigLines(rc) {
   return lines.map((l) => escapeHtml(l)).join("<br>");
 }
 
+// ── model card: official facts (docs/model-cards.json, tools/model_cards.py) and
+// our newest published results. A fact the official page does not state is null
+// there and shown as not confirmed, never filled in here.
+const NOT_CONFIRMED = `<span class="ci-note">확인되지 않음</span>`;
+
+function modelCardHtml(model) {
+  const card = state.modelCards?.models?.[model.name];
+  const rc = model.run_config || {};
+  const fact = (label, value) => `<div><dt>${label}</dt><dd>${value}</dd></div>`;
+  const official = (value) => value ? escapeHtml(value) : NOT_CONFIRMED;
+  const usd = (value) => `$${Number(value.toFixed(6))}`;
+  const official_price = card?.official_price;
+  const price = !official_price ? NOT_CONFIRMED : official_price.per_character != null ?
+    `${usd(official_price.per_character * 1e6)} / 100만 문자` :
+    `입력 ${usd(official_price.input)} · 출력 ${usd(official_price.output)} / 100만 토큰`;
+  const measuredPrice = rc.price_in_usd_per_mtok != null ?
+    `입력 ${usd(rc.price_in_usd_per_mtok)} · 출력 ${usd(rc.price_out_usd_per_mtok)} / 100만 토큰` :
+    rc.price_per_char_usd != null ? `${usd(rc.price_per_char_usd * 1e6)} / 100만 문자` :
+    rc.gpu_hourly_usd != null ? `자체 서빙 · GPU 시간당 ${usd(rc.gpu_hourly_usd)}` : NOT_CONFIRMED;
+  const isLlm = card?.reasoning !== "해당 없음";
+  const effort = rc.bedrock_reasoning_effort || rc.mantle_reasoning_effort;
+  const measuredTemperature = !isLlm ? "해당 없음" : rc.temperature_omitted ? "보내지 않음" : "0";
+  const translation = (label, pred) => {
+    const report = latestReport(pred);
+    const a = report?.models.find((m) => m.name === model.name)?.aggregate;
+    return fact(label, a?.judge_overall == null ? "측정값 없음" :
+      `${a.judge_overall.toFixed(3)} / 5 <span class="ci-note">세그먼트당 ${usd(a.cost_per_segment_usd ?? 0)} · 번역 실패 ${fmtQualityCount(a.translation_failures)}건</span>`);
+  };
+  return `
+    <section class="model-card" aria-label="${escapeHtml(model.name)} 모델카드">
+      <h3>모델카드</h3>
+      <div class="model-card-columns">
+        <div><h4>공식 정보</h4><dl>
+          ${fact("제공사", official(card?.provider))}
+          ${fact("모델 ID", card ? `<code>${escapeHtml(card.model_id)}</code>` : NOT_CONFIRMED)}
+          ${fact("출시일", official(card?.launched))}
+          ${fact("컨텍스트 창", official(card?.context))}
+          ${fact("최대 출력", official(card?.max_output))}
+          ${fact("추론(reasoning)", official(card?.reasoning))}
+          ${fact("temperature", official(card?.temperature))}
+          ${fact("현재 공식 단가", price)}
+        </dl>${card ? `<p><a href="${escapeHtml(card.source_url)}" target="_blank" rel="noopener">공식 페이지 ↗</a> <span class="ci-note">${escapeHtml(state.modelCards.checked_at)} 확인${official_price ? ` · 단가 출처 ${official_price.source === "model card" ? "공식 모델카드" : "AWS 가격표"}, ${escapeHtml(official_price.region)} 표준 요금` : ""}</span></p>` : ""}</div>
+        <div><h4>이 벤치마크의 측정</h4><dl>
+          ${fact("측정 조건", `temperature ${measuredTemperature}${isLlm ? ` · effort ${escapeHtml(effort || "지정하지 않음")}` : ""}`)}
+          ${fact("측정 당시 단가", measuredPrice)}
+          ${translation("한국어 번역", (r) => r.report_kind === "integrated")}
+          ${translation("영어 번역", (r) => r.default === true)}
+          <div data-card-qa="finqa"><dt>FinQA · 감사 20문항</dt><dd>불러오는 중…</dd></div>
+          <div data-card-qa="tatqa"><dt>TAT-QA · 200문항</dt><dd>불러오는 중…</dd></div>
+        </dl></div>
+      </div>
+    </section>`;
+}
+
+// The QA reports are several MB, so they load once, when a card is first opened.
+let cardQaReports;
+async function fillCardQa(container, name) {
+  const newest = async (folder) => {
+    const get = async (file) => {
+      const response = await fetch(`${folder}/${file}`, { cache: "no-store" });
+      if (!response.ok) throw new Error(`${folder}/${file}: ${response.status}`);
+      return response.json();
+    };
+    const index = await get("index.json");
+    return get(`${index.latest || index.runs[0].id}.json`);
+  };
+  cardQaReports ||= Promise.allSettled([newest("finqa-results"), newest("tatqa-results")]);
+  const [finqa, tatqa] = await cardQaReports;
+  const show = (key, result, format) => {
+    const model = result.value?.models.find((m) => m.name === name);
+    container.querySelector(`[data-card-qa="${key}"] dd`).textContent =
+      result.status === "rejected" ? "불러오지 못했습니다" : model ? format(model) : "측정값 없음";
+  };
+  show("finqa", finqa, (m) => `${m.aggregate.correct} / ${m.aggregate.questions} 정답`);
+  show("tatqa", tatqa, (m) => m.metrics?.exact_match == null ? "측정값 없음" :
+    `정확히 일치 ${(m.metrics.exact_match * 100).toFixed(1)}% · F1 ${(m.metrics.f1 * 100).toFixed(1)}%`);
+}
+
 function renderModelTable(report) {
   const body = document.getElementById("model-table-body");
   const scoreHead = document.getElementById("model-table-score-head");
@@ -536,6 +614,7 @@ function renderModelTable(report) {
         </tr>
         <tr class="detail-row" id="detail-${i}" hidden>
           <td colspan="6">
+            ${modelCardHtml(m)}
             <div class="detail-grid">
               <div><strong>트랙별 품질</strong><br>${trackHtml || "—"}</div>
               <div><strong>Judge 세부 축</strong><br>${axesHtml || "—"}</div>
@@ -552,6 +631,7 @@ function renderModelTable(report) {
     row.querySelector("button").addEventListener("click", (event) => {
       const detail = document.getElementById(row.dataset.detail);
       detail.hidden = !detail.hidden;
+      if (!detail.hidden) fillCardQa(detail, models[Number(row.dataset.detail.slice("detail-".length))].name);
       event.currentTarget.setAttribute("aria-expanded",String(!detail.hidden));
     });
   });
@@ -1170,7 +1250,8 @@ async function init() {
     document.getElementById("samples-toggle").textContent="샘플 숨기기 ▴";
     renderSampleDetail(state.current,document.getElementById("sample-select").value);
   });
-  state.reports = await loadRuns();
+  [state.reports, state.modelCards] = await Promise.all([loadRuns(),
+    fetch("model-cards.json", { cache: "no-store" }).then((r) => r.ok ? r.json() : null).catch(() => null)]);
   if (!state.reports.length) {
     document.getElementById("run-summary").textContent = "벤치마크 런이 아직 없습니다.";
     document.getElementById("interpretation-panel").hidden = true;

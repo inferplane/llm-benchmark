@@ -1,0 +1,12 @@
+{
+  "checked_at": "2026-12-21T22:37:13.299766+00:00",
+  "results": {
+    "claude-opus-5.6": {
+      "ok": true,
+      "text": "The Company's consolidated operating profit for the third quarter of 2026 was KRW 1.2345 trillion, an increase of 12.4% year-on-year.",
+      "tokens_in": 233,
+      "tokens_out": 54,
+      "finish_reason": "end_turn"
+    }
+  }
+}

@@ -122,6 +122,13 @@
         "kimi-k3.1"
       ]
     },
+    "en-pivot-ext-20261221b": {
+      "translations_sha256": "580e5fdbbcbd2215fc274b60341ce15147e84895474d60167769502b7bc921cf",
+      "models": [
+        "claude-opus-5.6",
+        "claude-sonnet-5.6"
+      ]
+    },
     "en-pivot-gpt-6.1-terra-20261027": {
       "translations_sha256": "0002c2a356e701f35f3c1edd462374b8276da76dfb19f2cbcb81570ea215ee71",
       "models": [
@@ -130,8 +137,23 @@
     }
   },
   "candidate_regenerated": false,
-  "rows": 141680,
-  "returned": 141662,
+  "rows": 147840,
+  "returned": 147822,
+  "primary_only_extensions": [
+    {
+      "tag": "20261221b",
+      "run_id": "en-pivot-ext-20261221b",
+      "models": [
+        "claude-opus-5.6",
+        "claude-sonnet-5.6"
+      ],
+      "collection_report": {
+        "path": "results/en-pivot-ext-20261221b/collection-report.json",
+        "sha256": "cb5eeff5b7faf56909d0b02a2a8b54d562f6537d6b8b169efc492aa34c5c433a"
+      },
+      "contract_sha256": "0542ff3683e6af9cca2cbbcc4886a615d52d64512ff51fc5ae5b73bda995bb69"
+    }
+  ],
   "base_history": [
     {
       "path": "docs/results/en-pivot-20261202-judge2.json",

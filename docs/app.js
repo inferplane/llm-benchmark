@@ -502,9 +502,14 @@ function modelCardHtml(model) {
   const measuredTemperature = !isLlm ? "해당 없음" : rc.temperature_omitted ? "보내지 않음" : "0";
   const translation = (label, pred) => {
     const report = latestReport(pred);
-    const a = report?.models.find((m) => m.name === model.name)?.aggregate;
+    const entry = report?.models.find((m) => m.name === model.name);
+    const a = entry?.aggregate;
+    // Each surface keeps the price of its own measurement date; say so when it differs.
+    const then = entry?.run_config || {};
+    const priceNote = then.price_in_usd_per_mtok != null && then.price_in_usd_per_mtok !== rc.price_in_usd_per_mtok ?
+      ` (단가 ${usd(then.price_in_usd_per_mtok)}/${usd(then.price_out_usd_per_mtok)} 기준)` : "";
     return fact(label, a?.judge_overall == null ? "측정값 없음" :
-      `${a.judge_overall.toFixed(3)} / 5 <span class="ci-note">세그먼트당 ${usd(a.cost_per_segment_usd ?? 0)} · 번역 실패 ${fmtQualityCount(a.translation_failures)}건</span>`);
+      `${a.judge_overall.toFixed(3)} / 5 <span class="ci-note">세그먼트당 ${usd(a.cost_per_segment_usd ?? 0)}${priceNote} · 번역 실패 ${fmtQualityCount(a.translation_failures)}건</span>`);
   };
   return `
     <section class="model-card" aria-label="${escapeHtml(model.name)} 모델카드">

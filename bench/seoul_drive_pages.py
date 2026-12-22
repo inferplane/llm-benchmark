@@ -8,8 +8,11 @@ Supplement generations (``bench.seoul_drive_extra``, ``<gen>-<suffix>``) are
 merged into the parent's pages after asserting that everything but the roster
 is equal; always publish the parent generation.
 
-    uv run python3 -m bench.seoul_drive_pages publish --generation seoul-drive-20261215
+Publish the agent edition first: the single-request hub's same-time table also
+shows its models, read from the published ``agent/results.json``.
+
     uv run python3 -m bench.seoul_drive_pages publish --generation seoul-drive-agent-20261215   # → agent/
+    uv run python3 -m bench.seoul_drive_pages publish --generation seoul-drive-20261215
     uv run python3 -m bench.seoul_drive_pages selfcheck
 """
 import argparse
@@ -23,7 +26,7 @@ from bench import seoul_drive_extra as extra
 
 ROOT = Path(__file__).resolve().parent.parent
 OUT = ROOT / "docs" / "models" / "seoul-drive"
-CSS_VERSION = "20261215"
+CSS_VERSION = "20261222"
 COMPANY = {"gpt-6.3-astra": "OpenAI", "claude-fable-5.2": "Anthropic", "kimi-k3.1": "Moonshot AI",
            "claude-opus-5.6": "Anthropic", "claude-sonnet-5.6": "Anthropic"}
 CSS = """
@@ -42,6 +45,8 @@ CSS = """
 .sd-strip th,.sd-strip td{padding:6px;text-align:left;vertical-align:top;font-size:1.2rem}
 .sd-strip img{width:100%;height:auto;aspect-ratio:16/9;min-width:140px;border-radius:6px;display:block}
 .sd-strip th[scope=row]{white-space:nowrap}
+.sd-strip .sd-group{padding:18px 6px 8px;border-bottom:1px solid rgba(0,0,0,.25)}
+.sd-strip .sd-none{word-break:keep-all;background:rgba(0,0,0,.05);border-radius:6px;padding:12px}
 .sd-note{font-size:1.2rem;line-height:1.7;word-break:keep-all}
 .sd-quote{white-space:pre-wrap;font-family:inherit;margin:0}
 .sd-live iframe{width:100%;aspect-ratio:16/9;border:0;border-radius:12px;background:#000;display:block}
@@ -176,20 +181,42 @@ def card(row, generation):
             + f'</ul><p class="sd-links">{"".join(links)}</p></div></article>')
 
 
-def strip(rows, contract, out=None):
-    out = out or OUT
-    rec = contract["identity"]["recording"]
-    times = [rec["seconds"] * k // rec["chunks"] for k in range(rec["chunks"])]
-    head_cells = "".join(f"<th>{t // 60}:{t % 60:02d}</th>" for t in times)
+def strip_rows(rows, times, prefix=""):
+    """One table row per model: its frames, or why it has no video. Never skip a model."""
     body = ""
     for row in rows:
-        if not row["recording"]:
-            continue
-        cells = "".join(f'<td><img src="{esc(row["name"])}/frame-{k:02d}.jpg" alt="{esc(row["name"])} {t}초 장면" width="1280" height="720" loading="lazy"></td>'
-                        if (out / row["name"] / f"frame-{k:02d}.jpg").exists() else "<td>—</td>" for k, t in enumerate(times))
-        body += f'<tr><th scope="row">{esc(row["name"])}</th>{cells}</tr>'
-    return (f'<section class="sd-strip" aria-label="같은 시각의 장면 비교"><h2>같은 시각, 다른 서울</h2><p class="sd-note">각 칸은 해당 구간의 첫 프레임입니다. 검은 칸은 페이드인 같은 연출일 수 있으니 영상과 함께 보세요.</p>'
-            f'<table><thead><tr><th>모델</th>{head_cells}</tr></thead><tbody>{body}</tbody></table></section>')
+        name = row["name"]
+        if row["ok"]:
+            cells = "".join(f'<td><img src="{prefix}{esc(name)}/frame-{k:02d}.jpg" alt="{esc(name)} {t}초 장면" width="1280" height="720" loading="lazy"></td>'
+                            for k, t in enumerate(times))
+        else:
+            cells = f'<td class="sd-none" colspan="{len(times)}"><strong>영상 없음</strong> · {esc(row["outcome"])}</td>'
+        body += f'<tr><th scope="row">{esc(name)}</th>{cells}</tr>'
+    return body
+
+
+def strip(rows, contract, agent_rows=None):
+    """The same-time table. The single-request hub also passes the agent edition's rows as a second group."""
+    rec = contract["identity"]["recording"]
+    times = [rec["seconds"] * k // rec["chunks"] for k in range(rec["chunks"])]
+    head_cells = "".join(f'<th scope="col">{t // 60}:{t % 60:02d}</th>' for t in times)
+    group = lambda title, body: f'<tbody><tr><th class="sd-group" scope="rowgroup" colspan="{len(times) + 1}">{title}</th></tr>{body}</tbody>'
+    note = "각 칸은 해당 구간의 첫 프레임입니다. 검은 칸은 페이드인 같은 연출일 수 있으니 영상과 함께 보세요."
+    if agent_rows:
+        note += " 한 번의 요청과 에이전트 버전은 작업 조건이 다르니 같은 묶음 안에서 비교하세요."
+        body = (group(f"한 번의 요청 · {len(rows)}개 모델 중 {sum(r['ok'] for r in rows)}개 영상", strip_rows(rows, times))
+                + group(f'<a href="agent/">에이전트 최대 60분 ↗</a> · {len(agent_rows)}개 모델 중 {sum(r["ok"] for r in agent_rows)}개 영상',
+                        strip_rows(agent_rows, times, "agent/")))
+    else:
+        body = f"<tbody>{strip_rows(rows, times)}</tbody>"
+    return (f'<section class="sd-strip" aria-label="같은 시각의 장면 비교"><h2>같은 시각, 다른 서울</h2><p class="sd-note">{note}</p>'
+            f'<table><thead><tr><th scope="col">모델</th>{head_cells}</tr></thead>{body}</table></section>')
+
+
+def published_agent_rows():
+    """The published agent edition's models, for the single-request hub's table."""
+    path = AGENT_OUT / "results.json"
+    return sd.read(path)["models"] if path.exists() else None
 
 
 def hub(contract, rows, generation):
@@ -227,7 +254,7 @@ def hub(contract, rows, generation):
             + '<a href="prompt.txt">공통 프롬프트 ↗</a> · <a href="results.json">전체 기록 JSON ↗</a>'
             + (' · <strong><a href="agent/">에이전트 60분 버전 ↗</a></strong>' if (AGENT_OUT / "index.html").exists() else "") + '</div>'
             + f"<div>모델 {len(rows)}개 중 {done}개 녹화 완료 · 생성 비용 합계 {money(total_cost)} · 실행 ID {run_ids(generation)}</div></section>"
-            + method + f'<section class="sd-grid">{cards}</section>' + strip(rows, contract) + "</main></body></html>")
+            + method + f'<section class="sd-grid">{cards}</section>' + strip(rows, contract, published_agent_rows()) + "</main></body></html>")
 
 
 def model_page(row, generation):
@@ -420,7 +447,7 @@ def agent_hub(contract, rows, generation):
             + (f"{len(rows)}개 모델 모두 그 전에 끝났습니다. " if not late else f"{'·'.join(late)}은 시간이 다 된 시점의 파일을 썼습니다. ")
             + f'{prompts} · <a href="results.json">전체 기록 JSON ↗</a></div>'
             + f"<div>모델 {len(rows)}개 중 {done}개 녹화 완료 · 비용 합계 {money(total)} · 실행 ID {run_ids(generation)}</div></section>"
-            + agent_method(ident, rows) + f'<section class="sd-grid">{cards}</section>' + strip(rows, contract, AGENT_OUT) + "</main></body></html>")
+            + agent_method(ident, rows) + f'<section class="sd-grid">{cards}</section>' + strip(rows, contract) + "</main></body></html>")
 
 
 def agent_model_page(row, ident):
@@ -539,6 +566,13 @@ def selfcheck():
             published = sd.read(results)
             assert [g["generation"] for g in published["supplements"]] == supplements_of(published["generation"]), f"{results}: supplement missing"
             assert all(f'id="{m["name"]}"' in text for m in published["models"]), f"{results}: a model has no card"
+            table = text[text.index('class="sd-strip"'):]
+            groups = [("", published["models"])] + ([("agent/", published_agent_rows() or [])] if results.parent == OUT else [])
+            for prefix, models in groups:
+                for m in models:
+                    frames = table.count(f'src="{prefix}{m["name"]}/frame-')
+                    assert frames == (published["frozen_identity"]["recording"]["chunks"] if m["ok"] else 0), f"{results}: {prefix}{m['name']} has {frames} frames in the table"
+            assert table.count('<th scope="row">') == sum(len(m) for _, m in groups), f"{results}: the table skips a model"
     leaks = [str(f) for f in OUT.rglob("*") if f.suffix in (".html", ".json", ".txt")
              and ACCOUNT_ID.search(f.read_text(encoding="utf-8", errors="ignore"))]
     assert not leaks, f"12-digit account-ID-like numbers in published files: {leaks}"

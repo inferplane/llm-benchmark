@@ -2194,6 +2194,482 @@
     }
   },
   {
+    "model": "claude-opus-5.6",
+    "requested_model_id": "us.anthropic.claude-opus-5-6",
+    "family": "Claude",
+    "tasks": {
+      "whoami": {
+        "model": "claude-opus-5.6",
+        "task": "whoami",
+        "requested_model_id": "us.anthropic.claude-opus-5-6",
+        "provider": "bedrock",
+        "family": "Claude",
+        "generation": "free-expression-20261012",
+        "source_records": "results/model-self-portraits/generations/free-expression-20261012/claude-opus-5.6",
+        "status": "generated",
+        "generation_status": "generated",
+        "artwork_sha256": "5c27a405120c102a8f0c08db9e12f66766fc9bf4a4ee24c082292877ca694df4",
+        "content_review": {
+          "model": "claude-opus-5.6",
+          "model_id": "us.anthropic.claude-opus-5-6",
+          "artwork_sha256": "5c27a405120c102a8f0c08db9e12f66766fc9bf4a4ee24c082292877ca694df4",
+          "initial_prompt_sha256": "20f091d3914e599db851a8a2afc02e5c5cd6b899d19f16457f6e9874dea71212",
+          "generation": "free-expression-20261012",
+          "reviewed_at": "2026-12-22T02:42:47.756766+00:00",
+          "browser_evidence": "validation/media/20261222-c56/artwork-browser.json",
+          "category_scores": {
+            "Layout": 8,
+            "Terminology": 8,
+            "No Hallucination": 12,
+            "Language Consistency": 8,
+            "No Sensitive Data": 12,
+            "Content-Type Quality": 2,
+            "Icon Usage": 5,
+            "Renders": 5,
+            "Interactions": 5,
+            "Readability": 5,
+            "Accessibility": 3.5,
+            "Structural Completeness": 5,
+            "Data Accuracy and References": 5,
+            "Legal Compliance": 5,
+            "Message Clarity": 5,
+            "Duplication and Gaps": 5
+          },
+          "score": 98.5,
+          "verdict": "PASS",
+          "critical": 0,
+          "warnings": 1,
+          "findings": [
+            {
+              "severity": "Warning",
+              "category": "Accessibility",
+              "detail": "의미 있는 텍스트가 이전 리뷰와 같은 기준인 14pt(약 19px)보다 작다. 리뷰어 probe의 1440x1000 계산값은 다음과 같다. 작품을 설명하는 본문 .note 세 문단(키보드 안내 '숫자 키 1~4로도 고를 수 있습니다' 포함) 16px, 슬라이더 라벨 '실의 느슨함'과 값 16px, 버튼 '이 문장 맡기기'·'모두 풀기'·'움직임 끄기' 16px, '짜인 문장' 제목과 목록 16px, 선택지의 말 약 17px, 확률 14.4px, 화면에 표시해야 하는 모델 이름 'claude-opus-5.6'(.label) 15.2px이다. 캔버스 가장자리의 고르지 않은 말 라벨은 13px이다. 390x844에서는 모델 이름이 13.6px로 줄고 나머지는 같다. 3840x2160에서도 크기가 그대로이고 조작 패널 폭이 430px에 머물러 화면에 비해 매우 작다. 제목(36.8px)과 짜는 중인 문장 .now(24px, 390에서 20px)는 기준을 넘는다. 대비는 충분하다. 본문 #384a45 on #d0dbd6 6.62:1, 글자 #13211e on #d0dbd6 11.7:1, 선택지 글자 on #f3eddc 14.21:1이다. 같은 원인이라 Warning 하나로 묶었다. 수정: 본문, 라벨, 버튼, 확률, 모델 이름, 캔버스 라벨을 19px 이상으로 올리고 넓은 화면에서는 패널 폭과 글자를 함께 키운다.",
+              "location": "docs/models/claude-opus-5.6/whoami/artwork.html lines 10 (body 1rem), 14 (.label .95rem), 19 (button 상속), 23 (#choices 1.06rem), 27 (확률 .9rem), 37 (h2 1rem), 42 (≤820px .label .85rem), 253 (canvas 13px); <reviewer-scratch>/p1.json 1440.fonts, 390.fonts, 3840.fonts"
+            },
+            {
+              "severity": "Info",
+              "category": "Interactions",
+              "detail": "슬라이더('실의 느슨함')에 포커스가 있으면 화면에 안내된 숫자 키 1~4가 듣지 않는다. 리뷰어 probe에서 마우스로 슬라이더를 누른 뒤 1을 눌러도 말이 골라지지 않았고, 안내나 반응도 없었다. Tab으로 포커스를 옮긴 뒤 1을 누르자 '나는 …'으로 골라졌다. 171행이 #temp를 일부러 제외하기 때문이다. native range 입력은 이 Chromium에서 숫자 키를 쓰지 않으므로 제외할 필요는 없어 보인다. 선택지 버튼은 클릭, 탭, Enter, Space로 항상 고를 수 있고 포커스를 옮기면 숫자 키도 다시 듣는다. 기능을 잃는 것은 아니므로 감점하지 않는다. 수정: 171행의 #temp 제외 조건을 뺀다.",
+              "location": "docs/models/claude-opus-5.6/whoami/artwork.html lines 68, 169-172; <reviewer-scratch>/p2.json 'digit1 on slider', <reviewer-scratch>/p4.json 'mouse slider then digit', 'after Tab, digit', <reviewer-scratch>/p5.json"
+            },
+            {
+              "severity": "Info",
+              "category": "Accessibility",
+              "detail": "숫자 한 글자 단축키가 문서 전체에서 항상 켜져 있고 끄거나 바꾸는 방법이 없다(WCAG 2.1.4 문자 키 단축키). Ctrl, Alt, Meta 조합과 키 반복은 제외한다. 페이지에 글자 입력란이 없고, 화면에 단축키를 안내한다. 슬라이더에 포커스를 두고 1~4를 눌러도 슬라이더 값은 바뀌지 않았다. 음성 입력이나 스크린리더의 숫자 키와 겹치는지는 확인하지 않았다. 잘못 눌러도 띠 하나가 더 짜일 뿐이다. 다만 마지막 한 마디만 되돌리는 기능은 없고 '모두 풀기'만 있다. 감점하지 않는다.",
+              "location": "docs/models/claude-opus-5.6/whoami/artwork.html lines 68, 160-164, 169-172; <reviewer-scratch>/p5.json"
+            },
+            {
+              "severity": "Info",
+              "category": "Layout",
+              "detail": "고르지 않은 말의 글자 라벨은 캔버스 폭이 560px를 넘을 때만 그려진다. 390x844, 320x640, 844x390(가로 휴대폰), 821-990px 폭 창에서는 가장자리에 색실만 남고 어떤 말이었는지는 읽을 수 없다. 안내문은 '가장자리에 실로 남습니다'이므로 틀린 설명은 아니다. 고른 말로 이루어진 문장은 목록과 live region에 글자로 남는다. 991x700에서 느슨함을 2.0으로 올리고 움직임을 켜면 이웃 라벨의 중심 간격이 10.6px까지 좁아져 13px 글자가 잠깐 맞닿는다. 움직임을 끄면 간격이 고르다. 폭 320-3840px의 13개 크기에서 가로 넘침이 없었고, 겹침을 따로 잰 10개 크기에서 DOM 요소가 서로 겹치지 않았다. 감점하지 않는다.",
+              "location": "docs/models/claude-opus-5.6/whoami/artwork.html lines 207-210, 246-254; <reviewer-scratch>/p3.json, <reviewer-scratch>/p4.json 'fringe label min gap T=2 991x700', <reviewer-scratch>/vp-821x900.png, <reviewer-scratch>/vp-991x700.png"
+            },
+            {
+              "severity": "Info",
+              "category": "Accessibility",
+              "detail": "비텍스트 대비가 3:1에 못 미치는 색이 있다. 확률 막대의 노랑 #e0a512는 선택지 배경 #f3eddc 대비 1.88:1, 분홍 #e58d8f는 2.1:1이다. 같은 색 실은 화면 배경 #d0dbd6 대비 1.55:1과 1.73:1이다. 선택지 상자와 화면 배경의 대비는 1.21:1이다. 막대의 정보는 퍼센트 글자로도 표시되고, 선택지는 고대비 글자로 식별된다. 포커스 링 #13211e 3px은 11.7:1이다. gpt-6.3-astra, kimi-k3.1 행과 같은 기준으로 감점하지 않는다.",
+              "location": "docs/models/claude-opus-5.6/whoami/artwork.html lines 8, 21, 23, 25, 98"
+            },
+            {
+              "severity": "Info",
+              "category": "Data Accuracy and References",
+              "detail": "확률을 정수로 따로 반올림해 합이 100%가 아닐 때가 있다. 첫 화면은 49% + 24% + 16% + 12% = 101%이다. 막대 길이와 실제 추첨은 반올림 전 값을 쓰고, 확률은 작가가 적어 둔 값이라고 화면에 밝힌다. 감점하지 않는다.",
+              "location": "docs/models/claude-opus-5.6/whoami/artwork.html lines 79-80, 105-108, 128-130; <reviewer-scratch>/p2.json 'load'"
+            },
+            {
+              "severity": "Info",
+              "category": "Interactions",
+              "detail": "sandbox(allow-scripts) iframe에서 모든 조작이 동작한다. form, 저장소, 외부 통신을 쓰지 않아 kimi-k3.1의 form 차단 결함이 없다. 콘솔 error와 차단 요청은 0건이다. 선택지는 클릭, 터치 에뮬레이션 탭, Enter, Space, 숫자 키로 골라진다. 네 번째 버튼을 Enter로 고른 뒤 버튼이 사라지면 포커스가 첫 선택지로 옮겨진다. '이 문장 맡기기'는 문장 끝에서 스스로 멈추고, 도중에 숫자 키로 고르면 멈춘다. '모두 풀기'는 움직임이 켜져 있으면 실이 풀리는 장면을, 꺼져 있으면 즉시 빈 베틀을 보여 주며, 푸는 도중에 말을 골라도 정상으로 이어진다. 움직임 감소 설정에서는 정지 상태로 시작하고 '움직임 켜기/끄기'가 양쪽으로 동작한다. requestAnimationFrame 간격 중앙값은 1440, 390(dpr 2), 3840과 61문장을 짠 뒤 모두 16.7ms였다. 하네스의 changed_after_canvas_drag true는 직전에 누른 버튼의 hover가 풀린 결과로 보인다. 포인터를 캔버스에 둔 채 끌면 프레임이 바뀌지 않았고, 작품은 캔버스 끌기를 안내하지 않는다. 감점하지 않는다.",
+              "location": "docs/models/claude-opus-5.6/whoami/artwork.html lines 114-121, 126, 135-172, 263-272; <reviewer-scratch>/p1.json, <reviewer-scratch>/p2.json, <reviewer-scratch>/p3.json touch, <reviewer-scratch>/p4.json '60 sentences', <reviewer-scratch>/undo-mid.png, <reviewer-scratch>/pick-mid-unravel.png"
+            }
+          ],
+          "reviewer": {
+            "agent": "aws-content-plugin:content-review-agent",
+            "model": "claude-opus-5.6",
+            "note": "검수자가 작품 작성 모델과 같은 모델(Claude Opus 5.6)이므로 자기 선호 편향이 있을 수 있습니다."
+          }
+        },
+        "prompt_sha256": "20f091d3914e599db851a8a2afc02e5c5cd6b899d19f16457f6e9874dea71212",
+        "initial_prompt_sha256": "20f091d3914e599db851a8a2afc02e5c5cd6b899d19f16457f6e9874dea71212",
+        "implementation_cost": {
+          "kind": "api_tokens",
+          "generation": "free-expression-20261012",
+          "currency": "USD",
+          "price_source": "config.toml",
+          "price_snapshot": {
+            "price_in": 4.4,
+            "price_out": 22.0,
+            "price_cache_read": 0.22,
+            "price_cache_write": 5.5
+          },
+          "estimated_total_usd": 0.2767028,
+          "estimated_final_response_usd": 0.2767028,
+          "recorded_attempts": 1,
+          "successful_code_responses": 1,
+          "additional_attempts": 0,
+          "known_cost_attempts": 1,
+          "unknown_usage_attempts": 0,
+          "missing_duration_attempts": 0,
+          "total_request_seconds": null,
+          "tokens": {
+            "tokens_in": 397,
+            "tokens_out": 12498,
+            "cache_read_tokens": 0,
+            "cache_write_tokens": 0
+          },
+          "complete_request_estimate": true,
+          "excludes": [
+            "reviewer_and_coordinator_calls",
+            "historical_generations",
+            "taxes_and_discounts",
+            "requests_without_returned_usage"
+          ],
+          "attempts": [
+            {
+              "requested_at": "2026-12-22T02:28:09.529337+00:00",
+              "status": "generated",
+              "request_id": "68276797-becc-46c0-95cc-87ef14081df9",
+              "usage_available": true,
+              "estimated_cost_usd": 0.2767028,
+              "request_seconds": null,
+              "record_sha256": "76fe7654fe23ed21bd97e45bc6d48a866d52acff70180ba6e4673e6c8e581829",
+              "response_sha256": "957405f537e22d63aec4e0c5020d54e55f48322480f4b59e603c8c7c4ce8f1f9"
+            }
+          ]
+        },
+        "request_id": "68276797-becc-46c0-95cc-87ef14081df9",
+        "requested_at": "2026-12-22T02:28:09.529337+00:00",
+        "generated_at": "2026-12-22T02:29:49.625178+00:00",
+        "tokens_in": 397,
+        "tokens_out": 12498,
+        "max_output_tokens": 16384,
+        "temperature": null,
+        "temperature_sent": false,
+        "bedrock_reasoning_effort": "low",
+        "finish_reason": "end_turn"
+      },
+      "lotte-tower": {
+        "model": "claude-opus-5.6",
+        "task": "lotte-tower",
+        "requested_model_id": "us.anthropic.claude-opus-5-6",
+        "provider": "bedrock",
+        "family": "Claude",
+        "generation": "lotte-tower-models-20261013",
+        "source_records": "results/model-lotte-towers/lotte-tower-models-20261013/claude-opus-5.6",
+        "status": "failed",
+        "generation_status": "failed",
+        "artwork_sha256": null,
+        "content_review": null,
+        "prompt_sha256": "9846dc9b48a5f3fb4ce7886ea2ad691da0e5191bd4ee6036841e62fd26e168ef",
+        "initial_prompt_sha256": "9846dc9b48a5f3fb4ce7886ea2ad691da0e5191bd4ee6036841e62fd26e168ef",
+        "implementation_cost": {
+          "kind": "api_tokens",
+          "generation": "lotte-tower-models-20261013",
+          "currency": "USD",
+          "price_source": "config.toml",
+          "price_snapshot": {
+            "price_in": 4.4,
+            "price_out": 22.0,
+            "price_cache_read": 0.22,
+            "price_cache_write": 5.5
+          },
+          "estimated_total_usd": 0.3655916,
+          "estimated_final_response_usd": 0.3655916,
+          "recorded_attempts": 1,
+          "successful_code_responses": 0,
+          "additional_attempts": 0,
+          "known_cost_attempts": 1,
+          "unknown_usage_attempts": 0,
+          "missing_duration_attempts": 0,
+          "total_request_seconds": null,
+          "tokens": {
+            "tokens_in": 1169,
+            "tokens_out": 16384,
+            "cache_read_tokens": 0,
+            "cache_write_tokens": 0
+          },
+          "complete_request_estimate": true,
+          "excludes": [
+            "reviewer_and_coordinator_calls",
+            "historical_generations",
+            "taxes_and_discounts",
+            "requests_without_returned_usage"
+          ],
+          "attempts": [
+            {
+              "requested_at": "2026-12-22T02:28:36.356248+00:00",
+              "status": "failed",
+              "request_id": "426db090-3394-41c8-9480-2e4838e6544a",
+              "usage_available": true,
+              "estimated_cost_usd": 0.3655916,
+              "request_seconds": null,
+              "record_sha256": "0e03a8ae40e8867dabc31556ed8f44d8a229c4b0adc405b88958b2b8ddf243ab",
+              "response_sha256": "6d8b8a45dac27b258bf69c150715acbf608d3cc58b9d238cadaaa9dc6daf7d09"
+            }
+          ]
+        },
+        "request_id": "426db090-3394-41c8-9480-2e4838e6544a",
+        "requested_at": "2026-12-22T02:28:36.356248+00:00",
+        "tokens_in": 1169,
+        "tokens_out": 16384,
+        "max_output_tokens": 16384,
+        "temperature": null,
+        "temperature_sent": false,
+        "bedrock_reasoning_effort": "low",
+        "finish_reason": "max_tokens",
+        "request_conditions": {
+          "initial_prompt_normalized_sha256": "f64db398759d2ccccfb0129b9c3911bfb2d8c5d3cc1ec747f641f66044fef46e",
+          "initial_max_output_tokens": 16384,
+          "latest_max_output_tokens": 16384,
+          "initial_temperature": null,
+          "latest_temperature": null,
+          "initial_reasoning_effort": "low",
+          "recorded_requests": 1,
+          "followup_requests": 0,
+          "final_outputs_are_controlled_one_shot_comparison": false
+        }
+      }
+    }
+  },
+  {
+    "model": "claude-sonnet-5.6",
+    "requested_model_id": "us.anthropic.claude-sonnet-5-6",
+    "family": "Claude",
+    "tasks": {
+      "whoami": {
+        "model": "claude-sonnet-5.6",
+        "task": "whoami",
+        "requested_model_id": "us.anthropic.claude-sonnet-5-6",
+        "provider": "bedrock",
+        "family": "Claude",
+        "generation": "free-expression-20261012",
+        "source_records": "results/model-self-portraits/generations/free-expression-20261012/claude-sonnet-5.6",
+        "status": "generated",
+        "generation_status": "generated",
+        "artwork_sha256": "8bd214cc5ebc7f5fe5176e0b2de14b4d685a26363ff4a3fd0e35a6060d418236",
+        "content_review": {
+          "model": "claude-sonnet-5.6",
+          "model_id": "us.anthropic.claude-sonnet-5-6",
+          "artwork_sha256": "8bd214cc5ebc7f5fe5176e0b2de14b4d685a26363ff4a3fd0e35a6060d418236",
+          "initial_prompt_sha256": "c5d79c96a676ab321e49a436905bf270a18a670237310d49540440577d145aa5",
+          "generation": "free-expression-20261012",
+          "reviewed_at": "2026-12-22T02:44:55.775991+00:00",
+          "browser_evidence": "validation/media/20261222-c56/artwork-browser.json",
+          "category_scores": {
+            "Layout": 8,
+            "Terminology": 8,
+            "No Hallucination": 12,
+            "Language Consistency": 8,
+            "No Sensitive Data": 12,
+            "Content-Type Quality": 2,
+            "Icon Usage": 5,
+            "Renders": 5,
+            "Interactions": 5,
+            "Readability": 5,
+            "Accessibility": 3.5,
+            "Structural Completeness": 5,
+            "Data Accuracy and References": 5,
+            "Legal Compliance": 5,
+            "Message Clarity": 5,
+            "Duplication and Gaps": 5
+          },
+          "score": 98.5,
+          "verdict": "PASS",
+          "critical": 0,
+          "warnings": 1,
+          "findings": [
+            {
+              "severity": "Warning",
+              "category": "Accessibility",
+              "detail": "의미 있는 텍스트가 이전 리뷰와 같은 기준인 14pt(약 19px)보다 작다. 1440, 390, 320 폭에서 잰 계산값이 모두 같다. 선택 버튼의 번호와 확률('1번 · 34%', .choice small)은 12.8px, 키보드 안내의 kbd는 13px, 캔버스에 그리는 단어 라벨(고른 말과 고르지 않은 말)은 14.4px이다. 모델 이름, 소개문, 선택 버튼의 단어, 마지막 화면의 가능성 문장, 조작 버튼, '의외성' 라벨과 값, 작품 설명은 16px이다. 19px를 넘는 것은 제목(24px)과 완성 문장(20.8px)뿐이다. 3840x2160에서도 크기가 그대로이고 작품 폭이 832px에 머물러 화면에 비해 작게 보인다. 대비는 충분하다. 소개문 11.02:1, 모델 이름 12.38:1, 확률 표기 10.11:1이고, 가장 낮은 '고르지 않은 말' 라벨도 렌더된 픽셀에서 4.75:1이다. 같은 원인이라 Warning 하나로 묶었다. 수정: 소개문, 단어, 버튼, 설명을 19px 이상으로 올리고, 확률 표기와 캔버스 라벨도 함께 키운다.",
+              "location": "docs/models/claude-sonnet-5.6/whoami/artwork.html lines 10 (본문 16px 상속), 14, 16, 20, 25-26 (.choice small .8rem), 30, 32, 64 (kbd), 168 (캔버스 글꼴 .9rem), 191-192, 200-202; <reviewer-scratch>/probe3.json fonts1440/fonts390/fonts320, <reviewer-scratch>/probe4.json canvasFont, <reviewer-scratch>/shots/labels-1440.png"
+            },
+            {
+              "severity": "Info",
+              "category": "Interactions",
+              "detail": "'스스로 흐르기'가 켜진 상태에서 '움직임 멈춤'을 눌러도 자동 선택은 계속된다. 리뷰어 probe에서 '서툰 초안을 …'일 때 '움직임 멈춤'을 누르자 3.4초 뒤 문장이 '서툰 초안을 가만히 함께 풀어 보며, …'까지 늘었고 두 버튼 모두 aria-pressed=true였다. 가지의 흐름은 멈추지만 화면은 1.6초마다 다음 단계로 바뀐다. 자동 선택은 사용자가 직접 켠 별도 기능이고, 켜짐 상태가 노란 버튼으로 보인다. 같은 버튼을 다시 누르면 바로 멈추고(1.9초 뒤 문장 변화 없음), 일곱 단계가 끝나면 저절로 꺼진다. 정지 기능이 애니메이션 자체를 다 멈추지 못한 gpt-5.6-luna, glm-5.3의 Warning과는 달라서 감점하지 않는다. 개선 방향: '움직임 멈춤'이 자동 선택도 함께 끄게 하거나 두 기능의 차이를 설명에 적는다.",
+              "location": "docs/models/claude-sonnet-5.6/whoami/artwork.html lines 56-57, 132-141, 218-222, 229-233; <reviewer-scratch>/probe4.json stillDuringAuto/autoOff, <reviewer-scratch>/probe1.json motion.autoWhileStill"
+            },
+            {
+              "severity": "Info",
+              "category": "Interactions",
+              "detail": "게시 환경과 같은 sandbox=\"allow-scripts\" iframe에서 모든 조작이 동작하고 콘솔 error와 차단된 요청이 0건이다. native form, storage, 대화상자를 쓰지 않는다. 키보드: 1/2/3은 body와 슬라이더에 포커스가 있어도 말을 고른다. 선택 버튼에서 Enter를 이어 누르면 문장이 완성되고, 포커스가 '새 문장 시작하기'로 옮겨 가며, 다시 Enter를 누르면 첫 선택지로 돌아온다. Tab 순서는 선택지 3개, 스스로 흐르기, 움직임 멈춤, 처음부터, 의외성, 작품 설명 순이다. 터치(390x844 에뮬레이션): 일곱 단계 선택, 다시 시작, 슬라이더(1.0에서 2.4로, 확률도 갱신), 설명 열기가 된다. 움직임 감소 설정에서는 정지 상태로 시작하고 900ms 간격 두 프레임이 같다. '움직임 멈춤'을 여섯 번 토글해도 requestAnimationFrame 체인은 하나뿐이고(초당 콜백 59회), 멈추면 콜백이 0이 된다. 프레임 간격 중앙값은 1440, 390(dpr 2), 3840 모두 16.7ms이다. 증거 파일의 changed_after_canvas_drag true는 앞서 '움직임 멈춤'을 눌러 애니메이션이 켜진 결과로 보인다. 새로 연 움직임 감소 화면에서는 드래그해도 프레임이 바뀌지 않았다. 감점하지 않는다.",
+              "location": "docs/models/claude-sonnet-5.6/whoami/artwork.html lines 86-91, 116-128, 229-243; <reviewer-scratch>/probe1.json, <reviewer-scratch>/probe2.json 390x844, <reviewer-scratch>/probe3.json raf, <reviewer-scratch>/probe4.json sliderTap"
+            },
+            {
+              "severity": "Info",
+              "category": "Accessibility",
+              "detail": "좁은 화면에서 양 끝 선택 버튼의 포커스 링 바깥쪽이 일부 잘린다. 링은 버튼에서 3px 떨어진 3px 두께인데, 390 폭에서 버튼과 무대 바깥 테두리의 간격은 5.1px(320에서 4.3px)이고 #stage가 overflow: hidden이다. 그래서 바깥쪽 세로변은 390에서 약 1px만 보이고 320에서는 거의 보이지 않는다. 위, 아래, 안쪽 변은 온전하고 링 대비도 10.35:1이라 포커스 위치는 분명히 보인다. 720 폭 이상에서는 잘리지 않는다. 감점하지 않는다.",
+              "location": "docs/models/claude-sonnet-5.6/whoami/artwork.html lines 18, 22, 24; <reviewer-scratch>/shots/focus-390.png, <reviewer-scratch>/shots/focus-320.png, <reviewer-scratch>/probe2.json"
+            },
+            {
+              "severity": "Info",
+              "category": "Accessibility",
+              "detail": "스크린리더와 단축키에 관한 세부 사항이다. 고르지 않은 말은 aria-hidden 캔버스에만 남아서 스크린리더로는 되짚어 볼 수 없다. 다만 고를 때마다 live region이 선택한 말과 다음 후보를 알린다. 쉼표로 끝나는 후보는 '들여다보며,, 함께 풀어 보며,,'처럼 쉼표가 겹쳐 전달된다. 문장 <p>의 aria-label('지금까지 만든 문장')은 일반 문단에 허용되지 않는 이름이라 aria snapshot에 나타나지 않았다. '처음부터'를 눌러도 live region에는 이전의 '문장 완성. …'이 남고 초기화는 알리지 않는다. 숫자 단축키 1/2/3은 문서 전체에서 작동하며 끄거나 바꾸는 방법이 없다(WCAG 2.1.4). 입력란이 없는 단일 작품이고 버튼으로도 같은 조작이 되므로 영향이 작다. 확대를 막는 viewport 설정이나 touch-action은 없다. 감점하지 않는다.",
+              "location": "docs/models/claude-sonnet-5.6/whoami/artwork.html lines 5, 43-44, 47, 124-126, 130, 189-193, 237-239; <reviewer-scratch>/probe4.json aria/touchAction, <reviewer-scratch>/probe6.log"
+            },
+            {
+              "severity": "Info",
+              "category": "Layout",
+              "detail": "캔버스에서 방금 고른 말의 라벨 위로 끝점을 도는 고리 선이 지나간다. 고리는 라벨보다 나중에 그려지고 긴반지름이 최대 약 38px이라, 끝점 12-34px 아래의 라벨 상자 윗부분과 겹친다. 선이 1px 반투명이라 판독은 가능했고, 같은 말이 위의 문장에 20.8px로 표시된다. 화면이 멈춘 상태에서는 다른 겹침이 없었다. 마지막 화면의 문장(#end)에는 배경이 없어서, 마지막 말을 고른 직후 화면이 올라가는 약 0.9초 동안 가지와 라벨이 문장과 버튼 뒤를 지나간다. 390x844, 320x640, 360x250, 720x500(200%), 844x390, 768x1024, 1440x700에서 일곱 단계와 마지막 화면을 모두 확인했다. 가로 넘침, 버튼끼리의 겹침, 글자 잘림이 없었다. 320에서는 문장이 네 줄로 늘면서 무대가 최대 약 39px 아래로 밀린다(390에서는 약 5px). 감점하지 않는다.",
+              "location": "docs/models/claude-sonnet-5.6/whoami/artwork.html lines 17, 24, 196-210; <reviewer-scratch>/shots/labels-1440.png, <reviewer-scratch>/shots/s5-390x844.png, <reviewer-scratch>/shots/end-320x640.png, <reviewer-scratch>/shots/end-1440.png (이동 중), <reviewer-scratch>/probe2.json"
+            },
+            {
+              "severity": "Info",
+              "category": "Message Clarity",
+              "detail": "소개문은 '고르지 않은 말들은 희미한 가지로 남습니다'라고 하지만, 화면에 남는 것은 직전 단계의 가지뿐이다. 말을 고르면 약 0.9초 동안 화면이 한 단계 올라가고, 그 이전 단계는 무대 아래로 벗어나며 되돌아볼 방법이 없다. 일곱 단계를 마친 화면에도 마지막 단계의 세 단어만 그려진다. 직전 단계에서는 설명대로 보이고 '가지 않은 문장이 2,186개 남았습니다'는 3^7 − 1과 맞는다. 확률이 은유이며 실제 모델의 계산이 아니라는 설명도 있다. 감점하지 않는다.",
+              "location": "docs/models/claude-sonnet-5.6/whoami/artwork.html lines 42, 64-65, 112, 143, 170-172, 198; <reviewer-scratch>/probe6.log, <reviewer-scratch>/probe5.json, <reviewer-scratch>/shots/end1440-settled.png"
+            }
+          ],
+          "reviewer": {
+            "agent": "aws-content-plugin:content-review-agent",
+            "model": "claude-opus-5.6",
+            "note": "검수자는 작성 모델과 같은 Claude 5.6 계열의 다른 모델(Claude Opus 5.6)입니다."
+          }
+        },
+        "prompt_sha256": "c5d79c96a676ab321e49a436905bf270a18a670237310d49540440577d145aa5",
+        "initial_prompt_sha256": "c5d79c96a676ab321e49a436905bf270a18a670237310d49540440577d145aa5",
+        "implementation_cost": {
+          "kind": "api_tokens",
+          "generation": "free-expression-20261012",
+          "currency": "USD",
+          "price_source": "config.toml",
+          "price_snapshot": {
+            "price_in": 2.2,
+            "price_out": 11.0,
+            "price_cache_read": 0.11,
+            "price_cache_write": 2.75
+          },
+          "estimated_total_usd": 0.0815606,
+          "estimated_final_response_usd": 0.0815606,
+          "recorded_attempts": 1,
+          "successful_code_responses": 1,
+          "additional_attempts": 0,
+          "known_cost_attempts": 1,
+          "unknown_usage_attempts": 0,
+          "missing_duration_attempts": 0,
+          "total_request_seconds": null,
+          "tokens": {
+            "tokens_in": 403,
+            "tokens_out": 7334,
+            "cache_read_tokens": 0,
+            "cache_write_tokens": 0
+          },
+          "complete_request_estimate": true,
+          "excludes": [
+            "reviewer_and_coordinator_calls",
+            "historical_generations",
+            "taxes_and_discounts",
+            "requests_without_returned_usage"
+          ],
+          "attempts": [
+            {
+              "requested_at": "2026-12-22T02:28:09.534619+00:00",
+              "status": "generated",
+              "request_id": "d59add95-dd7b-436c-8a1d-fc3d2eba56e1",
+              "usage_available": true,
+              "estimated_cost_usd": 0.0815606,
+              "request_seconds": null,
+              "record_sha256": "1148256525ae4b628c9ddb23fe6fca5500667e1cf7e5d818e1d672fc812c61ff",
+              "response_sha256": "0c008cde4304521ff1e510459e0d0f52600011ec20127783b062f422f8bb6b5f"
+            }
+          ]
+        },
+        "request_id": "d59add95-dd7b-436c-8a1d-fc3d2eba56e1",
+        "requested_at": "2026-12-22T02:28:09.534619+00:00",
+        "generated_at": "2026-12-22T02:28:54.930176+00:00",
+        "tokens_in": 403,
+        "tokens_out": 7334,
+        "max_output_tokens": 16384,
+        "temperature": null,
+        "temperature_sent": false,
+        "bedrock_reasoning_effort": "low",
+        "finish_reason": "end_turn"
+      },
+      "lotte-tower": {
+        "model": "claude-sonnet-5.6",
+        "task": "lotte-tower",
+        "requested_model_id": "us.anthropic.claude-sonnet-5-6",
+        "provider": "bedrock",
+        "family": "Claude",
+        "generation": "lotte-tower-models-20261013",
+        "source_records": "results/model-lotte-towers/lotte-tower-models-20261013/claude-sonnet-5.6",
+        "status": "failed",
+        "generation_status": "failed",
+        "artwork_sha256": null,
+        "content_review": null,
+        "prompt_sha256": "d2d2c5470cb0a4ec6a539fba876b3ed66e7df9c62fe47c800b06b15a513d81df",
+        "initial_prompt_sha256": "d2d2c5470cb0a4ec6a539fba876b3ed66e7df9c62fe47c800b06b15a513d81df",
+        "implementation_cost": {
+          "kind": "api_tokens",
+          "generation": "lotte-tower-models-20261013",
+          "currency": "USD",
+          "price_source": "config.toml",
+          "price_snapshot": {
+            "price_in": 2.2,
+            "price_out": 11.0,
+            "price_cache_read": 0.11,
+            "price_cache_write": 2.75
+          },
+          "estimated_total_usd": 0.182809,
+          "estimated_final_response_usd": 0.182809,
+          "recorded_attempts": 1,
+          "successful_code_responses": 0,
+          "additional_attempts": 0,
+          "known_cost_attempts": 1,
+          "unknown_usage_attempts": 0,
+          "missing_duration_attempts": 0,
+          "total_request_seconds": null,
+          "tokens": {
+            "tokens_in": 1175,
+            "tokens_out": 16384,
+            "cache_read_tokens": 0,
+            "cache_write_tokens": 0
+          },
+          "complete_request_estimate": true,
+          "excludes": [
+            "reviewer_and_coordinator_calls",
+            "historical_generations",
+            "taxes_and_discounts",
+            "requests_without_returned_usage"
+          ],
+          "attempts": [
+            {
+              "requested_at": "2026-12-22T02:31:21.943203+00:00",
+              "status": "failed",
+              "request_id": "aed2be9b-8c6e-4f26-8180-6ec231c9bf6c",
+              "usage_available": true,
+              "estimated_cost_usd": 0.182809,
+              "request_seconds": null,
+              "record_sha256": "0ba7489527916fa3e2fc2a92be46bab1a2073f4a48a2036b987c4b9173922117",
+              "response_sha256": "304d99205c9963d7b1fdbcb6472bd83f698d4d1f91fb6a8e4cd3e063e6382dbe"
+            }
+          ]
+        },
+        "request_id": "aed2be9b-8c6e-4f26-8180-6ec231c9bf6c",
+        "requested_at": "2026-12-22T02:31:21.943203+00:00",
+        "tokens_in": 1175,
+        "tokens_out": 16384,
+        "max_output_tokens": 16384,
+        "temperature": null,
+        "temperature_sent": false,
+        "bedrock_reasoning_effort": "low",
+        "finish_reason": "max_tokens",
+        "request_conditions": {
+          "initial_prompt_normalized_sha256": "f64db398759d2ccccfb0129b9c3911bfb2d8c5d3cc1ec747f641f66044fef46e",
+          "initial_max_output_tokens": 16384,
+          "latest_max_output_tokens": 16384,
+          "initial_temperature": null,
+          "latest_temperature": null,
+          "initial_reasoning_effort": "low",
+          "recorded_requests": 1,
+          "followup_requests": 0,
+          "final_outputs_are_controlled_one_shot_comparison": false
+        }
+      }
+    }
+  },
+  {
     "model": "nova-pro",
     "requested_model_id": "us.amazon.nova-pro-v1:0",
     "family": "AWS",

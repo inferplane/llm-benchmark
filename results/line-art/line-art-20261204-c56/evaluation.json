@@ -1,0 +1,166 @@
+{
+  "evaluated_at": "2026-12-22T02:29:18.197530+00:00",
+  "rows": [
+    {
+      "model": "claude-opus-5.6",
+      "subject": "seoul-skyline",
+      "status": "generated",
+      "cost_usd": 0.0744,
+      "tokens_out": 3235,
+      "truncated": false,
+      "passed": true,
+      "violations": [],
+      "metrics": {
+        "fence_stripped": false,
+        "bytes": 1979,
+        "title": "한 줄로 이은 서울, 한강의 스카이라인",
+        "paths": 1,
+        "fill": "none",
+        "stroke": "#1f3a5f",
+        "stroke_width": "2.5",
+        "movetos": 1,
+        "segments": 250,
+        "bbox": [
+          18.62,
+          84.0,
+          784.91,
+          758.99
+        ],
+        "length": 11673.5,
+        "ink": 0.055
+      }
+    },
+    {
+      "model": "claude-opus-5.6",
+      "subject": "moon-jar",
+      "status": "generated",
+      "cost_usd": 0.062511,
+      "tokens_out": 2701,
+      "truncated": false,
+      "passed": true,
+      "violations": [],
+      "metrics": {
+        "fence_stripped": false,
+        "bytes": 1408,
+        "title": "달을 품은 항아리",
+        "paths": 1,
+        "fill": "none",
+        "stroke": "#26364a",
+        "stroke_width": "3",
+        "movetos": 1,
+        "segments": 43,
+        "bbox": [
+          40.0,
+          139.85,
+          760.0,
+          672.25
+        ],
+        "length": 6113.2,
+        "ink": 0.0324
+      }
+    },
+    {
+      "model": "claude-opus-5.6",
+      "subject": "bull-bear",
+      "status": "generated",
+      "cost_usd": 0.085281,
+      "tokens_out": 3730,
+      "truncated": false,
+      "passed": true,
+      "violations": [],
+      "metrics": {
+        "fence_stripped": false,
+        "bytes": 2348,
+        "title": "한 줄의 시장: 마주 선 황소와 곰",
+        "paths": 1,
+        "fill": "none",
+        "stroke": "#1a1a1a",
+        "stroke_width": "4",
+        "movetos": 1,
+        "segments": 103,
+        "bbox": [
+          30.0,
+          160.91,
+          770.0,
+          640.0
+        ],
+        "length": 5858.5,
+        "ink": 0.0386
+      }
+    },
+    {
+      "model": "claude-sonnet-5.6",
+      "subject": "seoul-skyline",
+      "status": "generated",
+      "cost_usd": 0.030846,
+      "tokens_out": 2657,
+      "truncated": false,
+      "passed": true,
+      "violations": [],
+      "metrics": {
+        "fence_stripped": false,
+        "bytes": 2994,
+        "title": "한 줄로 잇는 서울: 남산에서 잠실까지, 한강을 건너",
+        "paths": 1,
+        "fill": "none",
+        "stroke": "#1f2a44",
+        "stroke_width": "2.2",
+        "movetos": 1,
+        "segments": 267,
+        "bbox": [
+          20.0,
+          58.0,
+          780.0,
+          751.98
+        ],
+        "length": 12827.1,
+        "ink": 0.0392
+      }
+    },
+    {
+      "model": "claude-sonnet-5.6",
+      "subject": "moon-jar",
+      "status": "generated",
+      "cost_usd": 0.01916,
+      "tokens_out": 1601,
+      "truncated": false,
+      "passed": true,
+      "violations": [],
+      "metrics": {
+        "fence_stripped": false,
+        "bytes": 1169,
+        "title": "달을 품은 항아리 — 한 줄로 그린 백자 달항아리",
+        "paths": 1,
+        "fill": "none",
+        "stroke": "#2f3e55",
+        "stroke_width": "3",
+        "movetos": 1,
+        "segments": 37,
+        "bbox": [
+          55.12,
+          101.92,
+          752.26,
+          672.47
+        ],
+        "length": 4631.6,
+        "ink": 0.0253
+      }
+    },
+    {
+      "model": "claude-sonnet-5.6",
+      "subject": "bull-bear",
+      "status": "generated",
+      "cost_usd": 0.045373,
+      "tokens_out": 3978,
+      "truncated": false,
+      "passed": false,
+      "violations": [
+        "invalid_xml"
+      ],
+      "metrics": {
+        "fence_stripped": false,
+        "bytes": 3639
+      }
+    }
+  ]
+}

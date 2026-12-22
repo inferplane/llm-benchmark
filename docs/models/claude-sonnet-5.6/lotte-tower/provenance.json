@@ -1,0 +1,81 @@
+{
+  "model": "claude-sonnet-5.6",
+  "task": "lotte-tower",
+  "requested_model_id": "us.anthropic.claude-sonnet-5-6",
+  "provider": "bedrock",
+  "family": "Claude",
+  "generation": "lotte-tower-models-20261013",
+  "source_records": "results/model-lotte-towers/lotte-tower-models-20261013/claude-sonnet-5.6",
+  "status": "failed",
+  "generation_status": "failed",
+  "artwork_sha256": null,
+  "content_review": null,
+  "prompt_sha256": "d2d2c5470cb0a4ec6a539fba876b3ed66e7df9c62fe47c800b06b15a513d81df",
+  "initial_prompt_sha256": "d2d2c5470cb0a4ec6a539fba876b3ed66e7df9c62fe47c800b06b15a513d81df",
+  "implementation_cost": {
+    "kind": "api_tokens",
+    "generation": "lotte-tower-models-20261013",
+    "currency": "USD",
+    "price_source": "config.toml",
+    "price_snapshot": {
+      "price_in": 2.2,
+      "price_out": 11.0,
+      "price_cache_read": 0.11,
+      "price_cache_write": 2.75
+    },
+    "estimated_total_usd": 0.182809,
+    "estimated_final_response_usd": 0.182809,
+    "recorded_attempts": 1,
+    "successful_code_responses": 0,
+    "additional_attempts": 0,
+    "known_cost_attempts": 1,
+    "unknown_usage_attempts": 0,
+    "missing_duration_attempts": 0,
+    "total_request_seconds": null,
+    "tokens": {
+      "tokens_in": 1175,
+      "tokens_out": 16384,
+      "cache_read_tokens": 0,
+      "cache_write_tokens": 0
+    },
+    "complete_request_estimate": true,
+    "excludes": [
+      "reviewer_and_coordinator_calls",
+      "historical_generations",
+      "taxes_and_discounts",
+      "requests_without_returned_usage"
+    ],
+    "attempts": [
+      {
+        "requested_at": "2026-12-22T02:31:21.943203+00:00",
+        "status": "failed",
+        "request_id": "aed2be9b-8c6e-4f26-8180-6ec231c9bf6c",
+        "usage_available": true,
+        "estimated_cost_usd": 0.182809,
+        "request_seconds": null,
+        "record_sha256": "0ba7489527916fa3e2fc2a92be46bab1a2073f4a48a2036b987c4b9173922117",
+        "response_sha256": "304d99205c9963d7b1fdbcb6472bd83f698d4d1f91fb6a8e4cd3e063e6382dbe"
+      }
+    ]
+  },
+  "request_id": "aed2be9b-8c6e-4f26-8180-6ec231c9bf6c",
+  "requested_at": "2026-12-22T02:31:21.943203+00:00",
+  "tokens_in": 1175,
+  "tokens_out": 16384,
+  "max_output_tokens": 16384,
+  "temperature": null,
+  "temperature_sent": false,
+  "bedrock_reasoning_effort": "low",
+  "finish_reason": "max_tokens",
+  "request_conditions": {
+    "initial_prompt_normalized_sha256": "f64db398759d2ccccfb0129b9c3911bfb2d8c5d3cc1ec747f641f66044fef46e",
+    "initial_max_output_tokens": 16384,
+    "latest_max_output_tokens": 16384,
+    "initial_temperature": null,
+    "latest_temperature": null,
+    "initial_reasoning_effort": "low",
+    "recorded_requests": 1,
+    "followup_requests": 0,
+    "final_outputs_are_controlled_one_shot_comparison": false
+  }
+}

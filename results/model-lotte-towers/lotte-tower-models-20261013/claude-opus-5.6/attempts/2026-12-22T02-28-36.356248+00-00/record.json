@@ -1,0 +1,28 @@
+{
+  "model": "claude-opus-5.6",
+  "model_id": "us.anthropic.claude-opus-5-6",
+  "api": "bedrock",
+  "generation": "lotte-tower-models-20261013",
+  "requested_at": "2026-12-22T02:28:36.356248+00:00",
+  "prompt_sha256": "9846dc9b48a5f3fb4ce7886ea2ad691da0e5191bd4ee6036841e62fd26e168ef",
+  "max_output_tokens": 16384,
+  "temperature": null,
+  "temperature_sent": false,
+  "bedrock_reasoning_effort": "low",
+  "art_thinking_disabled_requested": false,
+  "stream_response": false,
+  "tokens_in": 1169,
+  "tokens_out": 16384,
+  "cache_read_tokens": 0,
+  "cache_write_tokens": 0,
+  "finish_reason": "max_tokens",
+  "request_id": "426db090-3394-41c8-9480-2e4838e6544a",
+  "status": "failed",
+  "failed_at": "2026-12-22T02:31:20.451588+00:00",
+  "error": {
+    "type": "ValueError",
+    "message": "ValueError during model request",
+    "retryable": false
+  },
+  "reason": "Model response reached its output budget"
+}

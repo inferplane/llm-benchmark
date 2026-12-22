@@ -1,0 +1,249 @@
+```html
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>갈림길의 문장 · claude-sonnet-5.6</title>
+<style>
+:root{--bg:#0b0d1a;--ink:#f4f1ea;--sub:#bcc3dc;--warm:#ffc56b;--cool:#8fb4ff}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:system-ui,-apple-system,"Apple SD Gothic Neo","Noto Sans KR",sans-serif;line-height:1.6;word-break:keep-all;overflow-wrap:anywhere}
+main{max-width:52rem;margin:0 auto;padding:1rem}
+header{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:baseline;gap:.25rem 1rem}
+h1{margin:0;font-size:1.5rem;font-weight:650}
+.model{font-family:ui-monospace,Menlo,Consolas,monospace;color:var(--warm)}
+p{margin:.5rem 0}
+.sub{color:var(--sub)}
+#sentence{min-height:6.4rem;font-family:"Nanum Myeongjo","AppleMyungjo",Batang,serif;font-size:1.3rem;border-left:3px solid var(--warm);padding:.25rem 0 .25rem .9rem;margin:.75rem 0}
+#stage{position:relative;height:68vh;min-height:25rem;max-height:44rem;border:1px solid #2b3154;border-radius:1rem;overflow:hidden;background:radial-gradient(ellipse at 50% 75%,#1b1e3d,#090b16 75%)}
+canvas{position:absolute;inset:0;width:100%;height:100%}
+button{font:inherit;color:var(--ink);background:#171b33;border:1px solid #6e79ad;border-radius:.7rem;padding:.55rem .9rem;min-height:2.9rem;cursor:pointer}
+button:hover{border-color:var(--warm);background:#242946}
+button:focus-visible,input:focus-visible,summary:focus-visible{outline:3px solid var(--warm);outline-offset:3px}
+button[aria-pressed="true"]{background:var(--warm);color:#15101a;border-color:var(--warm)}
+.choice{position:absolute;top:28%;transform:translate(-50%,-50%);width:31%;padding:.5rem .25rem;background:rgba(18,22,44,.93)}
+.choice b{display:block;font-weight:600}
+.choice small{display:block;color:var(--sub);font-size:.8rem}
+#end{position:absolute;left:50%;top:28%;transform:translate(-50%,-50%);text-align:center;width:90%}
+[hidden]{display:none!important}
+.controls{display:flex;flex-wrap:wrap;gap:.6rem;align-items:center;margin:.8rem 0}
+label{display:flex;flex-wrap:wrap;align-items:center;gap:.5rem;flex:1 1 15rem}
+input[type=range]{flex:1;min-width:8rem;accent-color:var(--warm);height:2.5rem}
+summary{cursor:pointer;padding:.4rem 0}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+</style>
+</head>
+<body>
+<main>
+<header>
+  <h1>갈림길의 문장</h1>
+  <span class="model">claude-sonnet-5.6</span>
+</header>
+<p class="sub">나는 말을 한 조각씩 이어 갑니다. 하나를 고르면, 고르지 않은 말들은 희미한 가지로 남습니다. 다음 말을 골라 주세요.</p>
+<p id="sentence" aria-label="지금까지 만든 문장"></p>
+<div class="sr" role="status" aria-live="polite" id="live"></div>
+
+<div id="stage">
+  <canvas aria-hidden="true"></canvas>
+  <div id="choices" role="group" aria-label="다음 말 후보"></div>
+  <div id="end" hidden>
+    <p id="rare"></p>
+    <button id="again">새 문장 시작하기</button>
+  </div>
+</div>
+
+<div class="controls">
+  <button id="auto" aria-pressed="false">스스로 흐르기</button>
+  <button id="still" aria-pressed="false">움직임 멈춤</button>
+  <button id="reset">처음부터</button>
+  <label for="temp">의외성 <input id="temp" type="range" min="0.3" max="2.5" step="0.1" value="1"><output id="tv">1.0</output></label>
+</div>
+
+<details>
+  <summary>작품 설명과 조작법</summary>
+  <p>탭하거나 클릭해 말을 고릅니다. 키보드는 <kbd>1</kbd> <kbd>2</kbd> <kbd>3</kbd>, 또는 <kbd>Tab</kbd>과 <kbd>Enter</kbd>를 씁니다. ‘의외성’을 높이면 드문 말도 고를 만해지고, 낮추면 익숙한 말에 쏠립니다. ‘스스로 흐르기’는 이 비율에 따라 말을 뽑습니다.</p>
+  <p>화면의 말과 확률은 이 작품을 위해 직접 지은 은유입니다. 실제 모델의 내부 계산이나 확률을 보여 주는 것은 아닙니다.</p>
+</details>
+</main>
+<script>
+(()=>{
+const SLOTS=[
+ ['당신의 질문을','서툰 초안을','오래된 고민을'],
+ ['천천히','가만히','기꺼이'],
+ ['들여다보며,','함께 풀어 보며,','곱씹으며,'],
+ ['모르는 것은','확실치 않은 것은','아직 흐린 것은'],
+ ['솔직히 말하고','숨기지 않고','있는 그대로 두고'],
+ ['더 나은 한 문장을','작은 실마리를','새로운 질문을'],
+ ['찾아봅니다.','건넵니다.','남겨 둡니다.']
+];
+const XS=[1/6,1/2,5/6];
+const $=id=>document.getElementById(id);
+const cv=document.querySelector('canvas'),g=cv.getContext('2d'),stage=$('stage');
+const mq=matchMedia('(prefers-reduced-motion: reduce)');
+let still=mq.matches,auto=false,timer=0,raf=0;
+let W=0,H=0,steps=[],logits=[],cam=0,t=0,last=0;
+
+const btns=XS.map((x,i)=>{
+  const b=document.createElement('button');
+  b.className='choice';b.style.left=x*100+'%';
+  b.onclick=()=>choose(i);
+  $('choices').appendChild(b);return b;
+});
+
+function probs(l){
+  const T=+$('temp').value,e=l.map(v=>Math.exp(v/T)),s=e.reduce((a,b)=>a+b);
+  return e.map(v=>v/s);
+}
+function newLogits(){logits=[2,1,0].map(v=>v+Math.random()*.6).sort(()=>Math.random()-.5)}
+
+function ui(){
+  const n=steps.length,done=n===SLOTS.length;
+  $('choices').hidden=done;$('end').hidden=!done;
+  $('sentence').textContent=n?steps.map((s,i)=>SLOTS[i][s.pick]).join(' ')+(done?'':' …'):'…';
+  if(!done){
+    const p=probs(logits);
+    btns.forEach((b,i)=>{
+      b.innerHTML='<b></b><small></small>';
+      b.firstChild.textContent=SLOTS[n][i];
+      b.lastChild.textContent=(i+1)+'번 · '+Math.round(p[i]*100)+'%';
+    });
+  }else{
+    const chance=steps.reduce((a,s)=>a*s.p,1);
+    $('rare').textContent='이 길을 지날 가능성은 약 '+Math.max(1,Math.round(1/chance)).toLocaleString('ko-KR')+'분의 1. 가지 않은 문장이 2,186개 남았습니다.';
+  }
+}
+
+function choose(i){
+  const n=steps.length;if(n>=SLOTS.length)return;
+  const focused=btns.includes(document.activeElement);
+  const p=probs(logits);
+  steps.push({pick:i,p:p[i],all:p});
+  newLogits();ui();
+  if(steps.length===SLOTS.length){
+    setAuto(false);
+    $('live').textContent='문장 완성. '+$('sentence').textContent;
+    if(focused)$('again').focus({preventScroll:true});
+  }else $('live').textContent=SLOTS[n][i]+' 선택. 다음 후보: '+SLOTS[n+1].join(', ');
+  if(still){cam=steps.length;draw()}
+}
+
+function reset(){steps=[];cam=0;newLogits();ui();draw()}
+
+function setAuto(v){
+  auto=v;clearInterval(timer);
+  $('auto').setAttribute('aria-pressed',v);
+  if(v)timer=setInterval(()=>{
+    if(steps.length===SLOTS.length)return setAuto(false);
+    const p=probs(logits);let r=Math.random(),i=0;
+    while(i<2&&r>p[i])r-=p[i++];
+    choose(i);
+  },1600);
+}
+
+const Y=level=>H*.74-(level-cam)*H*.46;
+const X=level=>level?W*XS[steps[level-1].pick]:W/2;
+
+function curve(x0,y0,x1,y1){
+  const m=(y0+y1)/2;
+  g.beginPath();g.moveTo(x0,y0);g.bezierCurveTo(x0,m,x1,m,x1,y1);g.stroke();
+}
+function point(x0,y0,x1,y1,u){
+  const m=(y0+y1)/2,v=1-u,a=v*v*v,b=3*v*v*u,c=3*v*u*u,d=u*u*u;
+  return [a*x0+b*x0+c*x1+d*x1,a*y0+b*m+c*m+d*y1];
+}
+function dot(x,y,r,color,blur){
+  g.fillStyle=color;g.shadowColor=color;g.shadowBlur=blur;
+  g.beginPath();g.arc(x,y,r,0,7);g.fill();g.shadowBlur=0;
+}
+
+function draw(){
+  g.clearRect(0,0,W,H);
+  // 말이 되기 전의 입자들
+  for(let i=0;i<70;i++){
+    const x=(i*137.5)%W+Math.sin(t*.3+i)*8;
+    const y=((i*89+cam*H*.12+t*4)%H+H)%H;
+    dot(x,y,i%9?0.8:1.6,'rgba(143,180,255,.35)',0);
+  }
+  const n=steps.length,rem=parseFloat(getComputedStyle(document.documentElement).fontSize);
+  g.lineCap='round';g.textAlign='center';g.font=rem*.9+'px system-ui,sans-serif';
+
+  for(let k=0;k<=n&&k<SLOTS.length;k++){
+    const x0=X(k),y0=Y(k),y1=Y(k+1),cur=k===n;
+    if(y1>H+40)continue;
+    const p=cur?probs(logits):steps[k].all;
+    XS.forEach((f,i)=>{
+      const x1=W*f,chosen=!cur&&steps[k].pick===i;
+      g.strokeStyle=chosen?'#ffc56b':cur?'rgba(143,180,255,.7)':'rgba(143,180,255,.25)';
+      g.lineWidth=chosen?3.5:1+p[i]*5;
+      if(chosen){g.shadowColor='#ffad3d';g.shadowBlur=14}
+      curve(x0,y0,x1,y1);g.shadowBlur=0;
+      // 가지를 따라 흐르는 가는 결
+      g.lineWidth=.6;g.strokeStyle=chosen?'rgba(255,197,107,.3)':'rgba(143,180,255,.15)';
+      for(let j=-1;j<2;j+=2)curve(x0,y0,x1+j*(10+Math.sin(t+i+k)*7),y1);
+      if(cur){
+        const count=2+Math.round(p[i]*8);
+        for(let j=0;j<count;j++){
+          const q=point(x0,y0,x1,y1,(j/count+t*.16)%1);
+          dot(q[0],q[1],2,'#cbdcff',8);
+        }
+      }else if(!chosen){
+        dot(x1,y1,3,'#697cae',0);
+        g.fillStyle='rgba(188,195,220,.65)';
+        g.fillText(SLOTS[k][i],x1,y1-10,W*.31);
+      }
+    });
+  }
+  for(let k=1;k<=n;k++){
+    const x=X(k),y=Y(k);
+    if(y>H+30)continue;
+    dot(x,y,6,'#ffc56b',18);
+    const word=SLOTS[k-1][steps[k-1].pick],w=Math.min(g.measureText(word).width,W*.31);
+    g.fillStyle='rgba(9,11,22,.88)';g.fillRect(x-w/2-6,y+12,w+12,rem*1.4);
+    g.fillStyle='#ffe2b0';g.fillText(word,x,y+12+rem,W*.31);
+  }
+  // 지금의 나: 숨 쉬는 끝점
+  const x=X(n),y=Y(n),r=9+Math.sin(t*2)*2;
+  dot(x,y,r,'#fff1d6',30);
+  g.strokeStyle='rgba(255,197,107,.55)';g.lineWidth=1;
+  for(let i=1;i<4;i++){
+    g.beginPath();g.ellipse(x,y,r+i*9,r+i*5,t*.3*i+i,0,5);g.stroke();
+  }
+}
+
+function loop(now){
+  const dt=Math.min(.05,(now-last)/1000||0);last=now;
+  t+=dt;cam+=(steps.length-cam)*Math.min(1,dt*4);
+  draw();raf=requestAnimationFrame(loop);
+}
+function setStill(v){
+  still=v;$('still').setAttribute('aria-pressed',v);
+  cancelAnimationFrame(raf);
+  if(v){cam=steps.length;draw()}else raf=requestAnimationFrame(loop);
+}
+function resize(){
+  const d=Math.min(devicePixelRatio||1,2);
+  W=stage.clientWidth;H=stage.clientHeight;
+  cv.width=W*d;cv.height=H*d;g.setTransform(d,0,0,d,0,0);draw();
+}
+
+$('auto').onclick=()=>{
+  if(!auto&&steps.length===SLOTS.length)reset();
+  setAuto(!auto);
+};
+$('still').onclick=()=>setStill(!still);
+$('reset').onclick=()=>{setAuto(false);reset()};
+$('again').onclick=()=>{reset();btns[0].focus({preventScroll:true})};
+$('temp').oninput=()=>{$('tv').textContent=(+$('temp').value).toFixed(1);if(steps.length<SLOTS.length)ui();draw()};
+addEventListener('keydown',e=>{
+  if(!e.ctrlKey&&!e.metaKey&&!e.altKey&&!e.repeat&&['1','2','3'].includes(e.key))choose(e.key-1);
+});
+if(mq.addEventListener)mq.addEventListener('change',e=>setStill(e.matches));
+addEventListener('resize',resize);
+
+newLogits();ui();resize();setStill(still);
+})();
+</script>
+</body>
+</html>
+```

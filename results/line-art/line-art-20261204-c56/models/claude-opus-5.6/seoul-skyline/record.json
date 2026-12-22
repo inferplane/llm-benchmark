@@ -1,0 +1,28 @@
+{
+  "model": "claude-opus-5.6",
+  "model_id": "us.anthropic.claude-opus-5-6",
+  "subject": "seoul-skyline",
+  "generation": "line-art-20261204-c56",
+  "requested_at": "2026-12-22T02:28:05.916858+00:00",
+  "prompt_sha256": "8475dc9f5401d0518e0e71d85824ea8177155bb805a31df352049bfc8693c2b0",
+  "api": "bedrock",
+  "reasoning_effort": "low",
+  "temperature": null,
+  "max_output_tokens": 8192,
+  "prices": {
+    "price_in": 4.4,
+    "price_out": 22.0,
+    "price_cache_read": 0.22,
+    "price_cache_write": 5.5
+  },
+  "attempts": 1,
+  "tokens_in": 734,
+  "tokens_out": 3235,
+  "cache_read_tokens": 0,
+  "cache_write_tokens": 0,
+  "finish_reason": "end_turn",
+  "request_id": "75ee85ad-1972-45c5-a429-4e9a3f797b27",
+  "status": "generated",
+  "generated_at": "2026-12-22T02:28:36.385947+00:00",
+  "truncated": false
+}

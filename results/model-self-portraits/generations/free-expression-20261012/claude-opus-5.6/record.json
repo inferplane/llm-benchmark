@@ -1,0 +1,23 @@
+{
+  "model": "claude-opus-5.6",
+  "model_id": "us.anthropic.claude-opus-5-6",
+  "api": "bedrock",
+  "generation": "free-expression-20261012",
+  "requested_at": "2026-12-22T02:28:09.529337+00:00",
+  "prompt_sha256": "20f091d3914e599db851a8a2afc02e5c5cd6b899d19f16457f6e9874dea71212",
+  "max_output_tokens": 16384,
+  "temperature": null,
+  "temperature_sent": false,
+  "bedrock_reasoning_effort": "low",
+  "art_thinking_disabled_requested": false,
+  "stream_response": false,
+  "tokens_in": 397,
+  "tokens_out": 12498,
+  "cache_read_tokens": 0,
+  "cache_write_tokens": 0,
+  "finish_reason": "end_turn",
+  "request_id": "68276797-becc-46c0-95cc-87ef14081df9",
+  "status": "generated",
+  "generated_at": "2026-12-22T02:29:49.625178+00:00",
+  "artwork_sha256": "5c27a405120c102a8f0c08db9e12f66766fc9bf4a4ee24c082292877ca694df4"
+}

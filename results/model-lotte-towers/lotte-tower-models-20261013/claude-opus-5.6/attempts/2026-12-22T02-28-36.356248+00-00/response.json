@@ -1,0 +1,9 @@
+{
+  "text": "",
+  "tokens_in": 1169,
+  "tokens_out": 16384,
+  "cache_read_tokens": 0,
+  "cache_write_tokens": 0,
+  "finish_reason": "max_tokens",
+  "request_id": "426db090-3394-41c8-9480-2e4838e6544a"
+}

@@ -1,0 +1,141 @@
+{
+  "frozen_at": "2026-12-22T02:29:56.640531+00:00",
+  "identity": {
+    "generation": "seoul-drive-agent-20261215-c56",
+    "kind": "agent-harness",
+    "sha256": {
+      "module": "c7fbff960186894d1df55b07de46e5fadcda980846d3cb1ecc5713468e1735fb",
+      "single_request_module": "e943327879a23dab3fe8614df7b36c8a746437280bc35cb1b55c37c7083d871a",
+      "prompt": "1a7e135871cd3a1d5f16b8250c247b5c383c36088c56c4236bc7ed3b71286d69",
+      "agent_prompt": "f5bec8ac4a050690b0b1744af24903f93ae45976e044c24e51ca1ee2d3457a33",
+      "preview": "e3c1cbab9f70de98508a8ce28b1649f08f5f8d41be5281f66befef42222d5460",
+      "netless": "63bec7acc0f7cf0a165b17059c867e5aa8e62066dab660e5b04b4453a18bc833",
+      "recorder": "25676d14ac73052b98bc6224e99d409a16fd95f7a01986308bcf8340422cfe3e",
+      "runtime": "fcf59ac083f8c06a105e0bf36edd66274329002c027c4ef7a3bee4ad361258c8",
+      "proxy_launcher": "48a8b1e2bf1429f34fd7c8ef30425412d92e983a14bfba7aefccfeab07d572c0",
+      "proxy_config": "c42f26fed214bf97aa324d0f325d23a05a5f4393d512823d806d027ed5545ddc",
+      "proxy_start": "6c0f4a9e6f56d479c354bb66bf2b2b2826c56bb3eb3b09f1225c04a2f2cfe854",
+      "proxy_usage_log": "8e106e0644e93b04e7e1da55a8fdbb5b6eb962384de84d0b58c56c37ddb47e96",
+      "kimi_codex_instructions": "ac8ae107a0d72fe3476b430afb161ea4e67da2e446d778aefc44828160559807"
+    },
+    "binaries_sha256": {
+      "codex": "8258eb0e4ebc1e36afd199f9f043b3b7c81fd3bbd164f497838d5a3c0566c8a5",
+      "claude": "de4bc35db98b4fe09ebfb22ef405aa2f713b6fb51789540b82af90d765c34874"
+    },
+    "recording": {
+      "seconds": 180,
+      "fps": 30,
+      "width": 1280,
+      "height": 720,
+      "chunks": 6,
+      "crf": 26,
+      "frame_timeout_ms": 20000,
+      "renderer": "headless Chromium, SwiftShader WebGL (no GPU)"
+    },
+    "effort": "high",
+    "wall_clock_seconds": 3600,
+    "claude_max_budget_usd": 18,
+    "tools": {
+      "claude-code": {
+        "requested": [
+          "Bash",
+          "Read",
+          "Write",
+          "Edit",
+          "Glob",
+          "Grep"
+        ],
+        "observed_in_pilot": [
+          "Bash",
+          "Edit",
+          "Glob",
+          "Grep",
+          "Read",
+          "Write"
+        ]
+      },
+      "codex": {
+        "config": "web_search disabled, sub-agents off ([agents] enabled=false), features off: apps, browser_use, browser_use_external, browser_use_full_cdp_access, browser_annotation_api, computer_use, image_generation, in_app_browser, plugins, remote_plugin, hooks, goals, tool_suggest, realtime_conversation, worktrees, skill_mcp_dependency_install",
+        "observed_in_pilot": {
+          "gpt-6.3-astra": [
+            "exec_command",
+            "write_stdin",
+            "apply_patch",
+            "view_image",
+            "clock",
+            "code-mode exec/wait",
+            "request_user_input",
+            "MCP resource listing (no servers)"
+          ],
+          "kimi-k3.1": [
+            "exec_command",
+            "write_stdin",
+            "apply_patch",
+            "view_image",
+            "request_user_input",
+            "multi_tool_use.parallel"
+          ]
+        }
+      },
+      "preview": "node /work/tools/preview.cjs <t...>: a queue client; the renderer daemon runs in the same bwrap sandbox outside the harness command sandbox (identical for every harness)",
+      "image_check": "pilot: all three read a random 4-digit number from a PNG with their image tool"
+    },
+    "sandbox": "bubblewrap: system dirs read-only, empty /home and /tmp, /work = workspace, cleared environment; commands run without network: Codex by its workspace-write sandbox, Claude Code's Bash through CLAUDE_CODE_SHELL_PREFIX=tools/agent_netless.sh (a fresh network namespace)",
+    "models": {
+      "claude-opus-5.6": {
+        "harness": "claude-code",
+        "harness_version": "2.1.347",
+        "harness_model": "us.anthropic.claude-opus-5-6",
+        "aws_profile": "default",
+        "region": "us-west-2",
+        "route": "Claude Code → Bedrock (InvokeModelWithResponseStream)",
+        "model_id": "us.anthropic.claude-opus-5-6",
+        "prompt_sha256": "b373c5a751d07b57a26387d53d33bfdaba7ea24a885d440b7cb6cda5b9b993e5",
+        "prices": {
+          "price_in": 4.4,
+          "price_out": 22.0,
+          "price_cache_read": 0.22,
+          "price_cache_write": 5.5
+        }
+      },
+      "claude-sonnet-5.6": {
+        "harness": "claude-code",
+        "harness_version": "2.1.347",
+        "harness_model": "us.anthropic.claude-sonnet-5-6",
+        "aws_profile": "default",
+        "region": "us-west-2",
+        "route": "Claude Code → Bedrock (InvokeModelWithResponseStream)",
+        "model_id": "us.anthropic.claude-sonnet-5-6",
+        "prompt_sha256": "cee2bf52ec2e3faf6b7ece2cc9817f0f85b0d34a3586aecade7a7fd4c61ba728",
+        "prices": {
+          "price_in": 2.2,
+          "price_out": 11.0,
+          "price_cache_read": 0.11,
+          "price_cache_write": 2.75
+        }
+      }
+    },
+    "unavailable_models": {
+      "glm-5.4": {
+        "model_id": "zai.glm-5.4 (us./global. inference profiles)",
+        "checked_at": "2026-12-14T23:20:00+00:00",
+        "default_account": "Converse: 'The provided model identifier is invalid' (not listed in us-west-2/us-east-1); GLM 5.4 CRIS/global TPM quota 0",
+        "photo_profile": "listed, GetFoundationModelAvailability AVAILABLE/AUTHORIZED, 1M TPM quota, but every Converse call returns AccessDeniedException 'zai.glm-5.4 is not available for this account ... contact AWS Sales' (GLM 5.3 returns the same; GLM 5 works), an account-level gate"
+      }
+    },
+    "attempt_policy": "one run per model; the artwork.html present when the agent ends or the wall clock expires is recorded unchanged; invalid or unrecordable output stays a failure",
+    "harness_env": {
+      "claude-opus-5.6": {
+        "ANTHROPIC_DEFAULT_OPUS_MODEL": "us.anthropic.claude-opus-5-6",
+        "ANTHROPIC_DEFAULT_OPUS_MODEL_SUPPORTED_CAPABILITIES": "effort,max_effort,xhigh_effort,adaptive_thinking,thinking,interleaved_thinking",
+        "CLAUDE_CODE_MAX_OUTPUT_TOKENS": "128000"
+      },
+      "claude-sonnet-5.6": {
+        "ANTHROPIC_DEFAULT_SONNET_MODEL": "us.anthropic.claude-sonnet-5-6",
+        "ANTHROPIC_DEFAULT_SONNET_MODEL_SUPPORTED_CAPABILITIES": "effort,max_effort,xhigh_effort,adaptive_thinking,thinking,interleaved_thinking",
+        "CLAUDE_CODE_MAX_OUTPUT_TOKENS": "128000"
+      }
+    }
+  },
+  "identity_sha256": "9a02b5e90d67e04ea705e733d912144c269666e3b2e3d05608c2d16d1522495c"
+}

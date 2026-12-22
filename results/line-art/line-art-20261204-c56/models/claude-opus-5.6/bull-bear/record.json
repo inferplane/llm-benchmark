@@ -1,0 +1,28 @@
+{
+  "model": "claude-opus-5.6",
+  "model_id": "us.anthropic.claude-opus-5-6",
+  "subject": "bull-bear",
+  "generation": "line-art-20261204-c56",
+  "requested_at": "2026-12-22T02:28:05.921416+00:00",
+  "prompt_sha256": "fdd1ccef2b396875be326c552dbb667b69cbf7c751edc60002059fa69a30c212",
+  "api": "bedrock",
+  "reasoning_effort": "low",
+  "temperature": null,
+  "max_output_tokens": 8192,
+  "prices": {
+    "price_in": 4.4,
+    "price_out": 22.0,
+    "price_cache_read": 0.22,
+    "price_cache_write": 5.5
+  },
+  "attempts": 1,
+  "tokens_in": 732,
+  "tokens_out": 3730,
+  "cache_read_tokens": 0,
+  "cache_write_tokens": 0,
+  "finish_reason": "end_turn",
+  "request_id": "31138b47-1f1c-4a26-8e33-a307a859cfc1",
+  "status": "generated",
+  "generated_at": "2026-12-22T02:28:46.044127+00:00",
+  "truncated": false
+}

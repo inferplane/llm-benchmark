@@ -93,6 +93,8 @@ uv run python3 -m bench.seoul_drive selfcheck
 uv run python3 -m bench.seoul_drive generate --generation seoul-drive-20261215 --max-usd 40
 uv run python3 -m bench.seoul_drive record --generation seoul-drive-20261215   # needs PLAYWRIGHT_MODULE, CHROMIUM_PATH, FFMPEG
 uv run python3 -m bench.seoul_drive_pages publish --generation seoul-drive-20261215   # docs/models/seoul-drive/
+# later models: supplement generations <parent>-<suffix>; publish the parent, which merges them
+uv run python3 -m bench.seoul_drive_extra generate --generation seoul-drive-20261215-c56   # also preflight | freeze | record | selfcheck
 # agent edition: Fable in Claude Code, Astra/Kimi in Codex, 60 min each in bwrap sandboxes
 tools/seoul_drive_proxy/start.sh ~/.tmp/seoul-agent/litellm   # Kimi's Responses→Converse proxy, before run
 uv run python3 -m bench.seoul_drive_agent selfcheck
@@ -115,7 +117,8 @@ There is no test suite. Each pipeline has an offline selfcheck (no API calls)
 aggregation), `bench.finqa selfcheck`, `bench.finqa_audited selfcheck`,
 `bench.finqa_compare --selfcheck`, `bench.tatqa --selfcheck`,
 `bench.rejudge selfcheck`, `bench.site_frame selfcheck`, `bench.kimi_benchmark selfcheck`,
-`bench.line_art selfcheck`, `bench.line_art_pages selfcheck`, plus
+`bench.line_art selfcheck`, `bench.line_art_pages selfcheck`,
+`bench.seoul_drive selfcheck`, `bench.seoul_drive_extra selfcheck`, `bench.seoul_drive_pages selfcheck`, plus
 `bench.model_extension verify --models <m> --tag <tag>` for a frozen contract.
 `bench/judge.py`'s parsing logic (`parse_scores`, `build_rubric_prompt`) is
 pure and can be exercised directly in a `python3 -c` one-liner.
@@ -252,6 +255,16 @@ parallel and concatenates them (~10-15 min per model; a frame over 20 s fails
 the recording). The contract hashes `seoul_drive.py`, the recorder and the
 runtime, so page changes go in `bench/seoul_drive_pages.py`. No LLM judge.
 Videos are committed under `docs/` (not LFS), so keep each under ~90 MB.
+Models added later (Claude Opus 5.6/Sonnet 5.6, `-c56`) run through
+`bench/seoul_drive_extra.py`, which replaces both modules' `ROSTER` in memory
+only, asserts everything else equals the parent contract and never records a
+model twice; never add a model to the frozen `ROSTER`, and never run `record`
+on a published generation from a fresh checkout (the mp4s are git-ignored, so
+it would record again). The pinned Claude Code 2.1.347 silently drops
+`--effort` for models it does not know: the supplement declares their
+capabilities through `harness_env` (in its contract). Before running a new
+Claude model in a pinned harness, capture one request body and check
+`output_config`.
 `bench/seoul_drive_agent.py` is the agent edition of the same prompt (plus
 `agent_prompt.txt`): each model works up to 60 minutes in a coding agent
 (Fable in Claude Code; Astra and Kimi in Codex CLI — Kimi has no agent of its

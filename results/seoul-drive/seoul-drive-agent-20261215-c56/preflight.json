@@ -1,0 +1,81 @@
+{
+  "checked_at": "2026-12-22",
+  "method": "Claude Code 2.1.347 pointed at a local server that logs the request body and returns 400 (no model call); first request per model",
+  "requests": {
+    "claude-fable-5.2 (parent, no extra env)": {
+      "output_config": {
+        "effort": "high"
+      },
+      "thinking": {
+        "type": "adaptive",
+        "display": "omitted"
+      },
+      "max_tokens": 128000,
+      "betas": [
+        "interleaved-thinking-2025-05-14",
+        "per-turn-control-2026-07-01",
+        "thinking-token-count-2026-05-13"
+      ],
+      "tools_sha": "a5a5c4ecdb"
+    },
+    "claude-opus-5.6 with harness_env": {
+      "output_config": {
+        "effort": "high"
+      },
+      "thinking": {
+        "type": "adaptive",
+        "display": "omitted"
+      },
+      "max_tokens": 128000,
+      "betas": [
+        "interleaved-thinking-2025-05-14",
+        "thinking-token-count-2026-05-13"
+      ],
+      "tools_sha": "a5a5c4ecdb"
+    },
+    "claude-sonnet-5.6 with harness_env": {
+      "output_config": {
+        "effort": "high"
+      },
+      "thinking": {
+        "type": "adaptive",
+        "display": "omitted"
+      },
+      "max_tokens": 128000,
+      "betas": [
+        "interleaved-thinking-2025-05-14",
+        "thinking-token-count-2026-05-13"
+      ],
+      "tools_sha": "a5a5c4ecdb"
+    },
+    "claude-opus-5.6 without harness_env": {
+      "output_config": null,
+      "thinking": {
+        "budget_tokens": 31999,
+        "type": "enabled",
+        "display": "omitted"
+      },
+      "max_tokens": 32000,
+      "betas": [
+        "interleaved-thinking-2025-05-14",
+        "thinking-token-count-2026-05-13"
+      ],
+      "tools_sha": null
+    },
+    "claude-sonnet-5.6 without harness_env": {
+      "output_config": null,
+      "thinking": {
+        "budget_tokens": 31999,
+        "type": "enabled",
+        "display": "omitted"
+      },
+      "max_tokens": 32000,
+      "betas": [
+        "interleaved-thinking-2025-05-14",
+        "thinking-token-count-2026-05-13"
+      ],
+      "tools_sha": null
+    }
+  },
+  "pilot": "pilot-agent runs with harness_env: both models wrote the file, rendered a preview and read its colour; shell commands had no network"
+}

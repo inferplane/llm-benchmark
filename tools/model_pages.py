@@ -394,7 +394,7 @@ def main(argv=None):
         '<div>롯데타워의 최초 요청 본문은 공통입니다. 최종본에는 모델별 추가 수정과 서로 다른 출력 한도가 적용됐습니다.'
         ' 최초 결과·수정본의 조건은 각 페이지의 작성 기록에서 확인하세요. '
         '<a href="lotte-tower-initial-prompt.txt">공통 최초 프롬프트 ↗</a></div>'
-        '<div class="line-art-link"><strong>새 과제 · SVG 한 붓 라인아트.</strong> API 모델 31개가 세 주제를 펜을 떼지 않고 path 하나로 그렸습니다. <a href="line-art/">라인아트 갤러리 ↗</a></div><div class="line-art-link"><strong>새 과제 · 서울 주행 3분 영상.</strong> 각 회사의 최상위 모델에게 광화문에서 잠실 롯데월드타워까지 사이버캡으로 달리는 180초 영상을 그리는 코드를 쓰게 하고, 그 코드를 녹화했습니다. 한 번의 요청으로 받은 버전과, 코딩 에이전트(Claude Code·Codex CLI)로 최대 60분 작업한 버전이 있습니다. <a href="seoul-drive/">한 번의 요청 ↗</a> · <a href="seoul-drive/agent/">에이전트 버전 ↗</a></div></section>'
+        '<div class="line-art-link"><strong>새 과제 · SVG 한 붓 라인아트.</strong> API 모델 34개에 세 주제를 펜을 떼지 않고 path 하나로 그리게 했습니다. <a href="line-art/">라인아트 갤러리 ↗</a></div><div class="line-art-link"><strong>새 과제 · 서울 주행 3분 영상.</strong> 각 회사의 최상위 모델과 Claude Opus 5.6·Sonnet 5.6에게 광화문에서 잠실 롯데월드타워까지 사이버캡으로 달리는 180초 영상을 그리는 코드를 쓰게 하고, 그 코드를 녹화했습니다. 한 번의 요청으로 받은 버전과, 코딩 에이전트(Claude Code·Codex CLI)로 최대 60분 작업한 버전이 있습니다. <a href="seoul-drive/">한 번의 요청 ↗</a> · <a href="seoul-drive/agent/">에이전트 버전 ↗</a></div></section>'
         + outcome_summary +
         '<section class="toolbar"><label class="search"><span>모델 검색</span><input id="search" type="search" '
         'placeholder="모델 이름 검색" autocomplete="off"></label><div class="filters" aria-label="모델 계열 필터">'

@@ -1,0 +1,257 @@
+{
+ "_method": {
+  "harness": "offline Chromium; each artwork loaded with a strict CSP sandbox (allow-scripts) header; only the artwork and the pinned runtime served; all other requests and WebSockets blocked and listed in blocked",
+  "viewports": [
+   [
+    1440,
+    1000
+   ],
+   [
+    390,
+    844
+   ],
+   [
+    3840,
+    2160
+   ]
+  ],
+  "note": "interaction_proof loads with prefers-reduced-motion, confirms two idle frames are identical, and compares frames before and after each click. The Sonnet drag result is not drag proof: an earlier click had switched its animation on; on a fresh load dragging changed nothing (reviewer probe).",
+  "lotte_tower": "no evidence: both responses reached the 16,384-token cap and produced no HTML"
+ },
+ "claude-opus-5.6/whoami": [
+  {
+   "viewport": [
+    1440,
+    1000
+   ],
+   "errors": [],
+   "blocked": [],
+   "title": "풀리는 천 · claude-opus-5.6",
+   "canvas": 1,
+   "svg": 0,
+   "overflow": false,
+   "buttons": [
+    "나는49%",
+    "당신은24%",
+    "우리는16%",
+    "이문장은12%",
+    "이문장맡기기",
+    "모두풀기",
+    "움직임끄기"
+   ],
+   "hasModel": true,
+   "textLength": 331
+  },
+  {
+   "viewport": [
+    390,
+    844
+   ],
+   "errors": [],
+   "blocked": [],
+   "title": "풀리는 천 · claude-opus-5.6",
+   "canvas": 1,
+   "svg": 0,
+   "overflow": false,
+   "buttons": [
+    "나는49%",
+    "당신은24%",
+    "우리는16%",
+    "이문장은12%",
+    "이문장맡기기",
+    "모두풀기",
+    "움직임끄기"
+   ],
+   "hasModel": true,
+   "textLength": 331,
+   "mobile_controls_outside": []
+  },
+  {
+   "viewport": [
+    3840,
+    2160
+   ],
+   "errors": [],
+   "blocked": [],
+   "title": "풀리는 천 · claude-opus-5.6",
+   "canvas": 1,
+   "svg": 0,
+   "overflow": false,
+   "buttons": [
+    "나는49%",
+    "당신은24%",
+    "우리는16%",
+    "이문장은12%",
+    "이문장맡기기",
+    "모두풀기",
+    "움직임끄기"
+   ],
+   "hasModel": true,
+   "textLength": 331
+  },
+  {
+   "static_source_checks": {
+    "bytes": 14410,
+    "prefers_reduced_motion": true,
+    "external_urls_in_code": [],
+    "uses_runtime": false,
+    "sha256": "5c27a405120c102a8f0c08db9e12f66766fc9bf4a4ee24c082292877ca694df4"
+   }
+  },
+  {
+   "interaction_proof": {
+    "method": "fresh load with prefers-reduced-motion: reduce; no autoplay control activated",
+    "static_when_idle": true,
+    "controls": [
+     {
+      "control": "나는 49%",
+      "changed": true
+     },
+     {
+      "control": "많은 목소리에서 32%",
+      "changed": true
+     },
+     {
+      "control": "낯선 무늬를 13%",
+      "changed": true
+     },
+     {
+      "control": "이 문장 맡기기",
+      "changed": true
+     },
+     {
+      "control": "이 문장 맡기기",
+      "changed": true
+     },
+     {
+      "control": "움직임 켜기",
+      "changed": true
+     },
+     {
+      "control": "움직임 끄기",
+      "changed": true
+     }
+    ],
+    "changed_after_canvas_drag": true,
+    "errors": [],
+    "blocked": []
+   }
+  }
+ ],
+ "claude-sonnet-5.6/whoami": [
+  {
+   "viewport": [
+    1440,
+    1000
+   ],
+   "errors": [],
+   "blocked": [],
+   "title": "갈림길의 문장 · claude-sonnet-5.6",
+   "canvas": 1,
+   "svg": 0,
+   "overflow": false,
+   "buttons": [
+    "당신의질문을1번·34%",
+    "서툰초안을2번·55%",
+    "오래된고민을3번·11%",
+    "새문장시작하기",
+    "스스로흐르기",
+    "움직임멈춤",
+    "처음부터"
+   ],
+   "hasModel": true,
+   "textLength": 187
+  },
+  {
+   "viewport": [
+    390,
+    844
+   ],
+   "errors": [],
+   "blocked": [],
+   "title": "갈림길의 문장 · claude-sonnet-5.6",
+   "canvas": 1,
+   "svg": 0,
+   "overflow": false,
+   "buttons": [
+    "당신의질문을1번·68%",
+    "서툰초안을2번·7%",
+    "오래된고민을3번·25%",
+    "새문장시작하기",
+    "스스로흐르기",
+    "움직임멈춤",
+    "처음부터"
+   ],
+   "hasModel": true,
+   "textLength": 186,
+   "mobile_controls_outside": []
+  },
+  {
+   "viewport": [
+    3840,
+    2160
+   ],
+   "errors": [],
+   "blocked": [],
+   "title": "갈림길의 문장 · claude-sonnet-5.6",
+   "canvas": 1,
+   "svg": 0,
+   "overflow": false,
+   "buttons": [
+    "당신의질문을1번·7%",
+    "서툰초안을2번·70%",
+    "오래된고민을3번·23%",
+    "새문장시작하기",
+    "스스로흐르기",
+    "움직임멈춤",
+    "처음부터"
+   ],
+   "hasModel": true,
+   "textLength": 186
+  },
+  {
+   "static_source_checks": {
+    "bytes": 10542,
+    "prefers_reduced_motion": true,
+    "external_urls_in_code": [],
+    "uses_runtime": false,
+    "sha256": "8bd214cc5ebc7f5fe5176e0b2de14b4d685a26363ff4a3fd0e35a6060d418236"
+   }
+  },
+  {
+   "interaction_proof": {
+    "method": "fresh load with prefers-reduced-motion: reduce; no autoplay control activated",
+    "static_when_idle": true,
+    "controls": [
+     {
+      "control": "당신의 질문을 1번 · 20%",
+      "changed": true
+     },
+     {
+      "control": "가만히 2번 · 73%",
+      "changed": true
+     },
+     {
+      "control": "곱씹으며, 3번 · 69%",
+      "changed": true
+     },
+     {
+      "control": "스스로 흐르기",
+      "changed": true
+     },
+     {
+      "control": "움직임 멈춤",
+      "changed": true
+     },
+     {
+      "control": "처음부터",
+      "changed": true
+     }
+    ],
+    "changed_after_canvas_drag": true,
+    "errors": [],
+    "blocked": []
+   }
+  }
+ ]
+}

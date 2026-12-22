@@ -77,5 +77,5 @@
       "tools_sha": null
     }
   },
-  "pilot": "pilot-agent runs with harness_env: both models wrote the file, rendered a preview and read its colour; shell commands had no network"
+  "pilot": "pilot-agent runs with harness_env: both models wrote a red canvas with the text PILOT (as the prompt told them), rendered a preview and reported its colour and text after opening the PNG; shell commands had no network"
 }

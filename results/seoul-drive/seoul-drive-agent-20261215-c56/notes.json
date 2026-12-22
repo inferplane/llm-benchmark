@@ -16,7 +16,8 @@
     "symlinks": "no symlinks in either workspace (known preview-daemon gap)",
     "outside_workspace": "claude-sonnet-5.6 read its own empty Claude Code memory path under /home/agent; nothing else outside /work",
     "safety_stop": "Claude Code's own cost estimate at the end was $12.29 (Opus) and $13.11 (Sonnet), below the $18 stop; it prices unrecognized models with a fallback, so cost_usd uses config.toml prices",
-    "transcripts": "committed copies replace base64 image payloads (>=2000 chars) with '<image omitted: ...>'; raw copies kept outside the repo"
+    "transcripts": "committed copies replace base64 image payloads (>=2000 chars) with '<image omitted: ...>'; raw copies kept outside the repo",
+    "effort": "Claude Code session logs of both runs: every logged effort is 'high' (457 entries), and one Opus response has 42,460 output tokens, above the 32,000 cap Claude Code displays for unrecognized models (modelUsage.maxOutputTokens), so the 128,000 setting was in effect"
   },
   "recording": {
     "attempts": "one per model; an earlier start (03:20 and 03:28 UTC) stopped in the wrapper's contract check before any browser opened, because Claude Code's updater had deleted the pinned 2.1.347 binary after the runs. The wrapper now checks only the files recording uses.",

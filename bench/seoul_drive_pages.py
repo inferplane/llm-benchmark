@@ -166,7 +166,9 @@ def card(row, generation):
              ("프레임 렌더(중앙값)", f'{row["frame_ms_p50"] / 1000:.1f}초' if row["frame_ms_p50"] else "—"),
              ("호출 경로", f'{ACCOUNT_KO.get(row["settings"]["aws_profile"], row["settings"]["aws_profile"])} · effort {row["settings"]["reasoning_effort"]}'),
              ("요청 횟수", "1회" if row["attempts"] == 1 else f'{row["attempts"]}회 (1차가 무응답 타임아웃이라 같은 조건으로 1회 재요청)')]
-    links = [f'<a href="{esc(name)}/">상세·실시간 재생 ↗</a>', f'<a href="{esc(name)}/prompt.txt">프롬프트 ↗</a>']
+    links = [f'<a href="{esc(name)}/">{"상세·실시간 재생" if rec.get("html") == "ok" else "상세 기록"} ↗</a>', f'<a href="{esc(name)}/prompt.txt">프롬프트 ↗</a>']
+    if not row["ok"] and (AGENT_OUT / name / "video.mp4").exists():
+        links.append(f'<a href="agent/{esc(name)}/">에이전트 버전 영상 ↗</a>')
     if row["record"].get("html") == "ok":
         links.append(f'<a href="{esc(name)}/artwork.html">모델 원본 HTML ↗</a>')
     return (f'<article class="sd-card" id="{esc(name)}">{media}<div class="sd-body"><small>{esc(row["company"])}</small>'
@@ -220,7 +222,7 @@ def hub(contract, rows, generation):
     return (head("서울 주행 3분 · 모델이 만든 미디어아트", "") + nav("../../")
             + '<main><p class="la-crumb"><a href="../">← 모델이 만든 미디어아트</a></p><section class="intro"><p>VIDEO / 180 SECONDS</p>'
             + "<h1>광화문에서 잠실까지,<br>사이버캡으로 3분.</h1>"
-            + f"<div>광화문에서 출발해 잠실 롯데월드타워에 도착하는 180초 주행 영상을, 각 모델이 Three.js/WebGL 코드 한 편으로 작성했고, 그 코드를 녹화기로 렌더링했습니다. "
+            + f"<div>광화문에서 출발해 잠실 롯데월드타워에 도착하는 180초 주행 영상을, 각 모델에 Three.js/WebGL 코드 한 편으로 작성하게 했고, 완성된 코드만 녹화기로 렌더링했습니다({len(rows)}개 모델 중 {done}개). "
             + f"실제 서울처럼 보이게 하는 것이 목표이며, 지도·사진 텍스처 없이 모든 형상과 질감을 코드로 만들어야 합니다. "
             + '<a href="prompt.txt">공통 프롬프트 ↗</a> · <a href="results.json">전체 기록 JSON ↗</a>'
             + (' · <strong><a href="agent/">에이전트 60분 버전 ↗</a></strong>' if (AGENT_OUT / "index.html").exists() else "") + '</div>'
@@ -251,7 +253,9 @@ def model_page(row, generation):
             + f'<main><p class="la-crumb"><a href="../">← 서울 주행 3분 전체 비교</a></p><section class="intro"><p>{esc(row["company"])} · VIDEO</p>'
             + f'<h1>{esc(name)}</h1><div>{esc(row["outcome"])}. <a href="prompt.txt">요청 프롬프트 ↗</a>'
             + (' · <a href="artwork.html">모델 원본 HTML ↗</a>' if rec.get("html") == "ok" else "") + "</div></section>"
-            + f"<section><h2>녹화본 (1280×720 · 30fps · 180초)</h2>{video}</section>{live}"
+            + f"<section><h2>{'녹화본 (1280×720 · 30fps · 180초)' if row['ok'] else '녹화 없음'}</h2>{video}"
+            + (f'<p class="sd-note"><a href="../agent/{esc(name)}/">같은 과제를 에이전트로 완성한 영상 ↗</a></p>'
+               if not row["ok"] and (AGENT_OUT / name / "video.mp4").exists() else "") + f"</section>{live}"
             + f'<section><h2>기록</h2><ul class="sd-stats">{rows}</ul></section></main></body></html>')
 
 
@@ -322,6 +326,7 @@ def agent_collect_one(generation):
         rows.append({"name": name, "generation": generation, "company": COMPANY.get(name, ""), "model_id": settings["model_id"], "settings": settings,
                      "record": record, "recording": recording, "ok": ok, "outcome": outcome,
                      "note": note.get("summary_ko"), "ended_by": note.get("ended_by"), "recording_note": note.get("recording_ko"),
+                     "busy_recording": bool(sd.read(notes_path).get("recording", {}).get("load")) if notes_path.exists() else False,
                      "recording_attempts": 1 + len(attempts), "attempt_files": [a.name for a in attempts],
                      "api_responses": api_responses(folder, settings["harness"]),
                      "cost": record.get("cost_usd"), "frame_ms_p50": sorted(frame_ms)[len(frame_ms) // 2] if frame_ms else None})
@@ -339,7 +344,8 @@ def agent_stats(row, ident):
             ("입력 토큰(캐시 읽기·쓰기 포함)", f"{tokens_in:,}" if rec.get("tokens_in") is not None else "—"),
             ("비용(설정 단가 기준)", money(row["cost"])),
             ("API 응답 수", f'{row["api_responses"]:,}' if row["api_responses"] else "—"),
-            ("프레임 렌더(중앙값)", f'{row["frame_ms_p50"] / 1000:.1f}초' if row["frame_ms_p50"] else "—"),
+            ("프레임 렌더(중앙값)", (f'{row["frame_ms_p50"] / 1000:.1f}초' + (" · 다른 작업과 함께 녹화해 비교 불가" if row["busy_recording"] else ""))
+             if row["frame_ms_p50"] else "—"),
             ("녹화 횟수", "1회" if row["recording_attempts"] == 1 else f'{row["recording_attempts"]}회 · 계약 예외(설명 참조)'),
             ("호출 경로", f'{ACCOUNT_KO.get(st["aws_profile"], st["aws_profile"])} · effort {ident["effort"]}')]
 
@@ -372,13 +378,13 @@ def agent_method(ident, rows):
         "Kimi K3.1은 이 벤치마크에서 Bedrock으로만 호출하므로, Bedrock에 연결할 수 있는 Codex CLI에서 함께 실행했습니다.</li>"
         f"<li><strong>시간과 effort.</strong> 프롬프트는 한 번의 요청 버전과 같은 본문에 작업 환경 안내만 덧붙였습니다. 추론 effort {esc(ident['effort'])}, "
         f"작업 시간 상한 {ident['wall_clock_seconds'] // 60}분을 모두에게 같게 적용했습니다. 실제 작업 시간은 {esc(minutes)}이었습니다. "
-        f"Claude Code에는 비용 안전장치(--max-budget-usd, Fable 5.2는 {ident['claude_max_budget_usd']}, Opus 5.6·Sonnet 5.6은 "
+        f"Claude Code에는 비용 안전장치(--max-budget-usd, Fable 5.2는 ${ident['claude_max_budget_usd']}, Opus 5.6·Sonnet 5.6은 $"
         f"{extra.SUPPLEMENTS['c56']['claude_max_budget_usd']})를 추가로 걸었지만 닿지 않았습니다. "
         "끝난 시점의 artwork.html을 고치지 않고 녹화했으며, 모델당 한 번만 실행했습니다.</li>"
         "<li><strong>보충 실행.</strong> Claude Opus 5.6과 Sonnet 5.6은 처음 세 모델을 실행한 뒤에 출시돼 2026-12-22에 따로 실행했습니다. "
         "프롬프트, 시간 상한, 도구, 샌드박스, 녹화 설정, Claude Code 실행 파일은 Fable 5.2와 같습니다. 다만 이 Claude Code 버전(2.1.347)은 5.6 모델을 알지 못해 "
         "effort 설정을 보내지 않으므로, 모델이 지원하는 기능을 환경 변수로 알려 주어 Fable 5.2와 같은 effort high·적응형 추론·출력 한도 128,000으로 요청하게 했습니다"
-        "(요청 본문을 캡처해 확인). 두 모델을 녹화하는 동안 같은 컴퓨터에서 다른 작업이 함께 돌아(1분 부하 최대 154와 117, CPU 16개) "
+        "(요청 본문을 캡처해 확인). 두 모델을 녹화하는 동안 같은 컴퓨터에서 다른 작업이 함께 돌아(1분 평균 부하 최대 154와 117, CPU 16개) "
         "프레임 렌더 시간은 처음 세 모델과 비교할 수 없습니다. 가상 시계로 녹화하므로 영상 내용에는 영향이 없습니다.</li>"
         "<li><strong>도구.</strong> 셸과 파일 읽기·쓰기·수정, 이미지 보기를 중심으로 맞췄고, 웹 검색·브라우저·이미지 생성·서브에이전트는 도구 목록에서 뺐습니다. "
         "셸 명령은 인터넷에 접근할 수 없습니다(Codex는 자체 샌드박스, Claude Code는 별도 네트워크 네임스페이스). "
@@ -389,7 +395,7 @@ def agent_method(ident, rows):
         "모델 호출에 필요한 AWS 설정 파일만 읽기 전용으로 넣었고(자격 증명 파일은 없음), 실행 기록을 검사한 결과 어느 에이전트도 이 파일을 읽지 않았습니다. "
         "고정된 Three.js 실행 파일과 미리보기 도구가 함께 들어 있습니다.</li>"
         "<li><strong>미리보기.</strong> preview.cjs는 녹화기와 같은 방식(가상 시계, 고정 난수, renderFrame(t), 1280×720 소프트웨어 WebGL)으로 "
-        "원하는 시각의 프레임을 PNG로 그려 줍니다. 모든 모델이 같은 렌더러를 거칩니다. 파일럿에서 처음 세 모델은 이미지 속 무작위 숫자를, Opus 5.6과 Sonnet 5.6은 미리보기의 색과 문구를 정확히 읽었습니다.</li>"
+        "원하는 시각의 프레임을 PNG로 그려 줍니다. 모든 모델이 같은 렌더러를 거칩니다. 파일럿에서 처음 세 모델은 이미지 속 무작위 숫자를, Opus 5.6과 Sonnet 5.6은 자신이 만든 단순한 화면의 미리보기를 열어 색과 문구를 맞게 답했습니다(내용을 미리 아는 화면이라 더 약한 확인입니다).</li>"
         "<li><strong>Kimi K3.1의 경로.</strong> Kimi는 Codex가 쓰는 Responses API 엔드포인트(bedrock-mantle)에 없어, 로컬 LiteLLM 프록시가 "
         "Responses 요청을 Bedrock Converse로 옮겼습니다. 호출마다 reasoning_effort high가 전달됐는지 기록했고, 비용도 프록시 기록으로 계산했습니다. "
         "Codex에는 Kimi용 모델 정보가 없어, 코드 모드 없는 일반 Codex 설정과 Codex의 모델 중립 기본 지시문을 넣었습니다.</li>"

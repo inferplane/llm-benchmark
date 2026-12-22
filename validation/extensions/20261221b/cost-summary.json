@@ -1,0 +1,17 @@
+{
+  "currency": "USD",
+  "returned_usage_estimate": 242.9919,
+  "breakdown": {
+    "ko": 26.284,
+    "en": 22.5369,
+    "finqa": 0.3996,
+    "tatqa": 1.5997,
+    "judges_primary": 176.4118,
+    "abandoned_tag_20261221_ko": 15.7599
+  },
+  "failed_judge_attempts_retried": {
+    "ko": 2,
+    "en": 0
+  },
+  "note": "Returned token usage at the frozen rates. Judges = primary set (astra-6.2 + fable-5.2) only. The abandoned Opus-only collection (tag 20261221) is included because it was paid for; it feeds no report. Everything ran on the default account. Twelve pre-freeze probe calls, two preflights, failed grading attempts with no usage counters, tax and private discounts are excluded. This is not an invoice."
+}

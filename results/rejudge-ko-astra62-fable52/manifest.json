@@ -84,6 +84,13 @@
         "kimi-k3.1"
       ]
     },
+    "bedrock-ext-20261221b": {
+      "translations_sha256": "c3760c45344f49be7e85055809df50c5af81675a1eb3d959ade87de6d4c7815d",
+      "models": [
+        "claude-opus-5.6",
+        "claude-sonnet-5.6"
+      ]
+    },
     "bedrock-gpt-6-luna-20260925": {
       "translations_sha256": "ce3f2472d49f32b5d754b5b8cd1acc28b80f296c341fa9dfb1ea17ec9d4df58f",
       "models": [
@@ -143,8 +150,23 @@
     }
   },
   "candidate_regenerated": false,
-  "rows": 128700,
-  "returned": 128676,
+  "rows": 135300,
+  "returned": 135276,
+  "primary_only_extensions": [
+    {
+      "tag": "20261221b",
+      "run_id": "bedrock-ext-20261221b",
+      "models": [
+        "claude-opus-5.6",
+        "claude-sonnet-5.6"
+      ],
+      "collection_report": {
+        "path": "results/bedrock-ext-20261221b/collection-report.json",
+        "sha256": "66fe163e11a992414a1d9384ccf620069c2f3de652edf5b9c3fdc9515b56522d"
+      },
+      "contract_sha256": "0542ff3683e6af9cca2cbbcc4886a615d52d64512ff51fc5ae5b73bda995bb69"
+    }
+  ],
   "base_history": [
     {
       "path": "docs/results/integrated-2026-12-02.json",

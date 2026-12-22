@@ -1,0 +1,194 @@
+{
+  "run_id": "en-pivot-ext-20261221b",
+  "git_commit": "af1c889488d52da4d67586bdaba3f409aa6bcdce",
+  "prompt_sha256": "002886c783e9",
+  "rubric_sha256": "d06c98b162ad",
+  "dataset_segments": 3080,
+  "dataset_sha256": "530c6af4e0b59ae9115a761c140f29979812768e7e760d041b6f5dc45c56768c",
+  "aws_region": "us-west-2",
+  "judge_models": [
+    "openai.gpt-5.6-sol",
+    "us.anthropic.claude-fable-5"
+  ],
+  "generation_parameters": {
+    "temperature": 0,
+    "max_tokens": 4096
+  },
+  "models": [
+    {
+      "name": "claude-sonnet-5.6",
+      "api": "bedrock",
+      "model_id": "us.anthropic.claude-sonnet-5-6",
+      "concurrency": 8,
+      "gpu_hourly_usd": null,
+      "gpu_instance_type": null,
+      "tensor_parallel_size": null,
+      "extra_vllm_args": null,
+      "mantle_region": null,
+      "mantle_reasoning_effort": null,
+      "request_timeout_s": null,
+      "mantle_background": false,
+      "request_max_attempts": 1,
+      "bedrock_reasoning_effort": "low",
+      "max_output_tokens": 4096,
+      "translate_region": null,
+      "price_per_char": null,
+      "price_in": 2.2,
+      "price_out": 11.0,
+      "price_cache_read": 0.11,
+      "price_cache_write": 2.75,
+      "temperature_omitted": true,
+      "thinking_disabled": false,
+      "warmup_excluded": false
+    }
+  ],
+  "started_at": "2026-12-21T23:38:02.336304+00:00",
+  "finished_at": "2026-12-21T23:47:17.771795+00:00",
+  "completion_summary": {
+    "requested": 3080,
+    "successful": 3080,
+    "failed": 0,
+    "cached": 0,
+    "request_attempts": 3080,
+    "models": [
+      {
+        "model": "claude-sonnet-5.6",
+        "requested": 3080,
+        "cached": 0,
+        "successful": 3080,
+        "failed": 0,
+        "request_attempts": 3080
+      }
+    ]
+  },
+  "executions": [
+    {
+      "run_id": "en-pivot-ext-20261221b",
+      "git_commit": "af1c889488d52da4d67586bdaba3f409aa6bcdce",
+      "prompt_sha256": "002886c783e9",
+      "rubric_sha256": "d06c98b162ad",
+      "dataset_segments": 3080,
+      "dataset_sha256": "530c6af4e0b59ae9115a761c140f29979812768e7e760d041b6f5dc45c56768c",
+      "aws_region": "us-west-2",
+      "judge_models": [
+        "openai.gpt-5.6-sol",
+        "us.anthropic.claude-fable-5"
+      ],
+      "generation_parameters": {
+        "temperature": 0,
+        "max_tokens": 4096
+      },
+      "models": [
+        {
+          "name": "claude-opus-5.6",
+          "api": "bedrock",
+          "model_id": "us.anthropic.claude-opus-5-6",
+          "concurrency": 8,
+          "gpu_hourly_usd": null,
+          "gpu_instance_type": null,
+          "tensor_parallel_size": null,
+          "extra_vllm_args": null,
+          "mantle_region": null,
+          "mantle_reasoning_effort": null,
+          "request_timeout_s": null,
+          "mantle_background": false,
+          "request_max_attempts": 1,
+          "bedrock_reasoning_effort": "low",
+          "max_output_tokens": 4096,
+          "translate_region": null,
+          "price_per_char": null,
+          "price_in": 4.4,
+          "price_out": 22.0,
+          "price_cache_read": 0.22,
+          "price_cache_write": 5.5,
+          "temperature_omitted": true,
+          "thinking_disabled": false,
+          "warmup_excluded": false
+        }
+      ],
+      "started_at": "2026-12-21T23:25:46.218147+00:00",
+      "finished_at": "2026-12-21T23:38:02.261005+00:00",
+      "completion_summary": {
+        "requested": 3080,
+        "successful": 3080,
+        "failed": 0,
+        "cached": 0,
+        "request_attempts": 3080,
+        "models": [
+          {
+            "model": "claude-opus-5.6",
+            "requested": 3080,
+            "cached": 0,
+            "successful": 3080,
+            "failed": 0,
+            "request_attempts": 3080
+          }
+        ]
+      }
+    },
+    {
+      "run_id": "en-pivot-ext-20261221b",
+      "git_commit": "af1c889488d52da4d67586bdaba3f409aa6bcdce",
+      "prompt_sha256": "002886c783e9",
+      "rubric_sha256": "d06c98b162ad",
+      "dataset_segments": 3080,
+      "dataset_sha256": "530c6af4e0b59ae9115a761c140f29979812768e7e760d041b6f5dc45c56768c",
+      "aws_region": "us-west-2",
+      "judge_models": [
+        "openai.gpt-5.6-sol",
+        "us.anthropic.claude-fable-5"
+      ],
+      "generation_parameters": {
+        "temperature": 0,
+        "max_tokens": 4096
+      },
+      "models": [
+        {
+          "name": "claude-sonnet-5.6",
+          "api": "bedrock",
+          "model_id": "us.anthropic.claude-sonnet-5-6",
+          "concurrency": 8,
+          "gpu_hourly_usd": null,
+          "gpu_instance_type": null,
+          "tensor_parallel_size": null,
+          "extra_vllm_args": null,
+          "mantle_region": null,
+          "mantle_reasoning_effort": null,
+          "request_timeout_s": null,
+          "mantle_background": false,
+          "request_max_attempts": 1,
+          "bedrock_reasoning_effort": "low",
+          "max_output_tokens": 4096,
+          "translate_region": null,
+          "price_per_char": null,
+          "price_in": 2.2,
+          "price_out": 11.0,
+          "price_cache_read": 0.11,
+          "price_cache_write": 2.75,
+          "temperature_omitted": true,
+          "thinking_disabled": false,
+          "warmup_excluded": false
+        }
+      ],
+      "started_at": "2026-12-21T23:38:02.336304+00:00",
+      "finished_at": "2026-12-21T23:47:17.771795+00:00",
+      "completion_summary": {
+        "requested": 3080,
+        "successful": 3080,
+        "failed": 0,
+        "cached": 0,
+        "request_attempts": 3080,
+        "models": [
+          {
+            "model": "claude-sonnet-5.6",
+            "requested": 3080,
+            "cached": 0,
+            "successful": 3080,
+            "failed": 0,
+            "request_attempts": 3080
+          }
+        ]
+      }
+    }
+  ]
+}

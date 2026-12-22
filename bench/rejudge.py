@@ -18,6 +18,11 @@ grades only those, and ``report`` republishes under the new base's stamp.
 ``bench.model_extension regrade-primary`` runs these three steps for new
 models (and ``all`` runs it last).
 
+A *primary-only* extension (``bench.model_extension --primary-only``) is graded
+by this judge set alone, so its models are in no older judge-set report. Their
+ungraded entries come from ``results/<run>/collection-report.json`` and are
+appended to the newest base on every command (``primary_only_reports``).
+
 Rules, shared with the extension pipeline: candidates are never regenerated;
 only returned translations are graded; failed judge calls are retried on the
 next ``judge`` run. Judge calls go through this module instead of bench.judge
@@ -44,6 +49,7 @@ ROOT = run.ROOT if hasattr(run, "ROOT") else Path(__file__).resolve().parent.par
 RESULTS = run.RESULTS_DIR
 DOCS = report.DOCS_RESULTS_DIR
 JUDGE_SET = "astra62-fable52"
+EXTENSIONS = ROOT / "validation/extensions"
 SURFACES = {
     # base: the latest published report of this surface (re-resolved on every
     # command, so a later model extension is picked up); publish: its stamp.
@@ -62,12 +68,55 @@ SURFACES = {
 }
 
 
+def primary_only_reports(surface):
+    """[(tag, collection report path)] of extensions graded only by this judge
+    set, once collected (bench.model_extension writes the report)."""
+    prefix = {"ko": "bedrock-ext-", "en": "en-pivot-ext-"}[surface]
+    out = []
+    for contract in sorted(EXTENSIONS.glob("*/contract.json")):
+        path = RESULTS / f"{prefix}{contract.parent.name}" / "collection-report.json"
+        if read(contract)["identity"].get("primary_judge_set_only") and path.exists():
+            out.append((contract.parent.name, path))
+    return out
+
+
+def publish_name(surface, base_stamp, tags):
+    """Report name stamped with the newest of the base and primary-only tags."""
+    stamps = [f"{t[:4]}-{t[4:6]}-{t[6:]}" if surface == "ko" else t for t in tags]
+    return f"{surface}-{JUDGE_SET}-{max([base_stamp, *stamps])}"
+
+
 def latest_base(surface):
     """(base report path, publish name) for the newest published report."""
     pattern = SURFACES[surface]["base_pattern"]
     found = sorted((m.group(1), p) for p in DOCS.glob("*.json") if (m := pattern.fullmatch(p.stem)))
     stamp, path = found[-1]
-    return path, f"{surface}-{JUDGE_SET}-{stamp}"
+    return path, publish_name(surface, stamp, [tag for tag, _ in primary_only_reports(surface)])
+
+
+def with_primary_only(surface, base):
+    """The base report plus the primary-only extensions' ungraded entries."""
+    base = copy.deepcopy(base)
+    for tag, path in primary_only_reports(surface):
+        extra = read(path)
+        names = [m["name"] for m in extra["models"]]
+        clash = set(names) & {m["name"] for m in base["models"]}
+        assert not clash, f"{sorted(clash)}: already in the base report and in primary-only extension {tag}"
+        base["models"] += extra["models"]
+        base.setdefault("primary_only_extensions", []).append({
+            "tag": tag, "run_id": extra["run_id"], "models": names,
+            "collection_report": {"path": str(path.relative_to(ROOT)), "sha256": sha(path)},
+            "contract_sha256": sha(EXTENSIONS / tag / "contract.json")})
+        if "source_runs" in base:
+            base["source_runs"] += extra["source_runs"]
+            base["source_compatibility"] = report.source_compatibility(base["source_runs"])
+        if "cohorts" in base:
+            explicit = sum(m.get("evaluation_cohort") == "explicit" for m in base["models"])
+            label = re.sub(r"\s*\d+개 모델$", "", base["cohorts"]["explicit"])
+            base["cohorts"]["explicit"] = f"{label}·{'·'.join(names)} {explicit}개 모델"
+            base["comparison_note"] += (f" {', '.join(names)}은 이 평가자 조합으로만 채점해 추가했고(명시적 지시, 합계 "
+                                        f"{explicit}개), 이전 평가자 리포트에는 없습니다.")
+    return base
 
 
 def now():
@@ -105,7 +154,7 @@ def judges_of(cfg=None):
 # ── prepare: the exact rows the published report counted ────────────────────
 def source_runs(surface):
     """{model: run_id} for every model of the published base report."""
-    base = read(latest_base(surface)[0])
+    base = with_primary_only(surface, read(latest_base(surface)[0]))
     out = {}
     for entry in base["models"]:
         by_run = entry["observation_provenance"]["translations_by_run"]
@@ -154,6 +203,8 @@ def prepare(surface):
         "source_runs": sources, "candidate_regenerated": False,
         "rows": len(rows), "returned": sum(r.get("error") is None and bool(r.get("output_text")) for r in rows),
     }
+    if base.get("primary_only_extensions"):
+        manifest["primary_only_extensions"] = base["primary_only_extensions"]
     if folder.exists():
         previous = read(folder / "manifest.json")
         for field in ("judges", "dataset_sha256"):
@@ -163,7 +214,8 @@ def prepare(surface):
         existing = rows_of(folder / "translations.jsonl")
         before = {n for src in previous["source_runs"].values() for n in src["models"]}
         assert sorted(existing, key=key) == [r for r in rows if r["model"] in before], "prepared rows changed"
-        if previous["base_report"] == manifest["base_report"]:
+        same_base = previous["base_report"] == manifest["base_report"]
+        if same_base and previous.get("primary_only_extensions") == manifest.get("primary_only_extensions"):
             print(f"{spec['run_id']} already prepared ({previous['rows']} rows)")
             return previous
         added = [r for r in rows if r["model"] not in before]
@@ -171,7 +223,8 @@ def prepare(surface):
             for row in added:
                 f.write(json.dumps(row, ensure_ascii=False) + "\n")
         manifest["prepared_at"] = previous["prepared_at"]
-        manifest["base_history"] = previous.get("base_history", []) + [previous["base_report"] | {"extended_at": now()}]
+        manifest["base_history"] = previous.get("base_history", []) + (
+            [] if same_base else [previous["base_report"] | {"extended_at": now()}])
         write_json(folder / "manifest.json", manifest)
         print(f"extended {spec['run_id']} onto {base['run_id']}: +{len(added)} rows "
               f"({sorted({r['model'] for r in added})})")
@@ -405,7 +458,8 @@ def regraded_entry(base_entry, rows, baseline_rows, check=JUDGE_FREE):
     for key in check:
         assert quality[key] == base_entry["aggregate"][key], f"{base_entry['name']}: {key} {quality[key]} != {base_entry['aggregate'][key]}"
     aggregate = entry["aggregate"]
-    aggregate.update({k: v for k, v in quality.items() if k not in JUDGE_FREE})
+    # chrF is stored with judgments, so an ungraded primary-only entry has none yet.
+    aggregate.update({k: v for k, v in quality.items() if k not in JUDGE_FREE or k not in check and aggregate[k] is None})
     aggregate["baseline_comparison"] = report.baseline_comparison(rows, baseline_rows)
     successful = quality["successful_translations"]
     complete = quality["judged_segments"] == quality["quality_eligible_segments"] == successful
@@ -475,6 +529,9 @@ def interpretation(surface, out, base, judges):
     if single:
         text += (f"평가자와 같은 모델({', '.join(single)})은 나머지 한 평가자만 채점했습니다. 두 평가자 원점수가 필요한 "
                  "통과·위험 의심·불일치 지표는 이 모델들에 없고, 종합 점수도 단일 평가자 기준이라 다른 모델과 직접 비교할 때 주의하세요. ")
+    for extra in base.get("primary_only_extensions", []):
+        text += (f"{', '.join(extra['models'])}({extra['tag']})은 이 평가자 조합으로만 채점해 이전 평가자 리포트에는 없고, "
+                 "위의 점수 변화·순위 비교에서도 빠집니다. ")
     failed = out["regrading"]["failed_judgment_attempts"]
     if failed:
         text += f"평가 요청 실패 {failed}건은 같은 설정으로 재시도했고, 비용은 최종 성공 채점 기준 추정치입니다. "
@@ -490,10 +547,13 @@ def publish(surface, allow_pending=False):
     spec = SURFACES[surface]
     cfg = run.load_config()
     judges = judges_of(cfg)
-    base_path, publish_name = latest_base(surface)
-    base = read(base_path)
+    base_path, run_id = latest_base(surface)
+    base = with_primary_only(surface, read(base_path))
     manifest = read(RESULTS / spec["run_id"] / "manifest.json")
     assert manifest["base_report"]["sha256"] == sha(base_path), "newer base published since prepare; rerun prepare and judge"
+    extras = base.get("primary_only_extensions", [])
+    assert manifest.get("primary_only_extensions", []) == extras, "primary-only extensions changed since prepare; rerun prepare and judge"
+    ungraded = {n for e in extras for n in e["models"]}  # no judge-free chrF in the collection report
     joined, segments, judgments = joined_rows(surface)
     returned = [r for r in joined if r["translation_error"] is None and r.get("output_text")]
     pending = [r for r in returned if not report.valid_judgment(r)]
@@ -502,10 +562,11 @@ def publish(surface, allow_pending=False):
     baseline_rows = [r for r in joined if r["model"] == report.BASELINE_MODEL]
     out = copy.deepcopy(base)
     check = JUDGE_FREE[:3] if allow_pending else JUDGE_FREE  # chrF comes with each judgment
-    out["models"] = [regraded_entry(e, [r for r in joined if r["model"] == e["name"]], baseline_rows, check) for e in base["models"]]
+    out["models"] = [regraded_entry(e, [r for r in joined if r["model"] == e["name"]], baseline_rows,
+                                    JUDGE_FREE[:3] if e["name"] in ungraded else check) for e in base["models"]]
     out["samples"] = report.build_samples(joined, segments)
     out["judge_cost"] = judge_cost(judgments, judges)
-    out["run_id"] = publish_name
+    out["run_id"] = run_id
     out["parent_run_id"] = base["run_id"]
     out["judge_set"] = {"name": JUDGE_SET, "judges": [{k: j[k] for k in ("name", "model_id") if k in j} |
                                                        {"effort": j.get("mantle_reasoning_effort") or j.get("bedrock_reasoning_effort"),
@@ -531,7 +592,7 @@ def publish(surface, allow_pending=False):
     out["interpretation"] = interpretation(surface, out, base, judges)
     if allow_pending:
         return out
-    path = DOCS / f"{publish_name}.json"
+    path = DOCS / f"{run_id}.json"
     # report.write_report keeps index.json sorted; the dashboard picks the
     # primary judge set by its `judge_set` field, not by index order.
     report.write_report(out)
@@ -629,6 +690,13 @@ def selfcheck():
     entry = regraded_entry(unpaired, new, old)
     assert entry["aggregate"]["baseline_comparison"]["paired_segments"] == 0
     assert entry["by_track"]["flores"]["baseline_comparison"]["paired_segments"] == 0
+    # A primary-only entry has no chrF until this judge set grades it.
+    ungraded = copy.deepcopy(unpaired)
+    ungraded["aggregate"]["chrf"] = None
+    entry = regraded_entry(ungraded, new, old, JUDGE_FREE[:3])
+    assert entry["aggregate"]["chrf"] == 50.0 and entry["aggregate"]["judge_overall"] == 4.0
+    assert publish_name("ko", "2026-12-14b", ["20261221b"]) == f"ko-{JUDGE_SET}-2026-12-21b"
+    assert publish_name("en", "20270102", ["20261221b"]) == f"en-{JUDGE_SET}-20270102"
     try:
         regraded_entry(base_entry, new[:3], old)
     except AssertionError:
@@ -653,13 +721,22 @@ def selfcheck():
         if (folder / "judgments.jsonl").exists():
             stray = {(r["model"], r["id"]) for r in rows_of(folder / "judgments.jsonl")} - keys
             assert not stray, f"{surface}: judgments for unprepared rows {sorted(stray)[:3]}"
-        published = DOCS / f"{surface}-{JUDGE_SET}-{spec['base_pattern'].fullmatch(base_path.stem).group(1)}.json"
+        extras = manifest.get("primary_only_extensions", [])
+        for e in extras:
+            assert sha(ROOT / e["collection_report"]["path"]) == e["collection_report"]["sha256"], f"{e['tag']}: collection report changed"
+            assert sha(EXTENSIONS / e["tag"] / "contract.json") == e["contract_sha256"], f"{e['tag']}: contract changed"
+        ungraded = {n for e in extras for n in e["models"]}
+        published = DOCS / (publish_name(surface, spec["base_pattern"].fullmatch(base_path.stem).group(1),
+                                         [e["tag"] for e in extras]) + ".json")
         if published.exists():
             out = read(published)
             base = {m["name"]: m for m in read(base_path)["models"]}
+            for e in extras:
+                base |= {m["name"]: m for m in read(ROOT / e["collection_report"]["path"])["models"]}
+            assert {m["name"] for m in out["models"]} == set(base), f"{surface}: published models differ"
             assert out["judge_set"]["name"] == JUDGE_SET and out["parent_run_id"] == read(base_path)["run_id"]
             for m in out["models"]:
-                for key in JUDGE_FREE:
+                for key in JUDGE_FREE[:3] if m["name"] in ungraded else JUDGE_FREE:
                     assert m["aggregate"][key] == base[m["name"]]["aggregate"][key], (surface, m["name"], key)
                 for key in ("cost_total_usd", "cost_per_segment_usd", "wall_clock_seconds"):
                     assert m["aggregate"].get(key) == base[m["name"]]["aggregate"].get(key), (surface, m["name"], key)

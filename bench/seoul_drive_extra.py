@@ -116,9 +116,16 @@ def preflight(generation):
     sd.write_json(path, {"checked_at": sd.now(), "request": "converse_stream, same fields as the generation", "models": rows})
 
 
-def record(generation, names):
-    module = sda if "-agent-" in generation else sd
-    contract = module.freeze(generation)
+def record(kind, parent, generation, names):
+    """Record from the saved contract, checking only the files recording uses: the pinned agent
+    binaries may be gone by then (Claude Code's updater deletes old versions)."""
+    contract = sd.read(sd.contract_path(generation))["identity"]
+    assert_shared(kind, sd.read(sd.contract_path(parent))["identity"], contract, generation)
+    frozen = (contract["sha256"] if kind == "agent" else
+              {"single_request_module": contract["module_sha256"], "recorder": contract["recorder_sha256"], "runtime": contract["runtime_sha256"]})
+    for key, path in (("single_request_module", sd.__file__), ("recorder", sd.RECORDER), ("runtime", sd.RUNTIME / "three-runtime.js")):
+        assert sd.sha(path) == frozen[key], f"{key} changed since freeze"
+    assert contract["recording"] == json.loads(json.dumps(sd.RECORDING)), "recording settings changed since freeze"
     for name in contract["models"]:
         if names and name not in names:
             continue
@@ -126,6 +133,8 @@ def record(generation, names):
         if done.exists():
             print(f"{name}: already recorded once (ok={sd.read(done)['ok']}); not recording again")
             continue
+        artwork, run_record = sd.model_dir(generation, name) / "artwork.html", sd.read(sd.model_dir(generation, name) / "record.json")
+        assert not artwork.exists() or run_record.get("artwork_sha256") in (None, sd.sha(artwork)), f"{name}: artwork changed since the run"
         sd.record_one(generation, name)
 
 
@@ -167,14 +176,14 @@ def main():
         return selfcheck()
     kind, parent, suffix = parse(args.generation or "")
     names = set(args.models.split(",")) if args.models else None
+    if args.command == "record":
+        return record(kind, parent, args.generation, names)
     use_supplement(suffix)
     check_against_parent(kind, parent, args.generation)
     if args.command == "preflight":
         preflight(args.generation)
     elif args.command == "freeze":
         (sda if kind == "agent" else sd).freeze(args.generation)
-    elif args.command == "record":
-        record(args.generation, names)
     elif kind == "agent":
         sda.run_all(args.generation, names)
     else:

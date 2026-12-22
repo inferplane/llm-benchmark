@@ -1,0 +1,26 @@
+{
+  "basis": "returned usage x config.toml prices; excludes the Claude Code session that coordinated the work and ran the content reviews",
+  "models": {
+    "claude-opus-5.6": {
+      "whoami": 0.2767,
+      "lotte_tower": 0.3656,
+      "line_art": 0.2222,
+      "seoul_drive_single": 1.4487,
+      "seoul_drive_agent": 9.8347
+    },
+    "claude-sonnet-5.6": {
+      "whoami": 0.0816,
+      "lotte_tower": 0.1828,
+      "line_art": 0.0954,
+      "seoul_drive_single": 0.7244,
+      "seoul_drive_agent": 4.6237
+    }
+  },
+  "shared": {
+    "line_art_judges": 0.2,
+    "agent_pilots": 0.2083,
+    "preflight": 0.0003
+  },
+  "total_usd": 18.26,
+  "cap_usd": 50
+}

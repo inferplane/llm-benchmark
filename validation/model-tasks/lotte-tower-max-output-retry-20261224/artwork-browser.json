@@ -1,0 +1,703 @@
+{
+  "_method": {
+    "harness": "offline Chromium headless shell (playwright build 1243) with SwiftShader; strict CSP sandbox (allow-scripts); only the artwork and the pinned ../runtime/three-runtime.js served, every other request and WebSocket blocked and listed; screenshots are not committed",
+    "note": "changed=false on an already-selected stage or an unchanged view reset is a no-op, not a dead control"
+  },
+  "claude-opus-5.6/lotte-tower": {
+    "artwork_sha256": "391bd71673c8669fd396ed63351af6213f2860ac1384079e2de6cb80bbc0d69a",
+    "viewports": [
+      {
+        "viewport": [
+          1440,
+          1000
+        ],
+        "errors": [],
+        "blocked": [],
+        "title": "롯데월드타워 설계 과정: 도면과 3D 모델",
+        "canvas": 2,
+        "svg": 7,
+        "overflow": false,
+        "controls": [
+          "1. 수직 매스\n같은 바닥을 쌓기",
+          "2. 위로 좁히기\n직선으로 테이퍼",
+          "3. 도자기의 곡선\n휜 윤곽과 둥근 모서리",
+          "4. 이음선과 열린 상부\n두 외피로 나누기",
+          "5. 구조 배치\n코어, 기둥, 아웃리거",
+          "6. 외피와 크라운\n유리, 수직선, 다이아그리드",
+          "외피 수직선",
+          "이음선",
+          "코어",
+          "메가기둥",
+          "아웃리거·벨트",
+          "크라운 격자",
+          "배치도",
+          "기준층 평면도",
+          "입면도",
+          "단면도",
+          "3D도 도면처럼 보기",
+          "←",
+          "→",
+          "+",
+          "−",
+          "시점 초기화",
+          "checkbox",
+          "←",
+          "→",
+          "+",
+          "−",
+          "시점 초기화",
+          "정면",
+          "크라운",
+          "range",
+          "함께 보기",
+          "함께 보기",
+          "함께 보기",
+          "함께 보기",
+          "함께 보기",
+          "https://www.kpf.com/project/lotte-world-tower",
+          "https://www.lera.com/lotte-world-tower"
+        ],
+        "controls_outside": [],
+        "font_px_counts": {
+          "13": 4,
+          "14": 19,
+          "15": 71,
+          "16": 20,
+          "17": 3,
+          "18": 3,
+          "23": 2,
+          "27": 1
+        },
+        "page_height": 2299,
+        "textLength": 2103
+      },
+      {
+        "viewport": [
+          390,
+          844
+        ],
+        "errors": [],
+        "blocked": [],
+        "title": "롯데월드타워 설계 과정: 도면과 3D 모델",
+        "canvas": 2,
+        "svg": 7,
+        "overflow": false,
+        "controls": [
+          "1. 수직 매스\n같은 바닥을 쌓기",
+          "2. 위로 좁히기\n직선으로 테이퍼",
+          "3. 도자기의 곡선\n휜 윤곽과 둥근 모서리",
+          "4. 이음선과 열린 상부\n두 외피로 나누기",
+          "5. 구조 배치\n코어, 기둥, 아웃리거",
+          "6. 외피와 크라운\n유리, 수직선, 다이아그리드",
+          "외피 수직선",
+          "이음선",
+          "코어",
+          "메가기둥",
+          "아웃리거·벨트",
+          "크라운 격자",
+          "배치도",
+          "기준층 평면도",
+          "입면도",
+          "단면도",
+          "3D도 도면처럼 보기",
+          "←",
+          "→",
+          "+",
+          "−",
+          "시점 초기화",
+          "checkbox",
+          "←",
+          "→",
+          "+",
+          "−",
+          "시점 초기화",
+          "정면",
+          "크라운",
+          "range",
+          "함께 보기",
+          "함께 보기",
+          "함께 보기",
+          "함께 보기",
+          "함께 보기",
+          "https://www.kpf.com/project/lotte-world-tower",
+          "https://www.lera.com/lotte-world-tower"
+        ],
+        "controls_outside": [],
+        "font_px_counts": {
+          "13": 10,
+          "14": 13,
+          "15": 75,
+          "16": 13,
+          "17": 2,
+          "18": 3,
+          "23": 3
+        },
+        "page_height": 5420,
+        "textLength": 2071
+      },
+      {
+        "viewport": [
+          3840,
+          2160
+        ],
+        "errors": [],
+        "blocked": [],
+        "title": "롯데월드타워 설계 과정: 도면과 3D 모델",
+        "canvas": 2,
+        "svg": 7,
+        "overflow": false,
+        "controls": [
+          "1. 수직 매스\n같은 바닥을 쌓기",
+          "2. 위로 좁히기\n직선으로 테이퍼",
+          "3. 도자기의 곡선\n휜 윤곽과 둥근 모서리",
+          "4. 이음선과 열린 상부\n두 외피로 나누기",
+          "5. 구조 배치\n코어, 기둥, 아웃리거",
+          "6. 외피와 크라운\n유리, 수직선, 다이아그리드",
+          "외피 수직선",
+          "이음선",
+          "코어",
+          "메가기둥",
+          "아웃리거·벨트",
+          "크라운 격자",
+          "배치도",
+          "기준층 평면도",
+          "입면도",
+          "단면도",
+          "3D도 도면처럼 보기",
+          "←",
+          "→",
+          "+",
+          "−",
+          "시점 초기화",
+          "checkbox",
+          "←",
+          "→",
+          "+",
+          "−",
+          "시점 초기화",
+          "정면",
+          "크라운",
+          "range",
+          "함께 보기",
+          "함께 보기",
+          "함께 보기",
+          "함께 보기",
+          "함께 보기",
+          "https://www.kpf.com/project/lotte-world-tower",
+          "https://www.lera.com/lotte-world-tower"
+        ],
+        "controls_outside": [],
+        "font_px_counts": {
+          "13": 4,
+          "14": 19,
+          "15": 71,
+          "16": 20,
+          "17": 3,
+          "18": 3,
+          "23": 2,
+          "27": 1
+        },
+        "page_height": 2299,
+        "textLength": 2103
+      }
+    ],
+    "static_source_checks": {
+      "bytes": 49652,
+      "prefers_reduced_motion": true,
+      "external_urls_in_code": [
+        "https://www.kpf.com/project/lotte-world-tower",
+        "https://www.lera.com/lotte-world-tower"
+      ],
+      "uses_runtime": true
+    },
+    "interaction_proof": {
+      "method": "fresh load, prefers-reduced-motion: reduce; frame hash before/after each input",
+      "static_when_idle": true,
+      "errors": [],
+      "controls": [
+        {
+          "control": "1. 수직 매스 같은 바닥을 쌓기",
+          "kind": "BUTTON:button",
+          "changed": true
+        },
+        {
+          "control": "2. 위로 좁히기 직선으로 테이퍼",
+          "kind": "BUTTON:button",
+          "changed": true
+        },
+        {
+          "control": "3. 도자기의 곡선 휜 윤곽과 둥근 모서리",
+          "kind": "BUTTON:button",
+          "changed": true
+        },
+        {
+          "control": "4. 이음선과 열린 상부 두 외피로 나누기",
+          "kind": "BUTTON:button",
+          "changed": true
+        },
+        {
+          "control": "5. 구조 배치 코어, 기둥, 아웃리거",
+          "kind": "BUTTON:button",
+          "changed": true
+        },
+        {
+          "control": "6. 외피와 크라운 유리, 수직선, 다이아그리드",
+          "kind": "BUTTON:button",
+          "changed": true
+        },
+        {
+          "control": "외피 수직선",
+          "kind": "BUTTON:button",
+          "changed": true
+        },
+        {
+          "control": "이음선",
+          "kind": "BUTTON:button",
+          "changed": true
+        },
+        {
+          "control": "코어",
+          "kind": "BUTTON:button",
+          "changed": true
+        },
+        {
+          "control": "메가기둥",
+          "kind": "BUTTON:button",
+          "changed": true
+        },
+        {
+          "control": "아웃리거·벨트",
+          "kind": "BUTTON:button",
+          "changed": true
+        },
+        {
+          "control": "크라운 격자",
+          "kind": "BUTTON:button",
+          "changed": true
+        },
+        {
+          "control": "배치도",
+          "kind": "BUTTON:button",
+          "changed": true
+        },
+        {
+          "control": "기준층 평면도",
+          "kind": "BUTTON:button",
+          "changed": true
+        },
+        {
+          "control": "입면도",
+          "kind": "BUTTON:button",
+          "changed": true
+        },
+        {
+          "control": "단면도",
+          "kind": "BUTTON:button",
+          "changed": true
+        },
+        {
+          "control": "3D도 도면처럼 보기",
+          "kind": "BUTTON:submit",
+          "changed": true
+        },
+        {
+          "control": "←",
+          "kind": "BUTTON:button",
+          "changed": true
+        },
+        {
+          "control": "→",
+          "kind": "BUTTON:button",
+          "changed": true
+        },
+        {
+          "control": "+",
+          "kind": "BUTTON:button",
+          "changed": true
+        },
+        {
+          "control": "−",
+          "kind": "BUTTON:button",
+          "changed": true
+        },
+        {
+          "control": "시점 초기화",
+          "kind": "BUTTON:button",
+          "changed": true
+        },
+        {
+          "control": "checkbox",
+          "kind": "INPUT:checkbox",
+          "changed": true
+        },
+        {
+          "control": "←",
+          "kind": "BUTTON:button",
+          "changed": true
+        },
+        {
+          "control": "→",
+          "kind": "BUTTON:button",
+          "changed": true
+        },
+        {
+          "control": "+",
+          "kind": "BUTTON:button",
+          "changed": true
+        },
+        {
+          "control": "−",
+          "kind": "BUTTON:button",
+          "changed": true
+        },
+        {
+          "control": "시점 초기화",
+          "kind": "BUTTON:button",
+          "changed": true
+        },
+        {
+          "control": "정면",
+          "kind": "BUTTON:button",
+          "changed": true
+        },
+        {
+          "control": "크라운",
+          "kind": "BUTTON:button",
+          "changed": true
+        }
+      ],
+      "changed_after_canvas_drag": true,
+      "changed_after_wheel": true
+    }
+  },
+  "claude-sonnet-5.6/lotte-tower": {
+    "artwork_sha256": "118dd73aee989da84a3839b5cf91f8c61f7641cfe486423c8fe5fdf607a7ee89",
+    "viewports": [
+      {
+        "viewport": [
+          1440,
+          1000
+        ],
+        "errors": [],
+        "blocked": [],
+        "title": "롯데월드타워 설계 탐구 (개념 재구성)",
+        "canvas": 2,
+        "svg": 4,
+        "overflow": false,
+        "controls": [
+          "1. 높이 볼륨",
+          "2. 테이퍼",
+          "3. 도자기의 곡선",
+          "4. 이음과 정상부",
+          "5. 구조 개념",
+          "6. 외피 완성",
+          "◀ 이전",
+          "다음 ▶",
+          "자동 진행",
+          "range",
+          "전체",
+          "외피",
+          "수직 이음",
+          "코어",
+          "메가기둥",
+          "아웃리거·벨트",
+          "정상부",
+          "시점 초기화",
+          "정면",
+          "위",
+          "확대 +",
+          "축소 −",
+          "시점 초기화",
+          "정면",
+          "위",
+          "확대 +",
+          "축소 −",
+          "투시 보기",
+          "checkbox"
+        ],
+        "controls_outside": [],
+        "font_px_counts": {
+          "13": 30,
+          "14": 38,
+          "15": 40,
+          "16": 5,
+          "18": 6,
+          "24": 1
+        },
+        "page_height": 3497,
+        "textLength": 2122
+      },
+      {
+        "viewport": [
+          390,
+          844
+        ],
+        "errors": [],
+        "blocked": [],
+        "title": "롯데월드타워 설계 탐구 (개념 재구성)",
+        "canvas": 2,
+        "svg": 4,
+        "overflow": false,
+        "controls": [
+          "1. 높이 볼륨",
+          "2. 테이퍼",
+          "3. 도자기의 곡선",
+          "4. 이음과 정상부",
+          "5. 구조 개념",
+          "6. 외피 완성",
+          "◀ 이전",
+          "다음 ▶",
+          "자동 진행",
+          "range",
+          "전체",
+          "외피",
+          "수직 이음",
+          "코어",
+          "메가기둥",
+          "아웃리거·벨트",
+          "정상부",
+          "시점 초기화",
+          "정면",
+          "위",
+          "확대 +",
+          "축소 −",
+          "시점 초기화",
+          "정면",
+          "위",
+          "확대 +",
+          "축소 −",
+          "투시 보기",
+          "checkbox"
+        ],
+        "controls_outside": [],
+        "font_px_counts": {
+          "13": 30,
+          "14": 38,
+          "15": 40,
+          "16": 5,
+          "18": 6,
+          "24": 1
+        },
+        "page_height": 5664,
+        "textLength": 2122
+      },
+      {
+        "viewport": [
+          3840,
+          2160
+        ],
+        "errors": [],
+        "blocked": [],
+        "title": "롯데월드타워 설계 탐구 (개념 재구성)",
+        "canvas": 2,
+        "svg": 4,
+        "overflow": false,
+        "controls": [
+          "1. 높이 볼륨",
+          "2. 테이퍼",
+          "3. 도자기의 곡선",
+          "4. 이음과 정상부",
+          "5. 구조 개념",
+          "6. 외피 완성",
+          "◀ 이전",
+          "다음 ▶",
+          "자동 진행",
+          "range",
+          "전체",
+          "외피",
+          "수직 이음",
+          "코어",
+          "메가기둥",
+          "아웃리거·벨트",
+          "정상부",
+          "시점 초기화",
+          "정면",
+          "위",
+          "확대 +",
+          "축소 −",
+          "시점 초기화",
+          "정면",
+          "위",
+          "확대 +",
+          "축소 −",
+          "투시 보기",
+          "checkbox"
+        ],
+        "controls_outside": [],
+        "font_px_counts": {
+          "13": 30,
+          "14": 38,
+          "15": 40,
+          "16": 5,
+          "18": 6,
+          "24": 1
+        },
+        "page_height": 3497,
+        "textLength": 2122
+      }
+    ],
+    "static_source_checks": {
+      "bytes": 30725,
+      "prefers_reduced_motion": true,
+      "external_urls_in_code": [
+        "https://www.kpf.com/project/lotte-world-tower",
+        "https://www.lera.com/lotte-world-tower"
+      ],
+      "uses_runtime": true
+    },
+    "interaction_proof": {
+      "method": "fresh load, prefers-reduced-motion: reduce; frame hash before/after each input",
+      "static_when_idle": true,
+      "errors": [],
+      "controls": [
+        {
+          "control": "1. 높이 볼륨",
+          "kind": "BUTTON:submit",
+          "changed": false
+        },
+        {
+          "control": "2. 테이퍼",
+          "kind": "BUTTON:submit",
+          "changed": true
+        },
+        {
+          "control": "3. 도자기의 곡선",
+          "kind": "BUTTON:submit",
+          "changed": true
+        },
+        {
+          "control": "4. 이음과 정상부",
+          "kind": "BUTTON:submit",
+          "changed": true
+        },
+        {
+          "control": "5. 구조 개념",
+          "kind": "BUTTON:submit",
+          "changed": true
+        },
+        {
+          "control": "6. 외피 완성",
+          "kind": "BUTTON:submit",
+          "changed": true
+        },
+        {
+          "control": "◀ 이전",
+          "kind": "BUTTON:submit",
+          "changed": true
+        },
+        {
+          "control": "다음 ▶",
+          "kind": "BUTTON:submit",
+          "changed": true
+        },
+        {
+          "control": "자동 진행",
+          "kind": "BUTTON:submit",
+          "changed": true
+        },
+        {
+          "control": "h",
+          "kind": "INPUT:range",
+          "changed": true
+        },
+        {
+          "control": "전체",
+          "kind": "BUTTON:submit",
+          "changed": true
+        },
+        {
+          "control": "외피",
+          "kind": "BUTTON:submit",
+          "changed": true
+        },
+        {
+          "control": "수직 이음",
+          "kind": "BUTTON:submit",
+          "changed": true
+        },
+        {
+          "control": "코어",
+          "kind": "BUTTON:submit",
+          "changed": true
+        },
+        {
+          "control": "메가기둥",
+          "kind": "BUTTON:submit",
+          "changed": true
+        },
+        {
+          "control": "아웃리거·벨트",
+          "kind": "BUTTON:submit",
+          "changed": true
+        },
+        {
+          "control": "정상부",
+          "kind": "BUTTON:submit",
+          "changed": true
+        },
+        {
+          "control": "시점 초기화",
+          "kind": "BUTTON:submit",
+          "changed": false
+        },
+        {
+          "control": "정면",
+          "kind": "BUTTON:submit",
+          "changed": true
+        },
+        {
+          "control": "위",
+          "kind": "BUTTON:submit",
+          "changed": true
+        },
+        {
+          "control": "확대 +",
+          "kind": "BUTTON:submit",
+          "changed": true
+        },
+        {
+          "control": "축소 −",
+          "kind": "BUTTON:submit",
+          "changed": true
+        },
+        {
+          "control": "시점 초기화",
+          "kind": "BUTTON:submit",
+          "changed": true
+        },
+        {
+          "control": "정면",
+          "kind": "BUTTON:submit",
+          "changed": true
+        },
+        {
+          "control": "위",
+          "kind": "BUTTON:submit",
+          "changed": true
+        },
+        {
+          "control": "확대 +",
+          "kind": "BUTTON:submit",
+          "changed": true
+        },
+        {
+          "control": "축소 −",
+          "kind": "BUTTON:submit",
+          "changed": true
+        },
+        {
+          "control": "투시 보기",
+          "kind": "BUTTON:submit",
+          "changed": true
+        },
+        {
+          "control": "sync",
+          "kind": "INPUT:checkbox",
+          "changed": true
+        }
+      ],
+      "changed_after_canvas_drag": true,
+      "changed_after_wheel": true
+    }
+  }
+}

@@ -1,0 +1,50 @@
+{
+  "episode": "lotte-tower-max-output-retry-20261224",
+  "cost_basis": "returned usage x config.toml prices; excludes the Claude Code session that ran the work and its content-review subagents (no Bedrock API calls)",
+  "outcomes": [
+    {
+      "model": "claude-opus-5.6",
+      "generation_status": "generated",
+      "finish_reason": "end_turn",
+      "tokens_in": 1169,
+      "tokens_out": 52845,
+      "latency_s": 425.513,
+      "first_text_s": 242.224,
+      "requests_this_episode": 1,
+      "first_request_usd": 0.365592,
+      "retry_usd": 1.167734,
+      "total_usd": 1.533326,
+      "review": {
+        "score": 93.5,
+        "verdict": "REVIEW",
+        "critical": 0,
+        "warnings": 4,
+        "task_requirements_complete": true
+      },
+      "artwork_sha256": "391bd71673c8669fd396ed63351af6213f2860ac1384079e2de6cb80bbc0d69a"
+    },
+    {
+      "model": "claude-sonnet-5.6",
+      "generation_status": "generated",
+      "finish_reason": "end_turn",
+      "tokens_in": 1175,
+      "tokens_out": 22954,
+      "latency_s": 133.904,
+      "first_text_s": 45.049,
+      "requests_this_episode": 1,
+      "first_request_usd": 0.182809,
+      "retry_usd": 0.255079,
+      "total_usd": 0.437888,
+      "review": {
+        "score": 95,
+        "verdict": "PASS",
+        "critical": 0,
+        "warnings": 3,
+        "task_requirements_complete": true
+      },
+      "artwork_sha256": "118dd73aee989da84a3839b5cf91f8c61f7641cfe486423c8fe5fdf607a7ee89"
+    }
+  ],
+  "retry_total_usd": 1.422813,
+  "both_requests_total_usd": 1.971214
+}

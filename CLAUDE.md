@@ -80,6 +80,7 @@ uv run python3 -m bench.rejudge prepare --surface ko && uv run python3 -m bench.
 uv run python3 -m bench.rejudge report --surface ko     # same for --surface en
 uv run python3 -m bench.rejudge selfcheck
 uv run python3 tools/bedrock_model_watch.py --dry-run   # What's New triage (Haiku 5.5), no edits
+uv run python3 -m tools.retry_lotte_max_output selfcheck   # Lotte Tower 128K re-request records (Claude 5.6)
 # SVG one-stroke line art (hand-run, not CI): freeze → generate → evaluate → judge → publish
 uv run python3 -m bench.line_art selfcheck
 uv run python3 -m bench.line_art generate --generation line-art-20261204 --max-usd 30
@@ -214,6 +215,13 @@ rewrites most pages; a per-model rebuild drops the Lotte native-retry and
 review history). Make page-wide changes (family labels, navigation) as
 scripted edits that mirror the tool's template output, and update the tool
 in the same change.
+
+**Lotte Tower at a raised cap:** `tools/retry_lotte_max_output.py` holds the
+owner-approved single re-request of Claude Opus 5.6 and Sonnet 5.6 at 128,000
+output tokens (first requests: 16,384, both failed). It streams, because the
+collector's Converse call has a 600 s read timeout; it adds one `attempts/`
+entry per model and refuses a second. Pages show the different cap through
+`model_pages.retry_notice`. The approval covers these two cells only.
 
 **SVG line art (`bench/line_art.py`) is a hand-run media-art task, outside
 `model_extension`.** A generation (`line-art-YYYYMMDD`, or `pilot-*` kept off

@@ -40,6 +40,9 @@
 .unavailable { font-size: 19px; }
 .review-status { flex: 1; min-height: 0; width: 100%; max-width: 760px; margin: 0 auto; overflow-y: auto; overflow-wrap: anywhere; text-align: left; }
 .review-status a { color: var(--site-accent); text-decoration: underline; }
+.retry-notice { font-size: 19px; line-height: 1.5; padding: 10px 20px; background: var(--site-surface); color: var(--site-ink); border-bottom: 1px solid var(--site-line); max-height: 34svh; overflow-y: auto; }
+.retry-notice p { margin: 0; }
+.retry-notice p + p { margin-top: 4px; }
 .review-findings { border-top: 1px solid var(--site-line); margin: 24px 0; padding-top: 16px; }
 .review-findings summary { cursor: pointer; color: var(--site-accent); }
 .review-findings ul { padding-left: 24px; }
@@ -57,6 +60,7 @@
   .intro > div, .intro .total { font-size: 19px; }
   .portrait-grid { grid-template-columns: 1fr; }
   .viewer-bar { grid-template-columns: 1fr auto; font-size: 19px; gap: 10px; padding: 10px; }
+  .retry-notice { font-size: 16px; line-height: 1.4; padding: 8px 10px; }
   .viewer-bar > a { grid-column: 1; grid-row: 1; }
   .viewer-actions { grid-column: 2; grid-row: 1; gap: 8px; }
   .viewer-bar > span { grid-column: 1 / -1; grid-row: 2; }

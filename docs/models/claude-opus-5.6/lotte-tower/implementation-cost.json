@@ -9,18 +9,18 @@
     "price_cache_read": 0.22,
     "price_cache_write": 5.5
   },
-  "estimated_total_usd": 0.3655916,
-  "estimated_final_response_usd": 0.3655916,
-  "recorded_attempts": 1,
-  "successful_code_responses": 0,
-  "additional_attempts": 0,
-  "known_cost_attempts": 1,
+  "estimated_total_usd": 1.5333252,
+  "estimated_final_response_usd": 1.1677336,
+  "recorded_attempts": 2,
+  "successful_code_responses": 1,
+  "additional_attempts": 1,
+  "known_cost_attempts": 2,
   "unknown_usage_attempts": 0,
   "missing_duration_attempts": 0,
   "total_request_seconds": null,
   "tokens": {
-    "tokens_in": 1169,
-    "tokens_out": 16384,
+    "tokens_in": 2338,
+    "tokens_out": 69229,
     "cache_read_tokens": 0,
     "cache_write_tokens": 0
   },
@@ -41,6 +41,16 @@
       "request_seconds": null,
       "record_sha256": "0e03a8ae40e8867dabc31556ed8f44d8a229c4b0adc405b88958b2b8ddf243ab",
       "response_sha256": "6d8b8a45dac27b258bf69c150715acbf608d3cc58b9d238cadaaa9dc6daf7d09"
+    },
+    {
+      "requested_at": "2026-12-24T00:17:13.359779+00:00",
+      "status": "generated",
+      "request_id": "f25c4cdc-924a-4a75-81d6-c26258e3d558",
+      "usage_available": true,
+      "estimated_cost_usd": 1.1677336,
+      "request_seconds": null,
+      "record_sha256": "6789f6ec5ba357ce35db121e3b5dd760065882f1486fd8999f9238d19adea2de",
+      "response_sha256": "020d614013a28d93aa4ae1e511d549ca2f74f147f87a6e9815c1342f61748fae"
     }
   ]
 }

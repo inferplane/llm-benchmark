@@ -14,6 +14,7 @@ from bench import run
 from tools import generate_self_portraits as ui
 from tools.self_portrait_costs import implementation_cost
 from tools.generate_lotte_towers import RECORDS as LOTTE_RECORDS, RUNTIME
+from tools.retry_lotte_max_output import EPISODE as MAX_OUTPUT_RETRY
 
 MODELS = ROOT / "docs/models"
 WHOAMI_RECORDS = ROOT / "results/model-self-portraits/generations/free-expression-20261012"
@@ -56,6 +57,37 @@ def request_conditions(model, directory, record):
     }
 
 
+def cap_outcome(record, characters):
+    """What a response that spent its whole output cap left behind."""
+    return (f"출력 한도 {record['max_output_tokens']:,} 토큰을 모두 써서 "
+            + (f"응답이 {characters:,}자에서 잘렸습니다." if characters else "응답 본문이 나오기 전에 끝났습니다."))
+
+
+def retry_label(entry):
+    """Short card label for a cell re-requested at the model's maximum output, else ''."""
+    return (f" · 최대 한도 {entry['max_output_tokens']:,} 토큰 재요청"
+            if entry.get("retry_episode") == MAX_OUTPUT_RETRY else "")
+
+
+def retry_notice(directory, record):
+    """Always-visible note: this result's cap differs, and what the first request did."""
+    if record.get("retry_episode") != MAX_OUTPUT_RETRY:
+        return ""
+    path = min((directory / "attempts").glob("*/record.json"), key=lambda item: read(item)["requested_at"])
+    first = read(path)
+    minutes, seconds = divmod(round(record["latency_s"]), 60) if record.get("latency_s") else (None, None)
+    measured = (f" 출력 {record['tokens_out']:,} 토큰, {minutes}분 {seconds}초."
+                if minutes is not None and record.get("tokens_out") is not None else "")
+    return (
+        '<aside class="retry-notice" aria-label="재요청 조건">'
+        f"<p><strong>모델 최대 한도 {record['max_output_tokens']:,} 토큰 재요청</strong> · "
+        f"다른 모델과 출력 한도가 다릅니다.{measured}</p>"
+        f"<p>첫 요청({first['requested_at'][:10]}) 실패: "
+        f"{cap_outcome(first, len(read(path.with_name('response.json'))['text']))} "
+        "같은 프롬프트로 한 번만 재요청했습니다.</p></aside>"
+    )
+
+
 def rejected_status(record, review, task):
     """Distinguish an evidenced failure from a pending or repairable review."""
     if not review or review.get("artwork_sha256") != record.get("artwork_sha256"):
@@ -77,9 +109,9 @@ def status_panel(name, task, status, record, review):
         if record.get("finish_reason") in ("length", "max_tokens"):
             response = (WHOAMI_RECORDS if task == "whoami" else LOTTE_RECORDS) / name / "response.txt"
             size = len(response.read_text()) if response.exists() else 0
-            message += (f" 출력 한도 {record['max_output_tokens']:,} 토큰을 모두 써서 "
-                        + (f"응답이 {size:,}자에서 잘렸습니다." if size else "응답 본문이 나오기 전에 끝났습니다.")
-                        + " 한도를 바꾸거나 다시 요청하지 않았습니다.")
+            message += " " + cap_outcome(record, size) + (
+                " 추가 요청은 하지 않았습니다." if record.get("retry_episode") == MAX_OUTPUT_RETRY
+                else " 한도를 바꾸거나 다시 요청하지 않았습니다.")
     elif status in {"review_failed", "task_failed", "review_required", "review_pending"}:
         if review and review.get("artwork_sha256") == record.get("artwork_sha256"):
             message = {
@@ -104,13 +136,14 @@ def status_panel(name, task, status, record, review):
             if task == "lotte-tower" and review.get("task_requirements_complete") is False:
                 details += "<p>도면·설계 과정·완성 3D의 필수 요구사항도 충족하지 못했습니다.</p>"
             if findings:
-                severity = {"Critical": "치명적 문제", "Warning": "경고", "Suggestion": "개선 제안"}
+                severity = {"Critical": "치명적 문제", "Warning": "경고", "Suggestion": "개선 제안", "Info": "참고"}
                 details += (
                     '<details class="review-findings"><summary>검수 지적 사항 원문</summary>'
                     '<p>실제 검수 기록의 원문입니다. 각 항목은 현재 생성된 코드에 대한 지적입니다.</p><ul>'
                     + "".join(
                         f'<li><strong>{esc(severity.get(row.get("severity"), row.get("severity", "")))}</strong>'
-                        f'<p lang="en">{esc(row.get("problem", ""))}</p></li>'
+                        + (f'<p lang="en">{esc(row["problem"])}</p></li>' if "problem" in row  # rows since 202611 use Korean `detail`
+                           else f'<p>{esc(row.get("detail", ""))}</p></li>')
                         for row in findings
                     )
                     + "</ul></details>"
@@ -181,7 +214,8 @@ def task_page(model, task, reviews):
         **{key: record[key] for key in (
             "request_id", "response_id", "requested_at", "generated_at", "reported_model",
             "tokens_in", "tokens_out", "max_output_tokens", "temperature", "temperature_sent",
-            "bedrock_reasoning_effort", "reported_reasoning", "finish_reason", "retry_episode") if key in record},
+            "bedrock_reasoning_effort", "reported_reasoning", "finish_reason", "retry_episode",
+            "latency_s") if key in record},
     }
     conditions = request_conditions(model, records / name, record) if task == "lotte-tower" else None
     if conditions:
@@ -230,7 +264,7 @@ def task_page(model, task, reviews):
         + f'<details><summary>작성 기록</summary><section><p>{esc(model["model_id"])}</p><p>{note}</p>{condition_note}'
         + (f'<p>재시도 기록: {esc(record["retry_episode"])}</p>' if record.get("retry_episode") else "")
         + fee + f'<a href="provenance.json" target="_blank" rel="noopener">작성자·응답 기록</a>{original}'
-        + '</section></details></div></header>' + panel
+        + '</section></details></div></header>' + (retry_notice(records / name, record) if task == "lotte-tower" else "") + panel
         + ui.prompt_dialog(prompts, name, initial_first=task == "lotte-tower")
         + ui.cost_dialog(cost, name) + '</body></html>'
     )
@@ -250,7 +284,7 @@ def model_home(model, tasks):
         )
         cards.append(f'<a class="portrait-card" href="{task}/"><div class="preview">{preview}</div>'
                      f'<div class="caption"><small>{task.upper()}</small><h2>{esc(TASKS[task][0])}</h2>'
-                     f'<p>{esc(TASKS[task][1])}</p><span>{esc(LABELS.get(item["status"], item["status"]))} ↗</span>'
+                     f'<p>{esc(TASKS[task][1])}</p><span>{esc(LABELS.get(item["status"], item["status"]) + retry_label(item))} ↗</span>'
                      f'<p class="implementation-cost">{esc(ui.cost_summary(item["implementation_cost"]))}</p></div></a>')
     from bench import line_art_pages  # the SVG line-art card (bench/line_art_pages.py), if this model has pieces
     line_art = line_art_pages.home_card_for(name)
@@ -361,7 +395,7 @@ def main(argv=None):
         cards.append(f'<a class="portrait-card" href="{esc(model["name"])}/" data-family="{esc(ui.family(model))}" '
                      f'data-name="{esc(model["name"])}"><div class="preview">{preview}</div><div class="caption">'
                      f'<h2>{esc(model["name"])}</h2><p>WHOAMI · {esc(LABELS.get(tasks["whoami"]["status"], tasks["whoami"]["status"]))}</p>'
-                     f'<p>LOTTE TOWER · {esc(LABELS.get(tasks["lotte-tower"]["status"], tasks["lotte-tower"]["status"]))}</p></div></a>')
+                     f'<p>LOTTE TOWER · {esc(LABELS.get(tasks["lotte-tower"]["status"], tasks["lotte-tower"]["status"]) + retry_label(tasks["lotte-tower"]))}</p></div></a>')
     ui.write_json(MODELS / "catalog.json", entries)
     ui.write_json(MODELS / "aliases.json", aliases)
     shutil.copy2(ROOT / "tools/lotte_tower_prompt.txt", MODELS / "lotte-tower-initial-prompt.txt")
@@ -384,7 +418,8 @@ def main(argv=None):
                 f'<li><a href="{ui.escape(entry["model"])}/lotte-tower/">{ui.escape(entry["model"])}</a>'
                 f' · {ui.escape(LABELS[entry["tasks"]["lotte-tower"]["status"]])}'
                 + (" (출력 한도 도달)" if entry["tasks"]["lotte-tower"]["status"] == "failed"
-                   and entry["tasks"]["lotte-tower"].get("finish_reason") in ("length", "max_tokens") else "") + '</li>'
+                   and entry["tasks"]["lotte-tower"].get("finish_reason") in ("length", "max_tokens") else "")
+                + ui.escape(retry_label(entry["tasks"]["lotte-tower"])) + '</li>'
                 for entry in failures
             ) + '</ul></details>' if failures else ""
         ) + '</section>'

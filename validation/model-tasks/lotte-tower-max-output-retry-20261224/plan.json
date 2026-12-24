@@ -1,0 +1,39 @@
+{
+  "episode": "lotte-tower-max-output-retry-20261224",
+  "requested_at": "2026-12-24T00:17:04.696603+00:00",
+  "paid_calls_per_model": 1,
+  "approval": "The repository owner approved one re-request at the model maximum for these two cells only.",
+  "controlled_one_shot_comparison": false,
+  "differences_from_first_request": [
+    "max_output_tokens 16384 -> 128000",
+    "converse -> converse_stream (transport only)"
+  ],
+  "models": [
+    {
+      "model": "claude-opus-5.6",
+      "model_id": "us.anthropic.claude-opus-5-6",
+      "output_cap": 128000,
+      "baseline_attempt": "results/model-lotte-towers/lotte-tower-models-20261013/claude-opus-5.6/attempts/2026-12-22T02-28-36.356248+00-00",
+      "baseline_record_sha256": "0e03a8ae40e8867dabc31556ed8f44d8a229c4b0adc405b88958b2b8ddf243ab",
+      "baseline_response_sha256": "6d8b8a45dac27b258bf69c150715acbf608d3cc58b9d238cadaaa9dc6daf7d09",
+      "baseline_tokens_out": 16384,
+      "baseline_response_characters": 0,
+      "prompt_sha256": "9846dc9b48a5f3fb4ce7886ea2ad691da0e5191bd4ee6036841e62fd26e168ef",
+      "bedrock_reasoning_effort": "low",
+      "output_cost_ceiling_usd": 2.816
+    },
+    {
+      "model": "claude-sonnet-5.6",
+      "model_id": "us.anthropic.claude-sonnet-5-6",
+      "output_cap": 128000,
+      "baseline_attempt": "results/model-lotte-towers/lotte-tower-models-20261013/claude-sonnet-5.6/attempts/2026-12-22T02-31-21.943203+00-00",
+      "baseline_record_sha256": "0ba7489527916fa3e2fc2a92be46bab1a2073f4a48a2036b987c4b9173922117",
+      "baseline_response_sha256": "304d99205c9963d7b1fdbcb6472bd83f698d4d1f91fb6a8e4cd3e063e6382dbe",
+      "baseline_tokens_out": 16384,
+      "baseline_response_characters": 19185,
+      "prompt_sha256": "d2d2c5470cb0a4ec6a539fba876b3ed66e7df9c62fe47c800b06b15a513d81df",
+      "bedrock_reasoning_effort": "low",
+      "output_cost_ceiling_usd": 1.408
+    }
+  ]
+}

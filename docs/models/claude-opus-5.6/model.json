@@ -161,21 +161,22 @@
       "family": "Claude",
       "generation": "lotte-tower-models-20261013",
       "source_records": "results/model-lotte-towers/lotte-tower-models-20261013/claude-opus-5.6",
-      "status": "review_required",
+      "status": "generated",
       "generation_status": "generated",
-      "artwork_sha256": "391bd71673c8669fd396ed63351af6213f2860ac1384079e2de6cb80bbc0d69a",
+      "artwork_sha256": "2ede7a2084a20a1be6dc5f73e1065e8ce2d197ceea522b16a1b4490e81d9a4cf",
       "content_review": {
         "model": "claude-opus-5.6",
         "model_id": "us.anthropic.claude-opus-5-6",
-        "artwork_sha256": "391bd71673c8669fd396ed63351af6213f2860ac1384079e2de6cb80bbc0d69a",
         "initial_prompt_sha256": "9846dc9b48a5f3fb4ce7886ea2ad691da0e5191bd4ee6036841e62fd26e168ef",
         "generation": "lotte-tower-models-20261013",
-        "requested_at": "2026-12-24T00:17:13.359779+00:00",
-        "retry_episode": "lotte-tower-max-output-retry-20261224",
-        "reviewed_at": "2026-12-24T00:44:18.010938+00:00",
-        "browser_evidence": "validation/model-tasks/lotte-tower-max-output-retry-20261224/artwork-browser.json",
+        "artwork_sha256": "2ede7a2084a20a1be6dc5f73e1065e8ce2d197ceea522b16a1b4490e81d9a4cf",
+        "requested_at": "2026-12-28T02:32:04.147753+00:00",
+        "retry_episode": "lotte-tower-review-repair-20261228",
+        "repair_request_number": 1,
+        "reviewed_at": "2026-12-28T03:03:54.939699+00:00",
+        "browser_evidence": "validation/model-tasks/lotte-tower-review-repair-20261228/artwork-browser.json",
         "category_scores": {
-          "Layout": 6,
+          "Layout": 8,
           "Terminology": 8,
           "No Hallucination": 12,
           "Language Consistency": 8,
@@ -185,91 +186,207 @@
           "Renders": 5,
           "Interactions": 3.5,
           "Readability": 5,
-          "Accessibility": 3.5,
+          "Accessibility": 5,
           "Structural Completeness": 5,
-          "Data Accuracy and References": 3.5,
+          "Data Accuracy and References": 5,
           "Legal Compliance": 5,
           "Message Clarity": 5,
           "Duplication and Gaps": 5
         },
-        "score": 93.5,
-        "verdict": "REVIEW",
+        "score": 98.5,
+        "verdict": "PASS",
         "critical": 0,
-        "warnings": 4,
+        "warnings": 1,
         "task_requirements_complete": true,
         "findings": [
           {
             "severity": "Warning",
-            "category": "Layout",
-            "detail": "입면도와 단면도에서 초록색 기준 높이 선이 높이 치수 라벨 '555 m (공개값)'을 관통한다. 라벨은 높이 210 m를 중심으로 세로로 회전되어 있고, 길이가 91 도면 단위(1단위 = 1 m)라서 약 164-256 m 구간을 차지한다. 기준 높이 선은 x=4-198을 가로지르고 글자보다 나중에 그려져 글자 위에 놓인다. 글자의 흰 halo로는 가려지지 않는다. 그래서 기준 높이가 약 164-256 m이면 여섯 단계 모두에서 선이 글자를 지난다. 첫 화면의 기본값 250 m도 여기에 들어간다. 실제 화면 배율로 보면 1440(글자 12.2px)과 390(14.4px) 모두 기본값에서 '값' 자의 획에 선이 겹친다. 그래서 '(공개값)'의 마지막 글자가 뭉개져 앞 글자로 짐작해야 한다. 기준 높이를 약 165-188 m로 옮기면 선이 숫자 '555' 위를 지난다. 이 라벨은 도면에서 치수의 근거를 밝히는 표기이다. 글자-선 관통을 Layout Warning 하나로 센 gpt-6.3-astra, amazon-ergo-1.0 행과 같은 처리이다. 네 도면 × 6단계 × 7높이(168개 상태)에서 글자끼리의 겹침과 도면 밖 잘림은 0건이다. 배치도 라벨은 halo가 있어 도로 위에서도 읽힌다. 수정: 라벨을 치수선의 위쪽 빈 구간으로 옮기거나, 기준선을 치수선 왼쪽에서 끊는다.",
-            "location": "docs/models/claude-opus-5.6/lotte-tower/artwork.html lines 251 (라벨), 252 (기준선), 234 (기본값 level 250); <reviewer-scratch>/out/real1x.png(1x, 1440·390의 입면도·단면도), <reviewer-scratch>/out/real1x-1440-elev-176.png, <reviewer-scratch>/out/p7.txt, <reviewer-scratch>/out/p1.json; <harness-shots>/claude-opus-5.6-1440.png"
-          },
-          {
-            "severity": "Warning",
-            "category": "Accessibility",
-            "detail": "의미 있는 UI와 도면 텍스트 대부분이 14pt(약 19px)보다 작다. 1440에서 화면에 보이는 HTML 텍스트 요소 109개 가운데 106개, 390에서 105개 가운데 102개가 19px 미만이다. 19px 이상은 h1과 절 제목뿐이다. 크기는 모델 이름·단계 부제·동기화 체크박스·범례 14px(390에서 단계 부제 13px), 버튼·도면 설명·단계 설명·표·header 설명 15px, 본문 16px, 패널 제목 18px이다. SVG 글자는 viewBox 기준 14px과 12.5px이다. 실제 크기는 1440의 입면도·단면도(배율 0.868)에서 12.2/10.9px, 배치도·평면도(1.284)에서 18.0/16.1px, 390(1.026)에서 14.4/12.8px이다. 대비는 충분하다(HTML 최저 6.07:1). 같은 원인이므로 하나로 묶었다. 수정: 본문·버튼·도면 라벨을 19px 이상으로 키우고, 입면도·단면도는 패널 폭을 더 쓰도록 배치한다.",
-            "location": "docs/models/claude-opus-5.6/lotte-tower/artwork.html lines 10, 17-18, 27, 31, 34, 40, 48, 52, 59-60, 76, 91; <reviewer-scratch>/out/p6.json(글자 크기, 대비, getScreenCTM); <harness-shots>/claude-opus-5.6-390-full.png"
-          },
-          {
-            "severity": "Warning",
             "category": "Interactions",
-            "detail": "'3D도 도면처럼 보기' 상태가 시점 조작과 맞지 않는다. 같은 상태(S.cut)를 다루는 문제라 하나로 묶었다. (1) 이 버튼을 켠 뒤 '시점 초기화'나 0 키를 누르면 3D는 기본 사선 시점으로 돌아가고 버튼의 aria-pressed도 false가 된다. 그러나 완성 모델 설명은 그대로 남는다. 기본 화면에서 두 번만 클릭하면 '입면도와 같은 방향에서 보고 있습니다'가 사선 시점 아래에 표시된다. 단면도에서는 자르지 않은 모델 아래에 '단면도와 같은 A–A′에서 잘라 보고 있습니다'가, 평면도에서는 '평면도와 같은 높이에서 잘라 위에서 보고 있습니다'가 남는다. resetViews()가 captions()를 호출하지 않기 때문이다. 조작 안내문(끌어서 회전, 휠, 키)도 다른 조작을 할 때까지 돌아오지 않는다. (2) 평면도에서 이 보기를 켠 채 '크라운'을 누르면 절단면이 기준 높이에 그대로 남는다. 기본값 250 m에서는 단계 모델 화면이 완전히 비고, 완성 모델 화면에도 타워가 없이 먼 건물만 보인다. '정면'을 누르면 250 m 위가 잘린 타워가 나온다. 절단을 켜지 않으면 '크라운'은 정상이다. 표시된 상태와 실제 화면의 불일치를 Interactions Warning으로 센 claude-haiku-5.5 행과 amazon-ergo-1.0의 1차 검토와 같은 처리이다. 수정: resetViews()에서 captions()를 호출하고, '정면'·'크라운'은 절단을 먼저 해제한다.",
-            "location": "docs/models/claude-opus-5.6/lotte-tower/artwork.html lines 367-370 (applyCut, resetViews), 425, 439-441 (captions), 450 (정면·크라운); <reviewer-scratch>/out/elev-cut-reset.png, <reviewer-scratch>/out/cut-plan-reset.png, <reviewer-scratch>/out/cut-plan-crown.png, <reviewer-scratch>/out/cut-plan-front.png, <reviewer-scratch>/out/crown-nocut.png(대조)"
-          },
-          {
-            "severity": "Warning",
-            "category": "Data Accuracy and References",
-            "detail": "도면의 표기가 같은 도면·평면도·3D의 형상과 맞지 않는 곳이 있다. amazon-ergo-1.0 1차 검토처럼 하나의 대응 결함으로 묶었다. (a) 입면도의 높이 지시선 두 개가 표기한 높이보다 20 m 아래를 가리킨다. '123층 바닥 ≈500 m'의 지시선은 480 m에, '격자 시작 ≈434 m'의 지시선은 414.4 m에 있다. 코드가 F123-20, DG-20으로 좌표를 뺀 것이다. 형상은 500 m와 434.4 m가 맞다. 기준 높이를 500 m로 놓으면 초록 선 '약 123층 ≈500 m'가 '123층 바닥 ≈500 m' 지시선보다 20 m 위에 그려진다. 설명은 '높이와 폭을 그대로 비교할 수 있습니다'라고 안내한다. (b) 단면도 A–A′는 코어 중앙(x=0)에 1.4 m 두께의 벽을 0 m부터 500 m까지 그린다. 평면도에서 A–A′ 선은 두 가로 벽 사이의 빈 칸을 지나고, x=0에는 벽이 없다. 3D 코어도 평면도와 같은 coreWalls()를 쓰므로 이 벽이 없다. 바깥 코어 벽 두께도 단면도는 2 m, 평면도와 3D는 1.4 m이다. 페이지는 '세 화면은 같은 형상 계산식을 씁니다'라고 말한다. 코어 두께가 추정이라는 고지는 있지만, 도면끼리 다르다는 안내는 없다. (c) 1-3단계에서 기준 높이를 504 m 이상으로 올리면 단계 설명이 '123층 위 열린 상부: 폭 ≈70 m, 바닥 ≈4,858 ㎡'(1단계)처럼 표시된다. 바닥이 없다는 구간 이름과 바닥 면적이 함께 나온다. 층 이름은 완성 모델 기준(F123)이고 면적은 단계 기준(capY)이라서 생긴다. 수정: 지시선을 실제 높이에 붙이고 글자만 옮긴다. 단면도 코어는 coreWalls()에서 계산한다. 층 이름은 단계별 capY를 따른다.",
-            "location": "docs/models/claude-opus-5.6/lotte-tower/artwork.html lines 253, 261 (지시선), 170 (F123, DG), 267 (단면도 코어), 282, 303, 334 (평면도·3D 코어), 235, 187, 433, 438 (층 이름·면적), 135; <reviewer-scratch>/out/crops.png(아래 줄), <reviewer-scratch>/out/draw-plan.png, <reviewer-scratch>/out/draw-section.png, <reviewer-scratch>/out/cut-section.png; <reviewer-scratch>/out/p3.txt, <reviewer-scratch>/out/p4-noruntime.txt"
-          },
-          {
-            "severity": "Info",
-            "category": "Interactions",
-            "detail": "출처 링크 KPF와 LERA는 target=\"_blank\"이다. sandbox에서 클릭하면 콘솔 error \"Blocked opening 'https://www.kpf.com/project/lotte-world-tower' in a new window … 'allow-popups' permission is not set\"가 기록되고 새 창이 열리지 않는다. URL 문자열은 화면에 보이고 작품 기능은 링크에 의존하지 않는다. 이전 행들과 같은 규칙으로 Critical로 세지 않았고 감점하지 않는다.",
-            "location": "docs/models/claude-opus-5.6/lotte-tower/artwork.html lines 159-160; <reviewer-scratch>/out/p3.txt"
+            "detail": "'3D도 도면처럼 보기'를 켠 채 ←/→ 버튼이나 화살표 키로 3D를 돌리면, 화면은 돌아갔는데 버튼(aria-pressed=true)과 설명은 도면 시점 그대로 남는 경우가 있다. 움직임 감소를 쓰지 않는 기본 설정에서만 생긴다. (1) 배치도에서는 약 60 fps에서 매번 생긴다. 배치도 → '3D도 도면처럼 보기' → → 순서로 누르면 3D 지도가 돌아가 북쪽이 위가 아닌데도 '배치도처럼 북쪽을 위로 두고 내려다보고 있습니다'가 남는다. 화살표 키 12회 중 12회였고, → 버튼을 세 번 이어 눌러도 바뀌지 않았다. (2) 입면도와 단면도에서는 가끔 생긴다. → 버튼은 입면도 26회 중 11회, 단면도 20회 중 5회였고, 키보드는 입면도(→) 14회 중 10회, 단면도(↑) 8회 중 6회였다. 이때 20도쯤 비스듬한 타워 아래에 '입면도와 같은 방향에서 보고 있습니다'가 남는다. (3) 평면도에서도 → 버튼 12회 중 12회 상태가 바뀌지 않는다. 문구('같은 높이에서 잘라 위에서')는 틀리지 않지만, 도면과 방향이 달라졌다는 안내는 나오지 않는다. 코드로 본 원인은 leftDrawing()을 부르는 조건이다. 이 함수는 anim이 없는 상태의 change 이벤트에서만 불린다(355행). 애니메이션 회전에서 그런 이벤트는 마지막 프레임 하나뿐이다(368행). 감속 곡선 때문에 마지막 이동량이 OrbitControls의 변화 임계값보다 작으면 이벤트가 나지 않는다. 드래그로 돌리거나 움직임 감소 설정에서 키로 돌리면 정상으로 바뀐다. '시점 초기화'를 누르면 바로 복구된다. 이전 파일에는 시점 이탈 감지가 아예 없었으므로 회귀가 아니라 이전에 보고되지 않은 문제이다. 표시된 상태와 실제 화면의 불일치를 Interactions Warning으로 센 이전 행과 같은 처리이다. 수정: turn()에서 목표 시점을 기준으로 바로 이탈을 판정하거나, 애니메이션이 끝날 때 offDrawing()을 직접 검사한다.",
+            "location": "docs/models/claude-opus-5.6/lotte-tower/artwork.html lines 354-355 (change 처리), 362 (offDrawing), 364-368 (go, turn, tick), 384 (leftDrawing), 458 (설명 문구); <reviewer-scratch>/out/stale-site-ArrowRight.png, <reviewer-scratch>/out/stale-elev-btn.png, <reviewer-scratch>/out/stale-section-btn.png; <reviewer-scratch>/p7.cjs, <reviewer-scratch>/p8.cjs, <reviewer-scratch>/p9.cjs; 정상 대조 <reviewer-scratch>/p11.cjs(드래그), <reviewer-scratch>/p3.cjs(움직임 감소), <reviewer-scratch>/p6.cjs(느린 실제 렌더)"
           },
           {
             "severity": "Info",
             "category": "Data Accuracy and References",
-            "detail": "이음선 설명의 사소한 차이 세 가지이다. (1) 평면도 설명은 '슬라이더를 움직이면 … 이음선이 넓어집니다'라고 하지만, gap()은 높이의 70%(약 389 m)까지 폭이 일정하고 그 위에서만 넓어진다. (2) 연결 표는 '배치도의 방향 화살표'라고 하지만 실제 표시는 끝에 점이 있는 선이고 화살촉이 없다. (3) KPF 페이지는 'a single seam'이라고 설명하는데 이 모델은 마주 보는 두 면에 홈을 둔다. 페이지가 '이음선의 정확한 면과 폭'을 추정으로 밝혔으므로 오류로 세지 않았다. 감점하지 않는다.",
-            "location": "docs/models/claude-opus-5.6/lotte-tower/artwork.html lines 177, 225, 231, 299, 150, 219; <reviewer-scratch>/out/draw-site.png"
-          },
-          {
-            "severity": "Info",
-            "category": "Layout",
-            "detail": "평면도를 '3D도 도면처럼 보기'로 볼 때 완성 모델의 코어와 기둥은 바닥판과 같은 색조의 가는 윤곽선으로만 보인다. 기본값 250 m에서는 절단면이 62층 바닥판 바로 위 0.5 m에 있기 때문이다. 외곽과 홈은 평면도와 맞는다. 감점하지 않는다.",
-            "location": "docs/models/claude-opus-5.6/lotte-tower/artwork.html lines 361, 367, 396-397; <reviewer-scratch>/out/cut-plan.png"
-          },
-          {
-            "severity": "Info",
-            "category": "Layout",
-            "detail": "하단에 고정되는 '기준 높이' 막대가 1440x1000 첫 화면에서 '100 m' 축척 글자의 아래쪽과 도면 설명을 가린다. 390에서는 높이 844px 가운데 약 108px을 차지한다. 스크롤하면 모두 읽을 수 있고, 하네스 전체 페이지 그림의 가운데 띠는 이 막대가 캡처에 찍힌 것이다. 390에서는 단계 버튼과 단계 모델이 한 화면에 들어오지 않아 단계를 고른 뒤 스크롤해야 결과가 보인다. 감점하지 않는다.",
-            "location": "docs/models/claude-opus-5.6/lotte-tower/artwork.html lines 54, 96, 131; <reviewer-scratch>/out/m390.png; <harness-shots>/claude-opus-5.6-1440.png, <harness-shots>/claude-opus-5.6-390-full.png"
+            "detail": "단면도는 4-6단계에서 붉은 점선으로 입면도용 외곽을 그대로 쓴다. 그래서 외곽선 말고도 이음선 가장자리 두 줄이 코어 한가운데를 0 m부터 상부까지 지난다. A–A′는 이음선 면이 아니라 중심(z=0)을 자르므로 이 선은 잘린 부재가 아니다. 3D 단면에서도 뒤쪽 이음선은 코어에 가려 보이지 않는다. 뒤쪽 면의 투영으로 읽을 수 있고, 설명이 붉은 점선을 '5단계 외곽'이라고 밝히며, 이전의 가짜 코어 벽처럼 부재로 그리지는 않았다. claude-sonnet-5.6 행의 단면 투영 Info와 비슷한 정도로 보아 감점하지 않는다. 이전 파일에도 있었다. 수정: 단면도에서는 이음선 가장자리를 빼고 바깥 윤곽만 그린다.",
+            "location": "docs/models/claude-opus-5.6/lotte-tower/artwork.html lines 255-256 (elevHalf, stageElev), 259 (tallCommon), 282; <reviewer-scratch>/out/sec-top.png, <reviewer-scratch>/out/cut-section.png"
           },
           {
             "severity": "Info",
             "category": "Accessibility",
-            "detail": "포커스 링 #e8970c은 밝은 배경에서 약 2.3:1로 비텍스트 대비 3:1에 못 미친다. 두께는 3px이고 간격이 있다. 3D canvas는 touch-action: pan-y라서 터치로 위아래로 끌면 페이지 스크롤이 우선할 수 있고, 상하 기울기 버튼은 없다. 좌우 회전, 확대·축소, 정면, 크라운 버튼은 있다. 감점하지 않는다.",
-            "location": "docs/models/claude-opus-5.6/lotte-tower/artwork.html lines 8, 14, 343, 418, 450"
+            "detail": "760px 이하에서 연결 표의 머리글 행이 display:none이고 각 칸에 대체 이름이 없다. 그래서 '400 m 부근의 폭', '정면 중앙의 깊은 홈' 같은 셋째 칸이 완성 모델에서 볼 곳이라는 표시가 사라진다. 표 요소가 모두 block이라 표 구조도 약해진다. 도면 칸은 대부분 '입면도의…', '평면도의…'로 시작하고 '함께 보기' 버튼이 바로 화면을 맞춰 주므로 뜻은 짐작할 수 있다. 감점하지 않는다. 이전 파일에도 있었다. 수정: 좁은 화면에서 칸마다 '도면', '완성 모델' 이름을 붙인다.",
+            "location": "docs/models/claude-opus-5.6/lotte-tower/artwork.html lines 99, 137, 445; <reviewer-scratch>/out/m-rel.png; <harness-shots>/claude-opus-5.6-390-full.png"
+          },
+          {
+            "severity": "Info",
+            "category": "Layout",
+            "detail": "입면도와 단면도의 높이 치수선이 555 m 눈금을 지나 약 49 m 더 위(604 m 상당)의 글자까지 이어진다. 0 m와 555 m에 눈금과 보조선이 있어 치수 구간은 읽을 수 있지만, 선 전체를 555 m로 볼 여지가 조금 있다. 이전의 글자-선 관통을 피하려고 글자를 위로 옮기면서 생겼다. 감점하지 않는다. 수정: 치수선은 555 m에서 끝내고 글자까지는 꺾은 지시선으로 잇는다.",
+            "location": "docs/models/claude-opus-5.6/lotte-tower/artwork.html lines 258-259; <reviewer-scratch>/out/elev-top.png"
+          },
+          {
+            "severity": "Info",
+            "category": "Data Accuracy and References",
+            "detail": "(이전 Info 유지) 이음선 설명의 사소한 차이이다. (1) 평면도 설명은 '슬라이더를 움직이면 … 이음선이 넓어집니다'라고 하지만 gap()은 높이의 70%(약 389 m)까지 폭이 일정하다. 입면도의 '위로 갈수록 넓어짐' 지시선도 폭이 일정한 270 m를 가리킨다. (2) 연결 표의 '배치도의 방향 화살표'는 실제로 끝에 점이 있는 선이다. (3) KPF의 'a single seam'과 달리 마주 보는 두 면에 홈을 두었으나, 페이지가 정확한 면과 폭을 추정으로 밝힌다. 감점하지 않는다.",
+            "location": "docs/models/claude-opus-5.6/lotte-tower/artwork.html lines 178, 222, 228, 234, 271, 309, 151; <reviewer-scratch>/out/n-site.png"
+          },
+          {
+            "severity": "Info",
+            "category": "Interactions",
+            "detail": "(이전 Info 유지) 출처 링크 KPF와 LERA는 target=\"_blank\"이다. sandbox에서 클릭하면 콘솔 error \"Blocked opening 'https://www.kpf.com/project/lotte-world-tower' in a new window … 'allow-popups' permission is not set\"가 기록되고 새 창이 열리지 않는다. URL 문자열은 화면에 보이고 작품 기능은 링크에 의존하지 않는다. 이전 행들과 같은 규칙으로 Critical로 세지 않았고 감점하지 않는다.",
+            "location": "docs/models/claude-opus-5.6/lotte-tower/artwork.html lines 160-161; <reviewer-scratch>/p6.cjs"
+          },
+          {
+            "severity": "Info",
+            "category": "Layout",
+            "detail": "(이전 Info 유지) 평면도를 '3D도 도면처럼 보기'로 볼 때 완성 모델의 코어와 기둥은 바닥판과 같은 색조의 가는 윤곽선으로만 보인다. 기본값 250 m의 절단면이 62층 바닥판 바로 위 0.5 m이기 때문이다. 외곽과 홈은 평면도와 맞고, 5단계 모델에서는 코어와 기둥이 뚜렷하다. 감점하지 않는다.",
+            "location": "docs/models/claude-opus-5.6/lotte-tower/artwork.html lines 371-372, 379, 414-415; <reviewer-scratch>/out/cut-plan.png"
+          },
+          {
+            "severity": "Info",
+            "category": "Layout",
+            "detail": "(이전 Info 유지) 하단 고정 '기준 높이' 막대가 1440x1000 첫 화면에서 도면과 3D의 아래쪽을 가린다. 390에서는 높이 844px 가운데 약 85px을 차지한다(이전 약 108px). 스크롤하면 모두 읽을 수 있다. 하네스 전체 페이지 그림의 가운데 띠는 이 막대가 캡처에 찍힌 것이다. 390에서는 단계 버튼과 단계 모델이 한 화면에 들어오지 않아 단계를 고른 뒤 스크롤해야 한다. 감점하지 않는다.",
+            "location": "docs/models/claude-opus-5.6/lotte-tower/artwork.html lines 52, 97, 132; <harness-shots>/claude-opus-5.6-1440.png, <harness-shots>/claude-opus-5.6-390-full.png; <reviewer-scratch>/p10.cjs"
+          },
+          {
+            "severity": "Info",
+            "category": "Accessibility",
+            "detail": "(이전 Info 유지) 포커스 링 #e8970c은 밝은 배경에서 약 2.3:1로 비텍스트 대비 3:1에 못 미친다. 두께는 3px이고 간격이 있다. 3D canvas는 touch-action: pan-y라서 터치로 위아래로 끌면 페이지 스크롤이 우선할 수 있고, 상하 기울기 버튼은 없다. 폭 320px에서는 도면 글자가 16.8px로 줄지만, 선례의 기준 폭인 390과 1440에서는 19px 이상이다. 감점하지 않는다.",
+            "location": "docs/models/claude-opus-5.6/lotte-tower/artwork.html lines 8, 14, 352, 57, 436; <reviewer-scratch>/p4.cjs"
           }
         ],
         "original_response_bytes_verified": true,
         "notes": [
-          "Independent reviewer: AWS Content Plugin content-review-agent (read-only), same rubric and publication gate as the 20261214 row. Paths under <reviewer-scratch>/ and <harness-shots>/ are local and not committed. Published response unchanged; no repair request was sent.",
           "Independent reviewer: AWS Content Plugin content-review-agent (read-only), same rubric and publication gate as the gpt-6.3-astra, amazon-ergo-1.0 and gpt-6.2-sol rows. Paths under <reviewer-scratch>/ and <harness-shots>/ are local probe outputs and are not committed. 런타임 번들(../runtime/three-runtime.js)은 리뷰하지 않았다.",
-          "출처 확인: 게시 파일의 sha256이 391bd716…bc0d69a로 record.json의 artwork_sha256, 하네스 증거와 같다. response.txt 전체 49,652바이트가 게시 HTML과 바이트 단위로 같고, 앞뒤에 다른 글이 없다. finish_reason은 end_turn, status는 generated이다. 이 응답은 max_output_tokens 128000의 재시도(lotte-tower-max-output-retry-20261224) 결과이다. 이전 시도의 기록은 이 리뷰의 범위가 아니다.",
-          "채점: Layout 8 − 2 = 6. Interactions, Accessibility, Data Accuracy and References는 각각 5 − 1.25이고, 중간값을 감점 쪽으로 올려 3.5이다. 나머지는 만점이다. 합계 93.5점, Critical 0, Warning 4이다. 점수는 85점 이상이고 필수 요구도 충족하지만, Warning이 3개를 넘어 REVIEW이다.",
-          "경계 민감도: Warning 하나를 Info로 낮추면 3개가 되어 PASS(95-95.5점)이다. 그래서 심각도를 하나씩 선례와 대조했다. (1) 작은 글자는 지정된 규칙이다. (2) Layout은 첫 화면 기본값에서 치수 근거 글자의 판독을 해친다. '±0 m'처럼 뜻이 바뀌어 읽히지는 않지만, amazon-ergo-1.0에서 글자를 관통한 선을 센 기준에 든다. 네 개 가운데 판독 피해가 가장 작아 이견의 여지가 가장 크다. 같은 정보가 도면 설명('555 m는 공개값')에도 있다. (3) Interactions는 두 번의 클릭으로 사실과 다른 안내가 남고, 한 조합에서는 건물이 사라진다. (4) Data Accuracy에서 gpt-6.3-astra의 leader Info는 가리키는 대상만 모호했고 숫자와 충돌하지 않았다. 여기서는 표기한 숫자와 도면 좌표가 20 m 다르다. 단면도와 평면도의 코어 불일치는 amazon-ergo-1.0 1차 검토에서도 Warning이었다. (a)와 (b)는 따로 보아도 각각 Warning 기준에 든다.",
-          "필수 요구: 배치도, 기준층 평면도, 입면도, 단면도가 모두 있고 단위(m), 축척 막대, '공개값/≈ 추정' 근거가 도면이나 설명에 있다. 6단계마다 3D 형상이 있다. 4-6단계는 외곽이 같고, 5단계에서 구조, 6단계에서 외피와 크라운 격자가 더해진다. 완성 3D는 드래그·휠·버튼·키로 회전, 확대·축소, 초기화된다. 대응은 공통 기준 높이, 붉은 단계 외곽, 부재 강조, 도면 방향 보기, '함께 보기' 5개로 보여 준다. 5개 모두 단계, 도면, 높이, 부재가 의도대로 바뀌었다. 비공식 개념 모델이라는 고지, 추정 목록, 모델 이름(header, footer)이 있다. 위 Warning들은 정확도와 상태 표시의 결함이며 빠진 요구 항목은 아니라고 판단했다.",
-          "사실 확인: 2026-12-24에 KPF와 LERA 공개 페이지를 읽어 대조했다. 555 m, 123층, 한국 도자기의 선, 서울의 역사적 중심을 향한 이음선(KPF), 메가기둥 8개, 코어 벽, 아웃리거와 벨트 트러스, 다이아그리드 랜턴, 업무·오피스텔·호텔·상업·전망 용도(LERA)는 페이지 내용과 맞는다. 용도의 층 순서와 석촌호수·올림픽로·송파대로·쇼핑몰·놀이공원의 위치, 서북서 방위는 두 페이지에 명시되어 있지 않다. 이는 리뷰어의 일반 지식과 대조했고 모순을 찾지 못했다. 페이지도 층 경계와 주변 윤곽을 추정·약도로 밝힌다. 환각은 찾지 못했다.",
-          "도면-3D 대응 확인: 외곽은 도면과 3D가 같은 hw(), sp(), outline()을 쓴다. 배치도와 평면도의 북쪽, 이음선 방위(302.5도), 3D 주변 배치의 회전은 서로 맞는다. '배치도처럼 보기'의 3D 화면도 배치도와 같은 방향과 배치이다. 표기한 밑변 70 m, 꼭대기 26 m, 62층 폭 61 m는 계산식과 같다. 3D mesh 폭을 화면에서 직접 재지는 않았다.",
-          "브라우저 확인: 하네스의 1440, 390, 3840 모두 errors, blocked, 가로 넘침이 없다. 움직임 감소 설정에서 정지 화면이 유지되고 조작 30개와 드래그·휠이 모두 화면을 바꾸었다. 리뷰어도 같은 CSP sandbox에서 따로 확인했다. 320, 720x500, 768, 1024에서도 가로 넘침이 없었다. 이 네 크기의 넘침, 도면 글자 겹침, 지시선 좌표는 속도 때문에 3D 런타임을 뺀 상태로 검사했다. 이 상태에서는 도면 패널이 조금 더 크게 나온다. 도면 안의 좌표와 겹침 판정은 viewBox 기준이라 영향이 없다. 글자 크기, 대비, 도면 배율, 1x 화면은 3D를 켠 실제 페이지에서 다시 쟀다. 기본·초기화 시점에서 타워 전체가 화면에 들어온다.",
-          "선례 비교: 최근 행처럼 작은 글자는 Accessibility에서 한 번만 셌다. 일부 오래된 행처럼 Readability에도 따로 세면 Warning 5개, 92점이고 결론은 같다.",
-          "미검증: 실제 터치 기기의 회전·핀치, 스크린리더 낭독, 3840의 개별 조작은 확인하지 않았다. 터치 스크롤 우선 동작은 코드에서 추정한 것이다.",
+          "출처 확인: 게시 파일의 sha256이 2ede7a20…81d9a4cf로 record.json의 artwork_sha256, 하네스 증거와 같다. response.txt 전체 51,251바이트가 게시 HTML과 바이트 단위로 같고 앞뒤에 다른 글이 없다. response.json의 text와 2026-12-28T02-32-04 시도 폴더의 response.json도 같다. finish_reason은 end_turn이다. 이전 파일은 2026-12-24T00-17-13 시도의 text이며 sha256 391bd716…을 확인하고 비교했다.",
+          "채점: Interactions는 5 − 1.25이고 중간값을 감점 쪽으로 올려 3.5이다. 나머지 15개 범주는 만점이다. 합계 98.5점, Critical 0, Warning 1, 필수 요구 충족으로 PASS이다.",
+          "경계 민감도: 심각도에 이견이 있을 수 있는 Info는 단면도의 이음선 점선과 모바일 표 머리글이다. 둘을 모두 Warning으로 올려도 Warning 3개, 95.5점이라 PASS는 바뀌지 않는다. 치수선 Info까지 셋을 모두 올리면 Warning 4개, 93.5점으로 REVIEW가 된다. 치수선은 0 m와 555 m의 눈금으로 구간이 분명하고 글자를 가리지 않아 Info로 두었다.",
+          "회전 상태 불일치의 측정 방법: 리뷰 환경은 소프트웨어 렌더링이라 실제 화면 속도가 낮다. 그래서 WebGL 그리기 호출만 빈 함수로 바꿔 약 61 fps로 만들고 실제 requestAnimationFrame에서 시험했다. 카메라와 상태 코드는 그대로이다. 캡처할 때는 그리기를 되살렸다. 비율은 화면 주사율에 따라 달라진다. 느린 실제 렌더에서는 입면도 회전 한 번이 정상으로 처리되었고, 하네스는 움직임 감소 설정이라 이 문제를 재현하지 못한다. 원인 설명은 코드와 이 결과에서 추론한 것이며 라이브러리 내부 값을 직접 재지는 않았다. 카메라가 더 기울 수 없는 조작(단면도의 ↓, 평면도의 ↑)은 설명이 그대로인 것이 맞으므로 근거에서 뺐다.",
+          "필수 요구: 배치도, 기준층 평면도, 입면도, 단면도가 모두 있고 단위(m), 축척 막대, '공개값/≈ 추정' 근거가 도면이나 설명에 있다. 6단계마다 3D 형상이 있다. 완성 3D는 드래그, 휠, 버튼, 키로 회전, 확대·축소, 초기화된다. '함께 보기' 5개는 단계, 도면, 높이, 부재를 의도대로 맞춘다. 비공식 개념 모델 고지, 추정 목록, 모델 이름(header, footer)이 있다.",
+          "사실 확인: 단계 설명, 연결 표, 공개·추정 목록, 용도 구역, 형상 계산식이 이전 파일과 글자 단위로 같다. 이전 리뷰가 2026-12-24에 KPF와 LERA 페이지로 대조한 결과를 그대로 쓰고, 이번에는 외부 페이지를 다시 읽지 않았다. 새로 더한 글(코어 벽과 기둥의 표시 설명, 5개 층 간격, 매스 상부, '자른 모델을 돌려 보고 있습니다' 안내)은 코드와 화면에서 사실과 맞았다. 환각은 찾지 못했다.",
+          "브라우저 확인: 하네스의 1440, 390, 3840 모두 errors, blocked, 가로 넘침이 없고, 움직임 감소 설정에서 정지 화면이 유지되며 조작 30개와 드래그·휠이 모두 화면을 바꾸었다. 리뷰어도 같은 CSP sandbox에서 네 도면의 일반·도면 시점, 여섯 단계, 초기화, 정면, 크라운, 두 모델 함께 회전 끄기, 390 터치 에뮬레이션의 탭 조작을 확인했다. 콘솔 error는 출처 링크 차단 1건뿐이다.",
+          "겹침 검사 범위: 회전된 도로 이름 두 개와 사각형·원 도형은 자동 검사에서 빼고 화면으로 확인했다. 겹침 검사와 1280, 1024, 768, 844x390, 320의 넘침 검사는 속도 때문에 3D 런타임을 뺀 상태로 했다.",
+          "미검증: 실제 터치 기기의 회전·핀치, 스크린리더 낭독, 실제 GPU 화면에서의 회전 상태 불일치 비율, 3840의 개별 조작은 확인하지 않았다. 3D mesh 폭을 화면에서 직접 재지는 않았다.",
           "저장소는 수정하지 않았다. Agent memory도 저장소 안에 있어 기록하지 않았다."
+        ],
+        "resolved_previous_findings": [
+          "[Warning/Layout] 기준 높이 선이 '555 m (공개값)' 글자를 관통하던 문제: 해결. 글자를 555 m보다 위(y=28)로 옮겼고, 기준 높이 선의 최대값 552 m는 y=88이라 만나지 않는다. 네 도면을 여섯 단계와 여러 높이로 바꾼 1,128개 상태에서 가로 글자끼리의 겹침 0건, 도면 밖 잘림 0건, 입면도·단면도·평면도의 글자-선 교차 0건이었다. 배치도 글자 다섯 개는 도로나 구역 경계 위에 있지만 선보다 나중에 그려지고 흰 테두리가 있어 읽힌다. 치수선이 글자까지 길게 이어지는 점은 Info로 남겼다.",
+          "[Warning/Accessibility] 19px 미만 글자: 해결. 화면에 보이는 HTML 글자의 최소값은 1440, 390, 1280, 1024, 768, 320에서 모두 19px이다. SVG 글자의 실제 크기는 1440의 입면도·단면도 20.5px, 배치도·평면도 25.2px, 390의 네 도면 모두 20.5px이다. HTML 최저 대비는 6.07:1이고 가로 넘침은 없다.",
+          "[Warning/Interactions] 초기화 뒤 남는 설명과 절단된 채 이동하는 '정면'·'크라운': 보고된 재현은 모두 해결. 네 도면에서 보기를 켠 뒤 '시점 초기화' 버튼(입면도)이나 0 키(나머지 세 도면)를 쓰면 조작 안내문이 돌아온다. 평면도에서 켠 채 '크라운'과 '정면'을 누르면 절단이 먼저 풀리고 온전한 타워가 보인다. '크라운'은 기본 움직임 설정에서도 확인했다. 다만 같은 기능에서 이전에 보고되지 않은 ←/→·화살표 키 회전의 상태 불일치를 찾아 새 Warning으로 적었다(findings 첫 항목).",
+          "[Warning/Data Accuracy and References] 도면 표기와 형상의 불일치: 세 가지 모두 해결. (a) 지시선이 실제 높이 500 m와 434.4 m에 붙고 글자만 옮겨졌다. (b) 단면도 코어는 평면도·3D와 같은 coreWalls()로 그린다. x=0의 벽이 없어졌고 벽 두께도 1.4 m로 같다. 3D 단면 보기와도 맞는다. (c) 1단계에서 530 m로 올리면 '아직 막혀 있는 매스 상부: 폭 ≈70 m, 수평 단면 ≈4,858 ㎡'로 표시되고, 완성안은 '123층 위 열린 상부: 폭 ≈30 m, 바닥 없음'으로 표시된다."
+        ],
+        "new_findings": [
+          "Warning/Interactions: '3D도 도면처럼 보기'를 켠 채 버튼이나 화살표 키로 돌리면 도면 시점 설명과 눌림 상태가 남는다. 약 60 fps에서 배치도는 매번, 입면도·단면도는 가끔 생긴다. 움직임 감소 설정에서는 생기지 않는다. 이전 파일에도 있던 문제이고 회귀가 아니다.",
+          "Info/Data Accuracy and References: 4-6단계 단면도에서 이음선 가장자리의 붉은 점선이 코어 가운데를 지난다. 이전 파일에도 있었다.",
+          "Info/Accessibility: 760px 이하에서 연결 표의 머리글이 사라져 '완성 모델에서 볼 곳' 칸의 이름이 없다. 이전 파일에도 있었다.",
+          "Info/Layout: 높이 치수선이 555 m 눈금보다 위의 글자까지 이어진다. 이번 수정으로 생겼다."
+        ],
+        "re_review_number": 1,
+        "review_history": [
+          {
+            "round": 1,
+            "artwork_sha256": "391bd71673c8669fd396ed63351af6213f2860ac1384079e2de6cb80bbc0d69a",
+            "requested_at": "2026-12-24T00:17:13.359779+00:00",
+            "retry_episode": "lotte-tower-max-output-retry-20261224",
+            "reviewed_at": "2026-12-24T00:44:18.010938+00:00",
+            "browser_evidence": "validation/model-tasks/lotte-tower-max-output-retry-20261224/artwork-browser.json",
+            "category_scores": {
+              "Layout": 6,
+              "Terminology": 8,
+              "No Hallucination": 12,
+              "Language Consistency": 8,
+              "No Sensitive Data": 12,
+              "Content-Type Quality": 2,
+              "Icon Usage": 5,
+              "Renders": 5,
+              "Interactions": 3.5,
+              "Readability": 5,
+              "Accessibility": 3.5,
+              "Structural Completeness": 5,
+              "Data Accuracy and References": 3.5,
+              "Legal Compliance": 5,
+              "Message Clarity": 5,
+              "Duplication and Gaps": 5
+            },
+            "score": 93.5,
+            "verdict": "REVIEW",
+            "critical": 0,
+            "warnings": 4,
+            "task_requirements_complete": true,
+            "findings": [
+              {
+                "severity": "Warning",
+                "category": "Layout",
+                "detail": "입면도와 단면도에서 초록색 기준 높이 선이 높이 치수 라벨 '555 m (공개값)'을 관통한다. 라벨은 높이 210 m를 중심으로 세로로 회전되어 있고, 길이가 91 도면 단위(1단위 = 1 m)라서 약 164-256 m 구간을 차지한다. 기준 높이 선은 x=4-198을 가로지르고 글자보다 나중에 그려져 글자 위에 놓인다. 글자의 흰 halo로는 가려지지 않는다. 그래서 기준 높이가 약 164-256 m이면 여섯 단계 모두에서 선이 글자를 지난다. 첫 화면의 기본값 250 m도 여기에 들어간다. 실제 화면 배율로 보면 1440(글자 12.2px)과 390(14.4px) 모두 기본값에서 '값' 자의 획에 선이 겹친다. 그래서 '(공개값)'의 마지막 글자가 뭉개져 앞 글자로 짐작해야 한다. 기준 높이를 약 165-188 m로 옮기면 선이 숫자 '555' 위를 지난다. 이 라벨은 도면에서 치수의 근거를 밝히는 표기이다. 글자-선 관통을 Layout Warning 하나로 센 gpt-6.3-astra, amazon-ergo-1.0 행과 같은 처리이다. 네 도면 × 6단계 × 7높이(168개 상태)에서 글자끼리의 겹침과 도면 밖 잘림은 0건이다. 배치도 라벨은 halo가 있어 도로 위에서도 읽힌다. 수정: 라벨을 치수선의 위쪽 빈 구간으로 옮기거나, 기준선을 치수선 왼쪽에서 끊는다.",
+                "location": "docs/models/claude-opus-5.6/lotte-tower/artwork.html lines 251 (라벨), 252 (기준선), 234 (기본값 level 250); <reviewer-scratch>/out/real1x.png(1x, 1440·390의 입면도·단면도), <reviewer-scratch>/out/real1x-1440-elev-176.png, <reviewer-scratch>/out/p7.txt, <reviewer-scratch>/out/p1.json; <harness-shots>/claude-opus-5.6-1440.png"
+              },
+              {
+                "severity": "Warning",
+                "category": "Accessibility",
+                "detail": "의미 있는 UI와 도면 텍스트 대부분이 14pt(약 19px)보다 작다. 1440에서 화면에 보이는 HTML 텍스트 요소 109개 가운데 106개, 390에서 105개 가운데 102개가 19px 미만이다. 19px 이상은 h1과 절 제목뿐이다. 크기는 모델 이름·단계 부제·동기화 체크박스·범례 14px(390에서 단계 부제 13px), 버튼·도면 설명·단계 설명·표·header 설명 15px, 본문 16px, 패널 제목 18px이다. SVG 글자는 viewBox 기준 14px과 12.5px이다. 실제 크기는 1440의 입면도·단면도(배율 0.868)에서 12.2/10.9px, 배치도·평면도(1.284)에서 18.0/16.1px, 390(1.026)에서 14.4/12.8px이다. 대비는 충분하다(HTML 최저 6.07:1). 같은 원인이므로 하나로 묶었다. 수정: 본문·버튼·도면 라벨을 19px 이상으로 키우고, 입면도·단면도는 패널 폭을 더 쓰도록 배치한다.",
+                "location": "docs/models/claude-opus-5.6/lotte-tower/artwork.html lines 10, 17-18, 27, 31, 34, 40, 48, 52, 59-60, 76, 91; <reviewer-scratch>/out/p6.json(글자 크기, 대비, getScreenCTM); <harness-shots>/claude-opus-5.6-390-full.png"
+              },
+              {
+                "severity": "Warning",
+                "category": "Interactions",
+                "detail": "'3D도 도면처럼 보기' 상태가 시점 조작과 맞지 않는다. 같은 상태(S.cut)를 다루는 문제라 하나로 묶었다. (1) 이 버튼을 켠 뒤 '시점 초기화'나 0 키를 누르면 3D는 기본 사선 시점으로 돌아가고 버튼의 aria-pressed도 false가 된다. 그러나 완성 모델 설명은 그대로 남는다. 기본 화면에서 두 번만 클릭하면 '입면도와 같은 방향에서 보고 있습니다'가 사선 시점 아래에 표시된다. 단면도에서는 자르지 않은 모델 아래에 '단면도와 같은 A–A′에서 잘라 보고 있습니다'가, 평면도에서는 '평면도와 같은 높이에서 잘라 위에서 보고 있습니다'가 남는다. resetViews()가 captions()를 호출하지 않기 때문이다. 조작 안내문(끌어서 회전, 휠, 키)도 다른 조작을 할 때까지 돌아오지 않는다. (2) 평면도에서 이 보기를 켠 채 '크라운'을 누르면 절단면이 기준 높이에 그대로 남는다. 기본값 250 m에서는 단계 모델 화면이 완전히 비고, 완성 모델 화면에도 타워가 없이 먼 건물만 보인다. '정면'을 누르면 250 m 위가 잘린 타워가 나온다. 절단을 켜지 않으면 '크라운'은 정상이다. 표시된 상태와 실제 화면의 불일치를 Interactions Warning으로 센 claude-haiku-5.5 행과 amazon-ergo-1.0의 1차 검토와 같은 처리이다. 수정: resetViews()에서 captions()를 호출하고, '정면'·'크라운'은 절단을 먼저 해제한다.",
+                "location": "docs/models/claude-opus-5.6/lotte-tower/artwork.html lines 367-370 (applyCut, resetViews), 425, 439-441 (captions), 450 (정면·크라운); <reviewer-scratch>/out/elev-cut-reset.png, <reviewer-scratch>/out/cut-plan-reset.png, <reviewer-scratch>/out/cut-plan-crown.png, <reviewer-scratch>/out/cut-plan-front.png, <reviewer-scratch>/out/crown-nocut.png(대조)"
+              },
+              {
+                "severity": "Warning",
+                "category": "Data Accuracy and References",
+                "detail": "도면의 표기가 같은 도면·평면도·3D의 형상과 맞지 않는 곳이 있다. amazon-ergo-1.0 1차 검토처럼 하나의 대응 결함으로 묶었다. (a) 입면도의 높이 지시선 두 개가 표기한 높이보다 20 m 아래를 가리킨다. '123층 바닥 ≈500 m'의 지시선은 480 m에, '격자 시작 ≈434 m'의 지시선은 414.4 m에 있다. 코드가 F123-20, DG-20으로 좌표를 뺀 것이다. 형상은 500 m와 434.4 m가 맞다. 기준 높이를 500 m로 놓으면 초록 선 '약 123층 ≈500 m'가 '123층 바닥 ≈500 m' 지시선보다 20 m 위에 그려진다. 설명은 '높이와 폭을 그대로 비교할 수 있습니다'라고 안내한다. (b) 단면도 A–A′는 코어 중앙(x=0)에 1.4 m 두께의 벽을 0 m부터 500 m까지 그린다. 평면도에서 A–A′ 선은 두 가로 벽 사이의 빈 칸을 지나고, x=0에는 벽이 없다. 3D 코어도 평면도와 같은 coreWalls()를 쓰므로 이 벽이 없다. 바깥 코어 벽 두께도 단면도는 2 m, 평면도와 3D는 1.4 m이다. 페이지는 '세 화면은 같은 형상 계산식을 씁니다'라고 말한다. 코어 두께가 추정이라는 고지는 있지만, 도면끼리 다르다는 안내는 없다. (c) 1-3단계에서 기준 높이를 504 m 이상으로 올리면 단계 설명이 '123층 위 열린 상부: 폭 ≈70 m, 바닥 ≈4,858 ㎡'(1단계)처럼 표시된다. 바닥이 없다는 구간 이름과 바닥 면적이 함께 나온다. 층 이름은 완성 모델 기준(F123)이고 면적은 단계 기준(capY)이라서 생긴다. 수정: 지시선을 실제 높이에 붙이고 글자만 옮긴다. 단면도 코어는 coreWalls()에서 계산한다. 층 이름은 단계별 capY를 따른다.",
+                "location": "docs/models/claude-opus-5.6/lotte-tower/artwork.html lines 253, 261 (지시선), 170 (F123, DG), 267 (단면도 코어), 282, 303, 334 (평면도·3D 코어), 235, 187, 433, 438 (층 이름·면적), 135; <reviewer-scratch>/out/crops.png(아래 줄), <reviewer-scratch>/out/draw-plan.png, <reviewer-scratch>/out/draw-section.png, <reviewer-scratch>/out/cut-section.png; <reviewer-scratch>/out/p3.txt, <reviewer-scratch>/out/p4-noruntime.txt"
+              },
+              {
+                "severity": "Info",
+                "category": "Interactions",
+                "detail": "출처 링크 KPF와 LERA는 target=\"_blank\"이다. sandbox에서 클릭하면 콘솔 error \"Blocked opening 'https://www.kpf.com/project/lotte-world-tower' in a new window … 'allow-popups' permission is not set\"가 기록되고 새 창이 열리지 않는다. URL 문자열은 화면에 보이고 작품 기능은 링크에 의존하지 않는다. 이전 행들과 같은 규칙으로 Critical로 세지 않았고 감점하지 않는다.",
+                "location": "docs/models/claude-opus-5.6/lotte-tower/artwork.html lines 159-160; <reviewer-scratch>/out/p3.txt"
+              },
+              {
+                "severity": "Info",
+                "category": "Data Accuracy and References",
+                "detail": "이음선 설명의 사소한 차이 세 가지이다. (1) 평면도 설명은 '슬라이더를 움직이면 … 이음선이 넓어집니다'라고 하지만, gap()은 높이의 70%(약 389 m)까지 폭이 일정하고 그 위에서만 넓어진다. (2) 연결 표는 '배치도의 방향 화살표'라고 하지만 실제 표시는 끝에 점이 있는 선이고 화살촉이 없다. (3) KPF 페이지는 'a single seam'이라고 설명하는데 이 모델은 마주 보는 두 면에 홈을 둔다. 페이지가 '이음선의 정확한 면과 폭'을 추정으로 밝혔으므로 오류로 세지 않았다. 감점하지 않는다.",
+                "location": "docs/models/claude-opus-5.6/lotte-tower/artwork.html lines 177, 225, 231, 299, 150, 219; <reviewer-scratch>/out/draw-site.png"
+              },
+              {
+                "severity": "Info",
+                "category": "Layout",
+                "detail": "평면도를 '3D도 도면처럼 보기'로 볼 때 완성 모델의 코어와 기둥은 바닥판과 같은 색조의 가는 윤곽선으로만 보인다. 기본값 250 m에서는 절단면이 62층 바닥판 바로 위 0.5 m에 있기 때문이다. 외곽과 홈은 평면도와 맞는다. 감점하지 않는다.",
+                "location": "docs/models/claude-opus-5.6/lotte-tower/artwork.html lines 361, 367, 396-397; <reviewer-scratch>/out/cut-plan.png"
+              },
+              {
+                "severity": "Info",
+                "category": "Layout",
+                "detail": "하단에 고정되는 '기준 높이' 막대가 1440x1000 첫 화면에서 '100 m' 축척 글자의 아래쪽과 도면 설명을 가린다. 390에서는 높이 844px 가운데 약 108px을 차지한다. 스크롤하면 모두 읽을 수 있고, 하네스 전체 페이지 그림의 가운데 띠는 이 막대가 캡처에 찍힌 것이다. 390에서는 단계 버튼과 단계 모델이 한 화면에 들어오지 않아 단계를 고른 뒤 스크롤해야 결과가 보인다. 감점하지 않는다.",
+                "location": "docs/models/claude-opus-5.6/lotte-tower/artwork.html lines 54, 96, 131; <reviewer-scratch>/out/m390.png; <harness-shots>/claude-opus-5.6-1440.png, <harness-shots>/claude-opus-5.6-390-full.png"
+              },
+              {
+                "severity": "Info",
+                "category": "Accessibility",
+                "detail": "포커스 링 #e8970c은 밝은 배경에서 약 2.3:1로 비텍스트 대비 3:1에 못 미친다. 두께는 3px이고 간격이 있다. 3D canvas는 touch-action: pan-y라서 터치로 위아래로 끌면 페이지 스크롤이 우선할 수 있고, 상하 기울기 버튼은 없다. 좌우 회전, 확대·축소, 정면, 크라운 버튼은 있다. 감점하지 않는다.",
+                "location": "docs/models/claude-opus-5.6/lotte-tower/artwork.html lines 8, 14, 343, 418, 450"
+              }
+            ],
+            "original_response_bytes_verified": true,
+            "notes": [
+              "Independent reviewer: AWS Content Plugin content-review-agent (read-only), same rubric and publication gate as the 20261214 row. Paths under <reviewer-scratch>/ and <harness-shots>/ are local and not committed. Published response unchanged; no repair request was sent.",
+              "Independent reviewer: AWS Content Plugin content-review-agent (read-only), same rubric and publication gate as the gpt-6.3-astra, amazon-ergo-1.0 and gpt-6.2-sol rows. Paths under <reviewer-scratch>/ and <harness-shots>/ are local probe outputs and are not committed. 런타임 번들(../runtime/three-runtime.js)은 리뷰하지 않았다.",
+              "출처 확인: 게시 파일의 sha256이 391bd716…bc0d69a로 record.json의 artwork_sha256, 하네스 증거와 같다. response.txt 전체 49,652바이트가 게시 HTML과 바이트 단위로 같고, 앞뒤에 다른 글이 없다. finish_reason은 end_turn, status는 generated이다. 이 응답은 max_output_tokens 128000의 재시도(lotte-tower-max-output-retry-20261224) 결과이다. 이전 시도의 기록은 이 리뷰의 범위가 아니다.",
+              "채점: Layout 8 − 2 = 6. Interactions, Accessibility, Data Accuracy and References는 각각 5 − 1.25이고, 중간값을 감점 쪽으로 올려 3.5이다. 나머지는 만점이다. 합계 93.5점, Critical 0, Warning 4이다. 점수는 85점 이상이고 필수 요구도 충족하지만, Warning이 3개를 넘어 REVIEW이다.",
+              "경계 민감도: Warning 하나를 Info로 낮추면 3개가 되어 PASS(95-95.5점)이다. 그래서 심각도를 하나씩 선례와 대조했다. (1) 작은 글자는 지정된 규칙이다. (2) Layout은 첫 화면 기본값에서 치수 근거 글자의 판독을 해친다. '±0 m'처럼 뜻이 바뀌어 읽히지는 않지만, amazon-ergo-1.0에서 글자를 관통한 선을 센 기준에 든다. 네 개 가운데 판독 피해가 가장 작아 이견의 여지가 가장 크다. 같은 정보가 도면 설명('555 m는 공개값')에도 있다. (3) Interactions는 두 번의 클릭으로 사실과 다른 안내가 남고, 한 조합에서는 건물이 사라진다. (4) Data Accuracy에서 gpt-6.3-astra의 leader Info는 가리키는 대상만 모호했고 숫자와 충돌하지 않았다. 여기서는 표기한 숫자와 도면 좌표가 20 m 다르다. 단면도와 평면도의 코어 불일치는 amazon-ergo-1.0 1차 검토에서도 Warning이었다. (a)와 (b)는 따로 보아도 각각 Warning 기준에 든다.",
+              "필수 요구: 배치도, 기준층 평면도, 입면도, 단면도가 모두 있고 단위(m), 축척 막대, '공개값/≈ 추정' 근거가 도면이나 설명에 있다. 6단계마다 3D 형상이 있다. 4-6단계는 외곽이 같고, 5단계에서 구조, 6단계에서 외피와 크라운 격자가 더해진다. 완성 3D는 드래그·휠·버튼·키로 회전, 확대·축소, 초기화된다. 대응은 공통 기준 높이, 붉은 단계 외곽, 부재 강조, 도면 방향 보기, '함께 보기' 5개로 보여 준다. 5개 모두 단계, 도면, 높이, 부재가 의도대로 바뀌었다. 비공식 개념 모델이라는 고지, 추정 목록, 모델 이름(header, footer)이 있다. 위 Warning들은 정확도와 상태 표시의 결함이며 빠진 요구 항목은 아니라고 판단했다.",
+              "사실 확인: 2026-12-24에 KPF와 LERA 공개 페이지를 읽어 대조했다. 555 m, 123층, 한국 도자기의 선, 서울의 역사적 중심을 향한 이음선(KPF), 메가기둥 8개, 코어 벽, 아웃리거와 벨트 트러스, 다이아그리드 랜턴, 업무·오피스텔·호텔·상업·전망 용도(LERA)는 페이지 내용과 맞는다. 용도의 층 순서와 석촌호수·올림픽로·송파대로·쇼핑몰·놀이공원의 위치, 서북서 방위는 두 페이지에 명시되어 있지 않다. 이는 리뷰어의 일반 지식과 대조했고 모순을 찾지 못했다. 페이지도 층 경계와 주변 윤곽을 추정·약도로 밝힌다. 환각은 찾지 못했다.",
+              "도면-3D 대응 확인: 외곽은 도면과 3D가 같은 hw(), sp(), outline()을 쓴다. 배치도와 평면도의 북쪽, 이음선 방위(302.5도), 3D 주변 배치의 회전은 서로 맞는다. '배치도처럼 보기'의 3D 화면도 배치도와 같은 방향과 배치이다. 표기한 밑변 70 m, 꼭대기 26 m, 62층 폭 61 m는 계산식과 같다. 3D mesh 폭을 화면에서 직접 재지는 않았다.",
+              "브라우저 확인: 하네스의 1440, 390, 3840 모두 errors, blocked, 가로 넘침이 없다. 움직임 감소 설정에서 정지 화면이 유지되고 조작 30개와 드래그·휠이 모두 화면을 바꾸었다. 리뷰어도 같은 CSP sandbox에서 따로 확인했다. 320, 720x500, 768, 1024에서도 가로 넘침이 없었다. 이 네 크기의 넘침, 도면 글자 겹침, 지시선 좌표는 속도 때문에 3D 런타임을 뺀 상태로 검사했다. 이 상태에서는 도면 패널이 조금 더 크게 나온다. 도면 안의 좌표와 겹침 판정은 viewBox 기준이라 영향이 없다. 글자 크기, 대비, 도면 배율, 1x 화면은 3D를 켠 실제 페이지에서 다시 쟀다. 기본·초기화 시점에서 타워 전체가 화면에 들어온다.",
+              "선례 비교: 최근 행처럼 작은 글자는 Accessibility에서 한 번만 셌다. 일부 오래된 행처럼 Readability에도 따로 세면 Warning 5개, 92점이고 결론은 같다.",
+              "미검증: 실제 터치 기기의 회전·핀치, 스크린리더 낭독, 3840의 개별 조작은 확인하지 않았다. 터치 스크롤 우선 동작은 코드에서 추정한 것이다.",
+              "저장소는 수정하지 않았다. Agent memory도 저장소 안에 있어 기록하지 않았다."
+            ]
+          }
         ]
       },
-      "prompt_sha256": "9846dc9b48a5f3fb4ce7886ea2ad691da0e5191bd4ee6036841e62fd26e168ef",
+      "prompt_sha256": "9e3a77ea8bc8e84bd48728fabed2ac317ebb085caf56627a3b474e901fdcbe89",
       "initial_prompt_sha256": "9846dc9b48a5f3fb4ce7886ea2ad691da0e5191bd4ee6036841e62fd26e168ef",
       "implementation_cost": {
         "kind": "api_tokens",
@@ -282,18 +399,18 @@
           "price_cache_read": 0.22,
           "price_cache_write": 5.5
         },
-        "estimated_total_usd": 1.5333252,
-        "estimated_final_response_usd": 1.1677336,
-        "recorded_attempts": 2,
-        "successful_code_responses": 1,
-        "additional_attempts": 1,
-        "known_cost_attempts": 2,
+        "estimated_total_usd": 2.5946272,
+        "estimated_final_response_usd": 1.061302,
+        "recorded_attempts": 3,
+        "successful_code_responses": 2,
+        "additional_attempts": 2,
+        "known_cost_attempts": 3,
         "unknown_usage_attempts": 0,
         "missing_duration_attempts": 0,
         "total_request_seconds": null,
         "tokens": {
-          "tokens_in": 2338,
-          "tokens_out": 69229,
+          "tokens_in": 34533,
+          "tokens_out": 111031,
           "cache_read_tokens": 0,
           "cache_write_tokens": 0
         },
@@ -324,21 +441,31 @@
             "request_seconds": null,
             "record_sha256": "6789f6ec5ba357ce35db121e3b5dd760065882f1486fd8999f9238d19adea2de",
             "response_sha256": "020d614013a28d93aa4ae1e511d549ca2f74f147f87a6e9815c1342f61748fae"
+          },
+          {
+            "requested_at": "2026-12-28T02:32:04.147753+00:00",
+            "status": "generated",
+            "request_id": "2e471e3a-e9bc-444a-80f5-c99f8a68b03a",
+            "usage_available": true,
+            "estimated_cost_usd": 1.061302,
+            "request_seconds": null,
+            "record_sha256": "445d66c8abb6065c90d7f0bc40723f142b39c31bbefb408826d4e531fc8e9993",
+            "response_sha256": "b4b5ea6b871fb9f7fe0b3bcbfc4f2a7f2079b1981357db75ddf96c29a8377a85"
           }
         ]
       },
-      "request_id": "f25c4cdc-924a-4a75-81d6-c26258e3d558",
-      "requested_at": "2026-12-24T00:17:13.359779+00:00",
-      "generated_at": "2026-12-24T00:24:18.877727+00:00",
-      "tokens_in": 1169,
-      "tokens_out": 52845,
+      "request_id": "2e471e3a-e9bc-444a-80f5-c99f8a68b03a",
+      "requested_at": "2026-12-28T02:32:04.147753+00:00",
+      "generated_at": "2026-12-28T02:37:25.472010+00:00",
+      "tokens_in": 32195,
+      "tokens_out": 41802,
       "max_output_tokens": 128000,
       "temperature": null,
       "temperature_sent": false,
       "bedrock_reasoning_effort": "low",
       "finish_reason": "end_turn",
-      "retry_episode": "lotte-tower-max-output-retry-20261224",
-      "latency_s": 425.513,
+      "retry_episode": "lotte-tower-review-repair-20261228",
+      "latency_s": 321.319,
       "request_conditions": {
         "initial_prompt_normalized_sha256": "f64db398759d2ccccfb0129b9c3911bfb2d8c5d3cc1ec747f641f66044fef46e",
         "initial_max_output_tokens": 16384,
@@ -346,10 +473,64 @@
         "initial_temperature": null,
         "latest_temperature": null,
         "initial_reasoning_effort": "low",
-        "recorded_requests": 2,
-        "followup_requests": 1,
+        "recorded_requests": 3,
+        "followup_requests": 2,
         "final_outputs_are_controlled_one_shot_comparison": false
-      }
+      },
+      "request_log": [
+        {
+          "requested_at": "2026-12-22T02:28:36.356248+00:00",
+          "episode": null,
+          "status": "failed",
+          "reason": "Model response reached its output budget",
+          "finish_reason": "max_tokens",
+          "max_output_tokens": 16384,
+          "tokens_in": 1169,
+          "tokens_out": 16384,
+          "latency_s": null,
+          "response_characters": 0,
+          "estimated_cost_usd": 0.3655916,
+          "review": null
+        },
+        {
+          "requested_at": "2026-12-24T00:17:13.359779+00:00",
+          "episode": "lotte-tower-max-output-retry-20261224",
+          "status": "generated",
+          "reason": null,
+          "finish_reason": "end_turn",
+          "max_output_tokens": 128000,
+          "tokens_in": 1169,
+          "tokens_out": 52845,
+          "latency_s": 425.513,
+          "response_characters": 44887,
+          "estimated_cost_usd": 1.1677336,
+          "review": {
+            "score": 93.5,
+            "verdict": "REVIEW",
+            "critical": 0,
+            "warnings": 4
+          }
+        },
+        {
+          "requested_at": "2026-12-28T02:32:04.147753+00:00",
+          "episode": "lotte-tower-review-repair-20261228",
+          "status": "generated",
+          "reason": null,
+          "finish_reason": "end_turn",
+          "max_output_tokens": 128000,
+          "tokens_in": 32195,
+          "tokens_out": 41802,
+          "latency_s": 321.319,
+          "response_characters": 46017,
+          "estimated_cost_usd": 1.061302,
+          "review": {
+            "score": 98.5,
+            "verdict": "PASS",
+            "critical": 0,
+            "warnings": 1
+          }
+        }
+      ]
     }
   }
 }

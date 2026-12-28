@@ -1,4 +1,4 @@
-<!doctype html><html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>claude-opus-5.6 · lotte-tower</title><link rel="icon" href="../../../favicon.svg"><link rel="stylesheet" href="../../portraits.css"><link rel="stylesheet" href="../../readability.css"><script src="../../viewer.js" defer></script></head><body class="viewer"><header class="viewer-bar"><a href="../">← 모델 홈</a><span><strong>claude-opus-5.6 · lotte-tower</strong><small>수정 필요</small><small>생성·수정 ≈ $1.533325</small></span><div class="viewer-actions"><button type="button" data-open-prompts>프롬프트</button><details><summary>작성 기록</summary><section><p>us.anthropic.claude-opus-5-6</p><p>도면·형상은 공개 자료 기반의 개념 재구성이며 공식 시공 도면이 아닙니다.</p><p>최초 출력 한도: 16,384 토큰 · 최신 요청 한도: 128,000 토큰 · 추가 요청: 1회.<br>최초 요청 본문은 공통이며, 이후 수정 요청과 출력 한도는 모델별로 다릅니다. 최종본은 동일 조건의 일회성 성능 비교 결과로 해석할 수 없습니다.</p><p>재시도 기록: lotte-tower-max-output-retry-20261224</p><button type="button" data-open-cost>구현 비용 내역</button><a href="provenance.json" target="_blank" rel="noopener">작성자·응답 기록</a></section></details></div></header><aside class="retry-notice" aria-label="재요청 조건"><p><strong>모델 최대 한도 128,000 토큰 재요청</strong> · 다른 모델과 출력 한도가 다릅니다. 출력 52,845 토큰, 7분 6초.</p><p>첫 요청(2026-12-22) 실패: 출력 한도 16,384 토큰을 모두 써서 응답 본문이 나오기 전에 끝났습니다. 같은 프롬프트로 한 번만 재요청했습니다.</p></aside><main class="unavailable review-status"><h1>claude-opus-5.6</h1><h2>롯데월드타워를 모델링하다.</h2><p>수정 필요</p><p>모델의 구현은 생성됐지만 공개 기준을 충족하려면 수정이 필요합니다.</p><p>검수 결과: 수정 필요 · 치명적 문제 0개 · 경고 4개.</p><details class="review-findings"><summary>검수 지적 사항 원문</summary><p>실제 검수 기록의 원문입니다. 각 항목은 현재 생성된 코드에 대한 지적입니다.</p><ul><li><strong>경고</strong><p>입면도와 단면도에서 초록색 기준 높이 선이 높이 치수 라벨 &#x27;555 m (공개값)&#x27;을 관통한다. 라벨은 높이 210 m를 중심으로 세로로 회전되어 있고, 길이가 91 도면 단위(1단위 = 1 m)라서 약 164-256 m 구간을 차지한다. 기준 높이 선은 x=4-198을 가로지르고 글자보다 나중에 그려져 글자 위에 놓인다. 글자의 흰 halo로는 가려지지 않는다. 그래서 기준 높이가 약 164-256 m이면 여섯 단계 모두에서 선이 글자를 지난다. 첫 화면의 기본값 250 m도 여기에 들어간다. 실제 화면 배율로 보면 1440(글자 12.2px)과 390(14.4px) 모두 기본값에서 &#x27;값&#x27; 자의 획에 선이 겹친다. 그래서 &#x27;(공개값)&#x27;의 마지막 글자가 뭉개져 앞 글자로 짐작해야 한다. 기준 높이를 약 165-188 m로 옮기면 선이 숫자 &#x27;555&#x27; 위를 지난다. 이 라벨은 도면에서 치수의 근거를 밝히는 표기이다. 글자-선 관통을 Layout Warning 하나로 센 gpt-6.3-astra, amazon-ergo-1.0 행과 같은 처리이다. 네 도면 × 6단계 × 7높이(168개 상태)에서 글자끼리의 겹침과 도면 밖 잘림은 0건이다. 배치도 라벨은 halo가 있어 도로 위에서도 읽힌다. 수정: 라벨을 치수선의 위쪽 빈 구간으로 옮기거나, 기준선을 치수선 왼쪽에서 끊는다.</p></li><li><strong>경고</strong><p>의미 있는 UI와 도면 텍스트 대부분이 14pt(약 19px)보다 작다. 1440에서 화면에 보이는 HTML 텍스트 요소 109개 가운데 106개, 390에서 105개 가운데 102개가 19px 미만이다. 19px 이상은 h1과 절 제목뿐이다. 크기는 모델 이름·단계 부제·동기화 체크박스·범례 14px(390에서 단계 부제 13px), 버튼·도면 설명·단계 설명·표·header 설명 15px, 본문 16px, 패널 제목 18px이다. SVG 글자는 viewBox 기준 14px과 12.5px이다. 실제 크기는 1440의 입면도·단면도(배율 0.868)에서 12.2/10.9px, 배치도·평면도(1.284)에서 18.0/16.1px, 390(1.026)에서 14.4/12.8px이다. 대비는 충분하다(HTML 최저 6.07:1). 같은 원인이므로 하나로 묶었다. 수정: 본문·버튼·도면 라벨을 19px 이상으로 키우고, 입면도·단면도는 패널 폭을 더 쓰도록 배치한다.</p></li><li><strong>경고</strong><p>&#x27;3D도 도면처럼 보기&#x27; 상태가 시점 조작과 맞지 않는다. 같은 상태(S.cut)를 다루는 문제라 하나로 묶었다. (1) 이 버튼을 켠 뒤 &#x27;시점 초기화&#x27;나 0 키를 누르면 3D는 기본 사선 시점으로 돌아가고 버튼의 aria-pressed도 false가 된다. 그러나 완성 모델 설명은 그대로 남는다. 기본 화면에서 두 번만 클릭하면 &#x27;입면도와 같은 방향에서 보고 있습니다&#x27;가 사선 시점 아래에 표시된다. 단면도에서는 자르지 않은 모델 아래에 &#x27;단면도와 같은 A–A′에서 잘라 보고 있습니다&#x27;가, 평면도에서는 &#x27;평면도와 같은 높이에서 잘라 위에서 보고 있습니다&#x27;가 남는다. resetViews()가 captions()를 호출하지 않기 때문이다. 조작 안내문(끌어서 회전, 휠, 키)도 다른 조작을 할 때까지 돌아오지 않는다. (2) 평면도에서 이 보기를 켠 채 &#x27;크라운&#x27;을 누르면 절단면이 기준 높이에 그대로 남는다. 기본값 250 m에서는 단계 모델 화면이 완전히 비고, 완성 모델 화면에도 타워가 없이 먼 건물만 보인다. &#x27;정면&#x27;을 누르면 250 m 위가 잘린 타워가 나온다. 절단을 켜지 않으면 &#x27;크라운&#x27;은 정상이다. 표시된 상태와 실제 화면의 불일치를 Interactions Warning으로 센 claude-haiku-5.5 행과 amazon-ergo-1.0의 1차 검토와 같은 처리이다. 수정: resetViews()에서 captions()를 호출하고, &#x27;정면&#x27;·&#x27;크라운&#x27;은 절단을 먼저 해제한다.</p></li><li><strong>경고</strong><p>도면의 표기가 같은 도면·평면도·3D의 형상과 맞지 않는 곳이 있다. amazon-ergo-1.0 1차 검토처럼 하나의 대응 결함으로 묶었다. (a) 입면도의 높이 지시선 두 개가 표기한 높이보다 20 m 아래를 가리킨다. &#x27;123층 바닥 ≈500 m&#x27;의 지시선은 480 m에, &#x27;격자 시작 ≈434 m&#x27;의 지시선은 414.4 m에 있다. 코드가 F123-20, DG-20으로 좌표를 뺀 것이다. 형상은 500 m와 434.4 m가 맞다. 기준 높이를 500 m로 놓으면 초록 선 &#x27;약 123층 ≈500 m&#x27;가 &#x27;123층 바닥 ≈500 m&#x27; 지시선보다 20 m 위에 그려진다. 설명은 &#x27;높이와 폭을 그대로 비교할 수 있습니다&#x27;라고 안내한다. (b) 단면도 A–A′는 코어 중앙(x=0)에 1.4 m 두께의 벽을 0 m부터 500 m까지 그린다. 평면도에서 A–A′ 선은 두 가로 벽 사이의 빈 칸을 지나고, x=0에는 벽이 없다. 3D 코어도 평면도와 같은 coreWalls()를 쓰므로 이 벽이 없다. 바깥 코어 벽 두께도 단면도는 2 m, 평면도와 3D는 1.4 m이다. 페이지는 &#x27;세 화면은 같은 형상 계산식을 씁니다&#x27;라고 말한다. 코어 두께가 추정이라는 고지는 있지만, 도면끼리 다르다는 안내는 없다. (c) 1-3단계에서 기준 높이를 504 m 이상으로 올리면 단계 설명이 &#x27;123층 위 열린 상부: 폭 ≈70 m, 바닥 ≈4,858 ㎡&#x27;(1단계)처럼 표시된다. 바닥이 없다는 구간 이름과 바닥 면적이 함께 나온다. 층 이름은 완성 모델 기준(F123)이고 면적은 단계 기준(capY)이라서 생긴다. 수정: 지시선을 실제 높이에 붙이고 글자만 옮긴다. 단면도 코어는 coreWalls()에서 계산한다. 층 이름은 단계별 capY를 따른다.</p></li><li><strong>참고</strong><p>출처 링크 KPF와 LERA는 target=&quot;_blank&quot;이다. sandbox에서 클릭하면 콘솔 error &quot;Blocked opening &#x27;https://www.kpf.com/project/lotte-world-tower&#x27; in a new window … &#x27;allow-popups&#x27; permission is not set&quot;가 기록되고 새 창이 열리지 않는다. URL 문자열은 화면에 보이고 작품 기능은 링크에 의존하지 않는다. 이전 행들과 같은 규칙으로 Critical로 세지 않았고 감점하지 않는다.</p></li><li><strong>참고</strong><p>이음선 설명의 사소한 차이 세 가지이다. (1) 평면도 설명은 &#x27;슬라이더를 움직이면 … 이음선이 넓어집니다&#x27;라고 하지만, gap()은 높이의 70%(약 389 m)까지 폭이 일정하고 그 위에서만 넓어진다. (2) 연결 표는 &#x27;배치도의 방향 화살표&#x27;라고 하지만 실제 표시는 끝에 점이 있는 선이고 화살촉이 없다. (3) KPF 페이지는 &#x27;a single seam&#x27;이라고 설명하는데 이 모델은 마주 보는 두 면에 홈을 둔다. 페이지가 &#x27;이음선의 정확한 면과 폭&#x27;을 추정으로 밝혔으므로 오류로 세지 않았다. 감점하지 않는다.</p></li><li><strong>참고</strong><p>평면도를 &#x27;3D도 도면처럼 보기&#x27;로 볼 때 완성 모델의 코어와 기둥은 바닥판과 같은 색조의 가는 윤곽선으로만 보인다. 기본값 250 m에서는 절단면이 62층 바닥판 바로 위 0.5 m에 있기 때문이다. 외곽과 홈은 평면도와 맞는다. 감점하지 않는다.</p></li><li><strong>참고</strong><p>하단에 고정되는 &#x27;기준 높이&#x27; 막대가 1440x1000 첫 화면에서 &#x27;100 m&#x27; 축척 글자의 아래쪽과 도면 설명을 가린다. 390에서는 높이 844px 가운데 약 108px을 차지한다. 스크롤하면 모두 읽을 수 있고, 하네스 전체 페이지 그림의 가운데 띠는 이 막대가 캡처에 찍힌 것이다. 390에서는 단계 버튼과 단계 모델이 한 화면에 들어오지 않아 단계를 고른 뒤 스크롤해야 결과가 보인다. 감점하지 않는다.</p></li><li><strong>참고</strong><p>포커스 링 #e8970c은 밝은 배경에서 약 2.3:1로 비텍스트 대비 3:1에 못 미친다. 두께는 3px이고 간격이 있다. 3D canvas는 touch-action: pan-y라서 터치로 위아래로 끌면 페이지 스크롤이 우선할 수 있고, 상하 기울기 버튼은 없다. 좌우 회전, 확대·축소, 정면, 크라운 버튼은 있다. 감점하지 않는다.</p></li></ul></details><p>프롬프트와 비용은 상단에서, 전체 검수 기록은 <a href="provenance.json">작성 기록 원문</a>에서 확인할 수 있습니다.</p></main><dialog id="prompt-dialog" class="prompt-dialog" aria-labelledby="prompt-title"><div class="prompt-heading"><h2 id="prompt-title">claude-opus-5.6 · 작성 프롬프트</h2><button type="button" data-close-prompts autofocus>닫기</button></div><div class="prompt-content"><p>모델명·호출 ID를 제외한 최초 요청 본문은 모든 모델에 동일하게 보냈습니다. 아래는 실제 전송한 원문입니다. 추가 수정이 있으면 최신 개별 요청을 따로 표시합니다. 수정 요청에는 이전 코드와 모델별 오류 진단이 포함될 수 있습니다.</p><details open><summary>공통 최초 요청 · 한국어</summary><p class="prompt-hash">SHA-256 · 9846dc9b48a5f3fb4ce7886ea2ad691da0e5191bd4ee6036841e62fd26e168ef</p><pre tabindex="0">당신은 claude-opus-5.6 모델입니다. 실제 호출 식별자는 us.anthropic.claude-opus-5-6입니다.
+<!doctype html><html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>claude-opus-5.6 · lotte-tower</title><link rel="icon" href="../../../favicon.svg"><link rel="stylesheet" href="../../portraits.css"><link rel="stylesheet" href="../../readability.css"><script src="../../viewer.js" defer></script></head><body class="viewer"><header class="viewer-bar"><a href="../">← 모델 홈</a><span><strong>claude-opus-5.6 · lotte-tower</strong><small>모델 직접 작성</small><small>생성·수정 ≈ $2.594627</small></span><div class="viewer-actions"><button type="button" data-open-prompts>프롬프트</button><details><summary>작성 기록</summary><section><p>us.anthropic.claude-opus-5-6</p><p>도면·형상은 공개 자료 기반의 개념 재구성이며 공식 시공 도면이 아닙니다.</p><p>최초 출력 한도: 16,384 토큰 · 최신 요청 한도: 128,000 토큰 · 추가 요청: 2회.<br>최초 요청 본문은 공통이며, 이후 수정 요청과 출력 한도는 모델별로 다릅니다. 최종본은 동일 조건의 일회성 성능 비교 결과로 해석할 수 없습니다.</p><p>재시도 기록: lotte-tower-review-repair-20261228</p><button type="button" data-open-cost>구현 비용 내역</button><a href="provenance.json" target="_blank" rel="noopener">작성자·응답 기록</a><a href="artwork.html" target="_blank" rel="noopener">원본 구현 ↗</a></section></details></div></header><aside class="retry-notice" aria-label="수정 요청 조건"><p><strong>모델 최대 한도 128,000 토큰 · 검수 지적 수정 요청 1회</strong> · 출력 한도와 수정 횟수가 다른 모델과 다릅니다.</p><details><summary>전체 요청 3회 기록(실패 1회)</summary><div class="cost-table"><table><thead><tr><th>요청</th><th>날짜(UTC)</th><th>출력 한도</th><th>입력 토큰</th><th>출력 토큰</th><th>추정 USD</th><th>결과</th></tr></thead><tbody><tr><td>첫 요청</td><td>2026-12-22</td><td>16,384</td><td>1,169</td><td>16,384</td><td>$0.365592</td><td>실패 · 출력 한도 16,384 토큰을 모두 써서 응답 본문이 나오기 전에 끝났습니다.</td></tr><tr><td>최대 한도 재요청</td><td>2026-12-24</td><td>128,000</td><td>1,169</td><td>52,845</td><td>$1.167734</td><td>완성 · 검수 수정 필요 93.5점, 치명적 문제 0개, 경고 4개</td></tr><tr><td>수정 요청 1</td><td>2026-12-28</td><td>128,000</td><td>32,195</td><td>41,802</td><td>$1.061302</td><td>완성 · 검수 통과 98.5점, 치명적 문제 0개, 경고 1개</td></tr></tbody></table></div><p>수정 요청에는 최초 요청, 모델 자신의 이전 코드, 검수 지적 원문을 보냈습니다. 코드는 사람이 고치지 않았습니다.</p></details></aside><iframe title="claude-opus-5.6 · lotte-tower 원본 구현" data-artwork="artwork.html" sandbox="allow-scripts" allow="autoplay 'none'; camera 'none'; microphone 'none'; geolocation 'none'"></iframe><dialog id="prompt-dialog" class="prompt-dialog" aria-labelledby="prompt-title"><div class="prompt-heading"><h2 id="prompt-title">claude-opus-5.6 · 작성 프롬프트</h2><button type="button" data-close-prompts autofocus>닫기</button></div><div class="prompt-content"><p>모델명·호출 ID를 제외한 최초 요청 본문은 모든 모델에 동일하게 보냈습니다. 아래는 실제 전송한 원문입니다. 추가 수정이 있으면 최신 개별 요청을 따로 표시합니다. 수정 요청에는 이전 코드와 모델별 오류 진단이 포함될 수 있습니다.</p><details open><summary>공통 최초 요청 · 한국어</summary><p class="prompt-hash">SHA-256 · 9846dc9b48a5f3fb4ce7886ea2ad691da0e5191bd4ee6036841e62fd26e168ef</p><pre tabindex="0">당신은 claude-opus-5.6 모델입니다. 실제 호출 식별자는 us.anthropic.claude-opus-5-6입니다.
 
 롯데월드타워의 건축 설계 과정을 이해할 수 있도록, 설계도면과 단계별 3D 모델 및 완성된 3D 모델을 함께 보여주는 인터랙티브 웹페이지를 직접 구현하세요.
 
@@ -26,7 +26,507 @@
 - 휴대폰과 데스크톱에서 조작할 수 있게 하세요. 키보드 조작, 읽기 쉬운 글자와 대비, 움직임 감소 설정을 고려하세요.
 - 실제 모델 이름 &quot;claude-opus-5.6&quot;을 화면에 표시하세요.
 - 설명문이나 코드 조각을 따로 반환하지 말고 전체 HTML을 반환하세요.
-</pre><a href="prompt.txt" target="_blank" rel="noopener">프롬프트 원문 열기 ↗</a></details></div></dialog><dialog id="cost-dialog" class="prompt-dialog" aria-labelledby="cost-title"><div class="prompt-heading"><h2 id="cost-title">claude-opus-5.6 · 구현 비용</h2><button type="button" data-close-cost autofocus>닫기</button></div><div class="prompt-content"><p class="cost-total">생성·수정 ≈ $1.533325</p><p>이번 작품의 작성·재요청·수정 2회 합계입니다. 최종 응답 요청: $1.167734.</p><p>반환된 입력·출력·캐시 읽기·쓰기 토큰을 설정 단가로 계산했습니다. 완성 전 잘린 응답과 수정 요청도 사용량이 기록돼 있으면 합산합니다. 출력 토큰에 포함된 추론 토큰은 중복 계산하지 않습니다.</p><p>입력 2,338 · 출력 69,229 · 캐시 읽기 0 · 캐시 쓰기 0</p><div class="cost-table"><table><thead><tr><th>요청</th><th>결과</th><th>추정 USD</th></tr></thead><tbody><tr><td>1</td><td>미완성·실패</td><td>$0.365592</td></tr><tr><td>2</td><td>코드 반환</td><td>$1.167734</td></tr></tbody></table></div><p>현재 config.toml의 단가 기준 추정치이며 실제 청구서가 아닙니다. 이전 세대의 작품, 운영 도구·검수 모델 호출, 세금·할인은 포함하지 않습니다.</p><details><summary>적용 단가 · USD / 백만 토큰 또는 GPU 시간</summary><pre>{
+</pre><a href="initial-prompt.txt" target="_blank" rel="noopener">프롬프트 원문 열기 ↗</a></details><details><summary>최신 개별 수정 요청 · 원문</summary><p class="prompt-hash">SHA-256 · 9e3a77ea8bc8e84bd48728fabed2ac317ebb085caf56627a3b474e901fdcbe89</p><pre tabindex="0">당신은 원 작성 모델 claude-opus-5.6이며, 실제 호출 ID는 us.anthropic.claude-opus-5-6입니다.
+자신이 작성한 롯데타워 구현의 실패를 수정하세요. 표현 방식과 시각적 구성은 스스로 결정하세요. 다른 모델의 코드나 참고 구현은 제공하지 않습니다. 모든 필수 기능을 구현한 완결된 HTML 문서 하나만 반환하세요.
+
+최초 공통 요청 — 기능과 출처·추정 구분을 모두 유지하세요:
+당신은 claude-opus-5.6 모델입니다. 실제 호출 식별자는 us.anthropic.claude-opus-5-6입니다.
+
+롯데월드타워의 건축 설계 과정을 이해할 수 있도록, 설계도면과 단계별 3D 모델 및 완성된 3D 모델을 함께 보여주는 인터랙티브 웹페이지를 직접 구현하세요.
+
+공통 기준 자료:
+- 서울의 롯데월드타워는 높이 555m, 지상 123층입니다.
+- 위로 갈수록 기준층 면적과 건물 외곽이 좁아지는 형태입니다.
+- KPF는 형태와 외관에 한국 도자기의 선을 참고했다고 설명합니다.
+- 아래 공개 자료를 참고하는 설명용 개념 재구성입니다. 공식 시공 도면이나 검증된 구조 설계로 표현하지 마세요. 공개 자료에 없는 치수·단면·부재는 추정한 개념임을 구분하세요.
+- 원 설계사: https://www.kpf.com/project/lotte-world-tower
+- 구조 설계사: https://www.lera.com/lotte-world-tower
+
+보여줄 내용:
+- 배치도, 기준층 평면도, 입면도, 단면도. 도면에는 무엇을 보여주는지, 단위와 치수의 근거를 알 수 있게 하세요.
+- 설계가 발전하는 과정과 각 단계의 3D 형상.
+- 완성된 건물의 실제 3D 형상과 회전·확대/축소·시점 초기화 조작.
+- 도면, 선택한 설계 단계, 완성 모델 사이의 대응 관계.
+
+표현 스타일, 화면 구성, 도형 생성 방법, 설명 방식은 스스로 결정하세요. 참고 구현 코드나 시각적 예시는 제공하지 않습니다.
+
+실행 조건:
+- 하나의 완결된 HTML 문서만 반환하세요. 자신의 CSS와 JavaScript를 문서 안에 넣으세요.
+- 3D 실행 환경은 모든 모델에 동일합니다: Three.js 0.186.1과 OrbitControls가 전역 THREE 객체로 제공되는 로컬 스크립트 &quot;../runtime/three-runtime.js&quot;를 사용할 수 있습니다. 필요하면 이 스크립트를 직접 포함하세요. 직접 WebGL을 구현해도 됩니다.
+- 외부 네트워크, 외부 폰트·이미지, 서버 API 없이 실행되게 하세요. 위 출처는 텍스트 출처 링크이며 실행 중 가져오면 안 됩니다.
+- 작품은 sandbox=&quot;allow-scripts&quot; iframe에서 실행됩니다. alert/confirm/prompt와 부모 문서 접근은 사용하지 마세요.
+- 휴대폰과 데스크톱에서 조작할 수 있게 하세요. 키보드 조작, 읽기 쉬운 글자와 대비, 움직임 감소 설정을 고려하세요.
+- 실제 모델 이름 &quot;claude-opus-5.6&quot;을 화면에 표시하세요.
+- 설명문이나 코드 조각을 따로 반환하지 말고 전체 HTML을 반환하세요.
+
+
+이 모델의 이전 응답 원문:
+&lt;!DOCTYPE html&gt;
+&lt;html lang=&quot;ko&quot;&gt;
+&lt;head&gt;
+&lt;meta charset=&quot;utf-8&quot;&gt;
+&lt;meta name=&quot;viewport&quot; content=&quot;width=device-width,initial-scale=1&quot;&gt;
+&lt;title&gt;롯데월드타워 설계 과정: 도면과 3D 모델&lt;/title&gt;
+&lt;style&gt;
+:root{--bg:#f2f6f9;--paper:#fbfdfe;--ink:#13234a;--sub:#46557a;--cobalt:#1f3f95;--line:#c4cfdc;--red:#b3312a;--green:#0d6b56;--amber:#e8970c}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 &quot;Pretendard&quot;,&quot;Apple SD Gothic Neo&quot;,&quot;Noto Sans KR&quot;,&quot;Malgun Gothic&quot;,sans-serif;word-break:keep-all;overflow-wrap:anywhere}
+h1,h2,h3,p{margin:0}
+button,input{font:inherit;color:inherit}
+button{cursor:pointer}
+:focus-visible{outline:3px solid var(--amber);outline-offset:2px}
+header{padding:20px 24px 16px;display:flex;flex-wrap:wrap;gap:6px 28px;align-items:baseline}
+h1{font-size:27px;line-height:1.25;font-weight:800;letter-spacing:-.02em}
+header p{color:var(--sub);font-size:15px;flex:1 1 420px;max-width:74ch}
+.model{font-size:14px;color:var(--cobalt);font-weight:700}
+.stages{display:grid;grid-template-columns:repeat(6,1fr);border-block:1px solid var(--line);background:var(--paper)}
+.stages button{display:flex;gap:12px;align-items:center;text-align:left;background:none;border:0;border-right:1px solid var(--line);padding:10px 14px;min-height:92px;position:relative}
+.stages button:last-child{border-right:0}
+.stages button:hover{background:#e8eff6}
+.stages button[aria-pressed=true]{background:var(--cobalt);color:#fff}
+.stages svg{width:20px;height:74px;flex:none;overflow:visible}
+.stages .th{fill:none;stroke:currentColor;stroke-width:9;stroke-linejoin:round}
+.stages b{display:block;font-size:16px;line-height:1.3}
+.stages span{font-size:14px}
+.parts{display:flex;flex-wrap:wrap;gap:8px 16px;padding:12px 24px;align-items:center}
+.parts strong{font-size:15px}
+.chips{display:flex;flex-wrap:wrap;gap:6px}
+.btn{background:var(--paper);border:1px solid #8d9cb8;border-radius:4px;padding:7px 12px;min-height:40px;font-size:15px;line-height:1.3}
+.btn:hover{border-color:var(--cobalt);background:#e8eff6}
+.btn[aria-pressed=true]{background:var(--amber);border-color:#8a5600;color:#1c1500;font-weight:700}
+#partInfo{font-size:15px;color:var(--sub);flex:1 1 320px}
+.bench{display:grid;grid-template-columns:1.08fr 1fr 1.1fr;border-block:1px solid var(--line);background:var(--paper);scroll-margin-top:4px}
+.panel{display:flex;flex-direction:column;height:890px;min-width:0;border-right:1px solid var(--line)}
+.panel:last-child{border-right:0}
+.panel h2{font-size:18px;line-height:1.35;padding:12px 16px 4px}
+.tools{display:flex;flex-wrap:wrap;gap:6px;padding:6px 16px 10px;align-items:center}
+.tools label{font-size:14px;display:flex;gap:6px;align-items:center;min-height:40px}
+.tools input{width:20px;height:20px;accent-color:var(--cobalt)}
+.tabs [aria-selected=true]{background:var(--ink);color:#fff;border-color:var(--ink)}
+.view{flex:1;min-height:0;position:relative;border-block:1px solid var(--line)}
+.view canvas{display:block;position:absolute;inset:0;width:100%;height:100%}
+.view canvas:focus-visible{outline-offset:-4px}
+.fail{padding:32px 20px}
+#drawing svg{position:absolute;inset:0;width:100%;height:100%}
+.cap{padding:12px 16px 14px;font-size:15px;line-height:1.55;height:190px;overflow:auto}
+.cap p+p{margin-top:5px}
+.cap .n{font-variant-numeric:tabular-nums;font-weight:700}
+.g{color:var(--green)}.r{color:var(--red)}
+.key{position:absolute;left:10px;top:8px;font-size:14px;line-height:1.5;color:var(--ink);background:#fbfdfee0;padding:3px 8px;pointer-events:none}
+.key i{display:inline-block;width:18px;height:0;border-top:3px solid;vertical-align:middle;margin-right:6px}
+.dock{position:sticky;bottom:0;z-index:5;background:var(--ink);color:#fff;padding:10px 24px;display:grid;grid-template-columns:auto 1fr auto;gap:4px 20px;align-items:center}
+.dock label{font-weight:700;font-size:16px}
+.dock output{font-variant-numeric:tabular-nums;font-size:17px;font-weight:700;min-width:12.5em;text-align:right}
+.dock input{width:100%;height:32px;accent-color:#5fd0b1}
+/* drawings */
+svg text{font-size:14px;fill:var(--ink);paint-order:stroke;stroke:#fbfdfe;stroke-width:4px;stroke-linejoin:round}
+svg .s{font-size:12.5px;fill:var(--sub)}
+.o{fill:#e6eef7;stroke:var(--cobalt);stroke-width:1.6;stroke-linejoin:round}
+.f{fill:none;stroke:var(--cobalt);stroke-width:.5}
+.m{fill:none;stroke:var(--cobalt);stroke-width:1.1}
+.k{fill:#27488f;stroke:var(--ink);stroke-width:.6}
+.d{fill:none;stroke:#5a6888;stroke-width:.8}
+.dash{fill:none;stroke:#6d7b99;stroke-width:1;stroke-dasharray:5 4}
+.st{fill:none;stroke:var(--red);stroke-width:2;stroke-dasharray:7 4}
+.lv{stroke:var(--green);stroke-width:2;fill:none}
+svg text.lt{fill:var(--green);font-weight:700}
+.hot{stroke:#b86c00!important;stroke-width:2.2!important}
+.hot.k,.hot.sf{fill:var(--amber)!important}
+main section{padding:44px 24px 8px;max-width:1240px;margin:auto}
+main section h2{font-size:23px;line-height:1.35;margin-bottom:8px}
+section&gt;p{max-width:72ch;color:var(--sub)}
+.tw{overflow-x:auto;margin-top:16px}
+table{border-collapse:collapse;width:100%;font-size:15px}
+th,td{text-align:left;vertical-align:top;padding:12px 14px 12px 0;border-bottom:1px solid var(--line)}
+thead th{border-bottom:2px solid var(--ink)}
+tbody th{white-space:nowrap}
+.facts{display:grid;grid-template-columns:1fr 1.3fr;gap:36px;margin-top:16px}
+.facts h3{font-size:17px;border-bottom:2px solid var(--ink);padding-bottom:6px}
+ul{padding-left:20px;margin:10px 0}li{margin:5px 0}
+a{color:var(--cobalt);text-underline-offset:3px}
+footer{padding:28px 24px 36px;max-width:1240px;margin:auto;color:var(--sub);font-size:15px}
+@media(max-width:1080px){
+.stages{grid-template-columns:repeat(3,1fr)}.stages button{border-bottom:1px solid var(--line)}
+.bench{grid-template-columns:1fr 1fr}.panel:first-child{grid-column:1/-1;border-right:0;border-bottom:1px solid var(--line)}
+.panel{height:auto}.view{flex:none;height:600px}#drawing{height:760px}.cap{height:auto}}
+@media(max-width:680px){
+header{padding:16px 16px 12px}h1{font-size:23px}
+.stages button{padding:8px;gap:8px;min-height:84px}.stages b{font-size:15px}.stages svg{width:12px;height:60px}.stages span{font-size:13px}
+.parts{padding:12px 16px}
+.bench{display:block}.panel{border-right:0;border-bottom:1px solid var(--line)}
+#drawing{height:auto}#drawing svg{position:static;display:block;height:auto}
+.view{height:min(68vh,520px)}
+.dock{grid-template-columns:1fr auto;padding:8px 16px}.dock input{grid-column:1/-1}.dock output{min-width:0;font-size:15px}.dock label{font-size:15px}
+main section{padding:32px 16px 4px}.facts{grid-template-columns:1fr;gap:20px}
+table,tbody,tr,td,tbody th{display:block}thead{display:none}tr{border-bottom:1px solid var(--line);padding:12px 0}th,td{border:0;padding:3px 0}
+footer{padding:24px 16px 32px}}
+&lt;/style&gt;
+&lt;/head&gt;
+&lt;body&gt;
+&lt;header&gt;
+&lt;h1&gt;롯데월드타워 설계 과정&lt;/h1&gt;
+&lt;p&gt;높이 555 m, 지상 123층. 공개 자료를 참고해 다시 만든 설명용 개념 모델입니다. 공식 시공 도면이나 검증된 구조 설계가 아니며, ≈가 붙은 치수는 추정값입니다.&lt;/p&gt;
+&lt;span class=&quot;model&quot;&gt;제작 모델: claude-opus-5.6&lt;/span&gt;
+&lt;/header&gt;
+&lt;main&gt;
+&lt;div class=&quot;stages&quot; id=&quot;stages&quot; role=&quot;group&quot; aria-label=&quot;설계 단계 선택&quot;&gt;&lt;/div&gt;
+&lt;div class=&quot;parts&quot;&gt;&lt;strong id=&quot;pl&quot;&gt;부재 따라가기&lt;/strong&gt;&lt;div class=&quot;chips&quot; id=&quot;chips&quot; role=&quot;group&quot; aria-labelledby=&quot;pl&quot;&gt;&lt;/div&gt;&lt;p id=&quot;partInfo&quot; aria-live=&quot;polite&quot;&gt;&lt;/p&gt;&lt;/div&gt;
+&lt;div class=&quot;bench&quot; id=&quot;bench&quot;&gt;
+&lt;div class=&quot;panel&quot;&gt;
+&lt;h2&gt;도면&lt;/h2&gt;
+&lt;div class=&quot;tools&quot;&gt;&lt;div class=&quot;chips tabs&quot; id=&quot;tabs&quot; role=&quot;tablist&quot; aria-label=&quot;도면 종류&quot;&gt;&lt;/div&gt;&lt;button class=&quot;btn&quot; id=&quot;cut&quot; aria-pressed=&quot;false&quot;&gt;3D도 도면처럼 보기&lt;/button&gt;&lt;/div&gt;
+&lt;div class=&quot;view&quot; id=&quot;drawing&quot; role=&quot;tabpanel&quot; aria-label=&quot;선택한 도면&quot;&gt;&lt;/div&gt;
+&lt;div class=&quot;cap&quot; id=&quot;dcap&quot; tabindex=&quot;0&quot; aria-label=&quot;도면 설명&quot;&gt;&lt;/div&gt;
+&lt;/div&gt;
+&lt;div class=&quot;panel&quot;&gt;
+&lt;h2 id=&quot;sTitle&quot;&gt;&lt;/h2&gt;
+&lt;div class=&quot;tools&quot; id=&quot;stools&quot;&gt;&lt;/div&gt;
+&lt;div class=&quot;view&quot; id=&quot;sview&quot;&gt;&lt;/div&gt;
+&lt;div class=&quot;cap&quot; id=&quot;scap&quot; tabindex=&quot;0&quot; aria-label=&quot;단계 설명&quot;&gt;&lt;/div&gt;
+&lt;/div&gt;
+&lt;div class=&quot;panel&quot;&gt;
+&lt;h2&gt;완성 모델&lt;/h2&gt;
+&lt;div class=&quot;tools&quot; id=&quot;ftools&quot;&gt;&lt;/div&gt;
+&lt;div class=&quot;view&quot; id=&quot;fview&quot;&gt;&lt;/div&gt;
+&lt;div class=&quot;cap&quot; id=&quot;fcap&quot; tabindex=&quot;0&quot; aria-label=&quot;완성 모델 설명&quot;&gt;&lt;/div&gt;
+&lt;/div&gt;
+&lt;/div&gt;
+&lt;div class=&quot;dock&quot;&gt;&lt;label for=&quot;lv&quot;&gt;기준 높이&lt;/label&gt;&lt;input type=&quot;range&quot; id=&quot;lv&quot; min=&quot;0&quot; max=&quot;552&quot; step=&quot;2&quot; value=&quot;250&quot;&gt;&lt;output id=&quot;lvo&quot; for=&quot;lv&quot;&gt;&lt;/output&gt;&lt;/div&gt;
+
+&lt;section&gt;
+&lt;h2&gt;도면, 단계, 완성 모델 연결해 보기&lt;/h2&gt;
+&lt;p&gt;세 화면은 같은 형상 계산식을 씁니다. 초록색은 기준 높이, 붉은 점선은 선택한 단계의 외곽, 주황색은 선택한 부재로 어디서나 같은 뜻입니다. 아래 버튼을 누르면 세 화면이 해당 내용에 맞춰집니다.&lt;/p&gt;
+&lt;div class=&quot;tw&quot;&gt;&lt;table&gt;&lt;thead&gt;&lt;tr&gt;&lt;th&gt;설계 결정&lt;/th&gt;&lt;th&gt;도면에서 볼 곳&lt;/th&gt;&lt;th&gt;완성 모델에서 볼 곳&lt;/th&gt;&lt;th&gt;&lt;span style=&quot;position:absolute;clip-path:inset(50%)&quot;&gt;실행&lt;/span&gt;&lt;/th&gt;&lt;/tr&gt;&lt;/thead&gt;&lt;tbody id=&quot;rel&quot;&gt;&lt;/tbody&gt;&lt;/table&gt;&lt;/div&gt;
+&lt;/section&gt;
+&lt;section&gt;
+&lt;h2&gt;공개된 내용과 추정한 내용&lt;/h2&gt;
+&lt;div class=&quot;facts&quot;&gt;
+&lt;div&gt;&lt;h3&gt;공개 자료에 근거&lt;/h3&gt;&lt;ul&gt;
+&lt;li&gt;높이 555 m, 지상 123층, 서울 위치&lt;/li&gt;
+&lt;li&gt;위로 갈수록 바닥 면적과 외곽이 좁아지는 형태&lt;/li&gt;
+&lt;li&gt;한국 도자기의 선을 참고한 형태와 외관 (KPF 설명)&lt;/li&gt;
+&lt;li&gt;옛 도심 쪽을 향해 위아래로 이어지는 이음선 (KPF 설명)&lt;/li&gt;
+&lt;li&gt;코어와 메가기둥을 함께 쓰는 구조 개념 (LERA 자료를 참고, 세부는 추정)&lt;/li&gt;&lt;/ul&gt;&lt;/div&gt;
+&lt;div&gt;&lt;h3&gt;이 페이지에서 추정하거나 단순화&lt;/h3&gt;&lt;ul&gt;
+&lt;li&gt;밑변 ≈70 m, 꼭대기 폭 ≈26 m, 높이별 폭과 모든 면적&lt;/li&gt;
+&lt;li&gt;123층 바닥 ≈500 m와 그 아래 층고의 균등 배분. 실제 층고는 용도마다 다릅니다.&lt;/li&gt;
+&lt;li&gt;모서리 곡률, 이음선의 정확한 면과 폭, 열린 상부의 모양&lt;/li&gt;
+&lt;li&gt;코어 두께, 기둥 위치와 굵기, 아웃리거·벨트 트러스 층, 다이아그리드 간격&lt;/li&gt;
+&lt;li&gt;용도별 층 경계, 지하와 기초의 모양&lt;/li&gt;
+&lt;li&gt;배치도의 도로·호수·주변 건물 윤곽. 완성 모델의 먼 건물은 임의 배치입니다.&lt;/li&gt;
+&lt;li&gt;6단계의 순서. 실제 설계 이력이 아니라 이해를 돕는 순서입니다.&lt;/li&gt;&lt;/ul&gt;&lt;/div&gt;
+&lt;/div&gt;
+&lt;/section&gt;
+&lt;/main&gt;
+&lt;footer&gt;
+&lt;p&gt;원 설계사 KPF: &lt;a href=&quot;https://www.kpf.com/project/lotte-world-tower&quot; target=&quot;_blank&quot; rel=&quot;noopener&quot;&gt;https://www.kpf.com/project/lotte-world-tower&lt;/a&gt;&lt;/p&gt;
+&lt;p&gt;구조 설계사 LERA: &lt;a href=&quot;https://www.lera.com/lotte-world-tower&quot; target=&quot;_blank&quot; rel=&quot;noopener&quot;&gt;https://www.lera.com/lotte-world-tower&lt;/a&gt;&lt;/p&gt;
+&lt;p&gt;제작 모델: claude-opus-5.6&lt;/p&gt;
+&lt;/footer&gt;
+&lt;script src=&quot;../runtime/three-runtime.js&quot;&gt;&lt;/script&gt;
+&lt;script&gt;
+(()=&gt;{&#x27;use strict&#x27;;
+const $=id=&gt;document.getElementById(id);
+const lerp=(a,b,t)=&gt;a+(b-a)*t,clamp=(v,a,b)=&gt;Math.max(a,Math.min(b,v));
+const reduce=matchMedia(&#x27;(prefers-reduced-motion: reduce)&#x27;);
+/* ===== 공통 형상: 도면과 3D가 모두 이 함수들을 사용 (단위 m) ===== */
+const H=555,F123=500,FH=F123/122,B=35,DG=106*FH;
+const fy=f=&gt;(f-1)*FH;
+const BANDS=[[fy(39),fy(43)],[fy(72),fy(76)]];
+const CORE=[[0,BANDS[0][1],15],[BANDS[0][1],BANDS[1][1],13],[BANDS[1][1],F123,10]];
+const coreAt=y=&gt;(CORE.find(c=&gt;y&lt;c[1])||CORE[2])[2];
+const hw=(y,P)=&gt;{const t=y/H;return B*(1-P.taper*lerp(.63*t,.1*t+.53*Math.pow(t,2.4),P.curve))};
+const expo=(y,P)=&gt;1/lerp(1/16,1/lerp(4.2,2.7,y/H),P.round);
+const gap=(y,P)=&gt;{const u=clamp((y/H-.7)/.3,0,1);return P.seam*(1.3+4.7*u*u)};
+const topAt=(s,P)=&gt;H-P.crown*32*Math.pow(Math.abs(s),3);
+const capY=P=&gt;lerp(H,F123,P.crown);
+function sp(side,s,y,P){const a=hw(y,P),n=expo(y,P),th=s*(Math.PI/2-Math.atan(gap(y,P)/a)),c=Math.cos(th),q=Math.sin(th);
+  const r=a/Math.pow(Math.pow(Math.abs(c),n)+Math.pow(Math.abs(q),n),1/n);return[side*r*c,y,r*q]}
+function shells(y,P,m=32){let k=1;if(P.crown&gt;0&amp;&amp;y&gt;topAt(1,P))k=Math.min(1,Math.cbrt(Math.max(0,(H-y)/(32*P.crown))));
+  return[1,-1].map(sd=&gt;Array.from({length:m+1},(_,i)=&gt;sp(sd,k*(-1+2*i/m),y,P)))}
+function outline(y,P,m=32){const[R,L]=shells(y,P,m),d=2.6*P.seam,e=R[m],g=e[0],z=e[2]-d;
+  return[...R,[g,y,z],[-g,y,z],...L.reverse(),[-g,y,-z],[g,y,-z]]}
+const area=o=&gt;Math.abs(o.reduce((s,p,i)=&gt;{const q=o[(i+1)%o.length];return s+p[0]*q[2]-q[0]*p[2]},0)/2);
+const isOpen=(y,P)=&gt;y&gt;capY(P)+.5;
+const PZ={taper:0,curve:0,round:0,seam:0,crown:0};
+const FINAL={taper:1,curve:1,round:1,seam:1,crown:1};
+function columnsAt(y){const w=hw(y,FINAL),a=w-3.5,b=.42*w;return[[a,b],[b,a],[-b,a],[-a,b],[-a,-b],[-b,-a],[b,-a],[a,-b]]}
+function buildBeams(){const column=[],outrigger=[],crown=[],N=9;
+  for(let k=0;k&lt;N;k++){const y0=DG*k/N,y1=DG*(k+1)/N,A=columnsAt(y0),C=columnsAt(y1);A.forEach((p,i)=&gt;column.push([[p[0],y0,p[1]],[C[i][0],y1,C[i][1]],lerp(1.9,1,k/N)]))}
+  for(const[y0,y1]of BANDS){const A=columnsAt(y0),C=columnsAt(y1),c=coreAt(y0);
+    A.forEach((p,i)=&gt;{const q=C[i],xf=Math.abs(p[0])&gt;Math.abs(p[1]),b=Math.min(c,Math.abs(xf?p[1]:p[0]));
+      const k=xf?[Math.sign(p[0])*c,Math.sign(p[1])*b]:[Math.sign(p[0])*b,Math.sign(p[1])*c];
+      const k0=[k[0],y0,k[1]],k1=[k[0],y1,k[1]],p0=[p[0],y0,p[1]],p1=[q[0],y1,q[1]],j=(i+1)%8,n0=[A[j][0],y0,A[j][1]],n1=[C[j][0],y1,C[j][1]];
+      for(const[u,v]of[[k0,p0],[k1,p1],[k0,p1],[k1,p0],[p0,n0],[p1,n1],[p0,n1],[p1,n0]])outrigger.push([u,v,.75])})}
+  const K=6,M=8,nd=(sd,i,k)=&gt;{const s=-1+2*i/M;return sp(sd,s,lerp(DG,topAt(s,FINAL),k/K),FINAL)};
+  for(const sd of[1,-1])for(let k=0;k&lt;=K;k++)for(let i=0;i&lt;=M;i++){
+    if(k&lt;K&amp;&amp;(i+k)%2===0)for(const j of[i-1,i+1])if(j&gt;=0&amp;&amp;j&lt;=M)crown.push([nd(sd,i,k),nd(sd,j,k+1),.5]);
+    if(k===K&amp;&amp;i&lt;M)crown.push([nd(sd,i,k),nd(sd,i+1,k),.6]);
+    if(k&lt;K&amp;&amp;(i===0||i===M))crown.push([nd(sd,i,k),nd(sd,i,k+1),.6])}
+  return{column,outrigger,crown}}
+const BEAMS=buildBeams();
+/* 배치: 동(E)·북(N) 좌표, 타워 중심이 원점 */
+const AZ=302.5*Math.PI/180,RA=Math.atan2(Math.sin(AZ),-Math.cos(AZ)),ca=Math.cos(RA),sa=Math.sin(RA);
+const toSite=p=&gt;[p[0]*ca+p[2]*sa,-p[0]*sa+p[2]*ca]; // [동, -북]
+const NORTH=[sa,-ca];
+const SITE={mall:[[75,15],[85,165],[285,262],[325,70],[200,10]],adv:[[-400,-110],[-400,-45],[-268,22],[-240,-95]],
+ lakeE:[[-105,-150],[-20,-128],[110,-120],[250,-90],[310,-125],[290,-205],[190,-262],[40,-300],[-60,-290],[-95,-220]],
+ lakeW:[[-190,-190],[-290,-165],[-410,-190],[-440,-260],[-390,-325],[-260,-335],[-180,-300]],
+ roads:[[[-520,-31],[520,458],50],[[-317,520],[-73,-520],44]]};
+
+/* ===== 내용 ===== */
+const STAGES=[
+{n:&#x27;수직 매스&#x27;,k:&#x27;같은 바닥을 쌓기&#x27;,P:PZ,draw:&#x27;elev&#x27;,t:&#x27;1층 외곽을 555 m까지 그대로 쌓은 비교용 출발점입니다. 모든 층의 면적이 같습니다.&#x27;,b:&#x27;근거: 높이는 공개값. 밑변과 상자 형태는 비교를 위한 가정입니다.&#x27;},
+{n:&#x27;위로 좁히기&#x27;,k:&#x27;직선으로 테이퍼&#x27;,P:{...PZ,taper:1},draw:&#x27;elev&#x27;,t:&#x27;위층 바닥을 줄여 외곽을 좁힙니다. 큰 바닥은 아래, 작은 바닥은 위에 놓입니다.&#x27;,b:&#x27;근거: 위로 좁아진다는 점은 공개된 특징. 줄어드는 비율은 추정입니다.&#x27;},
+{n:&#x27;도자기의 곡선&#x27;,k:&#x27;휜 윤곽과 둥근 모서리&#x27;,P:{...PZ,taper:1,curve:1,round:1},draw:&#x27;elev&#x27;,t:&#x27;직선 윤곽을 완만한 곡선으로 바꾸고 모서리를 둥글립니다. 중간 높이가 직선안보다 넉넉합니다.&#x27;,b:&#x27;근거: KPF가 설명한 한국 도자기의 선. 곡선의 수식은 추정입니다.&#x27;},
+{n:&#x27;이음선과 열린 상부&#x27;,k:&#x27;두 외피로 나누기&#x27;,P:FINAL,draw:&#x27;plan&#x27;,t:&#x27;마주 보는 두 면에 홈을 내어 외피를 둘로 나눕니다. 홈은 위에서 넓어지며 꼭대기를 엽니다.&#x27;,b:&#x27;근거: 위아래로 이어지는 이음선은 KPF 설명. 위치와 폭은 추정입니다.&#x27;},
+{n:&#x27;구조 배치&#x27;,k:&#x27;코어, 기둥, 아웃리거&#x27;,P:FINAL,draw:&#x27;section&#x27;,t:&#x27;중앙 코어와 바깥 메가기둥 8개를 아웃리거로 묶어 옆으로 흔들리는 힘에 함께 버티게 하는 개념입니다.&#x27;,b:&#x27;근거: LERA의 구조 자료를 참고. 크기와 층 위치는 추정이며 계산으로 검증하지 않았습니다.&#x27;},
+{n:&#x27;외피와 크라운&#x27;,k:&#x27;유리, 수직선, 다이아그리드&#x27;,P:FINAL,draw:&#x27;elev&#x27;,t:&#x27;밝은 유리와 수직 금속선을 입히고, 상부는 비스듬한 격자로 감쌉니다. 형상은 완성 모델과 같습니다.&#x27;,b:&#x27;근거: 외관의 특징은 공개 자료 참고. 선의 개수와 격자 간격은 추정입니다.&#x27;}];
+const PARTS={skin:[&#x27;외피 수직선&#x27;,5,&#x27;입면도에서는 위아래로 뻗은 가는 선&#x27;],seam:[&#x27;이음선&#x27;,3,&#x27;평면도에서는 외곽의 홈, 입면도에서는 중앙의 띠&#x27;],core:[&#x27;코어&#x27;,4,&#x27;평면도에서는 가운데 벽, 단면도에서는 중앙의 굵은 벽&#x27;],column:[&#x27;메가기둥&#x27;,4,&#x27;평면도에서는 가장자리 점 8개, 단면도에서는 양쪽 기울어진 선&#x27;],outrigger:[&#x27;아웃리거·벨트&#x27;,4,&#x27;단면도에서는 두 높이의 X자 부재&#x27;],crown:[&#x27;크라운 격자&#x27;,5,&#x27;입면도와 단면도에서는 맨 위의 마름모 격자&#x27;]};
+const DRAW={
+site:[&#x27;배치도&#x27;,&#x27;위에서 내려다본 땅과 주변의 관계입니다. 타워가 도로와 호수 사이에 놓인 모습, 이음선이 향하는 방위를 봅니다.&#x27;,&#x27;단위 m, 위쪽이 북. 밑변은 추정이고 주변 윤곽은 위치 관계만 나타낸 약도입니다.&#x27;],
+plan:[&#x27;기준층 평면도&#x27;,&#x27;기준 높이에서 수평으로 잘라 내려다본 모습입니다. 슬라이더를 움직이면 바닥이 줄고, 이음선이 넓어집니다.&#x27;,&#x27;단위 m. 외곽·코어·기둥 치수는 모두 추정입니다. A–A′는 단면도를 자른 위치입니다.&#x27;],
+elev:[&#x27;입면도&#x27;,&#x27;이음선이 있는 면을 정면에서 본 모습입니다. 원근 없이 그려 높이와 폭을 그대로 비교할 수 있습니다.&#x27;,&#x27;단위 m. 555 m는 공개값, ≈ 표시는 추정값입니다.&#x27;],
+section:[&#x27;단면도&#x27;,&#x27;A–A′에서 세로로 잘라 본 내부입니다. 코어에서 외피까지의 깊이와 구조, 용도의 층위를 봅니다.&#x27;,&#x27;단위 m. 555 m는 공개값. 용도 순서는 공개 자료를 참고했고, 층 경계와 부재는 추정입니다.&#x27;]};
+const REL=[
+[1,&#x27;elev&#x27;,400,null,&#x27;직선으로 좁힌 안과 완성 윤곽의 차이&#x27;,&#x27;입면도의 붉은 점선과 파란 외곽 사이&#x27;,&#x27;400 m 부근의 폭&#x27;],
+[2,&#x27;plan&#x27;,120,null,&#x27;도자기처럼 둥근 외곽&#x27;,&#x27;평면도의 둥근 모서리&#x27;,&#x27;아래에서 위로 이어지는 옆선&#x27;],
+[3,&#x27;site&#x27;,0,&#x27;seam&#x27;,&#x27;옛 도심을 향한 이음선&#x27;,&#x27;배치도의 방향 화살표&#x27;,&#x27;정면 중앙의 깊은 홈&#x27;],
+[4,&#x27;section&#x27;,fy(41),&#x27;outrigger&#x27;,&#x27;코어와 기둥을 묶는 구조&#x27;,&#x27;단면도의 X자 부재&#x27;,&#x27;투명한 외피 안의 두 띠&#x27;],
+[5,&#x27;elev&#x27;,530,&#x27;crown&#x27;,&#x27;바닥이 끝난 뒤 열린 상부&#x27;,&#x27;입면도 500 m 위의 V자 틈&#x27;,&#x27;꼭대기의 격자와 두 외피&#x27;]];
+const S={stage:1,draw:&#x27;elev&#x27;,level:250,part:null,cut:false,sync:true,cur:{...STAGES[1].P}};
+const floorTxt=y=&gt;y&gt;F123+2?&#x27;123층 위 열린 상부&#x27;:&#x27;약 &#x27;+clamp(Math.round(y/FH)+1,1,123)+&#x27;층&#x27;;
+const num=n=&gt;Math.round(n).toLocaleString(&#x27;ko-KR&#x27;);
+
+/* ===== 도면 (SVG) ===== */
+const pth=(a,close)=&gt;&#x27;M&#x27;+a.map(p=&gt;p[0].toFixed(1)+&#x27; &#x27;+p[1].toFixed(1)).join(&#x27;L&#x27;)+(close?&#x27;Z&#x27;:&#x27;&#x27;);
+const path=(a,c,close)=&gt;`&lt;path class=&quot;${c}&quot; d=&quot;${pth(a,close)}&quot;/&gt;`;
+const line=(x1,y1,x2,y2,c)=&gt;`&lt;line class=&quot;${c}&quot; x1=&quot;${x1.toFixed(1)}&quot; y1=&quot;${y1.toFixed(1)}&quot; x2=&quot;${x2.toFixed(1)}&quot; y2=&quot;${y2.toFixed(1)}&quot;/&gt;`;
+const text=(x,y,t,c=&#x27;&#x27;,a=&#x27;start&#x27;,x2=&#x27;&#x27;)=&gt;`&lt;text x=&quot;${x}&quot; y=&quot;${y}&quot; class=&quot;${c}&quot; text-anchor=&quot;${a}&quot; ${x2}&gt;${t}&lt;/text&gt;`;
+const hot=p=&gt;S.part===p?&#x27; hot&#x27;:&#x27;&#x27;;
+const dimH=(a,b,y,t,ty)=&gt;line(a,y,b,y,&#x27;d&#x27;)+line(a-3,y+3,a+3,y-3,&#x27;d&#x27;)+line(b-3,y+3,b+3,y-3,&#x27;d&#x27;)+text((a+b)/2,ty??y-5,t,&#x27;&#x27;,&#x27;middle&#x27;);
+const range=(a,b,n)=&gt;Array.from({length:n+1},(_,i)=&gt;a+(b-a)*i/n);
+const svg=(h,label,body)=&gt;`&lt;svg viewBox=&quot;0 0 380 ${h}&quot; role=&quot;img&quot; aria-label=&quot;${label}&quot;&gt;${body}&lt;/svg&gt;`;
+const X0=155,G0=588,ex=x=&gt;X0+x,ey=y=&gt;G0-y;
+const elevHalf=(P,sd)=&gt;[...range(0,H,40).map(y=&gt;[ex(sd*hw(y,P)),ey(y)]),...range(0,1,16).map(s=&gt;{const q=sp(sd,s,topAt(s,P),P);return[ex(q[0]),ey(q[1])]}),...range(topAt(1,P),0,40).map(y=&gt;[ex(sp(sd,1,y,P)[0]),ey(y)])];
+function stageElev(){const P=STAGES[S.stage].P;if(P.seam)return path(elevHalf(P,1),&#x27;st&#x27;)+path(elevHalf(P,-1),&#x27;st&#x27;);
+  const r=range(0,H,30);return path([...r.map(y=&gt;[ex(-hw(y,P)),ey(y)]),...r.reverse().map(y=&gt;[ex(hw(y,P)),ey(y)])],&#x27;st&#x27;)}
+const tallCommon=()=&gt;stageElev()+line(8,ey(0),365,ey(0),&#x27;m&#x27;)+line(106,ey(0),106,ey(H),&#x27;d&#x27;)+line(102,ey(0),110,ey(0),&#x27;d&#x27;)+line(102,ey(H),165,ey(H),&#x27;d&#x27;)+text(100,ey(210),&#x27;555 m (공개값)&#x27;,&#x27;&#x27;,&#x27;middle&#x27;,`transform=&quot;rotate(-90 100 ${ey(210)})&quot;`)
+  +line(4,ey(S.level),198,ey(S.level),&#x27;lv&#x27;)+text(4,ey(S.level)-6,S.level&gt;F123+2?&#x27;열린 상부&#x27;:floorTxt(S.level),&#x27;lt&#x27;)+text(4,ey(S.level)+16,&#x27;≈&#x27;+num(S.level)+&#x27; m&#x27;,&#x27;lt&#x27;);
+const lead=(x,y,t,sub)=&gt;line(x,ey(y),208,ey(y),&#x27;d&#x27;)+text(212,ey(y)+5,t)+(sub?text(212,ey(y)+21,sub,&#x27;s&#x27;):&#x27;&#x27;);
+const beams=(k,c,f)=&gt;BEAMS[k].filter(f).map(b=&gt;line(ex(b[0][0]),ey(b[0][1]),ex(b[1][0]),ey(b[1][1]),c)).join(&#x27;&#x27;);
+function drawElev(){let b=path(elevHalf(FINAL,1),&#x27;o&#x27;,1)+path(elevHalf(FINAL,-1),&#x27;o&#x27;,1);
+  const ys=range(0,F123,25);
+  b+=`&lt;path class=&quot;k sf${hot(&#x27;seam&#x27;)}&quot; d=&quot;${pth([...ys.map(y=&gt;[ex(-gap(y,FINAL)),ey(y)]),...ys.slice().reverse().map(y=&gt;[ex(gap(y,FINAL)),ey(y)])],1)}&quot;/&gt;`;
+  for(let f=6;f&lt;=121;f+=5){const y=fy(f),a=hw(y,FINAL),g=gap(y,FINAL);b+=line(ex(g),ey(y),ex(a),ey(y),&#x27;f&#x27;)+line(ex(-g),ey(y),ex(-a),ey(y),&#x27;f&#x27;)}
+  for(const sd of[1,-1])for(const s of[.32,.4,.5,.6,.72,.86])b+=path(range(0,DG,24).map(y=&gt;[ex(sp(sd,s,y,FINAL)[0]),ey(y)]),&#x27;f&#x27;+hot(&#x27;skin&#x27;));
+  b+=beams(&#x27;crown&#x27;,&#x27;f&#x27;+hot(&#x27;crown&#x27;),q=&gt;q[0][2]&gt;-.5&amp;&amp;q[1][2]&gt;-.5)+tallCommon();
+  b+=lead(172,535,&#x27;열린 상부&#x27;,&#x27;V자 틈의 모양은 추정&#x27;)+lead(174,F123-20,&#x27;123층 바닥 ≈500 m&#x27;)+lead(180,DG-20,&#x27;격자 시작 ≈&#x27;+num(DG)+&#x27; m&#x27;)+lead(157,270,&#x27;이음선&#x27;,&#x27;위로 갈수록 넓어짐&#x27;)+lead(186,130,&#x27;외피의 수직선&#x27;,&#x27;가로선은 5개 층 간격&#x27;);
+  b+=text(X0,ey(H)-8,&#x27;꼭대기 폭 ≈26 m&#x27;,&#x27;&#x27;,&#x27;middle&#x27;)+dimH(ex(-B),ex(B),606,&#x27;밑변 ≈70 m&#x27;,624)+line(255,612,355,612,&#x27;m&#x27;)+line(255,607,255,617,&#x27;m&#x27;)+line(355,607,355,617,&#x27;m&#x27;)+text(305,630,&#x27;100 m&#x27;,&#x27;s&#x27;,&#x27;middle&#x27;);
+  return svg(640,&#x27;이음선 면의 정면 입면도. 높이 555미터이며 위로 갈수록 좁아진다.&#x27;,b)}
+function drawSection(){let b=&#x27;&#x27;;
+  const r=range(0,H,40);b+=path([...r.map(y=&gt;[ex(-hw(y,FINAL)),ey(y)])],&#x27;o&#x27;)+path([...r.map(y=&gt;[ex(hw(y,FINAL)),ey(y)])],&#x27;o&#x27;);
+  for(let f=1;f&lt;=123;f++){const y=fy(f),a=hw(y,FINAL),c=coreAt(y);b+=line(ex(-a),ey(y),ex(-c),ey(y),&#x27;f&#x27;)+line(ex(c),ey(y),ex(a),ey(y),&#x27;f&#x27;)}
+  for(const[y0,y1,c]of CORE){for(const x of[-c,-.7,c-2])b+=`&lt;rect class=&quot;k${hot(&#x27;core&#x27;)}&quot; x=&quot;${ex(x)}&quot; y=&quot;${ey(y1)}&quot; width=&quot;${x===-.7?1.4:2}&quot; height=&quot;${y1-y0}&quot;/&gt;`}
+  for(const sd of[1,-1]){b+=path(range(0,DG,12).map(y=&gt;[ex(sd*(hw(y,FINAL)-3.5)),ey(y)]),&#x27;m&#x27;+hot(&#x27;column&#x27;));
+    for(const[y0,y1]of BANDS){const c=sd*coreAt(y0),p=sd*(hw(y0,FINAL)-3.5),q=sd*(hw(y1,FINAL)-3.5);for(const[a,u,d,v]of[[c,y0,p,y0],[c,y1,q,y1],[c,y0,q,y1],[c,y1,p,y0]])b+=line(ex(a),ey(u),ex(d),ey(v),&#x27;m&#x27;+hot(&#x27;outrigger&#x27;))}}
+  b+=beams(&#x27;crown&#x27;,&#x27;f&#x27;+hot(&#x27;crown&#x27;),q=&gt;q[0][2]&lt;.5&amp;&amp;q[1][2]&lt;.5);
+  b+=`&lt;rect class=&quot;dash&quot; x=&quot;${ex(-42)}&quot; y=&quot;${ey(0)}&quot; width=&quot;84&quot; height=&quot;24&quot;/&gt;`+tallCommon();
+  const Z=[[1,12,&#x27;저층 공용·상업&#x27;],[13,38,&#x27;업무&#x27;],[44,71,&#x27;오피스텔&#x27;],[77,101,&#x27;호텔&#x27;],[105,114,&#x27;고층 업무&#x27;],[117,123,&#x27;전망·공공&#x27;]];
+  for(const[a,c,t]of Z){const y0=fy(a),y1=fy(c);b+=line(204,ey(y0),204,ey(y1),&#x27;m&#x27;)+line(200,ey(y0),208,ey(y0),&#x27;m&#x27;)+line(200,ey(y1),208,ey(y1),&#x27;m&#x27;)+text(214,ey((y0+y1)/2)+5,t)}
+  for(const[y0,y1]of BANDS)b+=line(188,ey((y0+y1)/2),208,ey((y0+y1)/2),&#x27;d&#x27;)+text(214,ey((y0+y1)/2)+5,&#x27;아웃리거·벨트 트러스&#x27;);
+  b+=lead(174,540,&#x27;열린 상부, 바닥 없음&#x27;)+text(X0,630,&#x27;지하·기초: 개념만 표시&#x27;,&#x27;s&#x27;,&#x27;middle&#x27;)+line(270,612,370,612,&#x27;m&#x27;)+line(270,607,270,617,&#x27;m&#x27;)+line(370,607,370,617,&#x27;m&#x27;)+text(320,630,&#x27;100 m&#x27;,&#x27;s&#x27;,&#x27;middle&#x27;);
+  return svg(640,&#x27;A–A′ 단면도. 중앙 코어, 바깥 기둥, 두 높이의 아웃리거와 용도 구역.&#x27;,b)}
+const northArrow=(x,y,dx,dy)=&gt;{const L=17;return line(x-dx*L,y-dy*L,x+dx*L,y+dy*L,&#x27;m&#x27;)+`&lt;path class=&quot;k&quot; d=&quot;${pth([[x+dx*L,y+dy*L],[x+dx*5-dy*5,y+dy*5+dx*5],[x+dx*5+dy*5,y+dy*5-dx*5]],1)}&quot;/&gt;`+text(x+dx*29,y+dy*29+5,&#x27;북&#x27;,&#x27;&#x27;,&#x27;middle&#x27;)};
+function drawPlan(){const k=3.3,cx=190,cy=208,m=p=&gt;[cx+p[0]*k,cy+p[2]*k],y=S.level,open=isOpen(y,FINAL);let b=&#x27;&#x27;;
+  b+=path(outline(0,FINAL).map(m),&#x27;dash&#x27;,1);
+  if(open)shells(y,FINAL).forEach(a=&gt;b+=path(a.map(m),&#x27;m&#x27;+hot(&#x27;crown&#x27;)));else{const o=outline(y,FINAL);b+=path(o.map(m),&#x27;o&#x27;,1);
+    const ed=shells(y,FINAL)[0].at(-1);for(const s of[1,-1])b+=path([[ed[0],0,s*ed[2]],[ed[0],0,s*(ed[2]-2.6)],[-ed[0],0,s*(ed[2]-2.6)],[-ed[0],0,s*ed[2]]].map(m),&#x27;m&#x27;+hot(&#x27;seam&#x27;));
+    const c=coreAt(y);for(const[x,z,w,d]of coreWalls(c))b+=`&lt;rect class=&quot;k${hot(&#x27;core&#x27;)}&quot; x=&quot;${cx+(x-w/2)*k}&quot; y=&quot;${cy+(z-d/2)*k}&quot; width=&quot;${w*k}&quot; height=&quot;${d*k}&quot;/&gt;`;
+    if(y&lt;DG)for(const p of columnsAt(y))b+=`&lt;circle class=&quot;k${hot(&#x27;column&#x27;)}&quot; cx=&quot;${cx+p[0]*k}&quot; cy=&quot;${cy+p[1]*k}&quot; r=&quot;${lerp(1.9,1,y/DG)*k}&quot;/&gt;`;
+    if(BANDS.some(q=&gt;y&gt;=q[0]-2&amp;&amp;y&lt;=q[1]+2))BEAMS.outrigger.filter(q=&gt;Math.abs(q[0][1]-q[1][1])&lt;1&amp;&amp;Math.abs(q[0][1]-y)&lt;18).forEach(q=&gt;b+=path([m(q[0]),m(q[1])],&#x27;m&#x27;+hot(&#x27;outrigger&#x27;)))}
+  const P=STAGES[S.stage].P;if(isOpen(y,P))shells(y,P).forEach(a=&gt;b+=path(a.map(m),&#x27;st&#x27;));else b+=path(outline(y,P).map(m),&#x27;st&#x27;,1);
+  const w=hw(y,FINAL)*k;
+  b+=line(28,cy,58,cy,&#x27;m&#x27;)+line(322,cy,352,cy,&#x27;m&#x27;)+text(20,cy+5,&#x27;A&#x27;,&#x27;&#x27;,&#x27;middle&#x27;)+text(363,cy+5,&#x27;A′&#x27;,&#x27;&#x27;,&#x27;middle&#x27;);
+  b+=text(8,20,floorTxt(y)+&#x27;, ≈&#x27;+num(y)+&#x27; m&#x27;,&#x27;lt&#x27;)+dimH(cx-w,cx+w,62,&#x27;폭 ≈&#x27;+num(w*2/k)+&#x27; m&#x27;);
+  if(!open)b+=text(cx,cy+5,&#x27;코어 ≈&#x27;+coreAt(y)*2+&#x27; m&#x27;,&#x27;&#x27;,&#x27;middle&#x27;);
+  b+=text(cx,352,&#x27;이음선 면 (입면도를 보는 방향)&#x27;,&#x27;s&#x27;,&#x27;middle&#x27;)+line(20,392,86,392,&#x27;m&#x27;)+line(20,387,20,397,&#x27;m&#x27;)+line(86,387,86,397,&#x27;m&#x27;)+text(94,397,&#x27;20 m&#x27;,&#x27;s&#x27;)+text(155,397,&#x27;회색 점선: 1층 외곽&#x27;,&#x27;s&#x27;)+northArrow(348,372,NORTH[0],NORTH[1]);
+  return svg(420,&#x27;기준 높이 &#x27;+num(y)+&#x27;미터의 평면도. 폭 약 &#x27;+num(w*2/k)+&#x27;미터.&#x27;,b)}
+function drawSite(){const k=.5,cx=190,cy=215,m=p=&gt;[cx+p[0]*k,cy-p[1]*k],tm=p=&gt;{const q=toSite(p);return[cx+q[0]*k,cy+q[1]*k]};let b=&#x27;&lt;g&gt;&#x27;;
+  for(const[p,q,w]of SITE.roads){const u=m(p),v=m(q);b+=`&lt;line x1=&quot;${u[0]}&quot; y1=&quot;${u[1]}&quot; x2=&quot;${v[0]}&quot; y2=&quot;${v[1]}&quot; stroke=&quot;#d5dde6&quot; stroke-width=&quot;${w*k}&quot;/&gt;`}
+  for(const a of[SITE.lakeE,SITE.lakeW])b+=`&lt;path d=&quot;${pth(a.map(m),1)}&quot; fill=&quot;#bfe0dc&quot; stroke=&quot;#3f8a80&quot; stroke-linejoin=&quot;round&quot;/&gt;`;
+  for(const a of[SITE.mall,SITE.adv])b+=`&lt;path d=&quot;${pth(a.map(m),1)}&quot; fill=&quot;#e3e8ef&quot; stroke=&quot;#76849f&quot;/&gt;`;
+  b+=&#x27;&lt;/g&gt;&#x27;+path(outline(0,FINAL).map(tm),&#x27;o&#x27;,1);
+  if(isOpen(S.level,FINAL))shells(S.level,FINAL).forEach(a=&gt;b+=path(a.map(tm),&#x27;lv&#x27;));else b+=path(outline(S.level,FINAL).map(tm),&#x27;lv&#x27;,1);
+  b+=path(outline(0,STAGES[S.stage].P).map(tm),&#x27;st&#x27;,1);
+  const a0=tm([0,0,42]),a1=tm([0,0,250]);b+=line(...a0,...a1,&#x27;m&#x27;+hot(&#x27;seam&#x27;))+`&lt;circle class=&quot;k sf${hot(&#x27;seam&#x27;)}&quot; cx=&quot;${a1[0]}&quot; cy=&quot;${a1[1]}&quot; r=&quot;4&quot;/&gt;`+text(a1[0]-2,a1[1]-11,&#x27;옛 도심 방향 (서북서)&#x27;,&#x27;&#x27;,&#x27;middle&#x27;);
+  b+=text(cx+34,cy+35,&#x27;타워 밑변 ≈70 m&#x27;)+text(292,160,&#x27;쇼핑몰&#x27;,&#x27;&#x27;,&#x27;middle&#x27;)+text(36,250,&#x27;놀이공원&#x27;,&#x27;&#x27;,&#x27;middle&#x27;)+text(245,316,&#x27;석촌호수 동호&#x27;,&#x27;&#x27;,&#x27;middle&#x27;)+text(42,350,&#x27;서호&#x27;,&#x27;&#x27;,&#x27;middle&#x27;)+text(222,96,&#x27;올림픽로&#x27;,&#x27;s&#x27;,&#x27;middle&#x27;,&#x27;transform=&quot;rotate(-25 222 96)&quot;&#x27;)+text(143,390,&#x27;송파대로&#x27;,&#x27;s&#x27;,&#x27;middle&#x27;,&#x27;transform=&quot;rotate(77 143 390)&quot;&#x27;);
+  b+=northArrow(355,40,0,-1)+line(300,398,350,398,&#x27;m&#x27;)+line(300,393,300,403,&#x27;m&#x27;)+line(350,393,350,403,&#x27;m&#x27;)+text(325,388,&#x27;100 m&#x27;,&#x27;s&#x27;,&#x27;middle&#x27;)+text(8,20,&#x27;초록 외곽: &#x27;+floorTxt(S.level),&#x27;lt&#x27;);
+  return svg(420,&#x27;배치도 약도. 타워 북쪽에 올림픽로, 서쪽에 송파대로, 남쪽에 석촌호수.&#x27;,b)}
+function coreWalls(c){const t=1.4;return[[c-t/2,0,t,2*c],[-c+t/2,0,t,2*c],[0,c-t/2,2*c,t],[0,-c+t/2,2*c,t],[0,c*.42,2*c,t*.7],[0,-c*.42,2*c,t*.7]]}
+function drawDrawing(){$(&#x27;drawing&#x27;).innerHTML={elev:drawElev,section:drawSection,plan:drawPlan,site:drawSite}[S.draw]()}
+
+/* ===== 3D ===== */
+const T=window.THREE,Orbit=T&amp;&amp;(T.OrbitControls||window.OrbitControls);
+let st=null,fi=null;const viewers=[];
+const GREEN=0x0d8a6c,AMBER=0xf09a0a;
+function geo(pos,idx,uv){const g=new T.BufferGeometry();g.setAttribute(&#x27;position&#x27;,new T.Float32BufferAttribute(pos,3));if(uv)g.setAttribute(&#x27;uv&#x27;,new T.Float32BufferAttribute(uv,2));if(idx)g.setIndex(idx);g.computeVertexNormals();return g}
+function shellGeo(P,ys,cr,m){const pos=[],idx=[],uv=[],base=ys.at(-1),R=ys.length+cr;
+  for(const sd of[1,-1]){const o=pos.length/3;
+    for(let r=0;r&lt;R;r++)for(let i=0;i&lt;=m;i++){const s=-1+2*i/m,y=r&lt;ys.length?ys[r]:lerp(base,topAt(s,P),(r-ys.length+1)/cr);pos.push(...sp(sd,s,y,P));uv.push(s*3,y/FH/8)}
+    for(let r=0;r&lt;R-1;r++)for(let i=0;i&lt;m;i++){const a=o+r*(m+1)+i,b=a+m+1;sd&gt;0?idx.push(a,b,a+1,a+1,b,b+1):idx.push(a,a+1,b,a+1,b+1,b)}}
+  return geo(pos,idx,uv)}
+function recessGeo(P,n){const pos=[],ys=range(0,capY(P),n),d=2.6*P.seam;
+  const pr=y=&gt;{const e=sp(1,1,y,P);return[[e[0],y,e[2]],[e[0],y,e[2]-d],[-e[0],y,e[2]-d],[-e[0],y,e[2]]]};
+  for(let r=0;r&lt;n;r++){const A=pr(ys[r]),C=pr(ys[r+1]);for(const f of[1,-1])for(let i=0;i&lt;3;i++){const q=[A[i],A[i+1],C[i+1],C[i]].map(p=&gt;[p[0],p[1],p[2]*f]);if(f&lt;0)q.reverse();for(const j of[0,2,1,0,3,2])pos.push(...q[j])}}
+  return geo(pos)}
+function discPos(y,P,m,pos){const o=outline(y,P,m);o.forEach((p,i)=&gt;{const q=o[(i+1)%o.length];pos.push(0,y,0,q[0],y,q[2],p[0],y,p[2])});return pos}
+function ringGeo(y,P){const pos=[];for(const a of shells(y,P,32))for(let i=0;i&lt;a.length-1;i++){const p=a[i],q=a[i+1],k=1.025,h=1.7;const v=[[p[0]*k,y-h,p[2]*k],[q[0]*k,y-h,q[2]*k],[q[0]*k,y+h,q[2]*k],[p[0]*k,y+h,p[2]*k]];for(const j of[0,1,2,0,2,3])pos.push(...v[j])}return geo(pos)}
+function contour(P,step){const pos=[],seg=(a,b)=&gt;pos.push(...a,...b),cy=capY(P);
+  for(let y=0;y&lt;=cy+.1;y+=step)for(const a of shells(Math.min(y,H),P,32))for(let i=0;i&lt;32;i++)seg(a[i],a[i+1]);
+  for(const sd of[1,-1]){for(const s of[-1,-.75,-.5,-.25,0,.25,.5,.75,1]){const t=topAt(s,P),a=range(0,t,36).map(y=&gt;sp(sd,s,y,P));for(let i=0;i&lt;36;i++)seg(a[i],a[i+1])}
+    const e=range(-1,1,32).map(s=&gt;sp(sd,s,topAt(s,P),P));for(let i=0;i&lt;32;i++)seg(e[i],e[i+1])}
+  const g=new T.BufferGeometry();g.setAttribute(&#x27;position&#x27;,new T.Float32BufferAttribute(pos,3));return g}
+function finGeo(){const pos=[];for(const sd of[1,-1])for(let i=0;i&lt;=26;i++){const s=(-1+2*i/26)*.985,ys=range(0,topAt(s,FINAL),32);
+    const pr=ys.map(y=&gt;{const p=sp(sd,s,y,FINAL),n=expo(y,FINAL)-1;let nx=Math.sign(p[0])*Math.pow(Math.abs(p[0]),n),nz=Math.sign(p[2])*Math.pow(Math.abs(p[2]),n);const l=Math.hypot(nx,nz);nx/=l;nz/=l;
+      const o=[p[0]+nx*.9,y,p[2]+nz*.9];return[p,o,[o[0]-nz*.32,y,o[2]+nx*.32],[o[0]+nz*.32,y,o[2]-nx*.32]]});
+    for(let r=0;r&lt;32;r++)for(const[a,b]of[[0,1],[2,3]]){const q=[pr[r][a],pr[r][b],pr[r+1][b],pr[r+1][a]];for(const j of[0,1,2,0,2,3])pos.push(...q[j])}}
+  return geo(pos)}
+function beamMesh(list,mat){const g=new T.CylinderGeometry(1,1,1,8),me=new T.InstancedMesh(g,mat,list.length),up=new T.Vector3(0,1,0),M=new T.Matrix4();
+  list.forEach(([a,b,r],i)=&gt;{const p=new T.Vector3(...a),q=new T.Vector3(...b),d=q.clone().sub(p),l=d.length();M.compose(p.add(q).multiplyScalar(.5),new T.Quaternion().setFromUnitVectors(up,d.normalize()),new T.Vector3(r,l,r));me.setMatrixAt(i,M)});me.frustumCulled=false;return me}
+function coreMesh(mat){const L=[];for(const[y0,y1,c]of CORE)for(const w of coreWalls(c))L.push([w[0],(y0+y1)/2,w[1],w[2],y1-y0,w[3]]);
+  const me=new T.InstancedMesh(new T.BoxGeometry(1,1,1),mat,L.length),M=new T.Matrix4();L.forEach((b,i)=&gt;{M.makeScale(b[3],b[4],b[5]);M.setPosition(b[0],b[1],b[2]);me.setMatrixAt(i,M)});me.frustumCulled=false;return me}
+function opacity(m,o){m.transparent=o&lt;1;m.opacity=o;m.depthWrite=o&gt;=1;m.needsUpdate=true}
+function tint(m,on){if(!m.userData.c)m.userData.c=m.color.clone();m.color.copy(on?new T.Color(AMBER):m.userData.c);if(m.emissive)m.emissive.set(on?0x7a4300:0)}
+
+class Viewer{
+  constructor(el,label){this.el=el;const r=this.r=new T.WebGLRenderer({antialias:true});r.setPixelRatio(Math.min(devicePixelRatio||1,2));r.localClippingEnabled=true;
+    this.scene=new T.Scene();this.cam=new T.PerspectiveCamera(30,1,10,9000);this.clip=new T.Plane(new T.Vector3(0,-1,0),1e5);
+    const c=r.domElement;el.appendChild(c);c.tabIndex=0;c.setAttribute(&#x27;role&#x27;,&#x27;application&#x27;);c.setAttribute(&#x27;aria-label&#x27;,label+&#x27;. 화살표 키로 회전, 더하기와 빼기로 확대와 축소, 0으로 시점 초기화&#x27;);
+    const o=this.ctl=new Orbit(this.cam,c);o.minDistance=90;o.maxDistance=3200;o.maxPolarAngle=1.565;o.enableDamping=!reduce.matches;o.dampingFactor=.12;c.style.touchAction=&#x27;pan-y&#x27;;
+    o.addEventListener(&#x27;start&#x27;,()=&gt;{this.anim=null;this.auto=false});
+    o.addEventListener(&#x27;change&#x27;,()=&gt;{this.dirty=true;const q=viewers.find(v=&gt;v!==this);if(S.sync&amp;&amp;q&amp;&amp;!q.anim&amp;&amp;!this.lock){q.lock=true;q.auto=false;q.cam.position.copy(this.cam.position);q.ctl.target.copy(o.target);q.ctl.update();q.lock=false;q.dirty=true}});
+    c.addEventListener(&#x27;keydown&#x27;,e=&gt;{const k={ArrowLeft:()=&gt;this.turn(-.2,0),ArrowRight:()=&gt;this.turn(.2,0),ArrowUp:()=&gt;this.turn(0,-.12),ArrowDown:()=&gt;this.turn(0,.12),&#x27;+&#x27;:()=&gt;this.zoom(.8),&#x27;=&#x27;:()=&gt;this.zoom(.8),&#x27;-&#x27;:()=&gt;this.zoom(1.25),&#x27;0&#x27;:resetViews,Home:resetViews}[e.key];if(k&amp;&amp;!e.ctrlKey&amp;&amp;!e.metaKey){e.preventDefault();k()}});
+    this.auto=true;viewers.push(this);
+    new ResizeObserver(()=&gt;this.size()).observe(el)}
+  size(){const w=this.el.clientWidth,h=this.el.clientHeight;if(!w||!h)return;this.r.setSize(w,h,false);this.cam.aspect=w/h;this.cam.updateProjectionMatrix();this.dirty=true;if(this.auto){this.lock=true;this.go(viewFor(this),false);this.lock=false}}
+  fit(h,w){return Math.max(h,w/this.cam.aspect)/.536}
+  get(){const o=this.cam.position.clone().sub(this.ctl.target),s=new T.Spherical().setFromVector3(o);return{t:this.ctl.target.toArray(),az:s.theta,pol:s.phi,d:s.radius}}
+  put(v){const p=clamp(v.pol,.0015,1.565),d=clamp(v.d,90,3200);this.ctl.target.set(...v.t);this.cam.position.set(v.t[0]+d*Math.sin(p)*Math.sin(v.az),v.t[1]+d*Math.cos(p),v.t[2]+d*Math.sin(p)*Math.cos(v.az));this.ctl.update();this.dirty=true}
+  go(v,an=true){if(!an||reduce.matches){this.anim=null;this.put(v);return}const a=this.get();let d=(v.az-a.az)%(2*Math.PI);if(d&gt;Math.PI)d-=2*Math.PI;if(d&lt;-Math.PI)d+=2*Math.PI;this.anim={a,b:{...v,az:a.az+d},t0:performance.now()}}
+  base(){return this.anim?this.anim.b:this.get()}
+  zoom(f){this.auto=false;const v=this.base();this.go({...v,d:v.d*f})}
+  turn(a,p){this.auto=false;const v=this.base();this.go({...v,az:v.az+a,pol:v.pol+p})}
+  tick(now){if(this.anim){const{a,b,t0}=this.anim,u=clamp((now-t0)/550,0,1),e=1-Math.pow(1-u,3);if(u&gt;=1)this.anim=null;this.put({t:a.t.map((x,i)=&gt;lerp(x,b.t[i],e)),az:lerp(a.az,b.az,e),pol:lerp(a.pol,b.pol,e),d:lerp(a.d,b.d,e)})}else this.ctl.update();
+    if(this.dirty){this.dirty=false;this.r.render(this.scene,this.cam)}}
+  mat(o){return new T.MeshStandardMaterial({side:T.DoubleSide,roughness:.6,metalness:0,clippingPlanes:[this.clip],...o})}
+  level(P){if(!this.ring){this.ring=new T.Mesh(new T.BufferGeometry(),new T.MeshBasicMaterial({color:GREEN,side:T.DoubleSide}));this.disc=new T.Mesh(new T.BufferGeometry(),new T.MeshBasicMaterial({color:0x35b596,side:T.DoubleSide,transparent:true,opacity:.3,depthWrite:false}));this.scene.add(this.ring,this.disc)}
+    this.ring.geometry.dispose();this.ring.geometry=ringGeo(S.level,P);this.disc.visible=!isOpen(S.level,P);if(this.disc.visible){this.disc.geometry.dispose();this.disc.geometry=geo(discPos(S.level+.2,P,24,[]))}this.dirty=true}
+}
+function viewFor(v){const hero={t:[0,272,0],az:.6,pol:1.36,d:v.fit(655,170)};if(!S.cut)return hero;
+  if(S.draw===&#x27;plan&#x27;)return{t:[0,S.level,0],az:0,pol:0,d:v.fit(105,88)};
+  if(S.draw===&#x27;site&#x27;)return{t:[0,0,0],az:Math.atan2(-NORTH[0],-NORTH[1]),pol:0,d:v.fit(840,760)};
+  return{t:[0,277,0],az:0,pol:1.565,d:v.fit(640,120)}}
+function applyCut(move=true){for(const v of viewers){if(S.cut&amp;&amp;S.draw===&#x27;plan&#x27;){v.clip.normal.set(0,-1,0);v.clip.constant=S.level+.5}else if(S.cut&amp;&amp;S.draw===&#x27;section&#x27;){v.clip.normal.set(0,0,-1);v.clip.constant=.01}else{v.clip.normal.set(0,-1,0);v.clip.constant=1e5}
+    v.dirty=true;if(move){v.auto=true;v.go(viewFor(v))}}
+  $(&#x27;cut&#x27;).setAttribute(&#x27;aria-pressed&#x27;,S.cut)}
+function resetViews(){S.cut=false;applyCut()}
+function canvasTex(w,h,fn){const c=document.createElement(&#x27;canvas&#x27;);c.width=w;c.height=h;fn(c.getContext(&#x27;2d&#x27;));const t=new T.CanvasTexture(c);t.colorSpace=T.SRGBColorSpace;return t}
+function lights(s,a,b){s.add(new T.HemisphereLight(0xffffff,0x93a5b8,a));const d=new T.DirectionalLight(0xfff4e2,b);d.position.set(-500,700,600);s.add(d)}
+
+function makeStage(){const v=new Viewer($(&#x27;sview&#x27;),&#x27;선택한 단계의 3D 모델&#x27;),s=v.scene;s.background=new T.Color(0xe9eff5);lights(s,1.9,1.9);
+  const gr=new T.Mesh(new T.CircleGeometry(130,64),new T.MeshStandardMaterial({color:0xd3dde7,roughness:1}));gr.rotation.x=-Math.PI/2;gr.position.y=-1;s.add(gr);
+  const m=v.m={shell:v.mat({color:0xf4f7fa,roughness:.38,polygonOffset:true,polygonOffsetFactor:2,polygonOffsetUnits:2}),seam:v.mat({color:0x6f87b5}),cap:v.mat({color:0xdbe4ee}),core:v.mat({color:0x3c5fae}),column:v.mat({color:0x20397c}),outrigger:v.mat({color:0x5a7cc4}),crown:v.mat({color:0x2f52a5}),ln:new T.LineBasicMaterial({color:0x1f3f95,transparent:true,opacity:.6,clippingPlanes:[v.clip]}),gh:new T.LineBasicMaterial({color:0xb3312a,transparent:true,opacity:.42,clippingPlanes:[v.clip]})};
+  const e=()=&gt;new T.BufferGeometry();v.shell=new T.Mesh(e(),m.shell);v.rec=new T.Mesh(e(),m.seam);v.cap=new T.Mesh(e(),m.cap);v.lines=new T.LineSegments(e(),m.ln);v.ghost=new T.LineSegments(e(),m.gh);
+  v.str=new T.Group();v.str.add(coreMesh(m.core),beamMesh(BEAMS.column,m.column),beamMesh(BEAMS.outrigger,m.outrigger));v.dg=beamMesh(BEAMS.crown,m.crown);
+  s.add(v.shell,v.rec,v.cap,v.lines,v.ghost,v.str,v.dg);
+  v.build=()=&gt;{const P=S.cur,set=(o,g)=&gt;{o.geometry.dispose();o.geometry=g};set(v.shell,shellGeo(P,range(0,F123,26),7,48));set(v.rec,recessGeo(P,26));set(v.cap,geo(discPos(capY(P),P,24,[])));set(v.lines,contour(P,S.stage===5?FH*5:FH*10));v.level(P);v.dirty=true};
+  v.style=()=&gt;{const i=S.stage,see=i===4||(i===5&amp;&amp;[&#x27;core&#x27;,&#x27;column&#x27;,&#x27;outrigger&#x27;].includes(S.part));opacity(m.shell,see?.2:1);opacity(m.cap,see?.2:1);v.str.visible=i&gt;=4;v.dg.visible=i===5;
+    for(const p of[&#x27;seam&#x27;,&#x27;core&#x27;,&#x27;column&#x27;,&#x27;outrigger&#x27;,&#x27;crown&#x27;])tint(m[p],S.part===p&amp;&amp;i&gt;=PARTS[p][1]);m.ln.color.set(S.part===&#x27;skin&#x27;&amp;&amp;i===5?0xb86c00:0x1f3f95);
+    const pr=i?STAGES[i-1].P:null;v.ghost.visible=!!pr&amp;&amp;pr!==STAGES[i].P;if(v.ghost.visible){v.ghost.geometry.dispose();v.ghost.geometry=contour(pr,H*2)}v.dirty=true};
+  return v}
+
+function makeFinal(){const v=new Viewer($(&#x27;fview&#x27;),&#x27;완성된 타워의 3D 모델&#x27;),s=v.scene;lights(s,1.1,2.2);
+  s.background=canvasTex(4,512,g=&gt;{const q=g.createLinearGradient(0,0,0,512);q.addColorStop(0,&#x27;#5f8fc4&#x27;);q.addColorStop(.62,&#x27;#c5dbec&#x27;);q.addColorStop(1,&#x27;#e6eef3&#x27;);g.fillStyle=q;g.fillRect(0,0,4,512)});
+  s.fog=new T.Fog(0xd3e2ed,2300,5200);
+  const es=new T.Scene(),sky=canvasTex(512,256,g=&gt;{const q=g.createLinearGradient(0,0,0,256);q.addColorStop(0,&#x27;#3f78b8&#x27;);q.addColorStop(.46,&#x27;#dcebf6&#x27;);q.addColorStop(.52,&#x27;#aebdca&#x27;);q.addColorStop(1,&#x27;#6f8292&#x27;);g.fillStyle=q;g.fillRect(0,0,512,256);g.fillStyle=&#x27;#ffffff&#x27;;for(const[x,y,w,h]of[[60,70,90,16],[250,90,120,12],[400,52,70,14]]){g.globalAlpha=.65;g.beginPath();g.ellipse(x,y,w/2,h,0,0,7);g.fill()}});
+  es.add(new T.Mesh(new T.SphereGeometry(100,32,16),new T.MeshBasicMaterial({map:sky,side:T.BackSide})));
+  const pm=new T.PMREMGenerator(v.r);s.environment=pm.fromScene(es,.02,1,300).texture;pm.dispose();s.environmentIntensity=.8;
+  let sd=7;const rnd=()=&gt;(sd=(sd*16807)%2147483647)/2147483647;
+  const fac=canvasTex(512,512,g=&gt;{for(let i=0;i&lt;8;i++)for(let j=0;j&lt;8;j++){const k=rnd()*24;g.fillStyle=`rgb(${148+k},${180+k},${207+k*.8})`;g.fillRect(i*64,j*64,64,64);g.fillStyle=&#x27;#e3ebf1&#x27;;g.fillRect(i*64,j*64+48,64,16);g.fillStyle=&#x27;#f1f5f7&#x27;;g.fillRect(i*64,j*64,4,64);g.fillStyle=&#x27;#6d8aa3&#x27;;g.fillRect(i*64,j*64+46,64,3)}});
+  fac.wrapS=fac.wrapT=T.RepeatWrapping;fac.anisotropy=Math.min(8,v.r.capabilities.getMaxAnisotropy());
+  const m=v.m={glass:v.mat({map:fac,metalness:.5,roughness:.2}),lantern:v.mat({color:0xd6e8f4,metalness:.3,roughness:.12}),skin:v.mat({color:0xf4f8fa,metalness:.35,roughness:.35}),seam:v.mat({color:0x426080,metalness:.5,roughness:.35}),slab:v.mat({color:0xd9e0e6}),core:v.mat({color:0x8c9aab}),column:v.mat({color:0x4d6382}),outrigger:v.mat({color:0x35588f}),crown:v.mat({color:0xf7fafb,metalness:.3,roughness:.35})};
+  const slabs=[];for(let f=1;f&lt;=123;f++)discPos(fy(f),FINAL,12,slabs);
+  v.fins=new T.Mesh(finGeo(),m.skin);v.slabs=new T.Mesh(geo(slabs),m.slab);
+  const lan=new T.Mesh(shellGeo(FINAL,[F123],10,48),m.lantern);lan.renderOrder=2;
+  s.add(new T.Mesh(shellGeo(FINAL,range(0,F123,60),0,56),m.glass),lan,v.fins,v.slabs,new T.Mesh(recessGeo(FINAL,50),m.seam),coreMesh(m.core),beamMesh(BEAMS.column,m.column),beamMesh(BEAMS.outrigger,m.outrigger),beamMesh(BEAMS.crown,m.crown));
+  /* 배치도와 같은 좌표의 주변 */
+  const cx=new T.Group();cx.rotation.y=-RA;s.add(cx);
+  const flat=(a,c,y,o={})=&gt;{const sh=new T.Shape(a.map(p=&gt;new T.Vector2(...p))),me=new T.Mesh(new T.ShapeGeometry(sh),new T.MeshStandardMaterial({color:c,roughness:.95,...o}));me.rotation.x=-Math.PI/2;me.position.y=y;cx.add(me)};
+  const gd=new T.Mesh(new T.CircleGeometry(5200,64),new T.MeshStandardMaterial({color:0xb9c8c4,roughness:1}));gd.rotation.x=-Math.PI/2;gd.position.y=-1.5;cx.add(gd);
+  const far=[[-1.6,1.6],[-1.6,1.6]];SITE.roads.forEach(([p,q,w],i)=&gt;{const dx=q[0]-p[0],dy=q[1]-p[1],l=Math.hypot(dx,dy),nx=-dy/l*w/2,ny=dx/l*w/2,A=[p[0]+dx*far[i][0],p[1]+dy*far[i][0]],C=[p[0]+dx*(1+far[i][1]),p[1]+dy*(1+far[i][1])];flat([[A[0]+nx,A[1]+ny],[A[0]-nx,A[1]-ny],[C[0]-nx,C[1]-ny],[C[0]+nx,C[1]+ny]],0x8d9aa8,-.9+i*.25)});
+  flat([[-100,-95],[-130,30],[-60,140],[60,185],[345,300],[350,-50],[250,-70]],0xd4dbe0,-.6);
+  for(const a of[SITE.lakeE,SITE.lakeW])flat(a,0x4d8a96,-.3,{roughness:.15,metalness:.35});
+  const box=(a,h,c)=&gt;{const me=new T.Mesh(new T.ExtrudeGeometry(new T.Shape(a.map(p=&gt;new T.Vector2(...p))),{depth:h,bevelEnabled:false}),new T.MeshStandardMaterial({color:c,roughness:.75}));me.rotation.x=-Math.PI/2;cx.add(me)};
+  box(SITE.mall,48,0xe5e9ec);box(SITE.adv,40,0xd9dfe4);
+  const inst=[],dl=(p,q,x,y)=&gt;Math.abs((q[0]-p[0])*(p[1]-y)-(p[0]-x)*(q[1]-p[1]))/Math.hypot(q[0]-p[0],q[1]-p[1]);
+  for(let i=0;i&lt;900&amp;&amp;inst.length&lt;330;i++){const a=rnd()*6.283,r=380+rnd()*1500,x=Math.cos(a)*r,y=Math.sin(a)*r;if(SITE.roads.some(q=&gt;dl(q[0],q[1],x,y)&lt;65)||(x&gt;-490&amp;&amp;x&lt;370&amp;&amp;y&gt;-385&amp;&amp;y&lt;330))continue;inst.push([x,y,28+rnd()*38,18+rnd()*52,16+rnd()*22])}
+  const cm=new T.InstancedMesh(new T.BoxGeometry(1,1,1),new T.MeshStandardMaterial({color:0xd5dee5,roughness:.9}),inst.length),q=new T.Quaternion().setFromAxisAngle(new T.Vector3(0,1,0),.44),M=new T.Matrix4();
+  inst.forEach((b,i)=&gt;{M.compose(new T.Vector3(b[0],b[3]/2-1,-b[1]),q,new T.Vector3(b[2],b[3],b[4]));cm.setMatrixAt(i,M)});cm.frustumCulled=false;cx.add(cm);
+  v.style=()=&gt;{const p=S.part,z=[&#x27;core&#x27;,&#x27;column&#x27;,&#x27;outrigger&#x27;].includes(p);opacity(m.glass,z?.13:p===&#x27;crown&#x27;?.4:1);opacity(m.seam,z?.13:1);opacity(m.lantern,z?.1:p===&#x27;crown&#x27;?.16:.42);v.fins.visible=!z;v.slabs.visible=!z;for(const k in PARTS)tint(m[k],p===k);v.dirty=true};
+  v.level(FINAL);return v}
+
+/* ===== UI ===== */
+function mk(parent,label,fn,aria){const b=document.createElement(&#x27;button&#x27;);b.className=&#x27;btn&#x27;;b.type=&#x27;button&#x27;;b.textContent=label;if(aria)b.setAttribute(&#x27;aria-label&#x27;,aria);b.onclick=fn;parent.appendChild(b);return b}
+function tools(el,v){mk(el,&#x27;←&#x27;,()=&gt;v().turn(-.35,0),&#x27;왼쪽으로 회전&#x27;);mk(el,&#x27;→&#x27;,()=&gt;v().turn(.35,0),&#x27;오른쪽으로 회전&#x27;);mk(el,&#x27;+&#x27;,()=&gt;v().zoom(.75),&#x27;확대&#x27;);mk(el,&#x27;−&#x27;,()=&gt;v().zoom(1.33),&#x27;축소&#x27;);mk(el,&#x27;시점 초기화&#x27;,resetViews)}
+STAGES.forEach((q,i)=&gt;{const b=document.createElement(&#x27;button&#x27;);b.type=&#x27;button&#x27;;const P=q.P,r=range(0,H,16),X=x=&gt;75+x*1.35;
+  let d=pth([...r.map(y=&gt;[X(-hw(y,P)),560-y]),...r.slice().reverse().map(y=&gt;[X(hw(y,P)),560-y])],1);if(P.seam)d+=&#x27;M75 560V40&#x27;;if(i===4)d+=&#x27;M50 560V80M100 560V80M35 400H115M38 265H112&#x27;;if(i===5)d+=&#x27;M55 130L95 60M95 130L55 60&#x27;;
+  b.innerHTML=`&lt;svg viewBox=&quot;0 0 150 565&quot; aria-hidden=&quot;true&quot;&gt;&lt;path class=&quot;th&quot; d=&quot;${d}&quot;/&gt;&lt;/svg&gt;&lt;span&gt;&lt;b&gt;${i+1}. ${q.n}&lt;/b&gt;${q.k}&lt;/span&gt;`;b.onclick=()=&gt;setStage(i);$(&#x27;stages&#x27;).appendChild(b)});
+for(const k in PARTS){const b=mk($(&#x27;chips&#x27;),PARTS[k][0],()=&gt;{S.part=S.part===k?null:k;refresh()});b.dataset.k=k}
+for(const k in DRAW){const b=mk($(&#x27;tabs&#x27;),DRAW[k][0],()=&gt;setDraw(k));b.dataset.k=k;b.setAttribute(&#x27;role&#x27;,&#x27;tab&#x27;);b.setAttribute(&#x27;aria-controls&#x27;,&#x27;drawing&#x27;)}
+$(&#x27;tabs&#x27;).addEventListener(&#x27;keydown&#x27;,e=&gt;{const ks=Object.keys(DRAW),d={ArrowRight:1,ArrowLeft:-1}[e.key];if(!d)return;e.preventDefault();const k=ks[(ks.indexOf(S.draw)+d+4)%4];setDraw(k);$(&#x27;tabs&#x27;).querySelector(`[data-k=${k}]`).focus()});
+$(&#x27;cut&#x27;).onclick=()=&gt;{S.cut=!S.cut;applyCut();captions()};
+$(&#x27;lv&#x27;).oninput=e=&gt;{S.level=+e.target.value;setLevel()};
+REL.forEach(([i,d,l,p,a,b,c])=&gt;{const tr=document.createElement(&#x27;tr&#x27;);tr.innerHTML=`&lt;th scope=&quot;row&quot;&gt;${i+1}단계&lt;br&gt;${STAGES[i].n}&lt;/th&gt;&lt;td&gt;${b}&lt;br&gt;&lt;span style=&quot;color:var(--sub)&quot;&gt;${a}&lt;/span&gt;&lt;/td&gt;&lt;td&gt;${c}&lt;/td&gt;&lt;td&gt;&lt;/td&gt;`;
+  mk(tr.lastChild,&#x27;함께 보기&#x27;,()=&gt;{S.part=p;S.level=Math.round(l/2)*2;$(&#x27;lv&#x27;).value=S.level;S.draw=d;S.cut=false;setStage(i);setLevel();applyCut();$(&#x27;bench&#x27;).scrollIntoView({behavior:reduce.matches?&#x27;auto&#x27;:&#x27;smooth&#x27;})},`${i+1}단계 ${STAGES[i].n} 세 화면에서 함께 보기`);$(&#x27;rel&#x27;).appendChild(tr)});
+let tw=null;
+function setStage(i){S.stage=i;const to=STAGES[i].P;if(st){if(reduce.matches){S.cur={...to};st.build()}else tw={a:{...S.cur},b:to,t0:performance.now()}}refresh()}
+function setDraw(k){S.draw=k;refresh();if(S.cut)applyCut()}
+function setLevel(){drawDrawing();captions();if(st)st.level(S.cur);if(fi)fi.level(FINAL);if(S.cut&amp;&amp;S.draw===&#x27;plan&#x27;){applyCut(false);for(const v of viewers){v.lock=true;v.go(viewFor(v),false);v.lock=false}}}
+const measure=P=&gt;{const w=&#x27;폭 ≈&#x27;+num(hw(S.level,P)*2)+&#x27; m&#x27;;return isOpen(S.level,P)?w+&#x27;, 바닥 없음&#x27;:w+&#x27;, 바닥 ≈&#x27;+num(area(outline(S.level,P)))+&#x27; ㎡&#x27;};
+function captions(){const q=STAGES[S.stage],D=DRAW[S.draw],f=floorTxt(S.level);
+  $(&#x27;lvo&#x27;).textContent=f+&#x27; · &#x27;+(S.level?&#x27;≈&#x27;:&#x27;&#x27;)+num(S.level)+&#x27; m&#x27;;$(&#x27;lv&#x27;).setAttribute(&#x27;aria-valuetext&#x27;,f+&#x27;, 높이 약 &#x27;+num(S.level)+&#x27;미터&#x27;);
+  $(&#x27;dcap&#x27;).innerHTML=`&lt;p&gt;${D[1]}&lt;/p&gt;&lt;p&gt;${D[2]}&lt;/p&gt;&lt;p&gt;&lt;span class=&quot;r&quot;&gt;붉은 점선&lt;/span&gt;은 ${S.stage+1}단계 외곽, &lt;span class=&quot;g&quot;&gt;초록색&lt;/span&gt;은 기준 높이입니다.&lt;/p&gt;`;
+  $(&#x27;sTitle&#x27;).textContent=`${S.stage+1}단계: ${q.n}`;
+  $(&#x27;scap&#x27;).innerHTML=`&lt;p&gt;${q.t}&lt;/p&gt;&lt;p&gt;${q.b}&lt;/p&gt;&lt;p class=&quot;n g&quot;&gt;${f}: ${measure(q.P)}&lt;/p&gt;`;
+  const cut=S.cut?{plan:&#x27;평면도와 같은 높이에서 잘라 위에서 보고 있습니다.&#x27;,section:&#x27;단면도와 같은 A–A′에서 잘라 보고 있습니다.&#x27;,elev:&#x27;입면도와 같은 방향에서 보고 있습니다. 3D에는 원근이 있어 폭이 조금 달라 보입니다.&#x27;,site:&#x27;배치도처럼 북쪽을 위로 두고 내려다보고 있습니다.&#x27;}[S.draw]:&#x27;끌어서 회전하고, 휠이나 두 손가락으로 확대·축소하세요. 화면을 선택한 뒤 화살표 키, +, −, 0도 쓸 수 있습니다.&#x27;;
+  const r=isOpen(S.level,FINAL)?&#x27;&#x27;:` (1단계의 ${Math.round(area(outline(S.level,FINAL))/area(outline(S.level,PZ))*100)}%)`;
+  $(&#x27;fcap&#x27;).innerHTML=`&lt;p&gt;${cut}&lt;/p&gt;&lt;p class=&quot;n g&quot;&gt;${f}: ${measure(FINAL)}${r}&lt;/p&gt;&lt;p&gt;형상은 추정한 개념입니다. 타워와 배치도의 주변 요소는 같은 좌표에 놓았고, 먼 건물은 임의입니다.&lt;/p&gt;`}
+function refresh(){[...$(&#x27;stages&#x27;).children].forEach((b,i)=&gt;b.setAttribute(&#x27;aria-pressed&#x27;,i===S.stage));
+  for(const b of $(&#x27;chips&#x27;).children)b.setAttribute(&#x27;aria-pressed&#x27;,b.dataset.k===S.part);
+  for(const b of $(&#x27;tabs&#x27;).children){const on=b.dataset.k===S.draw;b.setAttribute(&#x27;aria-selected&#x27;,on);b.tabIndex=on?0:-1}
+  const p=PARTS[S.part];$(&#x27;partInfo&#x27;).textContent=p?`${p[2]}입니다. ${S.stage&gt;=p[1]?&#x27;단계 모델과 완성 모델에도 주황색으로 표시했습니다.&#x27;:`지금 단계에는 아직 없고 ${p[1]+1}단계에서 나타납니다. 완성 모델에서 먼저 볼 수 있습니다.`}`:&#x27;하나를 고르면 도면과 두 3D 모델에서 같은 부재가 주황색으로 표시됩니다.&#x27;;
+  drawDrawing();captions();if(st)st.style();if(fi)fi.style();
+  const g=$(&#x27;ghostKey&#x27;);if(g&amp;&amp;st)g.hidden=!st.ghost.visible}
+tools($(&#x27;stools&#x27;),()=&gt;st);tools($(&#x27;ftools&#x27;),()=&gt;fi);
+{const l=document.createElement(&#x27;label&#x27;);l.innerHTML=&#x27;&lt;input type=&quot;checkbox&quot; checked&gt;두 모델 함께 회전&#x27;;l.firstChild.onchange=e=&gt;{S.sync=e.target.checked};$(&#x27;stools&#x27;).appendChild(l);
+ mk($(&#x27;ftools&#x27;),&#x27;정면&#x27;,()=&gt;{fi.auto=false;fi.go({t:[0,277,0],az:0,pol:1.52,d:fi.fit(640,120)})});mk($(&#x27;ftools&#x27;),&#x27;크라운&#x27;,()=&gt;{fi.auto=false;fi.go({t:[0,500,0],az:.42,pol:1.3,d:fi.fit(175,110)})})}
+function fail(el){el.innerHTML=&#x27;&lt;p class=&quot;fail&quot;&gt;이 브라우저에서 3D 화면을 열지 못했습니다. 도면과 단계 설명은 계속 볼 수 있습니다. WebGL을 켜고 새로 고치면 3D 모델이 나타납니다.&lt;/p&gt;&#x27;}
+try{if(!T||!Orbit)throw Error(&#x27;runtime&#x27;);st=makeStage();fi=makeFinal();st.build();
+  $(&#x27;sview&#x27;).insertAdjacentHTML(&#x27;beforeend&#x27;,&#x27;&lt;div class=&quot;key&quot; id=&quot;ghostKey&quot;&gt;&lt;i style=&quot;color:var(--red)&quot;&gt;&lt;/i&gt;이전 단계의 외곽&lt;/div&gt;&#x27;);
+  viewers.forEach(v=&gt;v.size());
+  const loop=now=&gt;{if(tw){const u=clamp((now-tw.t0)/650,0,1),e=u*u*(3-2*u);for(const k in tw.b)S.cur[k]=lerp(tw.a[k],tw.b[k],e);if(u&gt;=1)tw=null;st.build()}viewers.forEach(v=&gt;v.tick(now));requestAnimationFrame(loop)};requestAnimationFrame(loop);
+}catch(e){console.error(e);st=fi=null;viewers.length=0;fail($(&#x27;sview&#x27;));fail($(&#x27;fview&#x27;));for(const id of[&#x27;stools&#x27;,&#x27;ftools&#x27;])$(id).hidden=true,$(id).style.display=&#x27;none&#x27;;$(&#x27;cut&#x27;).hidden=true}
+refresh();
+})();
+&lt;/script&gt;
+&lt;/body&gt;
+&lt;/html&gt;
+
+실패 기록과 필수 수정 사항 — 아래 항목을 모두 해결하세요:
+[&quot;입면도와 단면도에서 초록색 기준 높이 선이 높이 치수 라벨 &#x27;555 m (공개값)&#x27;을 관통한다. 라벨은 높이 210 m를 중심으로 세로로 회전되어 있고, 길이가 91 도면 단위(1단위 = 1 m)라서 약 164-256 m 구간을 차지한다. 기준 높이 선은 x=4-198을 가로지르고 글자보다 나중에 그려져 글자 위에 놓인다. 글자의 흰 halo로는 가려지지 않는다. 그래서 기준 높이가 약 164-256 m이면 여섯 단계 모두에서 선이 글자를 지난다. 첫 화면의 기본값 250 m도 여기에 들어간다. 실제 화면 배율로 보면 1440(글자 12.2px)과 390(14.4px) 모두 기본값에서 &#x27;값&#x27; 자의 획에 선이 겹친다. 그래서 &#x27;(공개값)&#x27;의 마지막 글자가 뭉개져 앞 글자로 짐작해야 한다. 기준 높이를 약 165-188 m로 옮기면 선이 숫자 &#x27;555&#x27; 위를 지난다. 이 라벨은 도면에서 치수의 근거를 밝히는 표기이다. 글자-선 관통을 Layout Warning 하나로 센 gpt-6.3-astra, amazon-ergo-1.0 행과 같은 처리이다. 네 도면 × 6단계 × 7높이(168개 상태)에서 글자끼리의 겹침과 도면 밖 잘림은 0건이다. 배치도 라벨은 halo가 있어 도로 위에서도 읽힌다. 수정: 라벨을 치수선의 위쪽 빈 구간으로 옮기거나, 기준선을 치수선 왼쪽에서 끊는다.&quot;, &quot;의미 있는 UI와 도면 텍스트 대부분이 14pt(약 19px)보다 작다. 1440에서 화면에 보이는 HTML 텍스트 요소 109개 가운데 106개, 390에서 105개 가운데 102개가 19px 미만이다. 19px 이상은 h1과 절 제목뿐이다. 크기는 모델 이름·단계 부제·동기화 체크박스·범례 14px(390에서 단계 부제 13px), 버튼·도면 설명·단계 설명·표·header 설명 15px, 본문 16px, 패널 제목 18px이다. SVG 글자는 viewBox 기준 14px과 12.5px이다. 실제 크기는 1440의 입면도·단면도(배율 0.868)에서 12.2/10.9px, 배치도·평면도(1.284)에서 18.0/16.1px, 390(1.026)에서 14.4/12.8px이다. 대비는 충분하다(HTML 최저 6.07:1). 같은 원인이므로 하나로 묶었다. 수정: 본문·버튼·도면 라벨을 19px 이상으로 키우고, 입면도·단면도는 패널 폭을 더 쓰도록 배치한다.&quot;, &quot;&#x27;3D도 도면처럼 보기&#x27; 상태가 시점 조작과 맞지 않는다. 같은 상태(S.cut)를 다루는 문제라 하나로 묶었다. (1) 이 버튼을 켠 뒤 &#x27;시점 초기화&#x27;나 0 키를 누르면 3D는 기본 사선 시점으로 돌아가고 버튼의 aria-pressed도 false가 된다. 그러나 완성 모델 설명은 그대로 남는다. 기본 화면에서 두 번만 클릭하면 &#x27;입면도와 같은 방향에서 보고 있습니다&#x27;가 사선 시점 아래에 표시된다. 단면도에서는 자르지 않은 모델 아래에 &#x27;단면도와 같은 A–A′에서 잘라 보고 있습니다&#x27;가, 평면도에서는 &#x27;평면도와 같은 높이에서 잘라 위에서 보고 있습니다&#x27;가 남는다. resetViews()가 captions()를 호출하지 않기 때문이다. 조작 안내문(끌어서 회전, 휠, 키)도 다른 조작을 할 때까지 돌아오지 않는다. (2) 평면도에서 이 보기를 켠 채 &#x27;크라운&#x27;을 누르면 절단면이 기준 높이에 그대로 남는다. 기본값 250 m에서는 단계 모델 화면이 완전히 비고, 완성 모델 화면에도 타워가 없이 먼 건물만 보인다. &#x27;정면&#x27;을 누르면 250 m 위가 잘린 타워가 나온다. 절단을 켜지 않으면 &#x27;크라운&#x27;은 정상이다. 표시된 상태와 실제 화면의 불일치를 Interactions Warning으로 센 claude-haiku-5.5 행과 amazon-ergo-1.0의 1차 검토와 같은 처리이다. 수정: resetViews()에서 captions()를 호출하고, &#x27;정면&#x27;·&#x27;크라운&#x27;은 절단을 먼저 해제한다.&quot;, &quot;도면의 표기가 같은 도면·평면도·3D의 형상과 맞지 않는 곳이 있다. amazon-ergo-1.0 1차 검토처럼 하나의 대응 결함으로 묶었다. (a) 입면도의 높이 지시선 두 개가 표기한 높이보다 20 m 아래를 가리킨다. &#x27;123층 바닥 ≈500 m&#x27;의 지시선은 480 m에, &#x27;격자 시작 ≈434 m&#x27;의 지시선은 414.4 m에 있다. 코드가 F123-20, DG-20으로 좌표를 뺀 것이다. 형상은 500 m와 434.4 m가 맞다. 기준 높이를 500 m로 놓으면 초록 선 &#x27;약 123층 ≈500 m&#x27;가 &#x27;123층 바닥 ≈500 m&#x27; 지시선보다 20 m 위에 그려진다. 설명은 &#x27;높이와 폭을 그대로 비교할 수 있습니다&#x27;라고 안내한다. (b) 단면도 A–A′는 코어 중앙(x=0)에 1.4 m 두께의 벽을 0 m부터 500 m까지 그린다. 평면도에서 A–A′ 선은 두 가로 벽 사이의 빈 칸을 지나고, x=0에는 벽이 없다. 3D 코어도 평면도와 같은 coreWalls()를 쓰므로 이 벽이 없다. 바깥 코어 벽 두께도 단면도는 2 m, 평면도와 3D는 1.4 m이다. 페이지는 &#x27;세 화면은 같은 형상 계산식을 씁니다&#x27;라고 말한다. 코어 두께가 추정이라는 고지는 있지만, 도면끼리 다르다는 안내는 없다. (c) 1-3단계에서 기준 높이를 504 m 이상으로 올리면 단계 설명이 &#x27;123층 위 열린 상부: 폭 ≈70 m, 바닥 ≈4,858 ㎡&#x27;(1단계)처럼 표시된다. 바닥이 없다는 구간 이름과 바닥 면적이 함께 나온다. 층 이름은 완성 모델 기준(F123)이고 면적은 단계 기준(capY)이라서 생긴다. 수정: 지시선을 실제 높이에 붙이고 글자만 옮긴다. 단면도 코어는 coreWalls()에서 계산한다. 층 이름은 단계별 capY를 따른다.&quot;]
+
+설명이나 코드 조각 없이, 닫는 태그까지 포함한 전체 HTML을 반환하세요.</pre><a href="prompt.txt" target="_blank" rel="noopener">프롬프트 원문 열기 ↗</a></details></div></dialog><dialog id="cost-dialog" class="prompt-dialog" aria-labelledby="cost-title"><div class="prompt-heading"><h2 id="cost-title">claude-opus-5.6 · 구현 비용</h2><button type="button" data-close-cost autofocus>닫기</button></div><div class="prompt-content"><p class="cost-total">생성·수정 ≈ $2.594627</p><p>이번 작품의 작성·재요청·수정 3회 합계입니다. 최종 응답 요청: $1.061302.</p><p>반환된 입력·출력·캐시 읽기·쓰기 토큰을 설정 단가로 계산했습니다. 완성 전 잘린 응답과 수정 요청도 사용량이 기록돼 있으면 합산합니다. 출력 토큰에 포함된 추론 토큰은 중복 계산하지 않습니다.</p><p>입력 34,533 · 출력 111,031 · 캐시 읽기 0 · 캐시 쓰기 0</p><div class="cost-table"><table><thead><tr><th>요청</th><th>결과</th><th>추정 USD</th></tr></thead><tbody><tr><td>1</td><td>미완성·실패</td><td>$0.365592</td></tr><tr><td>2</td><td>코드 반환</td><td>$1.167734</td></tr><tr><td>3</td><td>코드 반환</td><td>$1.061302</td></tr></tbody></table></div><p>현재 config.toml의 단가 기준 추정치이며 실제 청구서가 아닙니다. 이전 세대의 작품, 운영 도구·검수 모델 호출, 세금·할인은 포함하지 않습니다.</p><details><summary>적용 단가 · USD / 백만 토큰 또는 GPU 시간</summary><pre>{
   &quot;price_in&quot;: 4.4,
   &quot;price_out&quot;: 22.0,
   &quot;price_cache_read&quot;: 0.22,

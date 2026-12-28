@@ -176,8 +176,9 @@ def selfcheck():
             first = lotte.ROOT / row["baseline_attempt"]
             assert lotte.sha(first / "record.json") == row["baseline_record_sha256"]
             assert lotte.sha(first / "response.json") == row["baseline_response_sha256"]
-            added = [read(p) for p in attempts(name)][1:]
-            assert len(added) <= 1 and all(r["retry_episode"] == EPISODE and r["prompt_sha256"] == row["prompt_sha256"]
+            # Later episodes (tools/repair_lotte_opus56.py) have their own checks.
+            added = [r for p in attempts(name)[1:] if (r := read(p))["retry_episode"] == EPISODE]
+            assert len(added) <= 1 and all(r["prompt_sha256"] == row["prompt_sha256"]
                                            and r["max_output_tokens"] == MAX_OUTPUT_TOKENS for r in added)
     print("retry_lotte_max_output selfcheck: ok")
 

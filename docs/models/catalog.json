@@ -2683,6 +2683,7 @@
             "tokens_in": 1169,
             "tokens_out": 16384,
             "latency_s": null,
+            "response_characters": 0,
             "estimated_cost_usd": 0.3655916,
             "review": null
           },
@@ -2696,6 +2697,7 @@
             "tokens_in": 1169,
             "tokens_out": 52845,
             "latency_s": 425.513,
+            "response_characters": 44887,
             "estimated_cost_usd": 1.1677336,
             "review": {
               "score": 93.5,
@@ -2714,6 +2716,7 @@
             "tokens_in": 32195,
             "tokens_out": 41802,
             "latency_s": 321.319,
+            "response_characters": 46017,
             "estimated_cost_usd": 1.061302,
             "review": {
               "score": 98.5,

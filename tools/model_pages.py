@@ -81,10 +81,12 @@ def request_log(directory, cost, review):
         record = read(path)
         assert record["requested_at"] == paid["requested_at"]
         grade = grades.get(record.get("artwork_sha256"))
+        response = path.with_name("response.json")
         rows.append({
             "requested_at": record["requested_at"], "episode": record.get("retry_episode"),
             **{key: record.get(key) for key in ("status", "reason", "finish_reason", "max_output_tokens",
                                                 "tokens_in", "tokens_out", "latency_s")},
+            "response_characters": len(read(response)["text"]) if response.exists() else None,
             "estimated_cost_usd": paid["estimated_cost_usd"],
             "review": {key: grade[key] for key in ("score", "verdict", "critical", "warnings")} if grade else None,
         })
@@ -104,7 +106,8 @@ def repair_notice(log):
             outcome = (f"완성 · 검수 {verdicts[grade['verdict']]} {grade['score']:g}점, 치명적 문제 {grade['critical']}개, "
                        f"경고 {grade['warnings']}개" if grade else "완성 · 검수 대기")
         else:
-            outcome = "실패 · 출력 한도에서 잘림" if row["finish_reason"] == "max_tokens" else f"실패 · {row['reason']}"
+            outcome = "실패 · " + (cap_outcome(row, row["response_characters"]) if row["finish_reason"] == "max_tokens"
+                                 else row["reason"])
         count = lambda value: f"{value:,}" if value is not None else "미확인"
         cells = (kinds.get(row["episode"], f"수정 요청 {repairs}"), row["requested_at"][:10], count(row["max_output_tokens"]),
                  count(row["tokens_in"]), count(row["tokens_out"]), ui.usd(row["estimated_cost_usd"]), outcome)

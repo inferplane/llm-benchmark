@@ -1,0 +1,38 @@
+{
+  "episode": "lotte-tower-review-repair-20261228",
+  "requested_at": "2026-12-28T02:31:49.049689+00:00",
+  "model": "claude-opus-5.6",
+  "model_id": "us.anthropic.claude-opus-5-6",
+  "approval": "The repository owner approved up to five repair requests for this cell, stopping at the first one that passes the existing publication review.",
+  "max_requests": 5,
+  "max_usd": 10.0,
+  "output_cap": 128000,
+  "bedrock_reasoning_effort": "low",
+  "repair_prompt_language": "ko",
+  "fresh_rebuild": false,
+  "controlled_one_shot_comparison": false,
+  "baseline_attempts": [
+    {
+      "attempt": "results/model-lotte-towers/lotte-tower-models-20261013/claude-opus-5.6/attempts/2026-12-22T02-28-36.356248+00-00",
+      "record_sha256": "0e03a8ae40e8867dabc31556ed8f44d8a229c4b0adc405b88958b2b8ddf243ab",
+      "response_sha256": "6d8b8a45dac27b258bf69c150715acbf608d3cc58b9d238cadaaa9dc6daf7d09"
+    },
+    {
+      "attempt": "results/model-lotte-towers/lotte-tower-models-20261013/claude-opus-5.6/attempts/2026-12-24T00-17-13.359779+00-00",
+      "record_sha256": "6789f6ec5ba357ce35db121e3b5dd760065882f1486fd8999f9238d19adea2de",
+      "response_sha256": "020d614013a28d93aa4ae1e511d549ca2f74f147f87a6e9815c1342f61748fae"
+    }
+  ],
+  "baseline_artwork_sha256": "391bd71673c8669fd396ed63351af6213f2860ac1384079e2de6cb80bbc0d69a",
+  "baseline_review": {
+    "score": 93.5,
+    "verdict": "REVIEW",
+    "critical": 0,
+    "warnings": 4
+  },
+  "differences_from_other_models": [
+    "Output cap 128,000; other Claude models' follow-up requests used 8,192 or 16,384.",
+    "Claude Opus 5.5's five follow-ups were re-requests after incomplete or interrupted responses, none carried content-review findings; its first complete response passed.",
+    "Findings-based repairs of October 2026 stopped after at most three re-reviews; five is this approval's limit."
+  ]
+}

@@ -43,6 +43,8 @@
 .retry-notice { font-size: 19px; line-height: 1.5; padding: 10px 20px; background: var(--site-surface); color: var(--site-ink); border-bottom: 1px solid var(--site-line); max-height: 34svh; overflow-y: auto; }
 .retry-notice p { margin: 0; }
 .retry-notice p + p { margin-top: 4px; }
+.retry-notice summary { cursor: pointer; color: var(--site-accent); }
+.retry-notice th, .retry-notice td { white-space: nowrap; }
 .review-findings { border-top: 1px solid var(--site-line); margin: 24px 0; padding-top: 16px; }
 .review-findings summary { cursor: pointer; color: var(--site-accent); }
 .review-findings ul { padding-left: 24px; }

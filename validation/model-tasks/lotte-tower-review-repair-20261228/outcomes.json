@@ -1,0 +1,29 @@
+{
+  "episode": "lotte-tower-review-repair-20261228",
+  "cost_basis": "returned usage x config.toml prices; excludes the Claude Code session that ran the work and its content-review subagent (no Bedrock API calls)",
+  "requests_approved": 5,
+  "requests_sent": 1,
+  "stopped_because": "the first repair passed the existing publication review",
+  "requests": [
+    {
+      "number": 1,
+      "generation_status": "generated",
+      "requested_at": "2026-12-28T02:32:04.147753+00:00",
+      "finish_reason": "end_turn",
+      "max_output_tokens": 128000,
+      "tokens_in": 32195,
+      "tokens_out": 41802,
+      "latency_s": 321.319,
+      "artwork_sha256": "2ede7a2084a20a1be6dc5f73e1065e8ce2d197ceea522b16a1b4490e81d9a4cf",
+      "estimated_usd": 1.061302,
+      "review": {
+        "score": 98.5,
+        "verdict": "PASS",
+        "critical": 0,
+        "warnings": 1,
+        "task_requirements_complete": true
+      }
+    }
+  ],
+  "episode_total_usd": 1.061302
+}

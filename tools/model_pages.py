@@ -14,6 +14,7 @@ from bench import run
 from tools import generate_self_portraits as ui
 from tools.self_portrait_costs import implementation_cost
 from tools.generate_lotte_towers import RECORDS as LOTTE_RECORDS, RUNTIME
+from tools.repair_lotte_opus56 import EPISODE as REVIEW_REPAIR
 from tools.retry_lotte_max_output import EPISODE as MAX_OUTPUT_RETRY
 
 MODELS = ROOT / "docs/models"
@@ -65,8 +66,60 @@ def cap_outcome(record, characters):
 
 def retry_label(entry):
     """Short card label for a cell re-requested at the model's maximum output, else ''."""
+    if entry.get("retry_episode") == REVIEW_REPAIR:
+        repairs = sum(row["episode"] == REVIEW_REPAIR for row in entry["request_log"])
+        return f" · 최대 한도 {entry['max_output_tokens']:,} 토큰 · 수정 요청 {repairs}회"
     return (f" · 최대 한도 {entry['max_output_tokens']:,} 토큰 재요청"
             if entry.get("retry_episode") == MAX_OUTPUT_RETRY else "")
+
+
+def request_log(directory, cost, review):
+    """Every recorded request with its cap, usage, cost and the grade of what it returned."""
+    grades = {row["artwork_sha256"]: row for row in [*(review or {}).get("review_history", []), *([review] if review else [])]}
+    rows = []
+    for path, paid in zip(sorted((directory / "attempts").glob("*/record.json")), cost["attempts"], strict=True):
+        record = read(path)
+        assert record["requested_at"] == paid["requested_at"]
+        grade = grades.get(record.get("artwork_sha256"))
+        rows.append({
+            "requested_at": record["requested_at"], "episode": record.get("retry_episode"),
+            **{key: record.get(key) for key in ("status", "reason", "finish_reason", "max_output_tokens",
+                                                "tokens_in", "tokens_out", "latency_s")},
+            "estimated_cost_usd": paid["estimated_cost_usd"],
+            "review": {key: grade[key] for key in ("score", "verdict", "critical", "warnings")} if grade else None,
+        })
+    return rows
+
+
+def repair_notice(log):
+    """Always-visible note for a cell repaired from review findings, with every request listed."""
+    esc = ui.escape
+    kinds = {None: "첫 요청", MAX_OUTPUT_RETRY: "최대 한도 재요청"}
+    verdicts = {"FAIL": "실패", "REVIEW": "수정 필요", "PASS": "통과"}
+    rows, repairs = [], 0
+    for row in log:
+        repairs += row["episode"] == REVIEW_REPAIR
+        if row["status"] == "generated":
+            grade = row["review"]
+            outcome = (f"완성 · 검수 {verdicts[grade['verdict']]} {grade['score']:g}점, 치명적 문제 {grade['critical']}개, "
+                       f"경고 {grade['warnings']}개" if grade else "완성 · 검수 대기")
+        else:
+            outcome = "실패 · 출력 한도에서 잘림" if row["finish_reason"] == "max_tokens" else f"실패 · {row['reason']}"
+        count = lambda value: f"{value:,}" if value is not None else "미확인"
+        cells = (kinds.get(row["episode"], f"수정 요청 {repairs}"), row["requested_at"][:10], count(row["max_output_tokens"]),
+                 count(row["tokens_in"]), count(row["tokens_out"]), ui.usd(row["estimated_cost_usd"]), outcome)
+        rows.append("<tr>" + "".join(f"<td>{esc(cell)}</td>" for cell in cells) + "</tr>")
+    failed = sum(row["status"] != "generated" for row in log)
+    return (
+        '<aside class="retry-notice" aria-label="수정 요청 조건">'
+        f"<p><strong>모델 최대 한도 {log[-1]['max_output_tokens']:,} 토큰 · 검수 지적 수정 요청 {repairs}회</strong> · "
+        "출력 한도와 수정 횟수가 다른 모델과 다릅니다.</p>"
+        f"<details><summary>전체 요청 {len(log)}회 기록(실패 {failed}회)</summary>"
+        '<div class="cost-table"><table><thead><tr><th>요청</th><th>날짜(UTC)</th><th>출력 한도</th><th>입력 토큰</th>'
+        "<th>출력 토큰</th><th>추정 USD</th><th>결과</th></tr></thead><tbody>" + "".join(rows) + "</tbody></table></div>"
+        "<p>수정 요청에는 최초 요청, 모델 자신의 이전 코드, 검수 지적 원문을 보냈습니다. 코드는 사람이 고치지 않았습니다.</p>"
+        "</details></aside>"
+    )
 
 
 def retry_notice(directory, record):
@@ -109,9 +162,9 @@ def status_panel(name, task, status, record, review):
         if record.get("finish_reason") in ("length", "max_tokens"):
             response = (WHOAMI_RECORDS if task == "whoami" else LOTTE_RECORDS) / name / "response.txt"
             size = len(response.read_text()) if response.exists() else 0
-            message += " " + cap_outcome(record, size) + (
-                " 추가 요청은 하지 않았습니다." if record.get("retry_episode") == MAX_OUTPUT_RETRY
-                else " 한도를 바꾸거나 다시 요청하지 않았습니다.")
+            message += " " + cap_outcome(record, size) + {
+                MAX_OUTPUT_RETRY: " 추가 요청은 하지 않았습니다.", REVIEW_REPAIR: "",
+            }.get(record.get("retry_episode"), " 한도를 바꾸거나 다시 요청하지 않았습니다.")
     elif status in {"review_failed", "task_failed", "review_required", "review_pending"}:
         if review and review.get("artwork_sha256") == record.get("artwork_sha256"):
             message = {
@@ -220,6 +273,8 @@ def task_page(model, task, reviews):
     conditions = request_conditions(model, records / name, record) if task == "lotte-tower" else None
     if conditions:
         provenance["request_conditions"] = conditions
+    if record.get("retry_episode") == REVIEW_REPAIR:
+        provenance["request_log"] = request_log(records / name, cost, reviews.get(name) if reviews else None)
     imported = records / name / "import-provenance.json"
     if imported.exists():
         history = read(imported)
@@ -245,6 +300,10 @@ def task_page(model, task, reviews):
     )
     fee = '<button type="button" data-open-cost>구현 비용 내역</button>' if cost["kind"] != "not_measured" else ""
     original = '<a href="artwork.html" target="_blank" rel="noopener">원본 구현 ↗</a>' if status == "generated" else ""
+    notice = (
+        "" if task != "lotte-tower" else
+        repair_notice(provenance["request_log"]) if "request_log" in provenance else
+        retry_notice(records / name, record))
     condition_note = (
         f'<p>최초 출력 한도: {conditions["initial_max_output_tokens"]:,} 토큰 · '
         f'최신 요청 한도: {conditions["latest_max_output_tokens"]:,} 토큰 · '
@@ -264,7 +323,7 @@ def task_page(model, task, reviews):
         + f'<details><summary>작성 기록</summary><section><p>{esc(model["model_id"])}</p><p>{note}</p>{condition_note}'
         + (f'<p>재시도 기록: {esc(record["retry_episode"])}</p>' if record.get("retry_episode") else "")
         + fee + f'<a href="provenance.json" target="_blank" rel="noopener">작성자·응답 기록</a>{original}'
-        + '</section></details></div></header>' + (retry_notice(records / name, record) if task == "lotte-tower" else "") + panel
+        + '</section></details></div></header>' + notice + panel
         + ui.prompt_dialog(prompts, name, initial_first=task == "lotte-tower")
         + ui.cost_dialog(cost, name) + '</body></html>'
     )

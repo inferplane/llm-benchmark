@@ -81,6 +81,7 @@ uv run python3 -m bench.rejudge report --surface ko     # same for --surface en
 uv run python3 -m bench.rejudge selfcheck
 uv run python3 tools/bedrock_model_watch.py --dry-run   # What's New triage (Haiku 5.5), no edits
 uv run python3 -m tools.retry_lotte_max_output selfcheck   # Lotte Tower 128K re-request records (Claude 5.6)
+uv run python3 -m tools.repair_lotte_opus56 selfcheck   # Opus 5.6 review-repair records
 # SVG one-stroke line art (hand-run, not CI): freeze → generate → evaluate → judge → publish
 uv run python3 -m bench.line_art selfcheck
 uv run python3 -m bench.line_art generate --generation line-art-20261204 --max-usd 30
@@ -222,6 +223,12 @@ output tokens (first requests: 16,384, both failed). It streams, because the
 collector's Converse call has a 600 s read timeout; it adds one `attempts/`
 entry per model and refuses a second. Pages show the different cap through
 `model_pages.retry_notice`. The approval covers these two cells only.
+Opus 5.6's result then missed the review gate by one Warning, so
+`tools/repair_lotte_opus56.py` holds the approved findings-based repairs (up to
+five, USD 10, same 128K cap and effort): `run` → browser evidence and
+independent review → `record-review`; it refuses to run once the recorded review
+passes. The first repair passed (2026-12-28), so no more are sent. The page
+lists every request through `model_pages.repair_notice`.
 
 **SVG line art (`bench/line_art.py`) is a hand-run media-art task, outside
 `model_extension`.** A generation (`line-art-YYYYMMDD`, or `pilot-*` kept off

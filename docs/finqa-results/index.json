@@ -1,6 +1,10 @@
 {
-  "latest": "finqa-ext-20261221b",
+  "latest": "finqa-ext-20270101",
   "runs": [
+    {
+      "id": "finqa-ext-20270101",
+      "label": "kimi-k3.2-flash 추가 · 감사된 금융 QA · 41개 모델"
+    },
     {
       "id": "finqa-ext-20261221b",
       "label": "claude-opus-5.6, claude-sonnet-5.6 추가 · 감사된 금융 QA · 40개 모델"

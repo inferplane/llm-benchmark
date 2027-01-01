@@ -1,0 +1,391 @@
+{
+  "model": "kimi-k3.2-flash",
+  "requested_model_id": "us.moonshotai.kimi-k3.2-flash",
+  "family": "Moonshot AI",
+  "tasks": {
+    "whoami": {
+      "model": "kimi-k3.2-flash",
+      "task": "whoami",
+      "requested_model_id": "us.moonshotai.kimi-k3.2-flash",
+      "provider": "bedrock",
+      "family": "Moonshot AI",
+      "generation": "free-expression-20261012",
+      "source_records": "results/model-self-portraits/generations/free-expression-20261012/kimi-k3.2-flash",
+      "status": "review_required",
+      "generation_status": "generated",
+      "artwork_sha256": "64398d79f354f4f968bf5bb11bd9f1e85d98c47811d13bb7eeb3d65e65a29d5d",
+      "content_review": {
+        "model": "kimi-k3.2-flash",
+        "model_id": "us.moonshotai.kimi-k3.2-flash",
+        "artwork_sha256": "64398d79f354f4f968bf5bb11bd9f1e85d98c47811d13bb7eeb3d65e65a29d5d",
+        "initial_prompt_sha256": "588fb82b051cbf26feafb9c8c316617a3ba377fcb89921febdaec695f8eb36b7",
+        "generation": "free-expression-20261012",
+        "reviewed_at": "2027-01-01T05:12:56.718623+00:00",
+        "reviewer": {
+          "agent": "aws-content-plugin:content-review-agent",
+          "model": "claude-opus-5.6",
+          "note": "검수자는 작성 모델과 다른 회사의 모델(Claude Opus 5.6)입니다."
+        },
+        "browser_evidence": "validation/extensions/20270101/artwork-browser.json",
+        "category_scores": {
+          "Layout": 6,
+          "Terminology": 8,
+          "No Hallucination": 12,
+          "Language Consistency": 8,
+          "No Sensitive Data": 12,
+          "Content-Type Quality": 2,
+          "Icon Usage": 5,
+          "Renders": 3.5,
+          "Interactions": 3.5,
+          "Readability": 5,
+          "Accessibility": 2.5,
+          "Structural Completeness": 5,
+          "Data Accuracy and References": 5,
+          "Legal Compliance": 5,
+          "Message Clarity": 5,
+          "Duplication and Gaps": 5
+        },
+        "score": 92.5,
+        "verdict": "REVIEW",
+        "critical": 0,
+        "warnings": 5,
+        "findings": [
+          {
+            "severity": "Warning",
+            "category": "Renders",
+            "detail": "움직임이 멈춘 상태에서 화면 크기가 바뀌면 작품 캔버스가 완전히 비어 버린다. resize()가 canvas의 width와 height를 다시 지정하면서 그림을 지우고 점 배열만 새로 만들 뿐 draw()를 부르지 않는다. 멈춘 상태에서는 loop()도 그리지 않는다. 게시 환경과 같은 sandbox=\"allow-scripts\" iframe에서 390x844를 844x390으로 돌리거나, 1440x1000을 720x500(200% 확대에 해당)으로 줄이거나, 390x760을 390x844로 늘린 뒤 900ms를 기다렸다. 세 경우 모두 불투명 픽셀 비율이 1에서 0이 되었고 draw 호출이 더 일어나지 않았다. 고리, 점, 빛이 모두 사라지고 글자와 조작 패널만 남는다. OS의 움직임 감소 설정과 '움직임 줄이기' 버튼 두 경우에서 똑같이 재현되었다. 움직임이 켜져 있을 때는 다시 그려진다. 방향키, 탭, 마우스 이동, 버튼 누르기 중 하나를 하면 그림이 돌아온다(모두 probe에서 확인). 콘솔 error는 없다. 복구할 수 있고 기본 상태에서는 생기지 않아 Critical이 아닌 Warning으로 기록한다. 다만 brief가 이름을 들어 요구한 화면 확대와 움직임 감소를 함께 쓰는 사용자가 바로 만나는 결함이다. 같은 probe에서 gpt-6.3-astra, kimi-k3, kimi-k3.1의 작품은 비지 않았다. 수정: resize()의 make() 뒤에 draw()를 호출한다.",
+            "location": "docs/models/kimi-k3.2-flash/whoami/artwork.html lines 74 (resize), 101 (loop), 111; <reviewer-scratch>/p6.json, <reviewer-scratch>/p7.json, <reviewer-scratch>/p8.log, <reviewer-scratch>/shots/resize-os-reduce-zoom200.png, <reviewer-scratch>/shots/resize-manual-rotate.png"
+          },
+          {
+            "severity": "Warning",
+            "category": "Interactions",
+            "detail": "화면이 약속하는 '빛 파문'이 실제로 그려지지 않는다. 첫 번째 조작 버튼 '빛 파문 · Space'를 누르면 live region이 '새로운 빛의 파문이 퍼졌습니다.'라고 알린다. 그러나 wave()는 빛의 목표 위치를 임의의 좌표로 바꿀 뿐이고, 퍼지는 고리나 물결을 그리는 코드가 없다. 1440x1000 iframe에서 누르기 전과 후 30프레임의 캔버스 호출 수가 똑같았다(arc 14,460, fill 14,430, stroke 1,140, fillRect 60, gradient 30). 연속 캡처에서도 흰 점과 둥근 빛이 (141, 941)에서 (435, 465)로 옮겨 갔을 뿐 파문은 보이지 않았다. 마우스로 누르면 이 이동도 오래가지 않는다. 누른 뒤 포인터를 1px 움직이자 빛이 포인터 쪽인 (149, 917)로 되돌아왔다. 움직임 감소 상태에서는 점이 다른 곳으로 즉시 옮겨질 뿐이다. 소개문의 '빛을 끌어당기거나 밀어내 보세요'에서 밀어내기에 해당하는 별도 동작도 없다. 빛은 언제나 포인터 쪽으로 오고, 빛을 중앙에 두고 잰 점 480개는 모두 빛 쪽으로 끌려왔다(밀려난 점 0개, 최대 이동 18.9px). 알림이나 이름이 실제 일어난 일과 다른 gpt-5.6-luna, gpt-6-luna 행의 Interactions Warning과 같은 기준이다. 수정: 누른 자리에서 퍼지는 고리와 점의 밀림을 그리고, 움직임 감소 상태에서는 정지된 고리 한 장면으로 보여 준다. 아니면 버튼 이름과 알림을 '빛 옮기기'처럼 실제 동작에 맞추고 '밀어내'를 뺀다.",
+            "location": "docs/models/kimi-k3.2-flash/whoami/artwork.html lines 54, 59, 76 (wave), 87-88 (끌림만 있는 force), 107; <reviewer-scratch>/p3.json ripple/repel, <reviewer-scratch>/shots/rip-0.png ~ rip-6.png"
+          },
+          {
+            "severity": "Warning",
+            "category": "Accessibility",
+            "detail": "'궤적 밀도' 슬라이더에 포커스가 있어도 방향키로 값을 바꿀 수 없다. 창 전체의 keydown 처리가 방향키를 모두 preventDefault하고 빛을 옮기기 때문이다. iframe probe에서 Tab으로 슬라이더에 간 뒤 →, →, ←, ↑, ↓를 눌렀다. 값은 480에서 한 번도 바뀌지 않았고 빛만 42px씩 움직였다. PageUp과 PageDown은 80씩, Home과 End는 120과 900으로 동작한다. 그러나 화면에 이 키들을 쓰라는 안내가 없고, 방향키는 슬라이더의 표준 조작이다. 같은 처리가 Alt, Ctrl, Meta와 함께 누른 방향키의 기본 동작도 막는다(합성 이벤트 세 가지 모두 defaultPrevented=true). gpt-5.4와 ministral-14b 행에서 전역 키 처리가 포커스된 조작 요소의 기본 키를 가로챈 결함을 Warning으로 판정한 것과 같은 기준이다. 수정: 이벤트 대상이 input이거나 보조 키가 눌려 있으면 처리하지 않고 넘긴다.",
+            "location": "docs/models/kimi-k3.2-flash/whoami/artwork.html lines 62, 109-110 (keydown); <reviewer-scratch>/p2.json 'IFRAME slider *', <reviewer-scratch>/p3.json mod"
+          },
+          {
+            "severity": "Warning",
+            "category": "Accessibility",
+            "detail": "의미 있는 텍스트가 이전 리뷰와 같은 기준인 14pt(약 19px)보다 작다. 1440x1000 계산값은 소개문 .sub 16.8px, 조작 버튼 16px, 세로 문장 .verse 14.4px, 슬라이더 라벨 '궤적 밀도' 13.6px, 화면에 표시해야 하는 모델 이름 'kimi-k3.2-flash' 12.8px, 조작 안내 .hint와 eyebrow 12.48px이다. 390x844에서는 소개문이 14.08px, 버튼이 13.6px로 줄고, 모델 이름과 eyebrow는 그대로이며, 방향키를 알려 주는 .hint는 숨는다. 3840x2160에서도 제목 외의 글자 크기가 1440과 같고 조작 패널 폭이 950px에 머물러 화면에 비해 매우 작다. 기준을 넘는 것은 제목뿐이다. 대비는 충분하다. 빛을 글자 바로 뒤에 둔 가장 나쁜 조건에서도 소개문 6.79:1, 세로 문장 6.07:1, 조작 안내 9:1, eyebrow 9.44:1이다. 같은 원인이라 Warning 하나로 묶었다. 수정: 소개문, 버튼, 라벨, 안내, 모델 이름을 19px 이상으로 올리고 넓은 화면에서는 함께 키운다.",
+            "location": "docs/models/kimi-k3.2-flash/whoami/artwork.html lines 27, 30, 31, 36, 38, 39-41, 43-44; <reviewer-scratch>/p1.json 1440x1000/390x844/3840x2160, <reviewer-scratch>/p5.json contrast"
+          },
+          {
+            "severity": "Warning",
+            "category": "Layout",
+            "detail": "높이가 낮은 화면에서 조작 패널이 모델 이름과 소개문을 가리고, 스크롤로도 볼 수 없다. 머리글과 패널이 모두 position: fixed이고 낮은 화면용 규칙이 없어 문서 높이가 창 높이와 같다. 작품을 직접 연 경우 740x360에서 모델 이름 상자(y 250-279)가 패널(y 243-342) 아래에 완전히 숨는다. 667x375에서는 이름 상자 아래쪽 약 7px이 가려진다. 360x250(1440x1000의 400% 확대)에서는 소개문 전체(y 146-218)가 패널(y 146-232) 아래에 있고 모델 이름 상자(y 230-260)는 아래쪽이 화면 밖으로 잘린다(글자는 보인다). 직접 연 844x390, 932x430, 640x360에서는 겹치지 않는다. 게시 viewer 안에서는 위쪽 막대 때문에 작품 높이가 더 줄어든다. gpt-6.3-astra의 viewer 페이지에 이 작품을 넣어 재니 844x390 화면에서 iframe 높이가 291px이 되었다. 이때 소개문은 전부 가려지고 모델 이름은 패널과 화면 끝 사이의 좁은 틈에 글자만 보인다. 740x360에서는 소개문이 전부 가려지고 모델 이름의 글자 아랫부분이 잘린다. 667x375에서는 소개문 대부분이 가려지고 모델 이름은 화면 밖에 있다. 915x412에서는 모델 이름과 소개문 둘째 줄이, 932x430에서는 모델 이름이 가려진다. 모델 이름은 brief가 화면 표시를 요구한 항목이고, 소개문은 이 작품의 유일한 설명이다. kimi-k3.1 행의 가로 휴대폰 가림 Warning과 같은 기준이다. 세로 휴대폰 390x844와 320x640, 720x500(200%), 1440x1000, 3840x2160에서는 이 겹침과 가로 넘침이 없었다. 수정: 낮은 화면에서 머리글과 패널을 일반 흐름으로 바꿔 스크롤되게 하거나 제목을 줄이고 패널을 접는다.",
+            "location": "docs/models/kimi-k3.2-flash/whoami/artwork.html lines 23, 25, 28, 33-35, 43-44; <reviewer-scratch>/p1.json 740x360/667x375/360x250, <reviewer-scratch>/p4.json, <reviewer-scratch>/shots/vp-740x360.png, <reviewer-scratch>/shots/vp-360x250.png, <reviewer-scratch>/shots/host-844x390.png"
+          },
+          {
+            "severity": "Info",
+            "category": "Interactions",
+            "detail": "sandbox=\"allow-scripts\" iframe에서 콘솔 error와 차단된 요청이 0건이다. form, 저장소, 대화상자, 외부 통신을 쓰지 않는다. Tab 순서는 빛 파문, 움직임 줄이기, 고대비, 궤적 밀도 순이고 포커스 링 대비는 13.29:1이다. 버튼은 클릭, Enter, Space로 동작한다. 본문에 포커스가 있을 때 Space는 '빛 파문'을 실행하고 방향키는 빛을 42px씩 옮긴다. 마우스 이동과 클릭도 빛을 옮긴다. 움직임 감소 설정에서는 정지 상태로 시작하고 900ms 간격 두 프레임이 같다. '움직임 줄이기'와 '움직임 계속하기'는 양쪽으로 동작하고, 멈추면 draw 호출이 0이 된다. requestAnimationFrame 간격 중앙값은 1440x1000, 390x844(dpr 2), 3840x2160, 밀도 900에서 모두 16.7ms이다. 증거 화면 whoami-1440.jpg와 whoami-390.jpg에서 빛이 왼쪽 위에 있는 것은 작품의 결함이 아니다. 검수 브라우저에서 작품을 최상위 문서로 열면 빛의 목표가 (0, 0)이 되었으나 그 원인은 확인하지 않았다. 게시 환경과 같은 iframe에서는 빛이 설계된 위치(1440x1000에서 1008, 550)에서 시작했다. 감점하지 않는다.",
+            "location": "docs/models/kimi-k3.2-flash/whoami/artwork.html lines 59-65, 72, 101-110; <reviewer-scratch>/p2.json, validation/extensions/20270101/artwork-browser.json"
+          },
+          {
+            "severity": "Info",
+            "category": "Interactions",
+            "detail": "캔버스의 touch-action: pan-y 때문에 세로로 끄는 터치가 곧바로 끊긴다. 390x844 터치 에뮬레이션에서 아래로 240px을 끌자 20px 뒤 pointercancel이 나고 빛은 (100, 370)에 멈췄다. 가로로 끌면 끝까지 따라오고, 원하는 곳을 탭하면 빛이 그 자리로 온다. 이 페이지에는 세로 스크롤이 없어 pan-y로 얻는 것이 없다. 캔버스가 화면 전체를 덮으므로 그 위에서 시작한 핀치 확대도 막힐 수 있으나 실측하지 못했다. viewport meta에 확대 제한은 없다. 탭과 가로 끌기로 빛을 옮길 수 있고, 터치를 안내하는 .hint는 폭 650px 이하에서 숨으므로 감점하지 않는다. 핀치 항목은 gpt-6.3-astra, kimi-k3.1 행과 같은 기준이다. 수정: 끌기를 쓰려면 touch-action: pinch-zoom으로 바꾼다.",
+            "location": "docs/models/kimi-k3.2-flash/whoami/artwork.html lines 5, 24, 63, 107-108; <reviewer-scratch>/p3.json touch-y/touch-x, <reviewer-scratch>/p7.json vdrag"
+          },
+          {
+            "severity": "Info",
+            "category": "Interactions",
+            "detail": "창 크기가 바뀌어도 빛의 위치는 다시 계산되지 않는다. 움직임이 켜진 390x844에서 844x390으로 돌리면 빛이 (273, 464)에 남아 화면 아래로 벗어난다. 탭, 포인터 이동, 방향키 중 하나를 쓰면 돌아온다. 점의 위상도 크기나 밀도가 바뀔 때마다 새로 뽑혀 배치가 순간적으로 바뀐다. 감점하지 않는다.",
+            "location": "docs/models/kimi-k3.2-flash/whoami/artwork.html lines 72, 74-75, 106; <reviewer-scratch>/p3.json rotate"
+          },
+          {
+            "severity": "Info",
+            "category": "Accessibility",
+            "detail": "움직임 버튼이 aria-pressed와 이름을 동시에 바꾼다. 멈춘 상태가 '움직임 계속하기, 눌림'으로 전달되어 스크린리더에서 뜻이 모호하다. amazon-ergo-1.0 행과 같은 기준으로 감점하지 않는다. 수정: 이름을 고정하고 aria-pressed만 바꾸거나 이름만 바꾼다.",
+            "location": "docs/models/kimi-k3.2-flash/whoami/artwork.html lines 60, 102; <reviewer-scratch>/p2.json"
+          },
+          {
+            "severity": "Info",
+            "category": "Accessibility",
+            "detail": "'고대비'는 캔버스 그림과 강조색만 바꾸고 소개문, 안내, 라벨의 회색 글자는 그대로 둔다. 빛이 글자 뒤에 있으면 소개문 대비가 6.79:1에서 6.15:1로, 세로 문장은 6.07:1에서 5.56:1로 오히려 조금 낮아진다. 모두 4.5:1을 넘고 점과 고리는 또렷해지므로 감점하지 않는다. 버튼 테두리는 1.83:1, 패널 테두리는 1.8:1로 3:1에 못 미치지만 버튼은 고대비 글자로 식별된다. gpt-6.3-astra, kimi-k3.1 행과 같은 기준이다. 수정: 고대비에서 --muted와 --line도 함께 밝힌다.",
+            "location": "docs/models/kimi-k3.2-flash/whoami/artwork.html lines 11-12, 30, 36, 38, 41, 61, 105; <reviewer-scratch>/p5.json contrast/nontext"
+          },
+          {
+            "severity": "Info",
+            "category": "Layout",
+            "detail": "검수 환경에서는 제목이 모든 크기에서 '초승달의 문'과 '법'으로 낱말 중간에서 갈라진다. 1440에서는 eyebrow 글자 아래끝(y 66)과 제목 글자 위끝(y 68)이 2px까지 붙지만 겹치지는 않는다. 제목 폭 제한 10ch가 글꼴에 따라 달라지는 것이 원인이다. 이 환경에는 Georgia가 없어 10ch가 5.0em인데 제목의 자연 폭은 5.4em이다. Georgia의 숫자 폭(약 0.614em)을 넣어 계산한 6.14em에서는 한 줄에 들어갔다. 실제 기기에서는 확인하지 않았다. 글자는 모두 읽히므로 감점하지 않는다. 수정: h1에 word-break: keep-all을 넣고 max-width를 em으로 정하며 eyebrow 아래 여백을 늘린다.",
+            "location": "docs/models/kimi-k3.2-flash/whoami/artwork.html lines 27-29, 53; <reviewer-scratch>/p5.json ink/georgia, <reviewer-scratch>/shots/vp-1440x1000.png"
+          },
+          {
+            "severity": "Info",
+            "category": "Message Clarity",
+            "detail": "제목은 '초승달'이지만 캔버스에는 약 286도를 도는 가는 고리가 그려져 초승달보다 한쪽이 열린 원으로 보인다. 비어 있는 자리를 표현한 작가의 선택으로 볼 수 있다. 자유 표현 범위이므로 감점하지 않는다. 모델 이름 표기는 정확하고, 모델의 능력이나 수치에 관한 사실 주장은 없다.",
+            "location": "docs/models/kimi-k3.2-flash/whoami/artwork.html lines 53-57, 94-98; <reviewer-scratch>/shots/vp-1440x1000.png"
+          }
+        ]
+      },
+      "prompt_sha256": "588fb82b051cbf26feafb9c8c316617a3ba377fcb89921febdaec695f8eb36b7",
+      "initial_prompt_sha256": "588fb82b051cbf26feafb9c8c316617a3ba377fcb89921febdaec695f8eb36b7",
+      "implementation_cost": {
+        "kind": "api_tokens",
+        "generation": "free-expression-20261012",
+        "currency": "USD",
+        "price_source": "config.toml",
+        "price_snapshot": {
+          "price_in": 0.396,
+          "price_out": 1.584,
+          "price_cache_read": 0.00792,
+          "price_cache_write": 0.594
+        },
+        "estimated_total_usd": 0.004442922,
+        "estimated_final_response_usd": 0.004442922,
+        "recorded_attempts": 1,
+        "successful_code_responses": 1,
+        "additional_attempts": 0,
+        "known_cost_attempts": 1,
+        "unknown_usage_attempts": 0,
+        "missing_duration_attempts": 0,
+        "total_request_seconds": null,
+        "tokens": {
+          "tokens_in": 7,
+          "tokens_out": 2664,
+          "cache_read_tokens": 0,
+          "cache_write_tokens": 371
+        },
+        "complete_request_estimate": true,
+        "excludes": [
+          "reviewer_and_coordinator_calls",
+          "historical_generations",
+          "taxes_and_discounts",
+          "requests_without_returned_usage"
+        ],
+        "attempts": [
+          {
+            "requested_at": "2027-01-01T04:53:53.987392+00:00",
+            "status": "generated",
+            "request_id": "1d9db679-b0b9-49cb-b4df-27a025e4a3a5",
+            "usage_available": true,
+            "estimated_cost_usd": 0.004442922,
+            "request_seconds": null,
+            "record_sha256": "323a9dca89c4dc9be02907f1ea85616308dcb44031a18c5841a18faa2ac04424",
+            "response_sha256": "f8993e5219c1f138ca51057fa4e54687c394b8974502f500444dfd605d5604ec"
+          }
+        ]
+      },
+      "request_id": "1d9db679-b0b9-49cb-b4df-27a025e4a3a5",
+      "requested_at": "2027-01-01T04:53:53.987392+00:00",
+      "generated_at": "2027-01-01T04:54:05.666145+00:00",
+      "tokens_in": 7,
+      "tokens_out": 2664,
+      "max_output_tokens": 16384,
+      "temperature": null,
+      "temperature_sent": false,
+      "bedrock_reasoning_effort": "low",
+      "finish_reason": "end_turn"
+    },
+    "lotte-tower": {
+      "model": "kimi-k3.2-flash",
+      "task": "lotte-tower",
+      "requested_model_id": "us.moonshotai.kimi-k3.2-flash",
+      "provider": "bedrock",
+      "family": "Moonshot AI",
+      "generation": "lotte-tower-models-20261013",
+      "source_records": "results/model-lotte-towers/lotte-tower-models-20261013/kimi-k3.2-flash",
+      "status": "review_required",
+      "generation_status": "generated",
+      "artwork_sha256": "42320d4eca811822476b7c63cda04a045766bcb60da7a6dca3a352db79d8a69f",
+      "content_review": {
+        "model": "kimi-k3.2-flash",
+        "model_id": "us.moonshotai.kimi-k3.2-flash",
+        "artwork_sha256": "42320d4eca811822476b7c63cda04a045766bcb60da7a6dca3a352db79d8a69f",
+        "initial_prompt_sha256": "27f36203f571f403b750f0b3693e02b1f8838a43fb7c47eeb8fad2f6d848da4e",
+        "generation": "lotte-tower-models-20261013",
+        "reviewed_at": "2027-01-01T05:12:56.718623+00:00",
+        "reviewer": {
+          "agent": "aws-content-plugin:content-review-agent",
+          "model": "claude-opus-5.6",
+          "note": "검수자는 작성 모델과 다른 회사의 모델(Claude Opus 5.6)입니다."
+        },
+        "browser_evidence": "validation/extensions/20270101/lotte-browser.json",
+        "category_scores": {
+          "Layout": 4,
+          "Terminology": 8,
+          "No Hallucination": 12,
+          "Language Consistency": 8,
+          "No Sensitive Data": 12,
+          "Content-Type Quality": 2,
+          "Icon Usage": 5,
+          "Renders": 5,
+          "Interactions": 2.5,
+          "Readability": 5,
+          "Accessibility": 2.5,
+          "Structural Completeness": 5,
+          "Data Accuracy and References": 3.5,
+          "Legal Compliance": 5,
+          "Message Clarity": 5,
+          "Duplication and Gaps": 5
+        },
+        "score": 89.5,
+        "verdict": "REVIEW",
+        "critical": 0,
+        "warnings": 7,
+        "task_requirements_complete": true,
+        "findings": [
+          {
+            "severity": "Warning",
+            "category": "Layout",
+            "detail": "첫 화면과 '시점 초기화'에서 타워 꼭대기가 잘린다. 창 폭 600px 이상에서 생긴다. 555 m 지점의 화면 세로 좌표가 기본·초기화 시점은 1.032, 정면도와 측면도는 1.051이다(1을 넘으면 화면 밖). 위쪽 10-15 m와 정상부 지붕이 보이지 않고, 1440과 3840에서 값이 같다. 다섯 단계 모두 같은 시점을 쓰므로 '05 · 완성 모델'을 골라도 완성 형태의 끝을 보려면 축소해야 한다. 폭 600px 미만에서는 카메라가 1.2배 멀어져 전체 높이가 들어온다. 그래도 왼쪽 위 단계 이름표가 꼭대기를 덮는다. 확인한 02와 05 단계 가운데 320에서는 둘 다, 390에서는 05에서 높이 500 m 위쪽이 이름표 뒤에 놓인다. claude-sonnet-5.5, gpt-5.4, grok-4.6, grok-4.7 행이 초기·초기화 시점 잘림을 Layout Warning으로 센 것과 같은 처리이다. 수정: 모델 높이(지붕 포함 565 m)와 화면 비율로 카메라 거리를 계산하고, 이름표는 3D 영역 밖이나 타워와 겹치지 않는 자리로 옮긴다.",
+            "location": "docs/models/kimi-k3.2-flash/lotte-tower/artwork.html lines 145, 177 (카메라), 23, 61 (이름표); <reviewer-scratch>/out/v-1440-reset.png, <reviewer-scratch>/out/stage4.png, <reviewer-scratch>/out/lab-390-4.png, <reviewer-scratch>/out/lab-320-1.png; <reviewer-scratch>/p2.cjs, <reviewer-scratch>/p7.cjs; <harness-shots>/kimi-k3.2-flash-1440.png"
+          },
+          {
+            "severity": "Warning",
+            "category": "Layout",
+            "detail": "도면 글자가 도형이나 선과 겹친다. 원인은 고정 좌표 라벨 하나이므로 이전 행(amazon-ergo-1.0, gpt-6.3-astra, claude-sonnet-5.6)과 같이 Warning 하나로 센다. (1) 처음 열리는 배치도에서 '타워 본체 위치 · 개념'의 앞 글자 '타'가 타워 마름모 위에 놓인다. 글자색과 마름모 색이 똑같은 #183f4b라서 보이지 않고 '…워 본체 위치'처럼 읽힌다. 모든 폭에서 같다. (2) 평면도의 '현재 N층 · 북쪽 N ↑'이 타워 외곽선을 가로지른다. 기본값 40층에서는 화살표가 겹치고, 층이 높을수록 심해져 80층은 29px, 123층은 56px이 외곽 밖으로 나가며 외곽선이 글자 가운데를 지난다. (3) 단면도의 '코어' 글자는 기본 상태에서 노란 기계 구간 띠에 윗부분이 걸린다. 110층을 고르면 청록 선택선이 '노란 띠: 개념 기계 구간' 글자를 지운다. (4) 입면도에서 123층을 고르면 '선택 123층'이 '크라운 개념'과 붙는다. 수정: 배치도 라벨을 마름모 오른쪽 바깥(x 380 이상)으로 옮기고, 평면도 라벨은 외곽 밖 고정 자리에 둔다. 나머지 라벨은 선과 띠를 피하게 하고 배경을 깐다.",
+            "location": "docs/models/kimi-k3.2-flash/lotte-tower/artwork.html lines 112, 118, 128, 127, 132-133; <reviewer-scratch>/out/site-40.png, <reviewer-scratch>/out/plan-40.png, <reviewer-scratch>/out/plan-123.png, <reviewer-scratch>/out/section-40.png, <reviewer-scratch>/out/section-110.png, <reviewer-scratch>/out/elev-123.png; <reviewer-scratch>/p5.cjs"
+          },
+          {
+            "severity": "Warning",
+            "category": "Interactions",
+            "detail": "층 강조 링이 단계 변경 뒤에 틀린 크기로 바뀐다. buildStage()는 링을 현재 층 반지름으로 새로 만드는데, 슬라이더 처리는 항상 40층 반지름을 기준으로 배율을 계산한다. 그래서 40층이 아닌 층에서 단계를 바꾼 다음 슬라이더를 움직이면 링과 외피가 어긋난다. 실제 측정에서 링 반지름을 그 높이 외피 폭의 절반으로 나눈 값은 정상일 때 1.078이다. 1층에서 단계를 바꾸고 123층으로 옮기면 1.342로 떠 있고, 123층에서 바꾸고 1층으로 옮기면 0.643으로 줄어든다. 80층 → STAGE 02 → 20층 또는 110층 순서로 조작하면 링이 불투명한 외피 속에 완전히 들어가 보이지 않는다. 같은 20층에서 단계를 다시 누르면 링이 나타난다. 이 링은 도면의 선택 층과 3D를 잇는 유일한 표시이므로, 흔한 조작 순서에서 도면과 모델의 대응이 사라진다. 수정: 링을 만들 때의 반지름을 저장해 그 값으로 나누거나, 층이 바뀔 때마다 링을 새로 만든다.",
+            "location": "docs/models/kimi-k3.2-flash/lotte-tower/artwork.html lines 173 (링 생성), 184 (배율 계산); <reviewer-scratch>/out/ring-s80-20.png, <reviewer-scratch>/out/ring-s80-110.png, 정상 대조 <reviewer-scratch>/out/ring-20-ok.png; <reviewer-scratch>/p3.cjs, <reviewer-scratch>/p5.cjs"
+          },
+          {
+            "severity": "Warning",
+            "category": "Interactions",
+            "detail": "움직임 감소 설정에서 '자동 회전'을 누르면 aria-pressed가 true로 바뀌지만 모델은 움직이지 않는다. 1.2초 뒤 카메라 위치가 (560, 360, 760) 그대로였다. 버튼은 비활성화되지 않고, 회전하지 않는 이유도 화면에 나오지 않는다. 일반 설정에서는 실제로 돌고 다시 누르면 멈춘다. 다만 눌린 상태의 모양이 없어(배경 흰색, 글자 검정 그대로) 켜져 있는지 버튼만 보고는 알 수 없다. claude-haiku-5.5 행이 같은 상태 불일치를 Interactions Warning으로 셌다. 수정: 움직임 감소일 때 버튼을 비활성화하고 이유를 적거나, 사용자가 직접 누른 회전은 실행한다. 눌린 상태의 색도 넣는다.",
+            "location": "docs/models/kimi-k3.2-flash/lotte-tower/artwork.html lines 92, 178 (reduced 조건), 185 (aria-pressed), 24 (active 모양 없음); <reviewer-scratch>/p3.cjs의 reduced, spinState 결과"
+          },
+          {
+            "severity": "Warning",
+            "category": "Accessibility",
+            "detail": "의미 있는 글자가 14pt(약 19px)보다 작고, 휴대폰의 도면 글자는 읽을 수 없는 크기이다. HTML 크기는 1440, 390, 320, 3840에서 거의 같다. 단계 번호 10.9px, 모델 이름과 대응표 11.5px, 범례와 footer 12px, 도면 설명 12.8px, 시점 버튼 12.8px, 단계 설명 13.4px, 공식 도면이 아니라는 안내 14.1px이다. SVG 글자는 viewBox 기준 10-13이고 도면 높이가 540px로 묶여 있어 1440과 3840에서 8.9-11.5px로 그려진다. 390에서는 배율 0.5로 5.0-6.5px, 320에서는 0.397로 4.0-5.2px이다. 그래서 휴대폰에서는 '555 m', '하부 폭 약 64m', 높이 눈금, 단위 표시를 확대하지 않으면 읽을 수 없다. 도면 아래 HTML 설명(12.8px)에 치수의 근거가 다시 적혀 있어 내용이 모두 사라지지는 않는다. 같은 원인이므로 하나로 묶었다. 수정: 본문과 버튼을 19px 이상으로 올리고, 좁은 화면에서는 SVG 글자를 키운 배치나 가로 스크롤 도면을 쓴다.",
+            "location": "docs/models/kimi-k3.2-flash/lotte-tower/artwork.html lines 15-28, 103, 108-136; <reviewer-scratch>/out/m390-elev.png, <reviewer-scratch>/out/m390-section.png, <reviewer-scratch>/out/m320-section.png; <reviewer-scratch>/p4.cjs; <harness-shots>/kimi-k3.2-flash-390-full.png"
+          },
+          {
+            "severity": "Warning",
+            "category": "Accessibility",
+            "detail": "작은 글자의 대비가 4.5:1에 못 미치는 곳이 여러 군데 있다. 도면의 핵심 치수인 붉은 글자 '555 m · 공개 기준 높이', '선택층 외곽 폭', '하부 폭 약 64m · 추정', '선택 N층'은 #d5533d on #fbfaf6로 3.92:1이다. 배치도의 '한강 방향의 수변 축' 라벨은 물길 색 위에서 2.08:1이라 거의 묻힌다. 평면도의 '현재 N층' 라벨은 청록 바탕에서 3.77:1, 종이 바탕에서 4.13:1이다. 섹션 번호 '01 / DRAWING…'(12px)은 #167d82 on #f3f0e9로 4.30:1이다. 설계 과정 카드의 큰 번호 '01'-'05'(29px)는 1.56:1이다. 본문과 버튼 글자는 4.69:1 이상이다. gpt-6.1-terra 행처럼 글자 크기와 별개의 Accessibility Warning으로 센다. 수정: 붉은 글자를 더 어두운 색(예: #b23a26)으로 바꾸고, 물길 라벨은 물길 밖으로 옮기거나 짙은 색을 쓴다.",
+            "location": "docs/models/kimi-k3.2-flash/lotte-tower/artwork.html lines 9, 18, 26, 108, 117-118, 125, 127, 134-135; <reviewer-scratch>/out/site-40.png, <reviewer-scratch>/out/plan-40.png, <reviewer-scratch>/out/elev-40.png; <reviewer-scratch>/p4.cjs (HTML 대비), SVG 색은 소스 값으로 계산"
+          },
+          {
+            "severity": "Warning",
+            "category": "Data Accuracy and References",
+            "detail": "도면끼리, 그리고 도면과 3D가 서로 맞지 않는다. 이전 행(claude-sonnet-5.6, gpt-6-luna)처럼 하나의 대응 결함으로 묶었다. (a) 가장 심한 곳은 입면도이다. 외곽을 그리는 코드가 층 번호 1-123을 미터로 써서(510-ff/555*455) 타워 윤곽이 123 m에서 끝난다. 옆의 치수선과 눈금은 555 m인데 그림에는 높이의 22%짜리 사다리꼴만 있고, 정상부 지붕은 그 위 430 m 떨어진 허공에 떠 있다. 창호선도 위아래가 뒤집혀 0 m에서 좁고 약 524 m에서 2.2배로 벌어진다. 29층부터는 선택선이 윤곽 위 빈 곳을 지난다. 설명은 '하부에서 상부로 좁아지는 연속 실루엣'이라고 하므로 그림과 반대이다. (b) 단면도는 거의 좁아지지 않는다. 자체 눈금으로 80층 폭이 61.8 m, 꼭대기가 54.8 m인데 평면도는 40.1 m와 29.4 m이다. 기계 구간은 약 115, 183, 282, 368, 487 m의 다섯 곳이지만 3D는 105, 210, 305, 400 m의 네 곳이다. 페이지는 '도면의 평면과 단면이 같은 체계를 공유합니다'라고 적는다. (c) 코어는 글에서 26 m, 3D에서 25 m인데 평면도에는 13 m로 그려졌다. (d) 평면도의 폭 치수선은 층과 상관없이 75.6 m 길이로 고정되어 64.0 m(1층)나 29.4 m(123층) 외곽과 끝이 맞지 않는다. (e) 평면은 각진 64 m 정사각형이고 3D 외피는 모서리가 둥근 73.6 m 폭이다. 배치도의 타워는 45도 돌아가 있지만 평면도와 3D는 남북 축에 맞는다. (f) 3D 지붕은 열린 외피 위에 1.8 m 떨어져 떠서 565 m까지 올라가지만 이름표는 '전체 555m'이다. (g) 대응표는 '선택 층을 청록 링으로 표시'라고 하지만 링은 붉은색이다. 추정 치수라는 고지는 있어서 허위 사실로 보지는 않았다. 수정: 높이와 반지름 함수를 하나로 만들어 네 도면과 3D가 함께 쓰게 하고, 입면도는 층을 높이로 바꿔 555 m까지 그린다. 창호선의 위아래를 바로잡고 코어, 치수선, 링 색 설명을 실제 값에 맞춘다.",
+            "location": "docs/models/kimi-k3.2-flash/lotte-tower/artwork.html lines 122 (입면 외곽), 124 (창호선), 128-129, 131 (단면), 115-120 (평면), 110 (배치), 158 (외피), 169 (기계 구간), 171 (지붕), 173과 67 (링 색), 76, 84; <reviewer-scratch>/out/elev-40.png, <reviewer-scratch>/out/elev-80.png, <reviewer-scratch>/out/section-80.png, <reviewer-scratch>/out/plan-80.png, <reviewer-scratch>/out/crown.png, <reviewer-scratch>/views.png; <reviewer-scratch>/p2.cjs, <reviewer-scratch>/p5.cjs"
+          },
+          {
+            "severity": "Info",
+            "category": "Structural Completeness",
+            "detail": "입면도는 task_requirements_complete 판단에서 가장 아슬아슬한 항목이다. 입면도에는 높이축, 눈금, 선택 층, 정상부, 단위와 근거 설명이 있지만 타워 윤곽은 123 m까지만 맞게 그려졌다. 이전 행은 도면이 없거나, 글이나 빈 자리표시자뿐이거나, 단계 형상이 없거나, 휴대폰에서 조작할 수 없을 때 미완료로 판단했다. 도면이 있으나 형태가 틀린 gpt-6-luna(아래가 좁고 가운데가 부푼 입면), llama4-maverick(일반 상자로 그린 입면), llama4-scout는 완료로 두고 Data Accuracy Warning을 주었다. 같은 기준을 적용해 완료로 판단하고 오류는 위의 Data Accuracy Warning으로 셌다. 나머지 필수 항목은 모두 있다. 감점하지 않는다. 수정은 위의 Data Accuracy 항목 (a)와 같다.",
+            "location": "docs/models/kimi-k3.2-flash/lotte-tower/artwork.html lines 121-129; <reviewer-scratch>/out/elev-40.png, 비교 <reviewer-scratch>/out/cmp-gpt-6-luna.png"
+          },
+          {
+            "severity": "Info",
+            "category": "Structural Completeness",
+            "detail": "단계를 바꿔도 도면은 바뀌지 않는다. 네 도면과 세 단계를 조합한 12가지 모두에서 도면 SVG가 단계와 상관없이 같았다. 머리글은 '도면과 설계 단계를 바꾸면 강조 구간과 설명이 연동됩니다'라고 하지만, 단계가 바꾸는 것은 설명 글과 3D뿐이다. 단계마다 준비한 대응 도면 문구(stages의 map)는 코드에 있으나 화면에 쓰이지 않아, 완성 단계에서도 대응표에는 '배치도의 붉은 축선'이 남는다. 단계 설명이 대응하는 도면 부분을 글로 알려 주고 층 슬라이더가 평면도, 입면도, 단면도, 3D를 함께 움직이므로 대응 관계 자체는 있다. 단계 선택이 도면을 바꾸지 않는 glm-5.3과 gpt-5.6-terra 행도 이것만으로 감점되지 않았다. STAGE 04와 05는 형상이 같고 투명도만 다르며(외피 0.9와 0.74, 선 0.55와 0.33), 05에서 통합한다는 크라운은 02부터 있다. 안내문은 '코어·기둥 배치'를 말하지만 기둥은 어느 도면에도 없다. 감점하지 않는다. 수정: 단계를 고르면 stages의 map을 보여 주고 해당 도면 부분을 강조한다.",
+            "location": "docs/models/kimi-k3.2-flash/lotte-tower/artwork.html lines 47, 94-98 (쓰이지 않는 map), 161-171, 179-180; <reviewer-scratch>/p2.cjs, <reviewer-scratch>/p3.cjs의 map 결과"
+          },
+          {
+            "severity": "Info",
+            "category": "Terminology",
+            "detail": "도자기와 건축 용어가 어색하다. '광배의 팽창과 목선의 수렴', '광배와 목선의 휘어짐'에서 광배는 불상 뒤의 빛 장식을 뜻하며 도자기 부위 이름이 아니다. 어깨나 몸통이 맞다. 건축의 매스를 '개념 질량 형성', '질량 모형', '연속 질량'으로 옮겼다. 사실 주장을 만들어 낸 것은 아니고, '기본 질량'이라고 쓴 gpt-5.4 행도 감점되지 않았으므로 감점하지 않는다. 수정: '어깨의 팽창과 목선의 수렴', '개념 매스'로 바꾼다.",
+            "location": "docs/models/kimi-k3.2-flash/lotte-tower/artwork.html lines 61, 75, 95"
+          },
+          {
+            "severity": "Info",
+            "category": "Layout",
+            "detail": "상단 메뉴가 화면 위에 고정되어 이동한 제목을 가린다. '도면·3D 비교'나 '단계 보기 →'를 누르면 섹션이 맨 위(0px)에 맞춰지는데 메뉴 높이가 56px이라 번호와 '같은 형태를 네 가지 시선으로' 제목이 메뉴 뒤에 들어간다. 390과 320에서는 '단계 보기 →'를 눌러도 3D 영역이 각각 747px과 890px 위치에 있어 바뀐 단계를 보려면 더 내려야 한다. 단계 선택 자체는 적용된다. 감점하지 않는다. 수정: section에 scroll-margin-top을 주고, '단계 보기 →'는 3D 영역으로 이동시킨다.",
+            "location": "docs/models/kimi-k3.2-flash/lotte-tower/artwork.html lines 16, 46, 183; <reviewer-scratch>/p4.cjs의 goStage, <reviewer-scratch>/p6.cjs"
+          },
+          {
+            "severity": "Info",
+            "category": "Interactions",
+            "detail": "3D 영역 오른쪽 위의 'N ↑'는 고정된 글자라 모델을 돌려도 바뀌지 않는다. 3D 장면에는 북쪽 표시가 따로 없어, 이 글자는 도면과 방향이 같은 '평면' 시점에서만 뜻이 통하고 기본 시점이나 돌린 시점에서는 방향을 알려 주지 못한다. 층과 높이 환산도 3D(1층 9.4 m, 123층 545 m)와 도면(0 m, 555 m)이 최대 10 m 다르다. 감점하지 않는다. 수정: 카메라 방위각으로 나침반을 돌리고 같은 환산식을 쓴다.",
+            "location": "docs/models/kimi-k3.2-flash/lotte-tower/artwork.html lines 61, 173, 105; <reviewer-scratch>/out/v-1440-reset.png, <reviewer-scratch>/out/v-1440-top.png"
+          },
+          {
+            "severity": "Info",
+            "category": "Accessibility",
+            "detail": "보조 기술과 입력에 관한 사소한 점이다. (1) 도면 버튼은 role=tab이지만 연결된 tabpanel과 방향키 이동이 없다. Tab과 Enter로는 고를 수 있다. (2) 선택한 단계는 색으로만 표시되고 aria-pressed나 aria-current가 없으며, 바뀐 설명을 알리는 aria-live 영역도 없다. 단계 이름은 3D 이름표에 글로 나온다. (3) 포커스 링 #e58a38은 흰 배경에서 2.62:1로 3:1에 못 미친다. (4) 화면에 확대·축소 버튼이 없고 휠, 핀치, +/- 키로만 확대한다. 모두 실제로 작동했다. (5) 3D의 +/- 키 처리에 Ctrl/Cmd 검사가 없어 브라우저 확대 키도 가로챌 수 있다. 실제 단축키는 확인하지 않았다. (6) '단계 보기 →' 버튼 높이는 19px이다. 감점하지 않는다. 수정: tabpanel과 방향키 이동, 단계 버튼의 aria-pressed를 넣고, 포커스 링 색을 진하게 하고, 확대·축소 버튼을 추가한다.",
+            "location": "docs/models/kimi-k3.2-flash/lotte-tower/artwork.html lines 12, 26, 50-52, 58-60, 154; <reviewer-scratch>/p3.cjs, <reviewer-scratch>/p4.cjs, <reviewer-scratch>/p6.cjs"
+          },
+          {
+            "severity": "Info",
+            "category": "Renders",
+            "detail": "1440x1000, 390x844, 320x640, 3840x2160에서 콘솔 오류와 차단된 요청이 없고 가로 넘침도 없다. 520, 768, 951, 1024 폭에서도 넘치지 않는다. 마우스 끌기, 휠, 방향키, +/- 키, 터치 회전, 두 손가락 확대, 시점 버튼 세 개, 확대 범위 150-1700, 시점 초기화가 작동했다. 창 크기를 바꾸면 캔버스도 맞춰진다. 3840에서는 본문이 1500px 폭으로 가운데 놓이고 글자와 도면이 커지지 않는다. 상단 제목과 메뉴는 화면 왼쪽 끝에 붙어 본문 열과 맞지 않는다. 사실 정보는 과제 자료와 대조했다. 555 m, 지상 123층, 위로 좁아지는 형태, KPF의 도자기 선 설명, KPF와 LERA의 역할이 모두 맞고, 나머지 치수는 추정이라고 밝혔다. 과제에 없는 한강 방향 축은 '개념적 표현'이라고 적혀 있다. 출처 KPF와 LERA는 링크가 아니라 글자로 보이며 주소는 요구한 값과 같다. 모델 이름은 상단과 footer에 나온다. 감점하지 않는다.",
+            "location": "docs/models/kimi-k3.2-flash/lotte-tower/artwork.html lines 41, 84, 87, 176; <reviewer-scratch>/p2.cjs, <reviewer-scratch>/p3.cjs, <reviewer-scratch>/p4.cjs, <reviewer-scratch>/p6.cjs; validation/extensions/20270101/lotte-browser.json"
+          }
+        ]
+      },
+      "prompt_sha256": "27f36203f571f403b750f0b3693e02b1f8838a43fb7c47eeb8fad2f6d848da4e",
+      "initial_prompt_sha256": "27f36203f571f403b750f0b3693e02b1f8838a43fb7c47eeb8fad2f6d848da4e",
+      "implementation_cost": {
+        "kind": "api_tokens",
+        "generation": "lotte-tower-models-20261013",
+        "currency": "USD",
+        "price_source": "config.toml",
+        "price_snapshot": {
+          "price_in": 0.396,
+          "price_out": 1.584,
+          "price_cache_read": 0.00792,
+          "price_cache_write": 0.594
+        },
+        "estimated_total_usd": 0.019645362,
+        "estimated_final_response_usd": 0.019645362,
+        "recorded_attempts": 1,
+        "successful_code_responses": 1,
+        "additional_attempts": 0,
+        "known_cost_attempts": 1,
+        "unknown_usage_attempts": 0,
+        "missing_duration_attempts": 0,
+        "total_request_seconds": null,
+        "tokens": {
+          "tokens_in": 7,
+          "tokens_out": 12050,
+          "cache_read_tokens": 0,
+          "cache_write_tokens": 935
+        },
+        "complete_request_estimate": true,
+        "excludes": [
+          "reviewer_and_coordinator_calls",
+          "historical_generations",
+          "taxes_and_discounts",
+          "requests_without_returned_usage"
+        ],
+        "attempts": [
+          {
+            "requested_at": "2027-01-01T04:52:29.590858+00:00",
+            "status": "generated",
+            "request_id": "a741a09b-df32-4711-a050-1d89d0145a76",
+            "usage_available": true,
+            "estimated_cost_usd": 0.019645362,
+            "request_seconds": null,
+            "record_sha256": "a3aa49e4d60bd021fa38e403dfe56687de3f999172f3915a61eb4d69d4993f94",
+            "response_sha256": "abfe92337aa2fea4c76391e6a6f9fa810d3c524e13704c0102fcf17963a1384d"
+          }
+        ]
+      },
+      "request_id": "a741a09b-df32-4711-a050-1d89d0145a76",
+      "requested_at": "2027-01-01T04:52:29.590858+00:00",
+      "generated_at": "2027-01-01T04:53:31.513239+00:00",
+      "tokens_in": 7,
+      "tokens_out": 12050,
+      "max_output_tokens": 16384,
+      "temperature": null,
+      "temperature_sent": false,
+      "bedrock_reasoning_effort": "low",
+      "finish_reason": "end_turn",
+      "request_conditions": {
+        "initial_prompt_normalized_sha256": "f64db398759d2ccccfb0129b9c3911bfb2d8c5d3cc1ec747f641f66044fef46e",
+        "initial_max_output_tokens": 16384,
+        "latest_max_output_tokens": 16384,
+        "initial_temperature": null,
+        "latest_temperature": null,
+        "initial_reasoning_effort": "low",
+        "recorded_requests": 1,
+        "followup_requests": 0,
+        "final_outputs_are_controlled_one_shot_comparison": false
+      }
+    }
+  }
+}

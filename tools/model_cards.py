@@ -42,7 +42,8 @@ BEDROCK_PAGES = {  # config.toml name -> model card slug
     "gpt-6.2-sol": "openai-gpt-6-2-sol", "gpt-6.3-astra": "openai-gpt-6-3-astra",
     "gpt-oss-120b": "openai-gpt-oss-120b", "gpt-oss-20b": "openai-gpt-oss-20b", "grok-4.3": "xai-grok-4-3",
     "grok-4.6": "xai-grok-4-6", "grok-4.7": "xai-grok-4-7", "kimi-k3": "moonshot-ai-kimi-k3",
-    "kimi-k3.1": "moonshot-ai-kimi-k3-1-highspeed", "llama-3.3-70b-bedrock": "meta-llama-3-3-70b-instruct",
+    "kimi-k3.1": "moonshot-ai-kimi-k3-1-highspeed", "kimi-k3.2-flash": "moonshot-ai-kimi-k3-2-flash",
+    "llama-3.3-70b-bedrock": "meta-llama-3-3-70b-instruct",
     "llama4-maverick": "meta-llama-4-maverick-17b-instruct", "llama4-scout": "meta-llama-4-scout-17b-instruct",
     "ministral-14b": "mistral-ai-ministral-14b-3-0", "nemotron-nano-3-30b": "nvidia-nemotron-nano-3-30b",
     "nemotron-super-3-120b": "nvidia-nemotron-super-3-120b", "nova-lite": "amazon-nova-lite",
@@ -186,7 +187,9 @@ def official_price(model, rows, text):
     if all(len(v) == 1 for v in found.values()):
         return {**{k: v.pop() for k, v in found.items()}, "source": "AWS Price List", "region": region}
     # Not in the price list yet: accept the measured rate only if the card prints both numbers.
-    if all(f"${model[k]:.2f}" in text for k in ("price_in", "price_out")):
+    # Whole amounts only, so $0.39 never matches a printed $0.396; sub-cent digits are kept.
+    printed = {float(p) for p in re.findall(r"\$(\d+(?:\.\d+)?)", text)}
+    if all(model[k] in printed for k in ("price_in", "price_out")):
         return {"input": model["price_in"], "output": model["price_out"], "source": "model card", "region": region}
     return None
 

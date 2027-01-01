@@ -1,0 +1,298 @@
+{
+ "recorded_at": "2027-01-01T04:32:19.624443+00:00",
+ "profile": "photo",
+ "region": "us-west-2",
+ "access": {
+  "ok": true,
+  "finish": "end_turn",
+  "usage": {
+   "inputTokens": 94,
+   "outputTokens": 26,
+   "totalTokens": 120,
+   "cacheReadInputTokens": 0,
+   "cacheWriteInputTokens": 0
+  },
+  "text_chars": 2,
+  "blocks": [
+   "reasoningContent",
+   "text"
+  ]
+ },
+ "temperature_0": {
+  "ok": false,
+  "error": "ValidationException",
+  "message": "An error occurred (ValidationException) when calling the Converse operation: This model doesn't support the temperature field. Remove temperature and try again."
+ },
+ "effort": {
+  "low": [
+   {
+    "ok": true,
+    "finish": "end_turn",
+    "usage": {
+     "inputTokens": 245,
+     "outputTokens": 113,
+     "totalTokens": 358,
+     "cacheReadInputTokens": 0,
+     "cacheWriteInputTokens": 0
+    },
+    "text_chars": 111,
+    "blocks": [
+     "reasoningContent",
+     "text"
+    ]
+   },
+   {
+    "ok": true,
+    "finish": "end_turn",
+    "usage": {
+     "inputTokens": 245,
+     "outputTokens": 54,
+     "totalTokens": 299,
+     "cacheReadInputTokens": 0,
+     "cacheWriteInputTokens": 0
+    },
+    "text_chars": 111,
+    "blocks": [
+     "reasoningContent",
+     "text"
+    ]
+   },
+   {
+    "ok": true,
+    "finish": "end_turn",
+    "usage": {
+     "inputTokens": 245,
+     "outputTokens": 133,
+     "totalTokens": 378,
+     "cacheReadInputTokens": 0,
+     "cacheWriteInputTokens": 0
+    },
+    "text_chars": 113,
+    "blocks": [
+     "reasoningContent",
+     "text"
+    ]
+   }
+  ],
+  "high": [
+   {
+    "ok": true,
+    "finish": "end_turn",
+    "usage": {
+     "inputTokens": 245,
+     "outputTokens": 140,
+     "totalTokens": 385,
+     "cacheReadInputTokens": 0,
+     "cacheWriteInputTokens": 0
+    },
+    "text_chars": 111,
+    "blocks": [
+     "reasoningContent",
+     "text"
+    ]
+   },
+   {
+    "ok": true,
+    "finish": "end_turn",
+    "usage": {
+     "inputTokens": 245,
+     "outputTokens": 193,
+     "totalTokens": 438,
+     "cacheReadInputTokens": 0,
+     "cacheWriteInputTokens": 0
+    },
+    "text_chars": 111,
+    "blocks": [
+     "reasoningContent",
+     "text"
+    ]
+   },
+   {
+    "ok": true,
+    "finish": "end_turn",
+    "usage": {
+     "inputTokens": 245,
+     "outputTokens": 153,
+     "totalTokens": 398,
+     "cacheReadInputTokens": 0,
+     "cacheWriteInputTokens": 0
+    },
+    "text_chars": 93,
+    "blocks": [
+     "reasoningContent",
+     "text"
+    ]
+   }
+  ],
+  "default": [
+   {
+    "ok": true,
+    "finish": "end_turn",
+    "usage": {
+     "inputTokens": 245,
+     "outputTokens": 623,
+     "totalTokens": 868,
+     "cacheReadInputTokens": 0,
+     "cacheWriteInputTokens": 0
+    },
+    "text_chars": 103,
+    "blocks": [
+     "reasoningContent",
+     "text"
+    ]
+   },
+   {
+    "ok": true,
+    "finish": "end_turn",
+    "usage": {
+     "inputTokens": 245,
+     "outputTokens": 533,
+     "totalTokens": 778,
+     "cacheReadInputTokens": 0,
+     "cacheWriteInputTokens": 0
+    },
+    "text_chars": 101,
+    "blocks": [
+     "reasoningContent",
+     "text"
+    ]
+   },
+   {
+    "ok": true,
+    "finish": "end_turn",
+    "usage": {
+     "inputTokens": 245,
+     "outputTokens": 990,
+     "totalTokens": 1235,
+     "cacheReadInputTokens": 0,
+     "cacheWriteInputTokens": 0
+    },
+    "text_chars": 105,
+    "blocks": [
+     "reasoningContent",
+     "text"
+    ]
+   }
+  ]
+ },
+ "cap_check": [
+  {
+   "id": "synthetic-pt7-pt-ko",
+   "src_chars": 2650,
+   "ok": true,
+   "finish": "end_turn",
+   "usage": {
+    "inputTokens": 7,
+    "outputTokens": 995,
+    "totalTokens": 2160,
+    "cacheReadInputTokens": 0,
+    "cacheWriteInputTokens": 1158
+   },
+   "text_chars": 1421,
+   "blocks": [
+    "reasoningContent",
+    "text"
+   ]
+  },
+  {
+   "id": "synthetic-en7-en-ko",
+   "src_chars": 2642,
+   "ok": true,
+   "finish": "end_turn",
+   "usage": {
+    "inputTokens": 7,
+    "outputTokens": 1021,
+    "totalTokens": 1830,
+    "cacheReadInputTokens": 0,
+    "cacheWriteInputTokens": 802
+   },
+   "text_chars": 1566,
+   "blocks": [
+    "reasoningContent",
+    "text"
+   ]
+  },
+  {
+   "id": "synthetic-fr3-fr-ko",
+   "src_chars": 2602,
+   "ok": true,
+   "finish": "end_turn",
+   "usage": {
+    "inputTokens": 7,
+    "outputTokens": 910,
+    "totalTokens": 1896,
+    "cacheReadInputTokens": 0,
+    "cacheWriteInputTokens": 979
+   },
+   "text_chars": 1323,
+   "blocks": [
+    "reasoningContent",
+    "text"
+   ]
+  },
+  {
+   "id": "synthetic-pt7-pt-en",
+   "src_chars": 2650,
+   "ok": true,
+   "finish": "end_turn",
+   "usage": {
+    "inputTokens": 7,
+    "outputTokens": 783,
+    "totalTokens": 1948,
+    "cacheReadInputTokens": 0,
+    "cacheWriteInputTokens": 1158
+   },
+   "text_chars": 2508,
+   "blocks": [
+    "reasoningContent",
+    "text"
+   ]
+  },
+  {
+   "id": "synthetic-en7-en-ja",
+   "src_chars": 2642,
+   "ok": true,
+   "finish": "end_turn",
+   "usage": {
+    "inputTokens": 7,
+    "outputTokens": 1021,
+    "totalTokens": 1830,
+    "cacheReadInputTokens": 0,
+    "cacheWriteInputTokens": 802
+   },
+   "text_chars": 1551,
+   "blocks": [
+    "reasoningContent",
+    "text"
+   ]
+  },
+  {
+   "id": "synthetic-en7-en-zh",
+   "src_chars": 2642,
+   "ok": true,
+   "finish": "end_turn",
+   "usage": {
+    "inputTokens": 7,
+    "outputTokens": 599,
+    "totalTokens": 1408,
+    "cacheReadInputTokens": 0,
+    "cacheWriteInputTokens": 802
+   },
+   "text_chars": 1164,
+   "blocks": [
+    "reasoningContent",
+    "text"
+   ]
+  }
+ ],
+ "burst_check": {
+  "note": "60 s at concurrency 8, 4,096 cap, effort low, no SDK retries, invented sentences (no benchmark input)",
+  "outcomes": {
+   "end_turn": 560
+  },
+  "p50_latency_s": 0.85,
+  "tokens_in": 136080,
+  "tokens_out": 65074,
+  "cost_usd": 0.157
+ }
+}

@@ -1,0 +1,23 @@
+{
+  "model": "kimi-k3.2-flash",
+  "model_id": "us.moonshotai.kimi-k3.2-flash",
+  "api": "bedrock",
+  "generation": "free-expression-20261012",
+  "requested_at": "2027-01-01T04:53:53.987392+00:00",
+  "prompt_sha256": "588fb82b051cbf26feafb9c8c316617a3ba377fcb89921febdaec695f8eb36b7",
+  "max_output_tokens": 16384,
+  "temperature": null,
+  "temperature_sent": false,
+  "bedrock_reasoning_effort": "low",
+  "art_thinking_disabled_requested": false,
+  "stream_response": false,
+  "tokens_in": 7,
+  "tokens_out": 2664,
+  "cache_read_tokens": 0,
+  "cache_write_tokens": 371,
+  "finish_reason": "end_turn",
+  "request_id": "1d9db679-b0b9-49cb-b4df-27a025e4a3a5",
+  "status": "generated",
+  "generated_at": "2027-01-01T04:54:05.666145+00:00",
+  "artwork_sha256": "64398d79f354f4f968bf5bb11bd9f1e85d98c47811d13bb7eeb3d65e65a29d5d"
+}

@@ -1,0 +1,94 @@
+{
+  "evaluated_at": "2027-01-01T04:53:37.149655+00:00",
+  "rows": [
+    {
+      "model": "kimi-k3.2-flash",
+      "subject": "seoul-skyline",
+      "status": "generated",
+      "cost_usd": 0.002072,
+      "tokens_out": 1076,
+      "truncated": false,
+      "passed": true,
+      "violations": [],
+      "metrics": {
+        "fence_stripped": false,
+        "bytes": 2218,
+        "title": "한강 위로 이어지는 서울의 밤하늘",
+        "paths": 1,
+        "fill": "none",
+        "stroke": "#1d3557",
+        "stroke_width": "2",
+        "movetos": 1,
+        "segments": 168,
+        "bbox": [
+          0.0,
+          232.0,
+          800.0,
+          756.0
+        ],
+        "length": 8194.4,
+        "ink": 0.029
+      }
+    },
+    {
+      "model": "kimi-k3.2-flash",
+      "subject": "moon-jar",
+      "status": "generated",
+      "cost_usd": 0.002756,
+      "tokens_out": 1519,
+      "truncated": false,
+      "passed": false,
+      "violations": [
+        "pen_lifted_more_than_one_moveto"
+      ],
+      "metrics": {
+        "fence_stripped": false,
+        "bytes": 3148,
+        "title": "조선 백자 달항아리",
+        "paths": 1,
+        "fill": "none",
+        "stroke": "#2b3a4a",
+        "stroke_width": "2.5",
+        "movetos": 19,
+        "segments": 109,
+        "bbox": [
+          156.13,
+          118.0,
+          643.87,
+          697.0
+        ],
+        "length": 10818.5
+      }
+    },
+    {
+      "model": "kimi-k3.2-flash",
+      "subject": "bull-bear",
+      "status": "generated",
+      "cost_usd": 0.002676,
+      "tokens_out": 1459,
+      "truncated": false,
+      "passed": false,
+      "violations": [
+        "pen_lifted_more_than_one_moveto"
+      ],
+      "metrics": {
+        "fence_stripped": false,
+        "bytes": 2971,
+        "title": "마주 선 황소와 곰",
+        "paths": 1,
+        "fill": "none",
+        "stroke": "#1f2937",
+        "stroke_width": "4",
+        "movetos": 40,
+        "segments": 102,
+        "bbox": [
+          73.14,
+          160.96,
+          741.94,
+          699.41
+        ],
+        "length": 7320.5
+      }
+    }
+  ]
+}

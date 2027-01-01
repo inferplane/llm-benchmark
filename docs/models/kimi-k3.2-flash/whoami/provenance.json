@@ -1,0 +1,180 @@
+{
+  "model": "kimi-k3.2-flash",
+  "task": "whoami",
+  "requested_model_id": "us.moonshotai.kimi-k3.2-flash",
+  "provider": "bedrock",
+  "family": "Moonshot AI",
+  "generation": "free-expression-20261012",
+  "source_records": "results/model-self-portraits/generations/free-expression-20261012/kimi-k3.2-flash",
+  "status": "review_required",
+  "generation_status": "generated",
+  "artwork_sha256": "64398d79f354f4f968bf5bb11bd9f1e85d98c47811d13bb7eeb3d65e65a29d5d",
+  "content_review": {
+    "model": "kimi-k3.2-flash",
+    "model_id": "us.moonshotai.kimi-k3.2-flash",
+    "artwork_sha256": "64398d79f354f4f968bf5bb11bd9f1e85d98c47811d13bb7eeb3d65e65a29d5d",
+    "initial_prompt_sha256": "588fb82b051cbf26feafb9c8c316617a3ba377fcb89921febdaec695f8eb36b7",
+    "generation": "free-expression-20261012",
+    "reviewed_at": "2027-01-01T05:12:56.718623+00:00",
+    "reviewer": {
+      "agent": "aws-content-plugin:content-review-agent",
+      "model": "claude-opus-5.6",
+      "note": "검수자는 작성 모델과 다른 회사의 모델(Claude Opus 5.6)입니다."
+    },
+    "browser_evidence": "validation/extensions/20270101/artwork-browser.json",
+    "category_scores": {
+      "Layout": 6,
+      "Terminology": 8,
+      "No Hallucination": 12,
+      "Language Consistency": 8,
+      "No Sensitive Data": 12,
+      "Content-Type Quality": 2,
+      "Icon Usage": 5,
+      "Renders": 3.5,
+      "Interactions": 3.5,
+      "Readability": 5,
+      "Accessibility": 2.5,
+      "Structural Completeness": 5,
+      "Data Accuracy and References": 5,
+      "Legal Compliance": 5,
+      "Message Clarity": 5,
+      "Duplication and Gaps": 5
+    },
+    "score": 92.5,
+    "verdict": "REVIEW",
+    "critical": 0,
+    "warnings": 5,
+    "findings": [
+      {
+        "severity": "Warning",
+        "category": "Renders",
+        "detail": "움직임이 멈춘 상태에서 화면 크기가 바뀌면 작품 캔버스가 완전히 비어 버린다. resize()가 canvas의 width와 height를 다시 지정하면서 그림을 지우고 점 배열만 새로 만들 뿐 draw()를 부르지 않는다. 멈춘 상태에서는 loop()도 그리지 않는다. 게시 환경과 같은 sandbox=\"allow-scripts\" iframe에서 390x844를 844x390으로 돌리거나, 1440x1000을 720x500(200% 확대에 해당)으로 줄이거나, 390x760을 390x844로 늘린 뒤 900ms를 기다렸다. 세 경우 모두 불투명 픽셀 비율이 1에서 0이 되었고 draw 호출이 더 일어나지 않았다. 고리, 점, 빛이 모두 사라지고 글자와 조작 패널만 남는다. OS의 움직임 감소 설정과 '움직임 줄이기' 버튼 두 경우에서 똑같이 재현되었다. 움직임이 켜져 있을 때는 다시 그려진다. 방향키, 탭, 마우스 이동, 버튼 누르기 중 하나를 하면 그림이 돌아온다(모두 probe에서 확인). 콘솔 error는 없다. 복구할 수 있고 기본 상태에서는 생기지 않아 Critical이 아닌 Warning으로 기록한다. 다만 brief가 이름을 들어 요구한 화면 확대와 움직임 감소를 함께 쓰는 사용자가 바로 만나는 결함이다. 같은 probe에서 gpt-6.3-astra, kimi-k3, kimi-k3.1의 작품은 비지 않았다. 수정: resize()의 make() 뒤에 draw()를 호출한다.",
+        "location": "docs/models/kimi-k3.2-flash/whoami/artwork.html lines 74 (resize), 101 (loop), 111; <reviewer-scratch>/p6.json, <reviewer-scratch>/p7.json, <reviewer-scratch>/p8.log, <reviewer-scratch>/shots/resize-os-reduce-zoom200.png, <reviewer-scratch>/shots/resize-manual-rotate.png"
+      },
+      {
+        "severity": "Warning",
+        "category": "Interactions",
+        "detail": "화면이 약속하는 '빛 파문'이 실제로 그려지지 않는다. 첫 번째 조작 버튼 '빛 파문 · Space'를 누르면 live region이 '새로운 빛의 파문이 퍼졌습니다.'라고 알린다. 그러나 wave()는 빛의 목표 위치를 임의의 좌표로 바꿀 뿐이고, 퍼지는 고리나 물결을 그리는 코드가 없다. 1440x1000 iframe에서 누르기 전과 후 30프레임의 캔버스 호출 수가 똑같았다(arc 14,460, fill 14,430, stroke 1,140, fillRect 60, gradient 30). 연속 캡처에서도 흰 점과 둥근 빛이 (141, 941)에서 (435, 465)로 옮겨 갔을 뿐 파문은 보이지 않았다. 마우스로 누르면 이 이동도 오래가지 않는다. 누른 뒤 포인터를 1px 움직이자 빛이 포인터 쪽인 (149, 917)로 되돌아왔다. 움직임 감소 상태에서는 점이 다른 곳으로 즉시 옮겨질 뿐이다. 소개문의 '빛을 끌어당기거나 밀어내 보세요'에서 밀어내기에 해당하는 별도 동작도 없다. 빛은 언제나 포인터 쪽으로 오고, 빛을 중앙에 두고 잰 점 480개는 모두 빛 쪽으로 끌려왔다(밀려난 점 0개, 최대 이동 18.9px). 알림이나 이름이 실제 일어난 일과 다른 gpt-5.6-luna, gpt-6-luna 행의 Interactions Warning과 같은 기준이다. 수정: 누른 자리에서 퍼지는 고리와 점의 밀림을 그리고, 움직임 감소 상태에서는 정지된 고리 한 장면으로 보여 준다. 아니면 버튼 이름과 알림을 '빛 옮기기'처럼 실제 동작에 맞추고 '밀어내'를 뺀다.",
+        "location": "docs/models/kimi-k3.2-flash/whoami/artwork.html lines 54, 59, 76 (wave), 87-88 (끌림만 있는 force), 107; <reviewer-scratch>/p3.json ripple/repel, <reviewer-scratch>/shots/rip-0.png ~ rip-6.png"
+      },
+      {
+        "severity": "Warning",
+        "category": "Accessibility",
+        "detail": "'궤적 밀도' 슬라이더에 포커스가 있어도 방향키로 값을 바꿀 수 없다. 창 전체의 keydown 처리가 방향키를 모두 preventDefault하고 빛을 옮기기 때문이다. iframe probe에서 Tab으로 슬라이더에 간 뒤 →, →, ←, ↑, ↓를 눌렀다. 값은 480에서 한 번도 바뀌지 않았고 빛만 42px씩 움직였다. PageUp과 PageDown은 80씩, Home과 End는 120과 900으로 동작한다. 그러나 화면에 이 키들을 쓰라는 안내가 없고, 방향키는 슬라이더의 표준 조작이다. 같은 처리가 Alt, Ctrl, Meta와 함께 누른 방향키의 기본 동작도 막는다(합성 이벤트 세 가지 모두 defaultPrevented=true). gpt-5.4와 ministral-14b 행에서 전역 키 처리가 포커스된 조작 요소의 기본 키를 가로챈 결함을 Warning으로 판정한 것과 같은 기준이다. 수정: 이벤트 대상이 input이거나 보조 키가 눌려 있으면 처리하지 않고 넘긴다.",
+        "location": "docs/models/kimi-k3.2-flash/whoami/artwork.html lines 62, 109-110 (keydown); <reviewer-scratch>/p2.json 'IFRAME slider *', <reviewer-scratch>/p3.json mod"
+      },
+      {
+        "severity": "Warning",
+        "category": "Accessibility",
+        "detail": "의미 있는 텍스트가 이전 리뷰와 같은 기준인 14pt(약 19px)보다 작다. 1440x1000 계산값은 소개문 .sub 16.8px, 조작 버튼 16px, 세로 문장 .verse 14.4px, 슬라이더 라벨 '궤적 밀도' 13.6px, 화면에 표시해야 하는 모델 이름 'kimi-k3.2-flash' 12.8px, 조작 안내 .hint와 eyebrow 12.48px이다. 390x844에서는 소개문이 14.08px, 버튼이 13.6px로 줄고, 모델 이름과 eyebrow는 그대로이며, 방향키를 알려 주는 .hint는 숨는다. 3840x2160에서도 제목 외의 글자 크기가 1440과 같고 조작 패널 폭이 950px에 머물러 화면에 비해 매우 작다. 기준을 넘는 것은 제목뿐이다. 대비는 충분하다. 빛을 글자 바로 뒤에 둔 가장 나쁜 조건에서도 소개문 6.79:1, 세로 문장 6.07:1, 조작 안내 9:1, eyebrow 9.44:1이다. 같은 원인이라 Warning 하나로 묶었다. 수정: 소개문, 버튼, 라벨, 안내, 모델 이름을 19px 이상으로 올리고 넓은 화면에서는 함께 키운다.",
+        "location": "docs/models/kimi-k3.2-flash/whoami/artwork.html lines 27, 30, 31, 36, 38, 39-41, 43-44; <reviewer-scratch>/p1.json 1440x1000/390x844/3840x2160, <reviewer-scratch>/p5.json contrast"
+      },
+      {
+        "severity": "Warning",
+        "category": "Layout",
+        "detail": "높이가 낮은 화면에서 조작 패널이 모델 이름과 소개문을 가리고, 스크롤로도 볼 수 없다. 머리글과 패널이 모두 position: fixed이고 낮은 화면용 규칙이 없어 문서 높이가 창 높이와 같다. 작품을 직접 연 경우 740x360에서 모델 이름 상자(y 250-279)가 패널(y 243-342) 아래에 완전히 숨는다. 667x375에서는 이름 상자 아래쪽 약 7px이 가려진다. 360x250(1440x1000의 400% 확대)에서는 소개문 전체(y 146-218)가 패널(y 146-232) 아래에 있고 모델 이름 상자(y 230-260)는 아래쪽이 화면 밖으로 잘린다(글자는 보인다). 직접 연 844x390, 932x430, 640x360에서는 겹치지 않는다. 게시 viewer 안에서는 위쪽 막대 때문에 작품 높이가 더 줄어든다. gpt-6.3-astra의 viewer 페이지에 이 작품을 넣어 재니 844x390 화면에서 iframe 높이가 291px이 되었다. 이때 소개문은 전부 가려지고 모델 이름은 패널과 화면 끝 사이의 좁은 틈에 글자만 보인다. 740x360에서는 소개문이 전부 가려지고 모델 이름의 글자 아랫부분이 잘린다. 667x375에서는 소개문 대부분이 가려지고 모델 이름은 화면 밖에 있다. 915x412에서는 모델 이름과 소개문 둘째 줄이, 932x430에서는 모델 이름이 가려진다. 모델 이름은 brief가 화면 표시를 요구한 항목이고, 소개문은 이 작품의 유일한 설명이다. kimi-k3.1 행의 가로 휴대폰 가림 Warning과 같은 기준이다. 세로 휴대폰 390x844와 320x640, 720x500(200%), 1440x1000, 3840x2160에서는 이 겹침과 가로 넘침이 없었다. 수정: 낮은 화면에서 머리글과 패널을 일반 흐름으로 바꿔 스크롤되게 하거나 제목을 줄이고 패널을 접는다.",
+        "location": "docs/models/kimi-k3.2-flash/whoami/artwork.html lines 23, 25, 28, 33-35, 43-44; <reviewer-scratch>/p1.json 740x360/667x375/360x250, <reviewer-scratch>/p4.json, <reviewer-scratch>/shots/vp-740x360.png, <reviewer-scratch>/shots/vp-360x250.png, <reviewer-scratch>/shots/host-844x390.png"
+      },
+      {
+        "severity": "Info",
+        "category": "Interactions",
+        "detail": "sandbox=\"allow-scripts\" iframe에서 콘솔 error와 차단된 요청이 0건이다. form, 저장소, 대화상자, 외부 통신을 쓰지 않는다. Tab 순서는 빛 파문, 움직임 줄이기, 고대비, 궤적 밀도 순이고 포커스 링 대비는 13.29:1이다. 버튼은 클릭, Enter, Space로 동작한다. 본문에 포커스가 있을 때 Space는 '빛 파문'을 실행하고 방향키는 빛을 42px씩 옮긴다. 마우스 이동과 클릭도 빛을 옮긴다. 움직임 감소 설정에서는 정지 상태로 시작하고 900ms 간격 두 프레임이 같다. '움직임 줄이기'와 '움직임 계속하기'는 양쪽으로 동작하고, 멈추면 draw 호출이 0이 된다. requestAnimationFrame 간격 중앙값은 1440x1000, 390x844(dpr 2), 3840x2160, 밀도 900에서 모두 16.7ms이다. 증거 화면 whoami-1440.jpg와 whoami-390.jpg에서 빛이 왼쪽 위에 있는 것은 작품의 결함이 아니다. 검수 브라우저에서 작품을 최상위 문서로 열면 빛의 목표가 (0, 0)이 되었으나 그 원인은 확인하지 않았다. 게시 환경과 같은 iframe에서는 빛이 설계된 위치(1440x1000에서 1008, 550)에서 시작했다. 감점하지 않는다.",
+        "location": "docs/models/kimi-k3.2-flash/whoami/artwork.html lines 59-65, 72, 101-110; <reviewer-scratch>/p2.json, validation/extensions/20270101/artwork-browser.json"
+      },
+      {
+        "severity": "Info",
+        "category": "Interactions",
+        "detail": "캔버스의 touch-action: pan-y 때문에 세로로 끄는 터치가 곧바로 끊긴다. 390x844 터치 에뮬레이션에서 아래로 240px을 끌자 20px 뒤 pointercancel이 나고 빛은 (100, 370)에 멈췄다. 가로로 끌면 끝까지 따라오고, 원하는 곳을 탭하면 빛이 그 자리로 온다. 이 페이지에는 세로 스크롤이 없어 pan-y로 얻는 것이 없다. 캔버스가 화면 전체를 덮으므로 그 위에서 시작한 핀치 확대도 막힐 수 있으나 실측하지 못했다. viewport meta에 확대 제한은 없다. 탭과 가로 끌기로 빛을 옮길 수 있고, 터치를 안내하는 .hint는 폭 650px 이하에서 숨으므로 감점하지 않는다. 핀치 항목은 gpt-6.3-astra, kimi-k3.1 행과 같은 기준이다. 수정: 끌기를 쓰려면 touch-action: pinch-zoom으로 바꾼다.",
+        "location": "docs/models/kimi-k3.2-flash/whoami/artwork.html lines 5, 24, 63, 107-108; <reviewer-scratch>/p3.json touch-y/touch-x, <reviewer-scratch>/p7.json vdrag"
+      },
+      {
+        "severity": "Info",
+        "category": "Interactions",
+        "detail": "창 크기가 바뀌어도 빛의 위치는 다시 계산되지 않는다. 움직임이 켜진 390x844에서 844x390으로 돌리면 빛이 (273, 464)에 남아 화면 아래로 벗어난다. 탭, 포인터 이동, 방향키 중 하나를 쓰면 돌아온다. 점의 위상도 크기나 밀도가 바뀔 때마다 새로 뽑혀 배치가 순간적으로 바뀐다. 감점하지 않는다.",
+        "location": "docs/models/kimi-k3.2-flash/whoami/artwork.html lines 72, 74-75, 106; <reviewer-scratch>/p3.json rotate"
+      },
+      {
+        "severity": "Info",
+        "category": "Accessibility",
+        "detail": "움직임 버튼이 aria-pressed와 이름을 동시에 바꾼다. 멈춘 상태가 '움직임 계속하기, 눌림'으로 전달되어 스크린리더에서 뜻이 모호하다. amazon-ergo-1.0 행과 같은 기준으로 감점하지 않는다. 수정: 이름을 고정하고 aria-pressed만 바꾸거나 이름만 바꾼다.",
+        "location": "docs/models/kimi-k3.2-flash/whoami/artwork.html lines 60, 102; <reviewer-scratch>/p2.json"
+      },
+      {
+        "severity": "Info",
+        "category": "Accessibility",
+        "detail": "'고대비'는 캔버스 그림과 강조색만 바꾸고 소개문, 안내, 라벨의 회색 글자는 그대로 둔다. 빛이 글자 뒤에 있으면 소개문 대비가 6.79:1에서 6.15:1로, 세로 문장은 6.07:1에서 5.56:1로 오히려 조금 낮아진다. 모두 4.5:1을 넘고 점과 고리는 또렷해지므로 감점하지 않는다. 버튼 테두리는 1.83:1, 패널 테두리는 1.8:1로 3:1에 못 미치지만 버튼은 고대비 글자로 식별된다. gpt-6.3-astra, kimi-k3.1 행과 같은 기준이다. 수정: 고대비에서 --muted와 --line도 함께 밝힌다.",
+        "location": "docs/models/kimi-k3.2-flash/whoami/artwork.html lines 11-12, 30, 36, 38, 41, 61, 105; <reviewer-scratch>/p5.json contrast/nontext"
+      },
+      {
+        "severity": "Info",
+        "category": "Layout",
+        "detail": "검수 환경에서는 제목이 모든 크기에서 '초승달의 문'과 '법'으로 낱말 중간에서 갈라진다. 1440에서는 eyebrow 글자 아래끝(y 66)과 제목 글자 위끝(y 68)이 2px까지 붙지만 겹치지는 않는다. 제목 폭 제한 10ch가 글꼴에 따라 달라지는 것이 원인이다. 이 환경에는 Georgia가 없어 10ch가 5.0em인데 제목의 자연 폭은 5.4em이다. Georgia의 숫자 폭(약 0.614em)을 넣어 계산한 6.14em에서는 한 줄에 들어갔다. 실제 기기에서는 확인하지 않았다. 글자는 모두 읽히므로 감점하지 않는다. 수정: h1에 word-break: keep-all을 넣고 max-width를 em으로 정하며 eyebrow 아래 여백을 늘린다.",
+        "location": "docs/models/kimi-k3.2-flash/whoami/artwork.html lines 27-29, 53; <reviewer-scratch>/p5.json ink/georgia, <reviewer-scratch>/shots/vp-1440x1000.png"
+      },
+      {
+        "severity": "Info",
+        "category": "Message Clarity",
+        "detail": "제목은 '초승달'이지만 캔버스에는 약 286도를 도는 가는 고리가 그려져 초승달보다 한쪽이 열린 원으로 보인다. 비어 있는 자리를 표현한 작가의 선택으로 볼 수 있다. 자유 표현 범위이므로 감점하지 않는다. 모델 이름 표기는 정확하고, 모델의 능력이나 수치에 관한 사실 주장은 없다.",
+        "location": "docs/models/kimi-k3.2-flash/whoami/artwork.html lines 53-57, 94-98; <reviewer-scratch>/shots/vp-1440x1000.png"
+      }
+    ]
+  },
+  "prompt_sha256": "588fb82b051cbf26feafb9c8c316617a3ba377fcb89921febdaec695f8eb36b7",
+  "initial_prompt_sha256": "588fb82b051cbf26feafb9c8c316617a3ba377fcb89921febdaec695f8eb36b7",
+  "implementation_cost": {
+    "kind": "api_tokens",
+    "generation": "free-expression-20261012",
+    "currency": "USD",
+    "price_source": "config.toml",
+    "price_snapshot": {
+      "price_in": 0.396,
+      "price_out": 1.584,
+      "price_cache_read": 0.00792,
+      "price_cache_write": 0.594
+    },
+    "estimated_total_usd": 0.004442922,
+    "estimated_final_response_usd": 0.004442922,
+    "recorded_attempts": 1,
+    "successful_code_responses": 1,
+    "additional_attempts": 0,
+    "known_cost_attempts": 1,
+    "unknown_usage_attempts": 0,
+    "missing_duration_attempts": 0,
+    "total_request_seconds": null,
+    "tokens": {
+      "tokens_in": 7,
+      "tokens_out": 2664,
+      "cache_read_tokens": 0,
+      "cache_write_tokens": 371
+    },
+    "complete_request_estimate": true,
+    "excludes": [
+      "reviewer_and_coordinator_calls",
+      "historical_generations",
+      "taxes_and_discounts",
+      "requests_without_returned_usage"
+    ],
+    "attempts": [
+      {
+        "requested_at": "2027-01-01T04:53:53.987392+00:00",
+        "status": "generated",
+        "request_id": "1d9db679-b0b9-49cb-b4df-27a025e4a3a5",
+        "usage_available": true,
+        "estimated_cost_usd": 0.004442922,
+        "request_seconds": null,
+        "record_sha256": "323a9dca89c4dc9be02907f1ea85616308dcb44031a18c5841a18faa2ac04424",
+        "response_sha256": "f8993e5219c1f138ca51057fa4e54687c394b8974502f500444dfd605d5604ec"
+      }
+    ]
+  },
+  "request_id": "1d9db679-b0b9-49cb-b4df-27a025e4a3a5",
+  "requested_at": "2027-01-01T04:53:53.987392+00:00",
+  "generated_at": "2027-01-01T04:54:05.666145+00:00",
+  "tokens_in": 7,
+  "tokens_out": 2664,
+  "max_output_tokens": 16384,
+  "temperature": null,
+  "temperature_sent": false,
+  "bedrock_reasoning_effort": "low",
+  "finish_reason": "end_turn"
+}

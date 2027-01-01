@@ -1,0 +1,289 @@
+{
+ "artwork_sha256": "42320d4eca811822476b7c63cda04a045766bcb60da7a6dca3a352db79d8a69f",
+ "viewports": [
+  {
+   "viewport": [
+    1440,
+    1000
+   ],
+   "errors": [],
+   "blocked": [],
+   "title": "롯데월드타워 — 형태와 설계의 개념 재구성",
+   "canvas": 1,
+   "svg": 1,
+   "overflow": false,
+   "controls": [
+    "본문으로 이동",
+    "도면·3D 비교",
+    "설계 과정",
+    "기준과 출처",
+    "배치도",
+    "기준층 평면도",
+    "입면도",
+    "단면도",
+    "STAGE 01\n부지·배치",
+    "STAGE 02\n도자기 선",
+    "STAGE 03\n층·코어",
+    "STAGE 04\n외피 분절",
+    "STAGE 05\n완성",
+    "정면도",
+    "측면도",
+    "평면",
+    "시점 초기화",
+    "자동 회전",
+    "range",
+    "단계 보기 →",
+    "단계 보기 →",
+    "단계 보기 →",
+    "단계 보기 →",
+    "단계 보기 →"
+   ],
+   "controls_outside": [
+    "본문으로 이동"
+   ],
+   "font_px_counts": {
+    "11": 7,
+    "12": 31,
+    "13": 23,
+    "14": 15,
+    "16": 8,
+    "19": 3,
+    "24": 4,
+    "26": 3,
+    "29": 5,
+    "51": 1
+   },
+   "page_height": 2314,
+   "textLength": 2107
+  },
+  {
+   "viewport": [
+    390,
+    844
+   ],
+   "errors": [],
+   "blocked": [],
+   "title": "롯데월드타워 — 형태와 설계의 개념 재구성",
+   "canvas": 1,
+   "svg": 1,
+   "overflow": false,
+   "controls": [
+    "본문으로 이동",
+    "도면·3D 비교",
+    "설계 과정",
+    "기준과 출처",
+    "배치도",
+    "기준층 평면도",
+    "입면도",
+    "단면도",
+    "STAGE 01\n부지·배치",
+    "STAGE 02\n도자기 선",
+    "STAGE 03\n층·코어",
+    "STAGE 04\n외피 분절",
+    "STAGE 05\n완성",
+    "정면도",
+    "측면도",
+    "평면",
+    "시점 초기화",
+    "자동 회전",
+    "range",
+    "단계 보기 →",
+    "단계 보기 →",
+    "단계 보기 →",
+    "단계 보기 →",
+    "단계 보기 →"
+   ],
+   "controls_outside": [
+    "본문으로 이동"
+   ],
+   "font_px_counts": {
+    "11": 7,
+    "12": 31,
+    "13": 23,
+    "14": 15,
+    "16": 8,
+    "19": 3,
+    "20": 3,
+    "24": 4,
+    "28": 1,
+    "29": 5
+   },
+   "page_height": 3876,
+   "textLength": 2107
+  },
+  {
+   "viewport": [
+    3840,
+    2160
+   ],
+   "errors": [],
+   "blocked": [],
+   "title": "롯데월드타워 — 형태와 설계의 개념 재구성",
+   "canvas": 1,
+   "svg": 1,
+   "overflow": false,
+   "controls": [
+    "본문으로 이동",
+    "도면·3D 비교",
+    "설계 과정",
+    "기준과 출처",
+    "배치도",
+    "기준층 평면도",
+    "입면도",
+    "단면도",
+    "STAGE 01\n부지·배치",
+    "STAGE 02\n도자기 선",
+    "STAGE 03\n층·코어",
+    "STAGE 04\n외피 분절",
+    "STAGE 05\n완성",
+    "정면도",
+    "측면도",
+    "평면",
+    "시점 초기화",
+    "자동 회전",
+    "range",
+    "단계 보기 →",
+    "단계 보기 →",
+    "단계 보기 →",
+    "단계 보기 →",
+    "단계 보기 →"
+   ],
+   "controls_outside": [
+    "본문으로 이동"
+   ],
+   "font_px_counts": {
+    "11": 7,
+    "12": 31,
+    "13": 23,
+    "14": 15,
+    "16": 8,
+    "19": 3,
+    "24": 4,
+    "26": 3,
+    "29": 5,
+    "51": 1
+   },
+   "page_height": 2272,
+   "textLength": 2107
+  }
+ ],
+ "static_source_checks": {
+  "bytes": 33820,
+  "prefers_reduced_motion": true,
+  "external_urls_in_code": [
+   "https://www.kpf.com/project/lotte-world-tower",
+   "https://www.lera.com/lotte-world-tower",
+   "http://www.w3.org/2000/svg"
+  ],
+  "uses_runtime": true
+ },
+ "interaction_proof": {
+  "method": "fresh load, prefers-reduced-motion: reduce; frame hash before/after each input",
+  "static_when_idle": true,
+  "errors": [],
+  "controls": [
+   {
+    "control": "배치도",
+    "kind": "BUTTON:submit",
+    "changed": false
+   },
+   {
+    "control": "기준층 평면도",
+    "kind": "BUTTON:submit",
+    "changed": true
+   },
+   {
+    "control": "입면도",
+    "kind": "BUTTON:submit",
+    "changed": true
+   },
+   {
+    "control": "단면도",
+    "kind": "BUTTON:submit",
+    "changed": true
+   },
+   {
+    "control": "STAGE 01 부지·배치",
+    "kind": "BUTTON:submit",
+    "changed": true
+   },
+   {
+    "control": "STAGE 02 도자기 선",
+    "kind": "BUTTON:submit",
+    "changed": true
+   },
+   {
+    "control": "STAGE 03 층·코어",
+    "kind": "BUTTON:submit",
+    "changed": true
+   },
+   {
+    "control": "STAGE 04 외피 분절",
+    "kind": "BUTTON:submit",
+    "changed": true
+   },
+   {
+    "control": "STAGE 05 완성",
+    "kind": "BUTTON:submit",
+    "changed": true
+   },
+   {
+    "control": "정면도",
+    "kind": "BUTTON:submit",
+    "changed": true
+   },
+   {
+    "control": "측면도",
+    "kind": "BUTTON:submit",
+    "changed": true
+   },
+   {
+    "control": "평면",
+    "kind": "BUTTON:submit",
+    "changed": true
+   },
+   {
+    "control": "시점 초기화",
+    "kind": "BUTTON:submit",
+    "changed": true
+   },
+   {
+    "control": "자동 회전",
+    "kind": "BUTTON:submit",
+    "changed": false
+   },
+   {
+    "control": "floorRange",
+    "kind": "INPUT:range",
+    "changed": true
+   },
+   {
+    "control": "단계 보기 →",
+    "kind": "BUTTON:submit",
+    "changed": true
+   },
+   {
+    "control": "단계 보기 →",
+    "kind": "BUTTON:submit",
+    "changed": true
+   },
+   {
+    "control": "단계 보기 →",
+    "kind": "BUTTON:submit",
+    "changed": true
+   },
+   {
+    "control": "단계 보기 →",
+    "kind": "BUTTON:submit",
+    "changed": true
+   },
+   {
+    "control": "단계 보기 →",
+    "kind": "BUTTON:submit",
+    "changed": true
+   }
+  ],
+  "changed_after_canvas_drag": true,
+  "changed_after_wheel": true
+ }
+}

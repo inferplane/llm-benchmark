@@ -3,7 +3,8 @@
  "supplements": [
   "line-art-20261204-c56",
   "line-art-20261204-g63",
-  "line-art-20261204-k31"
+  "line-art-20261204-k31",
+  "line-art-20261204-k32"
  ],
  "frozen_at": "2026-12-04T07:12:03.861546+00:00",
  "identity_sha256": "d3e864f72f5f0865b3c015764fb56057b953e0127861e752e9d3b9a328878ed0",
@@ -134,13 +135,13 @@
   }
  ],
  "totals": {
-  "models": 34,
-  "pieces": 102,
-  "passed": 65,
+  "models": 35,
+  "pieces": 105,
+  "passed": 66,
   "fenced": 13,
   "fenced_passed": 2,
-  "generation_cost_usd": 4.5784,
-  "judge_cost_usd": 2.5014,
+  "generation_cost_usd": 4.586,
+  "judge_cost_usd": 2.5406,
   "judge_failed_attempts": 0,
   "judgments_missing": 0
  },
@@ -662,6 +663,26 @@
    "rubric_pieces": 1,
    "recognition_rate": 0.3333,
    "note": "기본 AWS 계정이 2026-12-03부터 Ergo에 접근할 수 없어 별도 계정에서 같은 모델 ID·설정으로 생성했습니다. 작품 3개 중 2개는 추론 토큰을 포함한 출력이 8,192 토큰 한도에서 잘렸습니다."
+  },
+  {
+   "model": "kimi-k3.2-flash",
+   "family": "Moonshot AI",
+   "passed": 1,
+   "pieces": 3,
+   "recognized": 2,
+   "recognition_possible": 6,
+   "recognition_judged": 2,
+   "cost_usd": 0.007504,
+   "tokens_out": 4054,
+   "judges": [
+    "astra62",
+    "fable52"
+   ],
+   "generation": "line-art-20261204-k32",
+   "rubric_mean": 3.25,
+   "rubric_pieces": 1,
+   "recognition_rate": 0.3333,
+   "note": "본 실행 뒤인 2026-12-30에 출시된 모델이라 같은 프롬프트·검사기·판정 모델로 보충 실행 line-art-20261204-k32를 따로 고정했습니다. 기본 계정에서는 이 모델의 요청이 매번 ThrottlingException으로 거절돼(2027-01-01 확인) 별도 계정에서 같은 모델 ID·설정으로 생성했습니다. 판정은 기본 계정에서 했습니다. ‘백자 달항아리’와 ‘황소와 곰’은 한 path 안에서 펜을 여러 번 들어(moveto 19회, 40회) 규칙 위반으로 남겼습니다."
   },
   {
    "model": "gpt-5.6-luna",
@@ -5724,6 +5745,150 @@
    "error_code": null,
    "generation": "line-art-20261204-k31",
    "rubric_mean": 3.5
+  },
+  {
+   "model": "kimi-k3.2-flash",
+   "subject": "seoul-skyline",
+   "status": "generated",
+   "passed": true,
+   "violations": [],
+   "cost_usd": 0.002072,
+   "tokens_out": 1076,
+   "truncated": false,
+   "metrics": {
+    "fence_stripped": false,
+    "bytes": 2218,
+    "title": "한강 위로 이어지는 서울의 밤하늘",
+    "paths": 1,
+    "fill": "none",
+    "stroke": "#1d3557",
+    "stroke_width": "2",
+    "movetos": 1,
+    "segments": 168,
+    "bbox": [
+     0.0,
+     232.0,
+     800.0,
+     756.0
+    ],
+    "length": 8194.4,
+    "ink": 0.029
+   },
+   "judges": {
+    "astra62": {
+     "choice": "서울 스카이라인 (롯데월드타워·N서울타워·한강 다리)",
+     "correct": true,
+     "scores": {
+      "line_flow": 4,
+      "form": 3,
+      "composition": 3,
+      "constraint_use": 4
+     }
+    },
+    "fable52": {
+     "choice": "서울 스카이라인 (롯데월드타워·N서울타워·한강 다리)",
+     "correct": true,
+     "scores": {
+      "line_flow": 3,
+      "form": 3,
+      "composition": 3,
+      "constraint_use": 3
+     }
+    }
+   },
+   "error_code": null,
+   "generation": "line-art-20261204-k32",
+   "rubric_mean": 3.25
+  },
+  {
+   "model": "kimi-k3.2-flash",
+   "subject": "moon-jar",
+   "status": "generated",
+   "passed": false,
+   "violations": [
+    "pen_lifted_more_than_one_moveto"
+   ],
+   "cost_usd": 0.002756,
+   "tokens_out": 1519,
+   "truncated": false,
+   "metrics": {
+    "fence_stripped": false,
+    "bytes": 3148,
+    "title": "조선 백자 달항아리",
+    "paths": 1,
+    "fill": "none",
+    "stroke": "#2b3a4a",
+    "stroke_width": "2.5",
+    "movetos": 19,
+    "segments": 109,
+    "bbox": [
+     156.13,
+     118.0,
+     643.87,
+     697.0
+    ],
+    "length": 10818.5
+   },
+   "judges": {
+    "astra62": {
+     "choice": null,
+     "correct": null,
+     "scores": null
+    },
+    "fable52": {
+     "choice": null,
+     "correct": null,
+     "scores": null
+    }
+   },
+   "error_code": null,
+   "generation": "line-art-20261204-k32",
+   "rubric_mean": null
+  },
+  {
+   "model": "kimi-k3.2-flash",
+   "subject": "bull-bear",
+   "status": "generated",
+   "passed": false,
+   "violations": [
+    "pen_lifted_more_than_one_moveto"
+   ],
+   "cost_usd": 0.002676,
+   "tokens_out": 1459,
+   "truncated": false,
+   "metrics": {
+    "fence_stripped": false,
+    "bytes": 2971,
+    "title": "마주 선 황소와 곰",
+    "paths": 1,
+    "fill": "none",
+    "stroke": "#1f2937",
+    "stroke_width": "4",
+    "movetos": 40,
+    "segments": 102,
+    "bbox": [
+     73.14,
+     160.96,
+     741.94,
+     699.41
+    ],
+    "length": 7320.5
+   },
+   "judges": {
+    "astra62": {
+     "choice": null,
+     "correct": null,
+     "scores": null
+    },
+    "fable52": {
+     "choice": null,
+     "correct": null,
+     "scores": null
+    }
+   },
+   "error_code": null,
+   "generation": "line-art-20261204-k32",
+   "rubric_mean": null
   }
  ],
  "agreement": {
@@ -5731,13 +5896,13 @@
    "astra62",
    "fable52"
   ],
-  "pieces": 59,
-  "recognition_agree": 54,
+  "pieces": 60,
+  "recognition_agree": 55,
   "rubric_mean": [
    3.487,
-   3.148
+   3.146
   ],
-  "rubric_pearson": 0.896,
+  "rubric_pearson": 0.895,
   "gap_by_family": {
    "AWS": {
     "pieces": 3,
@@ -5752,8 +5917,8 @@
     "mean_gap": 0.25
    },
    "Moonshot AI": {
-    "pieces": 5,
-    "mean_gap": 0.1
+    "pieces": 6,
+    "mean_gap": 0.167
    },
    "OpenAI": {
     "pieces": 25,

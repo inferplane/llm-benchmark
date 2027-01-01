@@ -1,0 +1,23 @@
+{
+  "model": "kimi-k3.2-flash",
+  "model_id": "us.moonshotai.kimi-k3.2-flash",
+  "api": "bedrock",
+  "generation": "lotte-tower-models-20261013",
+  "requested_at": "2027-01-01T04:52:29.590858+00:00",
+  "prompt_sha256": "27f36203f571f403b750f0b3693e02b1f8838a43fb7c47eeb8fad2f6d848da4e",
+  "max_output_tokens": 16384,
+  "temperature": null,
+  "temperature_sent": false,
+  "bedrock_reasoning_effort": "low",
+  "art_thinking_disabled_requested": false,
+  "stream_response": false,
+  "tokens_in": 7,
+  "tokens_out": 12050,
+  "cache_read_tokens": 0,
+  "cache_write_tokens": 935,
+  "finish_reason": "end_turn",
+  "request_id": "a741a09b-df32-4711-a050-1d89d0145a76",
+  "status": "generated",
+  "generated_at": "2027-01-01T04:53:31.513239+00:00",
+  "artwork_sha256": "42320d4eca811822476b7c63cda04a045766bcb60da7a6dca3a352db79d8a69f"
+}

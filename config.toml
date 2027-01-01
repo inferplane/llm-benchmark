@@ -392,6 +392,26 @@ price_cache_write = 5.50
 omit_temperature = true
 bedrock_reasoning_effort = "low"
 
+# Kimi K3.2 Flash (launched 2026-12-30). Inference-profile only: US Geo
+# `us.moonshotai.kimi-k3.2-flash` or `global.` (ListInferenceProfiles,
+# 2027-01-01). US CRIS Standard rates from
+# model-card-moonshot-ai-kimi-k3-2-flash.html (checked 2027-01-01); no
+# us-west-2 entry in the AWS Price List API yet. The card: always reasons,
+# default effort `max`, and Converse accepts `reasoning_effort` without
+# validating it, so a live probe must confirm "low" is honored before any
+# contract is frozen. omit_temperature follows K3/K3.1 and is NOT yet verified
+# live: on 2027-01-01 the default account throttled every request.
+[[models]]
+name = "kimi-k3.2-flash"
+api = "bedrock"
+model_id = "us.moonshotai.kimi-k3.2-flash"
+price_in = 0.396
+price_out = 1.584
+price_cache_read = 0.00792
+price_cache_write = 0.594
+omit_temperature = true
+bedrock_reasoning_effort = "low"
+
 [[models]]
 name = "nova-lite"
 api = "bedrock"

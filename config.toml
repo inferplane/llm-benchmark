@@ -398,9 +398,11 @@ bedrock_reasoning_effort = "low"
 # model-card-moonshot-ai-kimi-k3-2-flash.html (checked 2027-01-01); no
 # us-west-2 entry in the AWS Price List API yet. The card: always reasons,
 # default effort `max`, and Converse accepts `reasoning_effort` without
-# validating it, so a live probe must confirm "low" is honored before any
-# contract is frozen. omit_temperature follows K3/K3.1 and is NOT yet verified
-# live: on 2027-01-01 the default account throttled every request.
+# validating it. Live Converse 2027-01-01 (us-west-2): temperature=0 ->
+# ValidationException "doesn't support the temperature field"; "low" is honored
+# (about 100 output tokens vs 715 with no effort sent, same prompt, 3 runs each).
+# The default account throttles every request (its Kimi K3/K3.1 TPM quotas are
+# 0), so candidate calls for extension 20270101 run on the `photo` AWS profile.
 [[models]]
 name = "kimi-k3.2-flash"
 api = "bedrock"

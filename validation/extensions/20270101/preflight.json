@@ -1,0 +1,12 @@
+{
+  "checked_at": "2027-01-01T04:34:30.652263+00:00",
+  "results": {
+    "kimi-k3.2-flash": {
+      "ok": true,
+      "text": "Our consolidated operating profit for Q3 2026 was KRW 1.2345 trillion, up 12.4% year on year.",
+      "tokens_in": 245,
+      "tokens_out": 67,
+      "finish_reason": "end_turn"
+    }
+  }
+}

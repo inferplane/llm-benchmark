@@ -40,9 +40,9 @@
     }
   ],
   "base_report": {
-    "path": "docs/results/integrated-2026-12-14b.json",
-    "sha256": "be9c4d0719e56dbb83ccf03a5f36861f371b23b80b210b3e82dc98f7e0f0f2e5",
-    "run_id": "integrated-2026-12-14b"
+    "path": "docs/results/integrated-2027-01-01.json",
+    "sha256": "bddc28956a79ec4566b4e33b474f8581f07f57f31b8c8113d0ec8fa59b80e6b9",
+    "run_id": "integrated-2027-01-01"
   },
   "dataset_sha256": "fdcd71a74faded38f4060b0521d8918b896bca0dedb60cae4bc44ced66d09583",
   "dataset_segments": 3300,
@@ -89,6 +89,12 @@
       "models": [
         "claude-opus-5.6",
         "claude-sonnet-5.6"
+      ]
+    },
+    "bedrock-ext-20270101": {
+      "translations_sha256": "7972f1494d40e3edb90d8a4839df4a3ca8f64a30a9b404b8a7621d718039a770",
+      "models": [
+        "kimi-k3.2-flash"
       ]
     },
     "bedrock-gpt-6-luna-20260925": {
@@ -150,8 +156,8 @@
     }
   },
   "candidate_regenerated": false,
-  "rows": 135300,
-  "returned": 135276,
+  "rows": 138600,
+  "returned": 138576,
   "primary_only_extensions": [
     {
       "tag": "20261221b",
@@ -185,6 +191,12 @@
       "sha256": "37eb31a7adbfecae7a021d2fbca838d9a16781b588c5fb8547b4a6f008fcb0e1",
       "run_id": "integrated-2026-12-14",
       "extended_at": "2026-12-15T00:13:53.270975+00:00"
+    },
+    {
+      "path": "docs/results/integrated-2026-12-14b.json",
+      "sha256": "be9c4d0719e56dbb83ccf03a5f36861f371b23b80b210b3e82dc98f7e0f0f2e5",
+      "run_id": "integrated-2026-12-14b",
+      "extended_at": "2027-01-01T05:02:08.929300+00:00"
     }
   ]
 }

@@ -1,0 +1,46 @@
+{
+  "kind": "api_tokens",
+  "generation": "lotte-tower-models-20261013",
+  "currency": "USD",
+  "price_source": "config.toml",
+  "price_snapshot": {
+    "price_in": 0.396,
+    "price_out": 1.584,
+    "price_cache_read": 0.00792,
+    "price_cache_write": 0.594
+  },
+  "estimated_total_usd": 0.019645362,
+  "estimated_final_response_usd": 0.019645362,
+  "recorded_attempts": 1,
+  "successful_code_responses": 1,
+  "additional_attempts": 0,
+  "known_cost_attempts": 1,
+  "unknown_usage_attempts": 0,
+  "missing_duration_attempts": 0,
+  "total_request_seconds": null,
+  "tokens": {
+    "tokens_in": 7,
+    "tokens_out": 12050,
+    "cache_read_tokens": 0,
+    "cache_write_tokens": 935
+  },
+  "complete_request_estimate": true,
+  "excludes": [
+    "reviewer_and_coordinator_calls",
+    "historical_generations",
+    "taxes_and_discounts",
+    "requests_without_returned_usage"
+  ],
+  "attempts": [
+    {
+      "requested_at": "2027-01-01T04:52:29.590858+00:00",
+      "status": "generated",
+      "request_id": "a741a09b-df32-4711-a050-1d89d0145a76",
+      "usage_available": true,
+      "estimated_cost_usd": 0.019645362,
+      "request_seconds": null,
+      "record_sha256": "a3aa49e4d60bd021fa38e403dfe56687de3f999172f3915a61eb4d69d4993f94",
+      "response_sha256": "abfe92337aa2fea4c76391e6a6f9fa810d3c524e13704c0102fcf17963a1384d"
+    }
+  ]
+}

@@ -187,7 +187,9 @@ def official_price(model, rows, text):
     if all(len(v) == 1 for v in found.values()):
         return {**{k: v.pop() for k, v in found.items()}, "source": "AWS Price List", "region": region}
     # Not in the price list yet: accept the measured rate only if the card prints both numbers.
-    if all(f"${model[k]:.2f}" in text for k in ("price_in", "price_out")):
+    # Whole amounts only, so $0.39 never matches a printed $0.396; sub-cent digits are kept.
+    printed = {float(p) for p in re.findall(r"\$(\d+(?:\.\d+)?)", text)}
+    if all(model[k] in printed for k in ("price_in", "price_out")):
         return {"input": model["price_in"], "output": model["price_out"], "source": "model card", "region": region}
     return None
 

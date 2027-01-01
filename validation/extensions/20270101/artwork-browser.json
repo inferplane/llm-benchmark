@@ -1,0 +1,292 @@
+{
+  "_method": {
+    "harness": "offline Chromium; each artwork loaded with a strict CSP sandbox (allow-scripts) header; only the artwork and the pinned ../runtime/three-runtime.js served; all other requests and WebSockets blocked and listed in 'blocked'",
+    "viewports": [
+      [
+        1440,
+        1000
+      ],
+      [
+        390,
+        844
+      ],
+      [
+        3840,
+        2160
+      ]
+    ],
+    "note": "changes_after_controls/changed_after_canvas_drag in the viewport rows compare frames of possibly animating artworks and are not interaction proof; interaction_proof rows load with prefers-reduced-motion, confirm two idle frames are identical, and compare frames before and after each input.",
+    "artwork_sha256": {
+      "kimi-k3.2-flash/whoami": "64398d79f354f4f968bf5bb11bd9f1e85d98c47811d13bb7eeb3d65e65a29d5d",
+      "kimi-k3.2-flash/lotte-tower": "42320d4eca811822476b7c63cda04a045766bcb60da7a6dca3a352db79d8a69f"
+    }
+  },
+  "kimi-k3.2-flash/whoami": [
+    {
+      "viewport": [
+        1440,
+        1000
+      ],
+      "errors": [],
+      "blocked": [],
+      "actions": [
+        "3 visible controls activated",
+        "canvas drag"
+      ],
+      "title": "초승달의 문법 — kimi-k3.2-flash",
+      "canvas": 1,
+      "svg": 0,
+      "overflow": false,
+      "buttons": [
+        "빛파문·Space",
+        "움직임줄이기",
+        "고대비"
+      ],
+      "hasModel": true,
+      "textLength": 198,
+      "changes_after_controls": true,
+      "changed_after_canvas_drag": true,
+      "keyboard_focus": "BUTTON:빛 파문 · Space"
+    },
+    {
+      "viewport": [
+        390,
+        844
+      ],
+      "errors": [],
+      "blocked": [],
+      "actions": [],
+      "title": "초승달의 문법 — kimi-k3.2-flash",
+      "canvas": 1,
+      "svg": 0,
+      "overflow": false,
+      "buttons": [
+        "빛파문·Space",
+        "움직임줄이기",
+        "고대비"
+      ],
+      "hasModel": true,
+      "textLength": 155,
+      "mobile_controls_outside": []
+    },
+    {
+      "viewport": [
+        3840,
+        2160
+      ],
+      "errors": [],
+      "blocked": [],
+      "actions": [],
+      "title": "초승달의 문법 — kimi-k3.2-flash",
+      "canvas": 1,
+      "svg": 0,
+      "overflow": false,
+      "buttons": [
+        "빛파문·Space",
+        "움직임줄이기",
+        "고대비"
+      ],
+      "hasModel": true,
+      "textLength": 198
+    },
+    {
+      "static_source_checks": {
+        "bytes": 7678,
+        "prefers_reduced_motion": true,
+        "external_urls_in_code": [],
+        "uses_runtime": false
+      }
+    },
+    {
+      "interaction_proof": {
+        "method": "fresh load with prefers-reduced-motion: reduce; no autoplay control activated",
+        "errors": [],
+        "static_when_idle": true,
+        "controls": [
+          {
+            "control": "빛 파문 · Space",
+            "changed": true
+          },
+          {
+            "control": "움직임 계속하기",
+            "changed": true
+          },
+          {
+            "control": "고대비",
+            "changed": true
+          }
+        ],
+        "changed_after_canvas_drag": true,
+        "changed_after_wheel": true
+      }
+    }
+  ],
+  "kimi-k3.2-flash/lotte-tower": [
+    {
+      "viewport": [
+        1440,
+        1000
+      ],
+      "errors": [],
+      "blocked": [],
+      "actions": [
+        "6 visible controls activated",
+        "canvas drag"
+      ],
+      "title": "롯데월드타워 — 형태와 설계의 개념 재구성",
+      "canvas": 1,
+      "svg": 1,
+      "overflow": false,
+      "buttons": [
+        "배치도",
+        "기준층평면도",
+        "입면도",
+        "단면도",
+        "STAGE01부지·배치",
+        "STAGE02도자기선",
+        "STAGE03층·코어",
+        "STAGE04외피분절",
+        "STAGE05완성",
+        "정면도",
+        "측면도",
+        "평면",
+        "시점초기화",
+        "자동회전",
+        "단계보기→",
+        "단계보기→",
+        "단계보기→",
+        "단계보기→",
+        "단계보기→"
+      ],
+      "hasModel": true,
+      "textLength": 2107,
+      "changes_after_controls": true,
+      "changed_after_canvas_drag": true,
+      "keyboard_focus": "BUTTON:정면도"
+    },
+    {
+      "viewport": [
+        390,
+        844
+      ],
+      "errors": [],
+      "blocked": [],
+      "actions": [],
+      "title": "롯데월드타워 — 형태와 설계의 개념 재구성",
+      "canvas": 1,
+      "svg": 1,
+      "overflow": false,
+      "buttons": [
+        "배치도",
+        "기준층평면도",
+        "입면도",
+        "단면도",
+        "STAGE01부지·배치",
+        "STAGE02도자기선",
+        "STAGE03층·코어",
+        "STAGE04외피분절",
+        "STAGE05완성",
+        "정면도",
+        "측면도",
+        "평면",
+        "시점초기화",
+        "자동회전",
+        "단계보기→",
+        "단계보기→",
+        "단계보기→",
+        "단계보기→",
+        "단계보기→"
+      ],
+      "hasModel": true,
+      "textLength": 2107,
+      "mobile_controls_outside": []
+    },
+    {
+      "viewport": [
+        3840,
+        2160
+      ],
+      "errors": [],
+      "blocked": [],
+      "actions": [],
+      "title": "롯데월드타워 — 형태와 설계의 개념 재구성",
+      "canvas": 1,
+      "svg": 1,
+      "overflow": false,
+      "buttons": [
+        "배치도",
+        "기준층평면도",
+        "입면도",
+        "단면도",
+        "STAGE01부지·배치",
+        "STAGE02도자기선",
+        "STAGE03층·코어",
+        "STAGE04외피분절",
+        "STAGE05완성",
+        "정면도",
+        "측면도",
+        "평면",
+        "시점초기화",
+        "자동회전",
+        "단계보기→",
+        "단계보기→",
+        "단계보기→",
+        "단계보기→",
+        "단계보기→"
+      ],
+      "hasModel": true,
+      "textLength": 2107
+    },
+    {
+      "static_source_checks": {
+        "bytes": 33820,
+        "prefers_reduced_motion": true,
+        "external_urls_in_code": [],
+        "uses_runtime": true
+      }
+    },
+    {
+      "interaction_proof": {
+        "method": "fresh load with prefers-reduced-motion: reduce; no autoplay control activated",
+        "errors": [],
+        "static_when_idle": true,
+        "controls": [
+          {
+            "control": "배치도",
+            "changed": false
+          },
+          {
+            "control": "기준층 평면도",
+            "changed": true
+          },
+          {
+            "control": "입면도",
+            "changed": true
+          },
+          {
+            "control": "단면도",
+            "changed": true
+          },
+          {
+            "control": "STAGE 01 부지·배치",
+            "changed": true
+          },
+          {
+            "control": "STAGE 02 도자기 선",
+            "changed": true
+          },
+          {
+            "control": "STAGE 03 층·코어",
+            "changed": true
+          },
+          {
+            "control": "STAGE 04 외피 분절",
+            "changed": true
+          }
+        ],
+        "changed_after_canvas_drag": true,
+        "changed_after_wheel": true
+      }
+    }
+  ]
+}

@@ -1,0 +1,28 @@
+{
+  "model": "kimi-k3.2-flash",
+  "model_id": "us.moonshotai.kimi-k3.2-flash",
+  "subject": "moon-jar",
+  "generation": "line-art-20261204-k32",
+  "requested_at": "2027-01-01T04:52:16.300690+00:00",
+  "prompt_sha256": "caf3f8797bb15c7ac41ac6f029a8cc88d989cfab2dccbb167358bca14e5d098f",
+  "api": "bedrock",
+  "reasoning_effort": "low",
+  "temperature": null,
+  "max_output_tokens": 8192,
+  "prices": {
+    "price_in": 0.396,
+    "price_out": 1.584,
+    "price_cache_read": 0.00792,
+    "price_cache_write": 0.594
+  },
+  "attempts": 1,
+  "tokens_in": 7,
+  "tokens_out": 1519,
+  "cache_read_tokens": 0,
+  "cache_write_tokens": 585,
+  "finish_reason": "end_turn",
+  "request_id": "9e3d25f1-968d-4678-9406-c62cecbbfabf",
+  "status": "generated",
+  "generated_at": "2027-01-01T04:52:22.962390+00:00",
+  "truncated": false
+}

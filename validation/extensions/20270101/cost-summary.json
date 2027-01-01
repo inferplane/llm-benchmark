@@ -1,0 +1,32 @@
+{
+  "currency": "USD",
+  "returned_usage_estimate": 277.79,
+  "cap_usd": 400,
+  "frozen_estimate_usd": 264.02,
+  "breakdown": {
+    "ko": 1.4016,
+    "en": 1.0946,
+    "finqa": 0.0246,
+    "tatqa": 0.1032,
+    "judges": 274.9155,
+    "whoami": 0.0044,
+    "lotte_tower": 0.0196,
+    "line_art": 0.0075,
+    "line_art_judges": 0.0406,
+    "probes_and_preflight": 0.1746
+  },
+  "judge_sets": {
+    "ko": 73.6741,
+    "en": 55.1967,
+    "en2": 58.2714,
+    "ko_primary": 46.3678,
+    "en_primary": 41.4055
+  },
+  "failures": {
+    "translation_finqa_tatqa": "0 failed, 0 capped, 0 empty of 6,600 inputs",
+    "line_art": "2 of 3 pieces broke the one-moveto rule (moon-jar 19, bull-bear 40)",
+    "whoami_review": "REVIEW 92.5 (0 Critical, 5 Warnings; limit 3) - withheld",
+    "lotte_tower_review": "REVIEW 89.5 (0 Critical, 7 Warnings; limit 3) - withheld"
+  },
+  "note": "Returned token usage at the frozen rates, not an invoice. Candidate calls ran on the photo AWS profile (the default account throttles every request to this model); judges ran on the default account. One KO grading call failed once and succeeded on retry. No candidate response was regenerated. Excludes the Claude Code session that coordinated the work and the two review agents, tax and discounts. Seoul drive was not run: its roster holds only each company's best model, and Moonshot AI is represented by Kimi K3.1."
+}

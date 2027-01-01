@@ -1,5 +1,5 @@
 {
- "checked_at": "2026-12-21",
+ "checked_at": "2027-01-01",
  "models": {
   "amazon-ergo-1.0": {
    "model_id": "us.amazon.ergo-1.0",
@@ -383,14 +383,14 @@
    "temperature": null,
    "reasoning": "지원 · effort low, medium, high, xhigh, max · 기본 max",
    "knowledge_cutoff": null,
-   "lifecycle": "Active",
+   "lifecycle": "Legacy",
    "source_url": "https://docs.aws.amazon.com/bedrock/latest/userguide/model-card-zai-glm-5-3.html",
    "quotes": {
     "launched": "October 5, 2026",
     "context": "1M tokens",
     "max_output": "128K",
     "reasoning": "Supported (effort configurable: low, medium, high, xhigh, max; default max)",
-    "lifecycle": "Active"
+    "lifecycle": "Legacy"
    },
    "official_price": null
   },
@@ -792,12 +792,12 @@
    "temperature": null,
    "reasoning": null,
    "knowledge_cutoff": null,
-   "lifecycle": "Active",
+   "lifecycle": "Legacy",
    "source_url": "https://docs.aws.amazon.com/bedrock/latest/userguide/model-card-moonshot-ai-kimi-k3.html",
    "quotes": {
     "launched": "18th Sept 2026",
     "context": "1M tokens",
-    "lifecycle": "Active"
+    "lifecycle": "Legacy"
    },
    "official_price": {
     "input": 3.3,
@@ -825,6 +825,29 @@
    "official_price": {
     "input": 4.4,
     "output": 22.0,
+    "source": "model card",
+    "region": "us-west-2"
+   }
+  },
+  "kimi-k3.2-flash": {
+   "model_id": "us.moonshotai.kimi-k3.2-flash",
+   "provider": "Moonshot AI",
+   "launched": "2026-12-30",
+   "context": "1M tokens",
+   "max_output": null,
+   "temperature": null,
+   "reasoning": null,
+   "knowledge_cutoff": null,
+   "lifecycle": "Active",
+   "source_url": "https://docs.aws.amazon.com/bedrock/latest/userguide/model-card-moonshot-ai-kimi-k3-2-flash.html",
+   "quotes": {
+    "launched": "December 30, 2026",
+    "context": "1M tokens",
+    "lifecycle": "Active"
+   },
+   "official_price": {
+    "input": 0.396,
+    "output": 1.584,
     "source": "model card",
     "region": "us-west-2"
    }
